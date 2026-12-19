@@ -5903,12 +5903,13 @@
   "Path": "publish forward",
   "Help": "A port forward to a web server, through the reverse proxy with the WAF and request limits",
   "Usage": "<number | ID | note> domain <name>[,<name>] [tls auto | letsencrypt | none]\n        [waf detect | balanced | strict] [limits] [then remove | off | keep] [take-ports] [name \"<site name>\"]",
-  "More": "A forward to a web server hands the server to the whole internet as it is. Published through the reverse proxy instead, every request is checked by the WAF and held to the request limits first. The forward is removed unless you say then off or then keep; take-ports moves the proxy to the forward's port (80 or 443).",
+  "More": "A forward to a web server hands the server to the whole internet as it is. Published through the reverse proxy instead, every request is checked by the WAF and held to the request limits first. The forward is removed unless you say then off or then keep; take-ports moves the proxy to the forward's port. Any web server on one TCP port can be published. Visitors must then use the name: the proxy tells sites apart by it, and the bare address reaches none.",
   "Level": "edit",
   "Examples": [
    "publish forward 1 domain www.example.com  # a certificate the firewall makes, the balanced WAF",
    "publish forward 2 domain shop.example.com,example.com tls letsencrypt limits take-ports",
-   "publish forward 3 domain intranet.example.com waf detect then off  # try the WAF first, the forward stays off"
+   "publish forward 3 domain intranet.example.com waf detect then off  # try the WAF first, the forward stays off",
+   "publish forward 4 domain files.example.com tls none limits take-ports  # a plain HTTP server on a port of its own, such as 8790"
   ]
  }
 ]
