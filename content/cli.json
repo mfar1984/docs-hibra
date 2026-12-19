@@ -1,0 +1,5792 @@
+[
+ {
+  "Path": "help",
+  "Help": "How the command line works; help <command> teaches one command",
+  "Usage": "[<command> | <any word>]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "help add rule  # one command",
+   "help dhcp  # all that has to do with it"
+  ]
+ },
+ {
+  "Path": "ai",
+  "Help": "Ask the AI assistant, or tell it what you want",
+  "Usage": "<your question, in plain words> | new | accept",
+  "More": "Write as you would to a colleague, in your own language. It reads the settings and what the firewall sees, answers, and can prepare changes. It shows them and asks; after a yes they are in the draft, and apply makes them take effect. An administrator turns it on in the web interface, System > AI assistant. Every question costs a little at the AI service.",
+  "Level": "view",
+  "Examples": [
+   "ai block everything from outside, and let inside use the internet  # it looks first, and says what is missing",
+   "ai why is the internet slow",
+   "ai how do I open port 8443 to 192.168.2.10  # it gives the commands",
+   "ai accept  # put what it proposed in the draft",
+   "ai new  # begin again"
+  ]
+ },
+ {
+  "Path": "clear",
+  "Help": "Clear the screen (Ctrl-L does the same)",
+  "Usage": "",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show system",
+  "Help": "Name, version, load and interfaces",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show vlans",
+  "Help": "VLANs",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show bridges",
+  "Help": "Bridges",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show link-aggregations",
+  "Help": "Link aggregations",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show cards",
+  "Help": "Network cards: speed, duplex and offloads, now and as set",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show dial",
+  "Help": "Dial-up (PPPoE) connections",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show sdwan",
+  "Help": "SD-WAN: delay, jitter and loss of each line, and what each group asks",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "The groups and their limits are set in Network > SD-WAN.",
+  "Level": "view",
+  "Examples": [
+   "show sdwan  # which line meets what a group asks"
+  ]
+ },
+ {
+  "Path": "show plugins",
+  "Help": "Programs of others on this firewall, and how they do",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Install one in System > Plugins.",
+  "Level": "view",
+  "Examples": [
+   "show plugins"
+  ]
+ },
+ {
+  "Path": "show mail",
+  "Help": "Mail that is held or waits, and how much passed (mail filter)",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "What a mail was held for is in Services > Mail filter.",
+  "Level": "view",
+  "Examples": [
+   "show mail"
+  ]
+ },
+ {
+  "Path": "show customers",
+  "Help": "PPPoE customers that are connected",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Customers are set up in Network > PPPoE server.",
+  "Level": "view",
+  "Examples": [
+   "show customers"
+  ]
+ },
+ {
+  "Path": "show wireless",
+  "Help": "Wi-Fi networks of the firewall and who is joined",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Networks are set up in Network > Wireless.",
+  "Level": "view",
+  "Examples": [
+   "show wireless"
+  ]
+ },
+ {
+  "Path": "show mobile",
+  "Help": "4G and 5G connections: signal, operator, data used",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show ipv6",
+  "Help": "IPv6 settings and prefixes",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show links",
+  "Help": "Internet links and their groups",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show bgp",
+  "Help": "Dynamic routing: peers and routes",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show shaping",
+  "Help": "Traffic shaping",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show leases",
+  "Help": "DHCP leases",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show dns",
+  "Help": "The DNS resolver",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show devices",
+  "Help": "Devices seen on the networks",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show device-groups",
+  "Help": "Groups of devices",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show vpn",
+  "Help": "Every VPN at a glance",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show wireguard",
+  "Help": "WireGuard tunnels and peers",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show tailscale",
+  "Help": "Tailscale",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show pair",
+  "Help": "High availability",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show intrusion",
+  "Help": "Intrusion detection: the engine and what it watches",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show blocked-threats",
+  "Help": "Alerts the intrusion engine raised",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show threat-intel",
+  "Help": "Threat intelligence: the feeds and what they hold",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show web-filter",
+  "Help": "The web filter",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show antivirus",
+  "Help": "Gateway antivirus",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show inspection",
+  "Help": "Encrypted traffic inspection",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show rulesets",
+  "Help": "Intrusion rule sets",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show app-control",
+  "Help": "Application control",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show web-proxy",
+  "Help": "The web proxy",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show accounts",
+  "Help": "Accounts",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show roles",
+  "Help": "Roles",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show sessions",
+  "Help": "Who is signed in",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show tokens",
+  "Help": "Access tokens",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show updates",
+  "Help": "Software updates",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show licence",
+  "Help": "This firewall's HibraOS licence: kind, key, end date, firewall ID",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show self-restart",
+  "Help": "The restart of the firewall when an address stops answering: whether it may, and its restarts",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show access",
+  "Help": "Who may reach the web interface and SSH",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show history",
+  "Help": "Applied versions: number, who, when, note",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings certificates",
+  "Help": "Certificates: the warning before one runs out (warnDays, quiet), and the web interface's (web)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings system",
+  "Help": "Host name, domain, time zone, time servers",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings web-ui",
+  "Help": "The web interface: ports, certificate, timeout",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings ssh",
+  "Help": "SSH",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings console",
+  "Help": "The console",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings sign-in",
+  "Help": "Sign-in rules: password length, lockout, addresses never locked out, sessions",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings sign-in-servers",
+  "Help": "Directory and RADIUS sign-in: how often rights are asked again, how long a server may be away",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings connections",
+  "Help": "The connection table, timeouts, and what is written to the firewall log",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings dns",
+  "Help": "The DNS resolver: mode, DNSSEC, cache, who may ask",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings routing",
+  "Help": "The default gateway, and whether a line that stops answering is repaired by itself",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings multi-wan",
+  "Help": "Multi-WAN: balancing, sticky connections, what happens when a gateway fails",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings intrusion",
+  "Help": "Intrusion detection: mode, what it watches, profile, memory",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings app-control",
+  "Help": "Application control: the default, QUIC, who it applies to",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings threat-intel",
+  "Help": "Threat intelligence: how often feeds update, limits, addresses never blocked",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings web-filter",
+  "Help": "The web filter: who it applies to, safe search, the block page",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings antivirus",
+  "Help": "Gateway antivirus: file size, file types, what happens on failure",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings file-blocking",
+  "Help": "File blocking: kinds refused, disguised programs, the service asked, exceptions",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings inspection",
+  "Help": "Encrypted traffic inspection: mode and what is exempt",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings rulesets",
+  "Help": "Intrusion rule sets: how often they update",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings blocked-threats",
+  "Help": "The record of alerts: how many, how long",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings rate-limits",
+  "Help": "Rate limits: what one source may open, bans, addresses never limited",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings syn-flood",
+  "Help": "SYN flood protection: cookies, the SYN limit, impossible TCP flags",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings siege",
+  "Help": "Siege mode: the limits it enforces, and when it turns off by itself",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings attack-history",
+  "Help": "Attack history: what counts as an attack, how many are kept",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings honeypot",
+  "Help": "Honeypot: the decoy ports, what a device that tries gets back, blocking",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings malware",
+  "Help": "Malware and C2: what counts as a sign of an infected device",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings attacks",
+  "Help": "Attacks: the popup, cutting off by itself, port scan detection, addresses never cut off",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings shaping",
+  "Help": "Traffic shaping: on or off, and how priorities work",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings lldp",
+  "Help": "Neighbours seen by LLDP: on or off, telling the firewall's name, how often, which cards",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings dns-enforcement",
+  "Help": "DNS enforcement: devices must use this firewall's DNS",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings dns-log",
+  "Help": "The log of DNS questions",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings blocklists",
+  "Help": "Blocklists: how often they update, names never blocked",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings openvpn",
+  "Help": "The OpenVPN server: port, network, what clients reach",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings ipsec",
+  "Help": "IPsec: on or off, and where it is open",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings geoip",
+  "Help": "Countries (GeoIP)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings captive-portal",
+  "Help": "The sign-in page for guests",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings syslog",
+  "Help": "Sending the logs to another server",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings snmp",
+  "Help": "SNMP, for monitoring systems",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings time-server",
+  "Help": "The time server for your devices",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings mdns",
+  "Help": "Finding printers and TVs across networks (mDNS)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings igmp",
+  "Help": "Television over the provider's network (IGMP proxy)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings netflow",
+  "Help": "NetFlow and IPFIX export",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings upnp",
+  "Help": "Ports that programs open themselves (UPnP)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings speed-page",
+  "Help": "The speed test page your own devices can open",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings notifications",
+  "Help": "Messages by e-mail, Telegram, webhook, Slack or Pushover",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings trace",
+  "Help": "Hibra Trace: whether records are kept, of what, and for how many days",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings backup",
+  "Help": "Backups by themselves: how often, how many stay, email",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings self-restart",
+  "Help": "Restart the firewall when an address stops answering (off by default)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings health-messages",
+  "Help": "Messages about the firewall's health: quiet time, and whether back to normal is sent",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show suppressions",
+  "Help": "Intrusion rules that raise no alert",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show rate-limits",
+  "Help": "Rate limits: the limits, what was dropped, how many are banned",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show service-limits",
+  "Help": "Rate limits for single services",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show syn-flood",
+  "Help": "SYN flood protection",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show banned",
+  "Help": "Sources banned for going over a rate limit",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show ddos",
+  "Help": "DDoS protection at a glance: siege mode, attacks, what was dropped",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show siege",
+  "Help": "Siege mode: whether it is on, and what it enforces",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show attacks",
+  "Help": "The attacks DDoS protection recorded",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show neighbours",
+  "Help": "The devices the firewall has spoken to, with their MAC addresses (ARP and NDP)",
+  "Usage": "[ipv4 | ipv6] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show neighbours ipv4 find 192.168.2  # who is on the network"
+  ]
+ },
+ {
+  "Path": "show states",
+  "Help": "The connections the firewall tracks now",
+  "Usage": "[address <address or network>] [port <n>] [protocol <name>] [interface <name>] [rule <id>]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show states address 192.168.2.10  # its open connections",
+   "show states port 443 protocol tcp"
+  ]
+ },
+ {
+  "Path": "show services",
+  "Help": "The programs the firewall runs, and whether each runs",
+  "Usage": "",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show monitor interfaces",
+  "Help": "Each interface's link, rates, errors and drops",
+  "Usage": "",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show monitor resources",
+  "Help": "Processor, memory, storage and temperature",
+  "Usage": "",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show monitor top-talkers",
+  "Help": "The addresses that carry the most now",
+  "Usage": "",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show backups",
+  "Help": "The backups on this firewall, and when the next is made",
+  "Usage": "",
+  "More": "They are locked with the passphrase an administrator chose in the web interface, where they are also downloaded and restored.",
+  "Level": "view",
+  "Examples": [
+   "show backups"
+  ]
+ },
+ {
+  "Path": "show version",
+  "Help": "An earlier version of the settings: what it changed, and what going back would change",
+  "Usage": "<number>",
+  "More": "show history has the numbers. Every apply makes a version.",
+  "Level": "view",
+  "Examples": [
+   "show version 12  # what it changed, and what going back would change"
+  ]
+ },
+ {
+  "Path": "show disks",
+  "Help": "What each disk says about its own health",
+  "Usage": "",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show captures",
+  "Help": "The packet captures kept on the firewall",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "show capture-lines",
+  "Help": "The last packets of the running capture, one a line",
+  "Usage": "[last <n>]",
+  "More": "What the running capture sees, as the live view of Diagnostics > Packet capture shows it.",
+  "Level": "admin",
+  "Examples": [
+   "show capture-lines",
+   "show capture-lines last 100"
+  ]
+ },
+ {
+  "Path": "show sockets",
+  "Help": "The ports the firewall itself listens on",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show honeypot",
+  "Help": "Honeypot: the decoy ports, and the devices that tried them",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show infected",
+  "Help": "Devices that show signs of malware (Malware and C2)",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show rules",
+  "Help": "Firewall rules, numbered as the commands name them",
+  "Usage": "[<interface> | floating] [draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show rules lan",
+   "show rules floating",
+   "show rules draft  # with what waits to be applied"
+  ]
+ },
+ {
+  "Path": "show groups",
+  "Help": "Address and port groups; one group with every entry",
+  "Usage": "[<name> | holding <address or port>] [draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show groups  # all of them",
+   "show groups servers  # one, with every entry, and what names and lists stand for now",
+   "show groups holding 192.168.2.10  # which hold it, and what uses them"
+  ]
+ },
+ {
+  "Path": "show translation",
+  "Help": "Address translation: port forwards, outbound, one-to-one and IPv6 prefix maps",
+  "Usage": "[forwards | outbound | one-to-one | prefix-maps] [draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show translation forwards"
+  ]
+ },
+ {
+  "Path": "show nat64",
+  "Help": "IPv4 sites for devices with only IPv6: the settings, what it did and the devices",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "Packets it dropped are counted by their cause.",
+  "Level": "view",
+  "Examples": [
+   "show nat64",
+   "show nat64 draft"
+  ]
+ },
+ {
+  "Path": "show lldp-neighbours",
+  "Help": "Switches, access points and phones seen by LLDP on each card",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Turn LLDP on first: change lldp enabled on. A neighbour stays as long as it said, mostly two minutes.",
+  "Level": "view",
+  "Examples": [
+   "show lldp-neighbours",
+   "show lldp-neighbours find core"
+  ]
+ },
+ {
+  "Path": "show dhcp",
+  "Help": "DHCP servers, by interface",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show advertisements",
+  "Help": "What IPv6 devices are told on each interface, and the networks for routers behind it",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show advertisements"
+  ]
+ },
+ {
+  "Path": "show ipv6-leases",
+  "Help": "IPv6 addresses handed out, and networks given to routers",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "A router that has a network is listed with the address it is reached by.",
+  "Level": "view",
+  "Examples": [
+   "show ipv6-leases"
+  ]
+ },
+ {
+  "Path": "show dhcp-use",
+  "Help": "How full the DHCP ranges are, other DHCP servers, and devices that got no address",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Full ranges, a second DHCP server and refused devices are why a device gets no address.",
+  "Level": "view",
+  "Examples": [
+   "show dhcp-use"
+  ]
+ },
+ {
+  "Path": "show reservations",
+  "Help": "Addresses DHCP always gives to the same device",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show forwarders",
+  "Help": "The servers the DNS resolver forwards to",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show dynamic-dns",
+  "Help": "Dynamic DNS: accounts, names, and the address each was given",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show dynamic-dns"
+  ]
+ },
+ {
+  "Path": "show certificates",
+  "Help": "Certificates: the web interface's, the firewall's own, other authorities, revocation lists, and those that run out soon",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "The web interface's certificate, the firewall's own, other authorities, the VPNs' revocation lists, and those that run out within the warning's days.",
+  "Level": "view",
+  "Examples": [
+   "show certificates",
+   "show certificates draft"
+  ]
+ },
+ {
+  "Path": "show certificate-request",
+  "Help": "A signing request, to give to an authority",
+  "Usage": "<name>",
+  "More": "Prints the request, to copy into the form of your authority. Paste the certificate it signs in the web interface, Services > Certificates.",
+  "Level": "view",
+  "Examples": [
+   "show certificate-request fw.example.com"
+  ]
+ },
+ {
+  "Path": "show ssh-keys",
+  "Help": "The SSH keys of the accounts, and whether each signs in",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Works says whether the key signs in now: only a local account that is on can use one.",
+  "Level": "view",
+  "Examples": [
+   "show ssh-keys"
+  ]
+ },
+ {
+  "Path": "show domain-servers",
+  "Help": "Domains with DNS servers of their own",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show domain-servers"
+  ]
+ },
+ {
+  "Path": "show dns-speed",
+  "Help": "How fast each server the DNS resolver asks answers",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Measured every minute. A slow or failing server is why pages open slowly.",
+  "Level": "view",
+  "Examples": [
+   "show dns-speed"
+  ]
+ },
+ {
+  "Path": "show device-names",
+  "Help": "Devices that are found by name: from DHCP and reservations",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "laptop.home.arpa for the device that calls itself laptop. A local DNS record with the same name goes first.",
+  "Level": "view",
+  "Examples": [
+   "show device-names"
+  ]
+ },
+ {
+  "Path": "show dns-records",
+  "Help": "Local DNS records",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show interfaces",
+  "Help": "Network interfaces and how each gets its addresses",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show softwire",
+  "Help": "DS-Lite and MAP-E tunnels: IPv4 over a line that has only IPv6",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "A tunnel waits until the line has an IPv6 address and, from DHCPv6, the provider's answer. MAP-E shows the address and the ports it may use.",
+  "Level": "view",
+  "Examples": [
+   "show softwire",
+   "show softwire as json"
+  ]
+ },
+ {
+  "Path": "show gateways",
+  "Help": "Gateways; with status, what the monitor measures",
+  "Usage": "[draft | status] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show gateways status  # delay and loss"
+  ]
+ },
+ {
+  "Path": "show gateway-groups",
+  "Help": "Gateway groups: which gateway carries traffic, and which takes over",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show default-gateway",
+  "Help": "The default gateway, for IPv4 and IPv6",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show zones",
+  "Help": "Zones: interfaces grouped for the rules",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show data-use",
+  "Help": "What devices with a data limit used in this period",
+  "Usage": "",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show data-use"
+  ]
+ },
+ {
+  "Path": "show trace",
+  "Help": "Hibra Trace: what each device could not open, and why",
+  "Usage": "[all] [device <name | address>] [last <n>] | record <number>",
+  "More": "Newest first. Without all only what did not open. The number in the first column names a record.",
+  "Level": "view",
+  "Examples": [
+   "show trace  # what did not open, of every device",
+   "show trace device 192.168.2.50 last 20",
+   "show trace all find youtube",
+   "show trace record 41  # its cause, the way it went, and what would let it through"
+  ]
+ },
+ {
+  "Path": "show signed-in",
+  "Help": "Who is signed in: captive portal, OpenVPN, PPPoE server",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "The rules for a user or a user group match at these addresses.",
+  "Level": "view",
+  "Examples": [
+   "show signed-in"
+  ]
+ },
+ {
+  "Path": "show guests",
+  "Help": "Guests signed in at the captive portal: what they used, their speed, the time left",
+  "Usage": "[portal <number>] [find <text>] [count] [as json]",
+  "More": "Used is both ways together since the guest signed in; Up/down is the speed it is held to.",
+  "Level": "view",
+  "Examples": [
+   "show guests",
+   "show guests portal 2  # only the guests of portal 2"
+  ]
+ },
+ {
+  "Path": "show files",
+  "Help": "The files that passed the web proxy or were refused, newest first",
+  "Usage": "[blocked] [find <text>] [count] [as json]",
+  "More": "Only what the web proxy can see. The long word at the end of a line is the file's SHA-256: add refused-file and add allowed-file take it.",
+  "Level": "view",
+  "Examples": [
+   "show files",
+   "show files blocked find invoice"
+  ]
+ },
+ {
+  "Path": "show online-services",
+  "Help": "Online services a rule can name, and the state of their address lists",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "The first column is the name a rule uses: to service:zoom.",
+  "Level": "view",
+  "Examples": [
+   "show online-services"
+  ]
+ },
+ {
+  "Path": "show virtual-ips",
+  "Help": "Further addresses the firewall answers for",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show routes",
+  "Help": "Static routes",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show route-filters",
+  "Help": "Route filters of BGP and OSPF, and how fast BFD notices a dead neighbour",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "BFD's timing, what it watches, and every route filter with what uses it.",
+  "Level": "view",
+  "Examples": [
+   "show route-filters",
+   "show route-filters draft"
+  ]
+ },
+ {
+  "Path": "show changes",
+  "Help": "The draft against what is running",
+  "Usage": "",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show log audit",
+  "Help": "Who did what",
+  "Usage": "[last <n>] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show log audit last 20  # who changed what"
+  ]
+ },
+ {
+  "Path": "show log system",
+  "Help": "What the firewall's programs and the kernel wrote",
+  "Usage": "[part <name>] [last <n>] [level <name>] [holding <text>]",
+  "More": "part is one program, such as dns or intrusion.",
+  "Level": "view",
+  "Examples": [
+   "show log system last 50 level warning",
+   "show log system holding \"enp0s3\""
+  ]
+ },
+ {
+  "Path": "show log dhcp",
+  "Help": "What the firewall wrote about DHCP",
+  "Usage": "[last <n>] [level <name>] [holding <text>]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show log dhcp last 20"
+  ]
+ },
+ {
+  "Path": "show log vpn",
+  "Help": "What the VPN programs wrote",
+  "Usage": "[last <n>] [level <name>] [holding <text>]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show log vpn last 20"
+  ]
+ },
+ {
+  "Path": "show log firewall",
+  "Help": "The packets that logging rules and protections wrote down, and why each was blocked",
+  "Usage": "[blocked | passed] [last <n>] [address <a>] [port <n>]",
+  "More": "Rules with log on write here. What no rule passes, and what the protections stop, is written once it is turned on: change connections. Every line says why, and where it is decided.",
+  "Level": "view",
+  "Examples": [
+   "show log firewall blocked last 30",
+   "show log firewall address 192.168.2.10"
+  ]
+ },
+ {
+  "Path": "show support-files",
+  "Help": "The support files on the firewall, made by hand or after a crash",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show system-copies",
+  "Help": "Copies of the program and settings to go back to",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show time-servers",
+  "Help": "The time servers, how far each is off, and the firewall's clock",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show upnp-ports",
+  "Help": "The ports devices opened by UPnP and NAT-PMP",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show disk-tests",
+  "Help": "A disk's self-tests and how they went",
+  "Usage": "<disk>",
+  "More": "The disk keeps the results of its own tests, newest first.",
+  "Level": "view",
+  "Examples": [
+   "show disk-tests /dev/sda  # how its tests went"
+  ]
+ },
+ {
+  "Path": "show schedules",
+  "Help": "Schedules: times a rule or a profile can be limited to",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show profiles",
+  "Help": "Filtering profiles: what kinds of sites a device cannot open",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show profile-uses",
+  "Help": "Who gets which filtering profile: an interface, a device, a network or a group of devices",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show domain-rules",
+  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Custom rules)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show blocklists",
+  "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show threat-feeds",
+  "Help": "Lists of known bad addresses (Security > Threat intelligence)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show limiters",
+  "Help": "A speed limit for a network, a device or a group (Network > Traffic shaping)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show queues",
+  "Help": "The queue of an internet line: keeps calls and games smooth while the line is full",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show priority-rules",
+  "Help": "What goes first in the queues: voice, video, besteffort or bulk",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show automations",
+  "Help": "When something happens, do something by itself (System > Automation)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show vpn-tunnels",
+  "Help": "A WireGuard tunnel devices and sites connect to",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show vpn-users",
+  "Help": "Who may connect with OpenVPN",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show openvpn-servers",
+  "Help": "More OpenVPN servers, each with its own port, network and sign-in (server 1 is change openvpn)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show user-groups",
+  "Help": "Groups of users a rule can be for",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show data-limits",
+  "Help": "How much data a device or a group may use (Devices > Data limits)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show ipsec-tunnels",
+  "Help": "An IPsec tunnel to another office or a cloud",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show watches",
+  "Help": "A machine or service checked by ping, port, web page or DNS (Monitoring > Watched services)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show port-knocks",
+  "Help": "Port knocking: ports knocked on in order let a source in for a while (Firewall > Port knocking)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show vpn-connections",
+  "Help": "The VPN connections that can be connected, disconnected or restarted",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show ipsec-key",
+  "Help": "The saved key of an IPsec tunnel, for the other gateway (written in the audit log)",
+  "Usage": "<tunnel>",
+  "More": "Each time is written in the audit log.",
+  "Level": "admin",
+  "Examples": [
+   "show ipsec-key branch"
+  ]
+ },
+ {
+  "Path": "show watched",
+  "Help": "Watched services now: up, slow or down, and why",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show health-events",
+  "Help": "The messages about the firewall's health: each event, on or off, its limits, and what is wrong now",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show graph",
+  "Help": "A graph of up to 5 years: traffic, processor, memory, heat, gateways, connections, leases, VPN users",
+  "Usage": "<series> [hour | day | week | month | quarter | year | 5years]",
+  "More": "Up to 2 days in minutes, 2 weeks in 5 minutes, 3 months in hours and 5 years in days, kept across restarts. Traffic is in bits a second, delay in milliseconds, loss and memory in percent.",
+  "Level": "view",
+  "Examples": [
+   "show graph cpu week",
+   "show graph if/eth0/rx month",
+   "show graph gw/gw1/delay year"
+  ]
+ },
+ {
+  "Path": "show apps",
+  "Help": "The applications application control knows, and what happens to each",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show attackers",
+  "Help": "Who attacks now or lately, and who is cut off (Security > Attacks)",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show device",
+  "Help": "One device: its addresses, limits and filtering",
+  "Usage": "<name | address | hardware address>",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show device 52:54:00:12:34:56",
+   "show device 192.168.2.50"
+  ]
+ },
+ {
+  "Path": "show usage",
+  "Help": "How much each device moved",
+  "Usage": "[days <n>] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show usage  # the last seven days",
+   "show usage days 30"
+  ]
+ },
+ {
+  "Path": "show port-scan",
+  "Help": "The last port scan",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show speed-tests",
+  "Help": "The internet speed tests that were made",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show vpn-peers",
+  "Help": "WireGuard devices and sites, by tunnel",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show openvpn-sessions",
+  "Help": "Who is connected to the OpenVPN servers",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Who is connected to each OpenVPN server, with the number run openvpn-disconnect takes.",
+  "Level": "view",
+  "Examples": [
+   "show openvpn-sessions"
+  ]
+ },
+ {
+  "Path": "show wifi-users",
+  "Help": "The people of each Wi-Fi network with a name and password for each",
+  "Usage": "[draft]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show wifi-users",
+   "show wifi-users draft"
+  ]
+ },
+ {
+  "Path": "show ipv6-brokers",
+  "Help": "IPv6 tunnel brokers (6in4)",
+  "Usage": "[draft]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show ipv6-brokers"
+  ]
+ },
+ {
+  "Path": "ping",
+  "Help": "Send test packets to an address",
+  "Usage": "<address> [count <n>]",
+  "More": "Ctrl-C stops it.",
+  "Level": "view",
+  "Examples": [
+   "ping 1.1.1.1  # is the internet there",
+   "ping 192.168.2.10 count 10  # ten times"
+  ]
+ },
+ {
+  "Path": "reboot",
+  "Help": "Restart the firewall",
+  "Usage": "now",
+  "More": "The internet is gone for everyone for a minute or two.",
+  "Level": "admin",
+  "Examples": [
+   "reboot now  # the word now is needed"
+  ]
+ },
+ {
+  "Path": "shutdown",
+  "Help": "Switch the firewall off",
+  "Usage": "now",
+  "More": "Nobody can switch it on again from afar.",
+  "Level": "admin",
+  "Examples": [
+   "shutdown now  # the word now is needed"
+  ]
+ },
+ {
+  "Path": "traceroute",
+  "Help": "The routers on the way to an address",
+  "Usage": "<address>",
+  "More": "Ctrl-C stops it.",
+  "Level": "view",
+  "Examples": [
+   "traceroute 1.1.1.1  # every router on the way"
+  ]
+ },
+ {
+  "Path": "lookup",
+  "Help": "Resolve a name",
+  "Usage": "<name>",
+  "More": "The firewall's own resolver answers, as it would for a device behind the firewall.",
+  "Level": "view",
+  "Examples": [
+   "lookup example.com  # its addresses"
+  ]
+ },
+ {
+  "Path": "unlock",
+  "Help": "Unlock the commands that change things",
+  "Usage": "",
+  "More": "After signing in nothing can be changed. Unlock asks for the unlock password, which is not your account's password, and opens the actions and edit. It locks again after ten minutes without a key.",
+  "Level": "view",
+  "Examples": [
+   "unlock  # then: edit"
+  ]
+ },
+ {
+  "Path": "lock",
+  "Help": "Back to view only",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "edit",
+  "Help": "Start changing settings in the draft",
+  "Usage": "",
+  "More": "Opens add, change, remove, move and turn. They work on a draft: the firewall goes on as it is until apply.",
+  "Level": "admin",
+  "Examples": [
+   "edit  # change things, then review, then apply"
+  ]
+ },
+ {
+  "Path": "reset dns-cache",
+  "Help": "Empty the DNS resolver's cache",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "reset blocked-threats",
+  "Help": "Empty the record of alerts",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "reset rule-counters",
+  "Help": "Set the counters of rules back to zero",
+  "Usage": "[<rule ID> ...]",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "reset rule-counters  # every rule",
+   "reset rule-counters r1"
+  ]
+ },
+ {
+  "Path": "reset ban",
+  "Help": "Lift the ban of a source that went over a rate limit",
+  "Usage": "<address>",
+  "More": "show banned lists them.",
+  "Level": "admin",
+  "Examples": [
+   "reset ban 198.51.100.7"
+  ]
+ },
+ {
+  "Path": "reset attacks",
+  "Help": "Empty the attack history",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "reset infected",
+  "Help": "Empty the list of devices that show signs of malware",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "reset honeypot",
+  "Help": "Empty the list of devices that tried a decoy port",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "reset trace",
+  "Help": "Delete every record of Hibra Trace",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "reset block",
+  "Help": "Lift the block of a device that tried a decoy port",
+  "Usage": "<address>",
+  "More": "show honeypot lists them.",
+  "Level": "admin",
+  "Examples": [
+   "reset block 192.168.2.77"
+  ]
+ },
+ {
+  "Path": "reset cut-off",
+  "Help": "Let an address through again that was cut off",
+  "Usage": "<address | hardware address>",
+  "More": "show attackers lists who is cut off.",
+  "Level": "admin",
+  "Examples": [
+   "reset cut-off 198.51.100.7"
+  ]
+ },
+ {
+  "Path": "run dial",
+  "Help": "Connect a dial-up connection again",
+  "Usage": "<interface>",
+  "More": "The connection drops for a moment.",
+  "Level": "admin",
+  "Examples": [
+   "run dial wan"
+  ]
+ },
+ {
+  "Path": "run mobile",
+  "Help": "Connect a 4G or 5G connection again",
+  "Usage": "<interface>",
+  "More": "The connection drops for a moment.",
+  "Level": "admin",
+  "Examples": [
+   "run mobile wan2"
+  ]
+ },
+ {
+  "Path": "run renew",
+  "Help": "Ask for the interface's address again",
+  "Usage": "<interface>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run renew wan"
+  ]
+ },
+ {
+  "Path": "run release-lease",
+  "Help": "Give a DHCP lease back: the interface stays cut until ask-lease",
+  "Usage": "<interface>",
+  "More": "It cuts that WAN: the card stays down until run ask-lease. Only for a provider that needs the old lease given back.",
+  "Level": "admin",
+  "Examples": [
+   "run release-lease wan",
+   "run ask-lease wan"
+  ]
+ },
+ {
+  "Path": "run ask-lease",
+  "Help": "Bring an interface up again after release-lease and ask for a lease",
+  "Usage": "<interface>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run ask-lease wan"
+  ]
+ },
+ {
+  "Path": "run dynamic-dns",
+  "Help": "Send the Dynamic DNS updates now",
+  "Usage": "[<name>]",
+  "More": "Sends every name, or one, even when nothing changed. A name that stopped after a refusal starts again.",
+  "Level": "edit",
+  "Examples": [
+   "run dynamic-dns",
+   "run dynamic-dns home.example.com"
+  ]
+ },
+ {
+  "Path": "run certificate-request",
+  "Help": "Make a key and a signing request on the firewall",
+  "Usage": "<name> names <name>[,<name>] [key ecdsa-p256 | ecdsa-p384 | rsa-2048 | rsa-3072 | rsa-4096] [organization \"<text>\"] [country <XX>]",
+  "More": "Makes the key on the firewall; it never leaves it. Names may be addresses too. The key is ECDSA P-256 unless you choose another.",
+  "Level": "admin",
+  "Examples": [
+   "run certificate-request fw.example.com names fw.example.com,192.0.2.1",
+   "run certificate-request \"Office web\" names fw.office.example key rsa-2048 organization \"Kedai Ali\" country MY"
+  ]
+ },
+ {
+  "Path": "run sign-out",
+  "Help": "Sign a guest of the captive portal out, or every guest",
+  "Usage": "<address | device> | all [portal <number>]",
+  "More": "The guest sees the sign-in page again at once. With RADIUS accounting the server is told.",
+  "Level": "admin",
+  "Examples": [
+   "run sign-out 192.168.50.23  # one guest, by address",
+   "run sign-out 52:54:00:12:34:56  # by device",
+   "run sign-out all  # every guest",
+   "run sign-out all portal 2  # every guest of portal 2"
+  ]
+ },
+ {
+  "Path": "run repair",
+  "Help": "Bring a line that stopped answering back, now",
+  "Usage": "<gateway>",
+  "More": "Looks for the router and asks for the address again. When the line is down, its card is started again too.",
+  "Level": "admin",
+  "Examples": [
+   "run repair WAN_GW  # show gateways lists the names"
+  ]
+ },
+ {
+  "Path": "run factory-reset",
+  "Help": "Set the firewall back to new",
+  "Usage": "<this firewall's name>",
+  "More": "Settings, accounts, keys, backups kept here and logs all go, and the firewall restarts. Download a backup first. At the console it also works without signing in: type factory-reset as the account.",
+  "Level": "admin",
+  "Examples": [
+   "run factory-reset firewall  # its own name, as a confirmation"
+  ]
+ },
+ {
+  "Path": "run backup",
+  "Help": "Make a backup of the firewall and keep it here",
+  "Usage": "",
+  "More": "Settings, accounts, keys and certificates in one locked file. Choose the passphrase once in the web interface first.",
+  "Level": "admin",
+  "Examples": [
+   "run backup  # then download it in the web interface"
+  ]
+ },
+ {
+  "Path": "run close",
+  "Help": "Close every connection of an address",
+  "Usage": "<address> [port <n>] ... | [address <address or network>] [port <n>] [protocol <name>] [interface <name>] [rule <id>]",
+  "More": "The programs open them again if the rules still let them.",
+  "Level": "view",
+  "Examples": [
+   "run close 192.168.2.10",
+   "run close 192.168.2.10 port 443",
+   "run close rule r1  # what that rule let in"
+  ]
+ },
+ {
+  "Path": "run test-packet",
+  "Help": "Which rule decides a packet; nothing is sent",
+  "Usage": "<source> to <destination> [tcp | udp | icmp] [port <n>] [in <interface>] [out <interface> | out firewall] [draft]",
+  "More": "Nothing is sent: it reads the rules from the top, as the firewall does.",
+  "Level": "view",
+  "Examples": [
+   "run test-packet 192.168.2.10 to 1.1.1.1 tcp port 443  # may this device open that site",
+   "run test-packet 192.168.2.10 to 1.1.1.1 udp port 53 draft  # with the changes that wait"
+  ]
+ },
+ {
+  "Path": "run trace",
+  "Help": "Why a device cannot open a site: every step is asked, and the site is tried now",
+  "Usage": "<device> to <site or address> [tcp | udp | icmp] [port <n>]",
+  "More": "The firewall asks its own rules, names, protections and lines what they would do for that device, looks up the name and tries the port itself. The port is 443 unless you name another.",
+  "Level": "view",
+  "Examples": [
+   "run trace 192.168.2.50 to www.example.com",
+   "run trace reception-pc to mail.example.com port 993"
+  ]
+ },
+ {
+  "Path": "run trace-repair",
+  "Help": "Put a change that lets it through in the draft",
+  "Usage": "<record number | test> <repair>",
+  "More": "The repairs are those show trace record and run trace list: hour is a rule that ends by itself after an hour, always the same without an end. It goes into the draft: review, then apply.",
+  "Level": "edit",
+  "Examples": [
+   "run trace-repair 41 hour  # for the record 41",
+   "run trace-repair test always  # for the last run trace"
+  ]
+ },
+ {
+  "Path": "run hold",
+  "Help": "Put an address in a timed group for a while, at once",
+  "Usage": "<group> <address> for <30m | 2h | 7d>",
+  "More": "The group is of the kind timed. The address leaves by itself.",
+  "Level": "admin",
+  "Examples": [
+   "run hold guests 192.168.2.50 for 2h"
+  ]
+ },
+ {
+  "Path": "run refresh-groups",
+  "Help": "Look up the names and fetch the lists of all groups now",
+  "Usage": "",
+  "More": "Names are looked up every minute and lists fetched on their hour anyway.",
+  "Level": "edit",
+  "Examples": [
+   "run refresh-groups"
+  ]
+ },
+ {
+  "Path": "run release",
+  "Help": "Take an address out of a timed group, at once",
+  "Usage": "<group> <address> | <group> all",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run release guests 192.168.2.50",
+   "run release guests all"
+  ]
+ },
+ {
+  "Path": "run speed-test",
+  "Help": "Measure the rate to an iperf3 server",
+  "Usage": "<server> [upload] [seconds <n>] [port <n>] [from <interface>]",
+  "More": "Needs iperf3 -s on the other side. For the internet line use run internet-speed.",
+  "Level": "view",
+  "Examples": [
+   "run speed-test 192.168.2.10  # from there to the firewall",
+   "run speed-test 192.168.2.10 upload seconds 5"
+  ]
+ },
+ {
+  "Path": "run capture",
+  "Help": "Record packets on an interface, or stop recording",
+  "Usage": "<interface | tunnel> [address <a>] [side from | to] [except <a>] [port <n>] [protocol <name>] [vlan <n>] [direction in | out] [min-size <n>] [max-size <n>] [send-to <address>] [send-port <n>] [send-as tzsp | udp] [count <n>] [seconds <n>] | stop",
+  "More": "Saved on the firewall; download it under Diagnostics > Packet capture. A VPN tunnel is named by its ID, such as wg0. send-to sends a copy of each packet to a machine running Wireshark (TZSP, port 37008).",
+  "Level": "admin",
+  "Examples": [
+   "run capture lan address 192.168.2.10 port 443 seconds 30",
+   "run capture wg0 protocol icmp",
+   "run capture lan except 192.168.2.5 direction in min-size 1000",
+   "run capture wan vlan 35 send-to 192.168.2.20",
+   "run capture stop"
+  ]
+ },
+ {
+  "Path": "run port-test",
+  "Help": "Try to open a TCP connection from the firewall",
+  "Usage": "<address> <port>",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "run port-test 192.168.2.10 443  # does a service answer there"
+  ]
+ },
+ {
+  "Path": "run siege",
+  "Help": "Siege mode: tight limits for everyone, at once (not part of the draft)",
+  "Usage": "on [<minutes>] | off",
+  "More": "Tight limits for everyone while under attack. Give it an end.",
+  "Level": "admin",
+  "Examples": [
+   "run siege on 30  # for 30 minutes",
+   "run siege off"
+  ]
+ },
+ {
+  "Path": "run support-session",
+  "Help": "Open a Linux shell, for the maker's support team (console only)",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run restart intrusion",
+  "Help": "The intrusion engine",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run restart data-limit",
+  "Help": "Give a device its whole amount again now",
+  "Usage": "<name> <device>",
+  "More": "The count starts from nothing for the rest of the period. It needs no apply.",
+  "Level": "admin",
+  "Examples": [
+   "run restart data-limit kids \"Aina's phone\""
+  ]
+ },
+ {
+  "Path": "run restart dns",
+  "Help": "The DNS resolver",
+  "Usage": "",
+  "More": "Names cannot be looked up for a second or two.",
+  "Level": "admin",
+  "Examples": [
+   "run restart dns"
+  ]
+ },
+ {
+  "Path": "run restart time",
+  "Help": "The time service",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run restart ssh",
+  "Help": "SSH",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run restart proxy",
+  "Help": "The web proxy",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run restart icap",
+  "Help": "The content scanner",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run restart antivirus",
+  "Help": "The antivirus engine",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run restart routing",
+  "Help": "Dynamic routing",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run restart failover",
+  "Help": "High availability",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run restart statesync",
+  "Help": "State sync",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run restart tailscale",
+  "Help": "Tailscale",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run restart ups",
+  "Help": "The UPS watcher",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run restart tunnel",
+  "Help": "A VPN tunnel or connection: closed and connected again",
+  "Usage": "<name | ID>",
+  "More": "Closed and connected again, with new keys. The other tunnels stay as they are.",
+  "Level": "admin",
+  "Examples": [
+   "run restart tunnel branch"
+  ]
+ },
+ {
+  "Path": "run licence activate",
+  "Help": "Activate a licence key from your partner",
+  "Usage": "<key>",
+  "More": "The key is checked online once, then held on the firewall. A key works on one firewall at a time. show licence has the result.",
+  "Level": "admin",
+  "Examples": [
+   "run licence activate HBR-AB12-CD34-EF56-GH78"
+  ]
+ },
+ {
+  "Path": "run licence trial",
+  "Help": "Start the 30-day trial (once for each firewall)",
+  "Usage": "",
+  "More": "Once for each firewall. When it ends, the firewall keeps working; only show licence says so.",
+  "Level": "admin",
+  "Examples": [
+   "run licence trial"
+  ]
+ },
+ {
+  "Path": "run licence check",
+  "Help": "Ask the licence server again now (also sends the address for the public name)",
+  "Usage": "",
+  "More": "Done once a day by itself unless the daily check is off. Nothing changes when the server cannot be reached.",
+  "Level": "admin",
+  "Examples": [
+   "run licence check"
+  ]
+ },
+ {
+  "Path": "run licence daily",
+  "Help": "Turn the daily check with HibraOS on or off (privacy)",
+  "Usage": "on | off",
+  "More": "Off tells HibraOS once that this firewall is private, then nothing is sent until run licence check. The licence still holds offline.",
+  "Level": "admin",
+  "Examples": [
+   "run licence daily off  # for privacy",
+   "run licence daily on"
+  ]
+ },
+ {
+  "Path": "run licence public-name",
+  "Help": "Give this firewall a name under hibraos.com, or take it away",
+  "Usage": "on | off",
+  "More": "Licensed firewalls only. Anyone can look the name up. show licence has the name.",
+  "Level": "admin",
+  "Examples": [
+   "run licence public-name on",
+   "run licence public-name off"
+  ]
+ },
+ {
+  "Path": "run update rulesets",
+  "Help": "Fetch every intrusion rule set that is on",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run update threat-intel",
+  "Help": "Fetch every threat feed that is on",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run update antivirus",
+  "Help": "Fetch the antivirus signatures",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run update check",
+  "Help": "Ask the update source what is available",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run update online-services",
+  "Help": "Fetch the address list of every online service that is on",
+  "Usage": "",
+  "More": "They are fetched every day anyway.",
+  "Level": "admin",
+  "Examples": [
+   "run update online-services"
+  ]
+ },
+ {
+  "Path": "run update blocklists",
+  "Help": "Fetch every blocklist that is on",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run update install",
+  "Help": "Install the newest version the last check found",
+  "Usage": "[<version>]",
+  "More": "Asks nothing more. show updates has the version and what is new in it.",
+  "Level": "admin",
+  "Examples": [
+   "run update install  # the newest that was found"
+  ]
+ },
+ {
+  "Path": "run support-file",
+  "Help": "Make a support file: settings without secrets, versions, logs, state",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run system-copy",
+  "Help": "Take a copy of the program and settings to go back to",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run back-to-copy",
+  "Help": "Go back to a copy of the program and settings",
+  "Usage": "<copy>",
+  "More": "The program and the settings go back to how they were when the copy was taken. The firewall's service starts again, which takes a minute; connections that run keep going. Changes made since stay in the list of versions.",
+  "Level": "admin",
+  "Examples": [
+   "run back-to-copy 20261218-090000_1.4.0  # the name from show system-copies"
+  ]
+ },
+ {
+  "Path": "run close-port",
+  "Help": "Close a port a device opened by UPnP",
+  "Usage": "tcp | udp <port>",
+  "More": "Closes a port a device opened by UPnP or NAT-PMP. The device may ask again: turn UPnP off for it in Services > UPnP if it should not.",
+  "Level": "admin",
+  "Examples": [
+   "run close-port tcp 8080  # from show upnp-ports"
+  ]
+ },
+ {
+  "Path": "run start-service",
+  "Help": "Start a service that is stopped",
+  "Usage": "<service>",
+  "More": "Only a service its settings turn on: one that stopped, or that was stopped here.",
+  "Level": "admin",
+  "Examples": [
+   "run start-service dns"
+  ]
+ },
+ {
+  "Path": "run stop-service",
+  "Help": "Stop a service for now",
+  "Usage": "<service>",
+  "More": "It stays stopped until it is started here, the settings are applied, or the firewall starts again. The web interface, the network and the system log cannot be stopped.",
+  "Level": "admin",
+  "Examples": [
+   "run stop-service proxy  # for a test"
+  ]
+ },
+ {
+  "Path": "run disk-test",
+  "Help": "Let a disk test itself",
+  "Usage": "<disk> short | long",
+  "More": "A short test takes about two minutes, a long one reads the whole disk and takes hours. The firewall keeps working meanwhile.",
+  "Level": "admin",
+  "Examples": [
+   "run disk-test /dev/sda short",
+   "run disk-test /dev/nvme0 long"
+  ]
+ },
+ {
+  "Path": "run backup-parts",
+  "Help": "Make a backup of some parts of the settings only",
+  "Usage": "<part> ...",
+  "More": "A backup that holds some parts of the settings only. Restoring it puts back those parts and leaves the rest as they are. The parts: system, network, firewall, dns, services, vpn, security, devices, ha, other.",
+  "Level": "admin",
+  "Examples": [
+   "run backup-parts firewall  # the rules, NAT and groups",
+   "run backup-parts network vpn"
+  ]
+ },
+ {
+  "Path": "run connect",
+  "Help": "Connect a VPN tunnel or connection now",
+  "Usage": "<name | ID>",
+  "More": "For IPsec it waits up to 15 seconds for the other side. A WireGuard tunnel's card is switched on; an OpenVPN connection's service started.",
+  "Level": "admin",
+  "Examples": [
+   "run connect branch  # show vpn-connections lists the names"
+  ]
+ },
+ {
+  "Path": "run disconnect",
+  "Help": "Disconnect a VPN tunnel or connection now, until connect or the next start",
+  "Usage": "<name | ID>",
+  "More": "It stays disconnected until run connect, a change of its settings or a restart of the firewall.",
+  "Level": "admin",
+  "Examples": [
+   "run disconnect branch"
+  ]
+ },
+ {
+  "Path": "run cut-off",
+  "Help": "Cut an attacker off at once, for a while (not part of the draft)",
+  "Usage": "<address | hardware address> [<minutes>]",
+  "More": "Nothing from that address gets through, and its open connections end. It comes back by itself. For good, add a rule.",
+  "Level": "admin",
+  "Examples": [
+   "run cut-off 198.51.100.7  # for an hour",
+   "run cut-off 198.51.100.7 1440  # for a day"
+  ]
+ },
+ {
+  "Path": "run port-scan",
+  "Help": "See which ports devices have open",
+  "Usage": "<address | network>[,...] [ports <common | all | list>] [speed gentle | normal | fast] | stop",
+  "More": "Only your own networks. all tries every port and takes long.",
+  "Level": "admin",
+  "Examples": [
+   "run port-scan 192.168.2.10",
+   "run port-scan 192.168.2.0/24 ports 22,80,443 speed gentle"
+  ]
+ },
+ {
+  "Path": "run internet-speed",
+  "Help": "Measure the internet line against Speedtest.net",
+  "Usage": "",
+  "More": "Contacts Speedtest.net, which learns the firewall's public address. Everyone's internet is slow meanwhile.",
+  "Level": "admin",
+  "Examples": [
+   "run internet-speed"
+  ]
+ },
+ {
+  "Path": "run vpn-file",
+  "Help": "The file a WireGuard device or OpenVPN user connects with (it holds a secret key)",
+  "Usage": "<name> [code]",
+  "More": "Anyone who has the file or the code can connect.",
+  "Level": "admin",
+  "Examples": [
+   "run vpn-file phone code  # scan it with the WireGuard app",
+   "run vpn-file phone  # the file as text"
+  ]
+ },
+ {
+  "Path": "run openvpn-disconnect",
+  "Help": "Cut one OpenVPN user or session off now",
+  "Usage": "<user> | <session number>",
+  "More": "A user is cut off on every server and device; a number ends one session. Someone who signs in with a certificate alone comes back by itself: turn off vpn-user keeps them out.",
+  "Level": "admin",
+  "Examples": [
+   "run openvpn-disconnect aina",
+   "run openvpn-disconnect ovpn1-12  # one session, from show openvpn-sessions"
+  ]
+ },
+ {
+  "Path": "run openvpn-file",
+  "Help": "The OpenVPN file of a user for one server or one device (it holds a secret key)",
+  "Usage": "<user> [device <device>] [server <server>]",
+  "More": "The file for one server or one device. Anyone who has the file can connect.",
+  "Level": "admin",
+  "Examples": [
+   "run openvpn-file aina device phone",
+   "run openvpn-file aina server partners"
+  ]
+ },
+ {
+  "Path": "change certificates",
+  "Help": "Certificates: the warning before one runs out (warnDays, quiet), and the web interface's (web)",
+  "Usage": "<setting> <value>     (\"show settings certificates draft\" lists the settings)",
+  "More": "warnDays is how many days before a certificate runs out a message goes (System > Notifications); quiet true sends none.",
+  "Level": "edit",
+  "Examples": [
+   "change certificates warnDays 14",
+   "change certificates quiet true"
+  ]
+ },
+ {
+  "Path": "change system",
+  "Help": "Host name, domain, time zone, time servers",
+  "Usage": "<setting> <value>     (\"show settings system draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change web-ui",
+  "Help": "The web interface: ports, certificate, timeout",
+  "Usage": "<setting> <value>     (\"show settings web-ui draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change ssh",
+  "Help": "SSH",
+  "Usage": "<setting> <value>     (\"show settings ssh draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change console",
+  "Help": "The console",
+  "Usage": "<setting> <value>     (\"show settings console draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change sign-in",
+  "Help": "Sign-in rules: password length, lockout, addresses never locked out, sessions",
+  "Usage": "<setting> <value>     (\"show settings sign-in draft\" lists the settings)",
+  "More": "neverLockOut lists addresses, networks and alias:<ID> that too many failed sign-ins never block, in the web interface, this command line and SSH. They still need the right password: only the waiting is left out. Keep it to the networks you manage from.",
+  "Level": "edit",
+  "Examples": [
+   "change sign-in neverLockOut 192.168.1.0/24,alias:admins",
+   "change sign-in neverLockOut none  # everyone is blocked after too many failures",
+   "change sign-in maxFailures 5",
+   "change sign-in hideName true  # the sign-in page leaves out the firewall's name"
+  ]
+ },
+ {
+  "Path": "change sign-in-servers",
+  "Help": "Directory and RADIUS sign-in: how often rights are asked again, how long a server may be away",
+  "Usage": "<setting> <value>     (\"show settings sign-in-servers draft\" lists the settings)",
+  "More": "While a directory account is signed in, its LDAP or Active Directory server is asked every recheckMinutes whether the person is still there and in which groups. A server that cannot be reached keeps the session for graceMinutes. Servers and roles by group are set in the web interface, System > Authentication servers.",
+  "Level": "edit",
+  "Examples": [
+   "change sign-in-servers recheckMinutes 15",
+   "change sign-in-servers graceMinutes 60"
+  ]
+ },
+ {
+  "Path": "change connections",
+  "Help": "The connection table, timeouts, and what is written to the firewall log",
+  "Usage": "<setting> <value>     (\"show settings connections draft\" lists the settings)",
+  "More": "logDropped writes down what no rule passes; logReasons what the protections stop, each with the reason. show log firewall reads them.",
+  "Level": "edit",
+  "Examples": [
+   "change connections logDropped yes",
+   "change connections logReasons yes"
+  ]
+ },
+ {
+  "Path": "change dns",
+  "Help": "The DNS resolver: mode, DNSSEC, cache, who may ask",
+  "Usage": "<setting> <value>     (\"show settings dns draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change routing",
+  "Help": "The default gateway, and whether a line that stops answering is repaired by itself",
+  "Usage": "<setting> <value>     (\"show settings routing draft\" lists the settings)",
+  "More": "The firewall repairs a line that stops answering: it looks for the router, asks for the address again and, last, starts the card again. A PPPoE session that brings nothing in is dialled again. noRepair yes leaves it as it is.",
+  "Level": "edit",
+  "Examples": [
+   "change routing noRepair yes"
+  ]
+ },
+ {
+  "Path": "change multi-wan",
+  "Help": "Multi-WAN: balancing, sticky connections, what happens when a gateway fails",
+  "Usage": "<setting> <value>     (\"show settings multi-wan draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change intrusion",
+  "Help": "Intrusion detection: mode, what it watches, profile, memory",
+  "Usage": "<setting> <value>     (\"show settings intrusion draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change app-control",
+  "Help": "Application control: the default, QUIC, who it applies to",
+  "Usage": "<setting> <value>     (\"show settings app-control draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change threat-intel",
+  "Help": "Threat intelligence: how often feeds update, limits, addresses never blocked",
+  "Usage": "<setting> <value>     (\"show settings threat-intel draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change web-filter",
+  "Help": "The web filter: who it applies to, safe search, the block page",
+  "Usage": "<setting> <value>     (\"show settings web-filter draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change antivirus",
+  "Help": "Gateway antivirus: file size, file types, what happens on failure",
+  "Usage": "<setting> <value>     (\"show settings antivirus draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change file-blocking",
+  "Help": "File blocking: kinds refused, disguised programs, the service asked, exceptions",
+  "Usage": "<setting> <value>     (\"show settings file-blocking draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change inspection",
+  "Help": "Encrypted traffic inspection: mode and what is exempt",
+  "Usage": "<setting> <value>     (\"show settings inspection draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change rulesets",
+  "Help": "Intrusion rule sets: how often they update",
+  "Usage": "<setting> <value>     (\"show settings rulesets draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change blocked-threats",
+  "Help": "The record of alerts: how many, how long",
+  "Usage": "<setting> <value>     (\"show settings blocked-threats draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change rate-limits",
+  "Help": "Rate limits: what one source may open, bans, addresses never limited",
+  "Usage": "<setting> <value>     (\"show settings rate-limits draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change syn-flood",
+  "Help": "SYN flood protection: cookies, the SYN limit, impossible TCP flags",
+  "Usage": "<setting> <value>     (\"show settings syn-flood draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change siege",
+  "Help": "Siege mode: the limits it enforces, and when it turns off by itself",
+  "Usage": "<setting> <value>     (\"show settings siege draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change attack-history",
+  "Help": "Attack history: what counts as an attack, how many are kept",
+  "Usage": "<setting> <value>     (\"show settings attack-history draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change honeypot",
+  "Help": "Honeypot: the decoy ports, what a device that tries gets back, blocking",
+  "Usage": "<setting> <value>     (\"show settings honeypot draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change malware",
+  "Help": "Malware and C2: what counts as a sign of an infected device",
+  "Usage": "<setting> <value>     (\"show settings malware draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change attacks",
+  "Help": "Attacks: the popup, cutting off by itself, port scan detection, addresses never cut off",
+  "Usage": "<setting> <value>     (\"show settings attacks draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change shaping",
+  "Help": "Traffic shaping: on or off, and how priorities work",
+  "Usage": "<setting> <value>     (\"show settings shaping draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change lldp",
+  "Help": "Neighbours seen by LLDP: on or off, telling the firewall's name, how often, which cards",
+  "Usage": "<setting> <value>     (\"show settings lldp draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change dns-enforcement",
+  "Help": "DNS enforcement: devices must use this firewall's DNS",
+  "Usage": "<setting> <value>     (\"show settings dns-enforcement draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change dns-log",
+  "Help": "The log of DNS questions",
+  "Usage": "<setting> <value>     (\"show settings dns-log draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change blocklists",
+  "Help": "Blocklists: how often they update, names never blocked",
+  "Usage": "<setting> <value>     (\"show settings blocklists draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change openvpn",
+  "Help": "The OpenVPN server: port, network, what clients reach",
+  "Usage": "<setting> <value>     (\"show settings openvpn draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change ipsec",
+  "Help": "IPsec: on or off, and where it is open",
+  "Usage": "<setting> <value>     (\"show settings ipsec draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change geoip",
+  "Help": "Countries (GeoIP)",
+  "Usage": "<setting> <value>     (\"show settings geoip draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change captive-portal",
+  "Help": "The sign-in page for guests",
+  "Usage": "<setting> <value>     (\"show settings captive-portal draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change syslog",
+  "Help": "Sending the logs to another server",
+  "Usage": "<setting> <value>     (\"show settings syslog draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change snmp",
+  "Help": "SNMP, for monitoring systems",
+  "Usage": "<setting> <value>     (\"show settings snmp draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change time-server",
+  "Help": "The time server for your devices",
+  "Usage": "<setting> <value>     (\"show settings time-server draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change mdns",
+  "Help": "Finding printers and TVs across networks (mDNS)",
+  "Usage": "<setting> <value>     (\"show settings mdns draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change igmp",
+  "Help": "Television over the provider's network (IGMP proxy)",
+  "Usage": "<setting> <value>     (\"show settings igmp draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change netflow",
+  "Help": "NetFlow and IPFIX export",
+  "Usage": "<setting> <value>     (\"show settings netflow draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change upnp",
+  "Help": "Ports that programs open themselves (UPnP)",
+  "Usage": "<setting> <value>     (\"show settings upnp draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change speed-page",
+  "Help": "The speed test page your own devices can open",
+  "Usage": "<setting> <value>     (\"show settings speed-page draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change notifications",
+  "Help": "Messages by e-mail, Telegram, webhook, Slack or Pushover",
+  "Usage": "<setting> <value>     (\"show settings notifications draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change trace",
+  "Help": "Hibra Trace: whether records are kept, of what, and for how many days",
+  "Usage": "<setting> <value>     (\"show settings trace draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change backup",
+  "Help": "Backups by themselves: how often, how many stay, email",
+  "Usage": "<setting> <value>     (\"show settings backup draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change self-restart",
+  "Help": "Restart the firewall when an address stops answering (off by default)",
+  "Usage": "<setting> <value>     (\"show settings self-restart draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change health-messages",
+  "Help": "Messages about the firewall's health: quiet time, and whether back to normal is sent",
+  "Usage": "<setting> <value>     (\"show settings health-messages draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change rule",
+  "Help": "A firewall rule",
+  "Usage": "<interface> <number> [pass | block | reject | mark-only <mark>] [protocol tcp | udp | tcp-udp | icmp | sctp | esp | ah | gre | igmp | pim | ospf | vrrp | any]\n        [icmp-type <kind>[,<kind>] | icmp-type any] [tcp-flags <set | none> of <looked at> | tcp-flags any]\n        [from [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | user:<name> | user-group:<name> | any>]\n        [to [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | firewall | any>]\n        [port <ports | group:<name> | any>] [from-port <ports>] [family ipv4 | ipv6 | both]\n        [schedule <name> | schedule always] [gateway <name or group> | gateway default] [dscp <code point> | dscp any]\n        [connections <number> | connections any] [new-connections <number> per second | minute | hour | new-connections any]\n        [log | no-log] [protect <profile> | protect default]\n        [mark <name> | mark none] [marked <name> | marked any] [gateway-down default | block]\n        [remember source | destination in <group> for <minutes> | remember nothing]\n        [app <application | category:<name>>[,<more>] | app any]\n        [site <name>[,<name>] | site any] [carried <megabytes> | any] [faster-than <kbit/s> | any]\n        [all-connections <number> | any] [addresses <number> | any] [idle-time <minutes> | default] [tracking on | off]\n        [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | until never] [note \"<text>\"]",
+  "More": "Only what you name changes. show rules lan gives the numbers.",
+  "Level": "edit",
+  "Examples": [
+   "change rule lan 2 block  # its action",
+   "change rule lan 2 port 80,443 log note \"Web\"",
+   "change rule lan 2 schedule always  # at all times again"
+  ]
+ },
+ {
+  "Path": "change route",
+  "Help": "A static route",
+  "Usage": "<network> [to <network>] [via <gateway>] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change route 10.20.0.0/16 via OFFICE_GW"
+  ]
+ },
+ {
+  "Path": "change dhcp",
+  "Help": "The DHCP server on an interface",
+  "Usage": "<interface> [range <first> <last>] [lease <seconds>] [longest-lease <seconds>]\n        [gateway firewall | none | <address>] [dns firewall | none | <address>[,<address>]]\n        [time firewall | none | <address>[,<address>]] [domain system | none | <name>]\n        [relay none | <address>[,<address>]]\n        [devices all | known] [allow none | <mac>[,<mac>]] [refuse none | <mac>[,<mac>]]\n        [more-ranges none | <first>-<last>[/<mac>[+<mac>]][,...]]\n        [warn-of-others on | off] [other-servers none | <address>[,<address>]]\n        [boot-server none | <address>] [boot-file none | <file>] [boot-file-for <machine> none | <file> [from <address>]]\n        [option <number> none | <kind> <value>]",
+  "More": "The server of one interface. Leases are in seconds: 86400 is a day.",
+  "Level": "edit",
+  "Examples": [
+   "change dhcp lan range 192.168.2.100 192.168.2.199",
+   "change dhcp lan dns firewall lease 86400",
+   "change dhcp lan relay 10.0.0.5  # its requests go to a server elsewhere",
+   "change dhcp lan devices known  # only named, approved or reserved devices get an address",
+   "change dhcp lan refuse 52:54:00:12:34:57",
+   "change dhcp lan more-ranges 192.168.2.210-192.168.2.230/00:15:65  # kept for phones of one maker",
+   "change dhcp lan boot-server 192.168.2.5 boot-file pxelinux.0 boot-file-for uefi64 grubx64.efi",
+   "change dhcp lan option 121 routes \"10.0.0.0/8 via 192.168.2.2\""
+  ]
+ },
+ {
+  "Path": "change advertisements",
+  "Help": "What IPv6 devices are told on an interface, their addresses, and networks for routers",
+  "Usage": "<interface> [dns firewall | none | <address>[,<address>]] [domains none | <name>[,<name>]]\n        [priority normal | high | low] [default-router on | off] [routes none | <network>[,<network>]]\n        [router-for usual | <seconds>] [address-times usual | <preferred>/<valid>]\n        [addresses self | both | firewall] [range <first> <last>] [lease <seconds>]\n        [fixed <duid> none | <address>[/<name>]]\n        [give-networks on | off] [give-from <network> | <first id>-<last id>] [give-size <48-64>]",
+  "More": "What IPv6 devices learn from the firewall. With give-networks a router behind it gets a network of its own, and the firewall routes it there. Where the interface takes its network from a provider, give-from takes prefix IDs.",
+  "Level": "edit",
+  "Examples": [
+   "change advertisements lan dns firewall domains office.example",
+   "change advertisements lan addresses both range ::1000 ::1fff",
+   "change advertisements lan addresses both give-networks on give-from 10-ff give-size 60",
+   "change advertisements servers default-router off routes 2001:db8:5::/48"
+  ]
+ },
+ {
+  "Path": "change reservation",
+  "Help": "A reserved address",
+  "Usage": "<mac | address | name> [mac <mac>] [address <address>] [name <name>] [note \"<text>\"]\n        [gateway same | none | <address>] [dns same | <address>[,<address>]] [lease same | <seconds>]\n        [option <number> none | <kind> <value>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change reservation printer address 192.168.2.51",
+   "change reservation tablet dns 192.168.2.5 gateway none  # its own answers; same takes them back"
+  ]
+ },
+ {
+  "Path": "change domain-server",
+  "Help": "The DNS servers of one domain",
+  "Usage": "<domain> [servers <address>[,<address>]] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change domain-server corp.example servers 192.168.2.12"
+  ]
+ },
+ {
+  "Path": "change guest-portal",
+  "Help": "A further portal of the captive portal",
+  "Usage": "<name> <setting> <value>",
+  "More": "Any setting of the portal by its name, as show settings captive-portal draft lists them under more.",
+  "Level": "edit",
+  "Examples": [
+   "change guest-portal Lobby guest.downKbit 5000  # 5 Mbit/s down",
+   "change guest-portal Lobby title \"Welcome to the lobby\"",
+   "change guest-portal Lobby interfaces opt3,opt4"
+  ]
+ },
+ {
+  "Path": "change interface",
+  "Help": "A network interface: role, addresses, MTU",
+  "Usage": "<name> [name <new name>] [card <card>] [role wan | lan] [note \"<text>\"]\n        [address dhcp | none | <address/length>] [gateway <address> | none]\n        [address6 dhcp | auto | none | <address/length> | follow <wan>] [gateway6 <address> | none]\n        [mtu <bytes> | mtu default] [mac <address> | mac default]\n        [dhcp-ask <option numbers, such as 121,249> | dhcp-ask none]\n        [dhcp-send <code>:<type>:<value>[,...] | dhcp-send none] [user-class <text> | user-class none]\n        [redial <HH:MM> | redial off] [pppoe-mtu <bytes> | pppoe-mtu default]\n        [address dslite | mape] [from-dhcpv6 on | off] [aftr <name or IPv6 address>]\n        [rule6 <IPv6 prefix>] [rule4 <IPv4 prefix>] [ea-bits <n>] [psid-offset <n>]\n        [border-relay <IPv6 address>] [tunnel-mtu <bytes> | tunnel-mtu default]",
+  "More": "A wrong address can cut you off: apply puts it on trial, and it goes back unless you type keep. On a line with only IPv6, IPv4 goes in a tunnel: address dslite or mape, with IPv6 automatic. With only its name, it asks for the addresses one by one, as at the console.",
+  "Level": "edit",
+  "Examples": [
+   "change interface lan address 192.168.5.1/24",
+   "change interface wan address dhcp",
+   "change interface lan name office",
+   "change interface wan address dslite from-dhcpv6 on",
+   "change interface wan address mape from-dhcpv6 off rule6 2001:db8::/40 rule4 192.0.2.0/24 ea-bits 16 psid-offset 6 border-relay 2001:db8:ffff::1",
+   "change interface lan card enp3s0  # move it to another port",
+   "change interface wan dhcp-ask 121,249 user-class acme",
+   "change interface wan dhcp-send 125:string:abc",
+   "change interface wan redial 04:30 pppoe-mtu 1500"
+  ]
+ },
+ {
+  "Path": "change card",
+  "Help": "A network card: speed, duplex and its own offloads",
+  "Usage": "<card> automatic | [speed auto | 10 | 100 | 1000 | 2500 | 5000 | 10000 | 25000 | 40000 | 50000 | 100000] [duplex full | half] [offloads-off none | <offload>[,<offload>...]]\n        offloads: tso, gso, gro, lro, rx-checksum, tx-checksum, rx-vlan, tx-vlan",
+  "More": "A fixed speed needs the same speed and duplex at the other end (switch or modem). Apply puts it on trial. automatic gives the card its own settings back.",
+  "Level": "edit",
+  "Examples": [
+   "change card enp1s0 speed 1000 duplex full",
+   "change card enp2s0 offloads-off gro,lro",
+   "change card enp1s0 automatic"
+  ]
+ },
+ {
+  "Path": "change gateway",
+  "Help": "A gateway",
+  "Usage": "<name> [name <new name>] [address <address>] [watch <address> | watch itself | watch off]\n        [bfd on | bfd off] [weight <number>] [nat on | nat off] [note \"<text>\"]",
+  "More": "show gateways lists their names.",
+  "Level": "edit",
+  "Examples": [
+   "change gateway WAN_GW watch 1.1.1.1  # what to ping",
+   "change gateway WAN_GW watch off  # count it as always up",
+   "change gateway WAN2_GW bfd on  # a dead router noticed in under a second"
+  ]
+ },
+ {
+  "Path": "change gateway-group",
+  "Help": "A gateway group",
+  "Usage": "<name> <gateway> tier <1-5> [<gateway> tier <1-5>] ... | drop <gateway> ... | when offline | loss | latency | loss-or-latency | name <new name> | note \"<text>\"",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change gateway-group backup-line WAN2_GW tier 1",
+   "change gateway-group backup-line when loss-or-latency"
+  ]
+ },
+ {
+  "Path": "change default-gateway",
+  "Help": "The default gateway: a gateway, or a group for Multi-WAN",
+  "Usage": "ipv4 | ipv6 automatic | none | <gateway> | <gateway group>",
+  "More": "Where everything goes that no route knows.",
+  "Level": "edit",
+  "Examples": [
+   "change default-gateway ipv4 backup-line  # a group: Multi-WAN",
+   "change default-gateway ipv4 automatic"
+  ]
+ },
+ {
+  "Path": "change zone",
+  "Help": "A zone",
+  "Usage": "<name> add <interface> ... | drop <interface> ... | name <new name> | note \"<text>\" | allow-inside on | off",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change zone inside add lan",
+   "change zone inside allow-inside on  # its networks reach each other"
+  ]
+ },
+ {
+  "Path": "change virtual-ip",
+  "Help": "A virtual IP",
+  "Usage": "<number | ID | address | note> [address <address>] [on <interface>] [kind alias | proxy-arp | other] [announce | quiet] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change virtual-ip 1 note \"Web server\""
+  ]
+ },
+ {
+  "Path": "change group",
+  "Help": "An address or port group",
+  "Usage": "<name> add <value> ... [entry-note \"<text>\"] | drop <value> ... | entry-note <value> \"<text>\" | refresh <hours> | name <new name> | note \"<text>\"",
+  "More": "A value is an address, a network, a range, a port, group:<name>, a name such as mail.example.net, *.example.net for what devices ask for, the web address of a list, or private-networks, reserved-networks, vpn-networks.",
+  "Level": "edit",
+  "Examples": [
+   "change group servers add 192.168.2.10 192.168.2.11",
+   "change group servers drop 192.168.2.10",
+   "change group servers name web-servers",
+   "change group servers add 192.168.2.20-192.168.2.29 entry-note \"The cameras\"",
+   "change group servers add mail.example.net *.example.org  # names"
+  ]
+ },
+ {
+  "Path": "change forward",
+  "Help": "A port forward",
+  "Usage": "<number | ID | note> on <interface>[,<interface>] protocol tcp | udp | both | ping | esp | ah | gre port <ports | group:<name>>\n        to <address> | exception | no-exception  [to-port <port>]\n        [at | not-at own | any | <virtual address> | <address> | group:<name>]\n        [from | not-from <address | group:<name> | any>] [from-port <ports | any>] [let-in ports | first | rule | none]\n        [reflect | no-reflect] [syn-proxy | no-syn-proxy] [mark <name> | mark none] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change forward 1 to 192.168.2.11",
+   "change forward 1 from any",
+   "change forward 1 let-in rule  # a rule kept for it: limits, schedule and log are set there",
+   "change forward 1 port 8000-8010 to-port 9000  # 8001 goes to 9001",
+   "change forward 1 syn-proxy  # the firewall answers its SYN packets itself; then: change syn-flood proxy yes"
+  ]
+ },
+ {
+  "Path": "change outbound",
+  "Help": "Outbound translation: its mode, or one of its rules",
+  "Usage": "automatic | hybrid | manual | off  |  <number | ID | note> on <interface> as interface | none | <address | first-last | network> [family ipv4 | ipv6] [from <address | group:<name> | any>]\n        [to | not-to <address | group:<name> | any>] [protocol any | tcp | udp | both | ping | esp | ah | gre] [port <ports>] [from-port <ports>]\n        [share per-device | spread | same-place] [as-ports <first-last> | as-ports any] [random-ports | keep-ports | fixed-ports] [marked <name> | marked any] [note \"<text>\"]",
+  "More": "A mode, or one of the rules. The manual mode starts with copies of the automatic rules, so nothing is cut off.",
+  "Level": "edit",
+  "Examples": [
+   "change outbound hybrid  # your rules first, then the automatic ones",
+   "change outbound 1 protocol tcp port 25",
+   "change outbound 1 random-ports"
+  ]
+ },
+ {
+  "Path": "change one-to-one",
+  "Help": "A one-to-one mapping",
+  "Usage": "<number | ID | note> on <interface> outside <address | network> inside <address | network> [exception | no-exception]\n        [toward | not-toward <address | group:<name> | any>] [reflect | no-reflect] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change one-to-one 1 inside 192.168.2.31",
+   "change one-to-one 1 reflect  # devices inside reach it by the outside address too"
+  ]
+ },
+ {
+  "Path": "change prefix-map",
+  "Help": "An IPv6 prefix map",
+  "Usage": "<number | ID | note> on <interface> inside <IPv6 prefix> outside <IPv6 prefix | delegated> [subnet <number>] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change prefix-map 1 subnet 6"
+  ]
+ },
+ {
+  "Path": "change nat64",
+  "Help": "Which networks use NAT64, its pool of addresses, and the names",
+  "Usage": "on <interface>[,<interface>] [pool <IPv4 network>] [names | no-names]",
+  "More": "For networks where devices have only IPv6. names makes an IPv6 address for a site that has only IPv4; the pool is used inside the firewall only.",
+  "Level": "edit",
+  "Examples": [
+   "change nat64 on lan",
+   "change nat64 on lan,guest pool 198.18.0.0/18"
+  ]
+ },
+ {
+  "Path": "change web-certificate",
+  "Help": "The certificate the web interface shows",
+  "Usage": "<name> | built-in",
+  "More": "The web interface shows it after the apply. If it cannot be served then, the built-in one is, so you are never locked out.",
+  "Level": "edit",
+  "Examples": [
+   "change web-certificate fw.example.com",
+   "change web-certificate built-in"
+  ]
+ },
+ {
+  "Path": "change vlan",
+  "Help": "A VLAN: its priority or description",
+  "Usage": "<tag> [on <card | link aggregation>] [priority <0-7>] [name \"<text>\"]",
+  "More": "Priority is the 802.1p value in each frame's tag: leave 0 unless your provider asks for another. A change makes the VLAN again, so what runs on it pauses for a moment.",
+  "Level": "edit",
+  "Examples": [
+   "change vlan 500 priority 6",
+   "change vlan 20 on enp2s0 name \"Guests\""
+  ]
+ },
+ {
+  "Path": "change bridge",
+  "Help": "A bridge: VLANs per port, ports kept apart, DHCP guard, 802.1X",
+  "Usage": "<name> [vlans-per-port on | off] [untagged-vlan <n>] [dhcp-guard on | off] [radius <server> | none]\n        [spanning-tree on | off] [note \"<text>\"]\n        [port <card> [untagged-vlan <n> | bridge] [tagged <n>[,<n>...] | none] [kept-apart on | off] [dhcp-trusted on | off] [802.1x on | off]] ...",
+  "More": "A bridge as a switch. vlans-per-port on lets each port carry its own VLANs: untagged-vlan is the VLAN of frames without a tag, tagged the VLANs a port carries with their tag. Ports kept apart reach only ports that are not kept apart. With dhcp-guard on, DHCP answers come in on dhcp-trusted ports only. 802.1x asks every device on a port to sign in, checked by the RADIUS server of the bridge (System > Sign-in servers, given by its address).",
+  "Level": "edit",
+  "Examples": [
+   "change bridge br1 vlans-per-port on port enp2s0 tagged 10,20 port enp3s0 untagged-vlan 10  # a trunk and an access port",
+   "change bridge br1 port enp3s0 kept-apart on port enp4s0 kept-apart on  # guests cannot reach each other",
+   "change bridge br1 dhcp-guard on port enp2s0 dhcp-trusted on  # only the uplink may answer DHCP",
+   "change bridge br1 radius NPS port enp3s0 802.1x on  # sign in before the port opens"
+  ]
+ },
+ {
+  "Path": "change route-filter",
+  "Help": "A route filter: a line, its name or its note",
+  "Usage": "<name> line <number> allow | deny <block> | any [from <length>] [to <length>] | name <new name> | note \"<text>\"",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change route-filter customers line 1 allow 198.51.100.0/22 to 23",
+   "change route-filter customers name our-blocks"
+  ]
+ },
+ {
+  "Path": "change bfd",
+  "Help": "How fast BFD notices a dead neighbour",
+  "Usage": "[interval <milliseconds>] [multiplier <packets>]",
+  "More": "A neighbour is dead after interval × multiplier milliseconds without a packet: 300 × 3 notices in 900 ms. The other router must run BFD too; the slower of the two decides.",
+  "Level": "edit",
+  "Examples": [
+   "change bfd interval 300 multiplier 3",
+   "change bfd interval 100  # 300 ms with 3 packets"
+  ]
+ },
+ {
+  "Path": "change bgp-neighbour",
+  "Help": "BFD and the route filters of a BGP neighbour",
+  "Usage": "<name | address> [bfd on | off] [filter-in <filter> | none] [filter-out <filter> | none]",
+  "More": "BFD drops the neighbour's routes in under a second when it dies, instead of after the hold time. The neighbours themselves are added in the web interface, Network > Dynamic routing.",
+  "Level": "edit",
+  "Examples": [
+   "change bgp-neighbour 192.0.2.1 bfd on",
+   "change bgp-neighbour Telco filter-in no-private filter-out customers",
+   "change bgp-neighbour Telco filter-in none"
+  ]
+ },
+ {
+  "Path": "change ospf",
+  "Help": "The route filters of OSPF",
+  "Usage": "[filter-in <filter> | none] [filter-out <filter> | none]",
+  "More": "filter-in decides which routes the others tell are used; filter-out which of the firewall's own routes are told. The networks of the interfaces that take part are always told.",
+  "Level": "edit",
+  "Examples": [
+   "change ospf filter-in no-private",
+   "change ospf filter-out none"
+  ]
+ },
+ {
+  "Path": "change ospf-interface",
+  "Help": "BFD on an interface that takes part in OSPF",
+  "Usage": "<interface> bfd on | off",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change ospf-interface core bfd on"
+  ]
+ },
+ {
+  "Path": "change unlock password",
+  "Help": "Choose a new unlock password",
+  "Usage": "",
+  "More": "Asks for the new one twice. It is one password for everyone who may change settings.",
+  "Level": "admin",
+  "Examples": [
+   "change unlock password"
+  ]
+ },
+ {
+  "Path": "change schedule",
+  "Help": "Schedules: times a rule or a profile can be limited to",
+  "Usage": "<name> [days <mon-fri | sat,sun | daily>] [time <08:00-17:00>] [from-date <2026-12-20> | any] [until-date <2026-12-20> | any] [off-on <2026-12-20>[:<2027-01-02>][,...] | none] [name <new name>] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change schedule school time 08:00-13:30",
+   "change schedule school days mon-thu time 08:00-14:00"
+  ]
+ },
+ {
+  "Path": "change profile",
+  "Help": "Filtering profiles: what kinds of sites a device cannot open",
+  "Usage": "<name> [block <category>[,<category>]] [unblock <category>[,<category>]] [safe-search on | off] [youtube off | moderate | strict] [only-during <schedule> | always] [except-during <schedule>] [name <new name>] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change profile kids block social",
+   "change profile kids unblock social",
+   "change profile kids only-during school  # a schedule",
+   "change profile kids only-during always"
+  ]
+ },
+ {
+  "Path": "change profile-use",
+  "Help": "Who gets which filtering profile: an interface, a device, a network or a group of devices",
+  "Usage": "<interface | hardware address | address | network | group:<device group>> [profile <profile> | none] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change profile-use lan profile staff"
+  ]
+ },
+ {
+  "Path": "change domain-rule",
+  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Custom rules)",
+  "Usage": "<site> [action block | allow | redirect] [to <address>] [profile <profile> | all] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change domain-rule tiktok.com action allow"
+  ]
+ },
+ {
+  "Path": "change blocklist",
+  "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
+  "Usage": "<ready-made list | name> [url <address>] [category <category>] [format auto | hosts | domains | adblock] [name <new name>] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change blocklist my-list category malware"
+  ]
+ },
+ {
+  "Path": "change threat-feed",
+  "Help": "Lists of known bad addresses (Security > Threat intelligence)",
+  "Usage": "<ready-made feed | name> [url <address>] [direction inbound | outbound | both] [action drop | reject] [log yes | no] [name <new name>] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change threat-feed my-feed direction inbound log yes"
+  ]
+ },
+ {
+  "Path": "change limiter",
+  "Help": "A speed limit for a network, a device or a group (Network > Traffic shaping)",
+  "Usage": "<name> [for <interface | address | network | hardware address | group:<name>>] [down <rate> | off] [up <rate> | off] [each-device yes | no] [total-down <rate> | off] [total-up <rate> | off] [burst-down <rate> | off] [burst-up <rate> | off] [burst-time <seconds>] [during <schedule> | always] [inside <limiter> | none] [promised-down <rate> | off] [promised-up <rate> | off] [on <interface>] [name <new name>] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change limiter guests down 30M",
+   "change limiter guests up off",
+   "change limiter guests during always",
+   "change limiter staff inside none"
+  ]
+ },
+ {
+  "Path": "change queue",
+  "Help": "The queue of an internet line: keeps calls and games smooth while the line is full",
+  "Usage": "<wan> [down <rate> | off] [up <rate> | off] [link <kind of line>] [share hosts | flows | triple]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change queue wan down 190M up 47M"
+  ]
+ },
+ {
+  "Path": "change priority-rule",
+  "Help": "What goes first in the queues: voice, video, besteffort or bulk",
+  "Usage": "<name> [class voice | video | besteffort | bulk] [protocol any | tcp | udp | both] [from <address | network | group:<name> | any>] [to <address | network | group:<name> | any>] [port <ports | group:<name>>] [dscp <mark>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change priority-rule backups class besteffort"
+  ]
+ },
+ {
+  "Path": "change automation",
+  "Help": "When something happens, do something by itself (System > Automation)",
+  "Usage": "<name> [when <what happens>] [gateway <gateway>] [watch <watched service> | any] [rule <firewall rule that blocks> | any] [times <how often it must block>] [device <hardware address>] [kinds <kind of attack>[,<kind>]] [least low | medium | high] [from any | outside | inside] [minutes <how long it must last>] [at <07:30>] [days <mon-fri | daily>] [do message | cut | siege | wake | ping] [text \"<text>\"] [for <minutes>] [machine <machine>] [target <address>] [rest <minutes>] [name <new name>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change automation line-down minutes 10 rest 30"
+  ]
+ },
+ {
+  "Path": "change vpn-tunnel",
+  "Help": "A WireGuard tunnel devices and sites connect to",
+  "Usage": "<name> [port <port>] [address <10.8.0.1/24>] [on wans | <wan>[,<wan>]] [endpoint <host name or address devices dial>] [name <new name>] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change vpn-tunnel devices endpoint vpn.example.com  # what devices dial"
+  ]
+ },
+ {
+  "Path": "change vpn-user",
+  "Help": "Who may connect with OpenVPN",
+  "Usage": "<name> [days <how long the certificate lasts>] [networks <network>[,<network>] | none] [note \"<text>\"] [servers <server>[,<server>] | all] [address <IPv4 address> | none] [address6 <IPv6 address> | none] [routes <network>[,<network>] | none] [dns <address>[,<address>] | none] [at-once <connections> | 0] [devices <device>[,<device>] | none] [devices-off <device>[,<device>] | none] [name <new name>]",
+  "More": "servers, address, routes, dns and devices are for OpenVPN. at-once is how many connections at the same time, all devices together; 0 is one per file.",
+  "Level": "edit",
+  "Examples": [
+   "change vpn-user aina note \"New laptop\"",
+   "change vpn-user aina address 10.9.0.20 routes 192.168.30.0/24 dns 192.168.1.10",
+   "change vpn-user aina servers ovpn0,partners devices phone,laptop at-once 2",
+   "change vpn-user aina devices-off phone  # its certificate stops working at the next apply"
+  ]
+ },
+ {
+  "Path": "change openvpn-server",
+  "Help": "More OpenVPN servers, each with its own port, network and sign-in (server 1 is change openvpn)",
+  "Usage": "<name> [protocol udp | tcp] [port <port>] [network <IPv4 network>] [network6 <IPv6 network> | none] [endpoint <host> | none] [sign-in certificate | code | password | password-code | shared] [accounts servers | firewall | both] [groups <group>[,<group>] | none] [hours <hours signed in>] [dns firewall | custom | none] [dns-servers <address>[,<address>] | none] [send all | networks] [networks <network | net:<interface>>[,...] | none] [open-on wans | list] [interfaces <interface>[,<interface>] | none] [mss <bytes> | 0] [name <new name>]",
+  "More": "mss 1360 rewrites TCP handshakes through the tunnel; 0 is no limit.",
+  "Level": "edit",
+  "Examples": [
+   "change openvpn-server partners mss 1360",
+   "change openvpn-server partners send networks networks net:lan,172.16.0.0/12"
+  ]
+ },
+ {
+  "Path": "change user-group",
+  "Help": "Groups of users a rule can be for",
+  "Usage": "<name> [users <user>[,<user>] | none] [name <new name>] [note \"<text>\"]",
+  "More": "users gives the whole list again.",
+  "Level": "edit",
+  "Examples": [
+   "change user-group staff users ali,siti,omar",
+   "change user-group staff note \"Head office\""
+  ]
+ },
+ {
+  "Path": "change data-limit",
+  "Help": "How much data a device or a group may use (Devices > Data limits)",
+  "Usage": "<name> [for <hardware address | device-group:<name> | all>] [amount <50G | 500M | 1T>] [per <day | month | week>] [from-day <1-28>] [counts <both | down>] [then <slow | stop | tell>] [slow-to <rate> | off] [shared yes | no] [warn <percent>] [name <new name>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change data-limit kids amount 80G",
+   "change data-limit kids shared yes warn 90"
+  ]
+ },
+ {
+  "Path": "change ipsec-tunnel",
+  "Help": "An IPsec tunnel to another office or a cloud",
+  "Usage": "<name> [remote <address or host name of the other gateway>] [connect yes | no] [local net:<interface>|<network>[,...]] [networks <network>[,<network>]] [version ikev2 | ikev1] [aggressive yes | no] [local-id <identity>] [remote-id <identity>] [algorithms modern | compatible | custom] [ike-ciphers <cipher>[,...]] [ike-hashes <hash>[,...]] [ike-groups <group>[,...]] [esp-ciphers <cipher>[,...]] [esp-hashes <hash>[,...] | none] [pfs <group>[,...] | none] [ike-minutes <minutes, 0 for 4 hours>] [key-minutes <minutes, 0 for 1 hour>] [per-pair yes | no] [ipv6 yes | no] [line <wan> | none] [failover <wan> | none] [translate <network>=<as network>[,...] | none] [mss off | auto | <bytes>] [note \"<text>\"] [name <new name>]",
+  "More": "Algorithms by hand: algorithms custom with ike-ciphers, ike-hashes, ike-groups, esp-ciphers, esp-hashes and pfs. Identities: an address, a host name, @name, an email, a distinguished name or keyid:<hex>.",
+  "Level": "edit",
+  "Examples": [
+   "change ipsec-tunnel branch algorithms custom ike-ciphers aes256 ike-hashes sha256 ike-groups modp2048 esp-ciphers aes256 esp-hashes sha256 pfs modp2048",
+   "change ipsec-tunnel branch ike-minutes 480 key-minutes 60  # new keys every 8 hours and every hour",
+   "change ipsec-tunnel branch line wan failover wan2  # leave by wan, by wan2 while wan is down",
+   "change ipsec-tunnel branch translate 192.168.2.0/24=10.99.2.0/24  # the other side sees 10.99.2.x",
+   "change ipsec-tunnel branch mss 1360 per-pair yes remote-id \"C=MY, O=Example, CN=gw.example.com\""
+  ]
+ },
+ {
+  "Path": "change watch",
+  "Help": "A machine or service checked by ping, port, web page or DNS (Monitoring > Watched services)",
+  "Usage": "<name> [kind ping | port | web | dns] [host <address | name>] [port <port>] [url <http(s)://...>] [status <answer code>] [text \"<text the page holds>\"] [question <name asked>] [answer <address>] [every <seconds>] [timeout <ms>] [max-delay <ms>] [max-loss <percent>] [down-after <failed checks>] [name <new name>] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change watch shop every 30 timeout 3000",
+   "change watch nas max-loss 20"
+  ]
+ },
+ {
+  "Path": "change port-knock",
+  "Help": "Port knocking: ports knocked on in order let a source in for a while (Firewall > Port knocking)",
+  "Usage": "<name> [on <interface>[,<interface>] | wans] [protocol tcp | udp] [ports <port>,<port>[,<port>...]] [within <seconds>] [into <timed group>] [for <minutes>] [opens none | firewall <tcp|udp>/<ports> | forward <tcp|udp>/<ports>] [name <new name>] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change port-knock ssh-door for 120",
+   "change port-knock ssh-door ports 7001,8001,9001 within 15"
+  ]
+ },
+ {
+  "Path": "change health-event",
+  "Help": "One event of the messages about the firewall's health",
+  "Usage": "<event> [limit <number>] [minutes <minutes>]",
+  "More": "limit is the percent of a disk in use for disk-full, the degrees for hot (0 follows the temperature alarm). minutes is how long it must last before the message goes. show health-events lists them.",
+  "Level": "edit",
+  "Examples": [
+   "change health-event disk-full limit 85",
+   "change health-event gateway minutes 5"
+  ]
+ },
+ {
+  "Path": "change default-profile",
+  "Help": "The filtering profile of every device without one of its own",
+  "Usage": "<profile> | none",
+  "More": "For every device that show profile-uses does not name.",
+  "Level": "edit",
+  "Examples": [
+   "change default-profile staff",
+   "change default-profile none  # not filtered"
+  ]
+ },
+ {
+  "Path": "change app",
+  "Help": "What happens to an application or a category of them",
+  "Usage": "<app | category> allow | log | block | default",
+  "More": "An application, or a whole category such as social. An application's own choice comes before its category's.",
+  "Level": "edit",
+  "Examples": [
+   "change app tiktok block",
+   "change app social log  # a category",
+   "change app tiktok default  # as its category again"
+  ]
+ },
+ {
+  "Path": "change device",
+  "Help": "Block one device, limit its speed, or give it a filtering profile",
+  "Usage": "<name | address | hardware address> block | unblock | limit <down>/<up> | limit off | profile <profile> | profile none | profile default",
+  "More": "One device, by its name, address or hardware address. Everything here goes into the draft.",
+  "Level": "edit",
+  "Examples": [
+   "change device 52:54:00:12:34:56 block  # no internet, nothing through the firewall",
+   "change device 52:54:00:12:34:56 limit 20M/5M  # download/upload; needs turn on shaping",
+   "change device 52:54:00:12:34:56 limit off",
+   "change device 52:54:00:12:34:56 profile default"
+  ]
+ },
+ {
+  "Path": "add rule",
+  "Help": "A firewall rule, last on its interface",
+  "Usage": "<interface | floating> pass | block | reject | mark-only <mark> [protocol tcp | udp | tcp-udp | icmp | sctp | esp | ah | gre | igmp | pim | ospf | vrrp | any]\n        [icmp-type <kind>[,<kind>] | icmp-type any] [tcp-flags <set | none> of <looked at> | tcp-flags any]\n        [from [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | user:<name> | user-group:<name> | any>]\n        [to [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | firewall | any>]\n        [port <ports | group:<name> | any>] [from-port <ports>] [family ipv4 | ipv6 | both]\n        [schedule <name> | schedule always] [gateway <name or group> | gateway default] [dscp <code point> | dscp any]\n        [connections <number> | connections any] [new-connections <number> per second | minute | hour | new-connections any]\n        [log | no-log] [protect <profile> | protect default]\n        [mark <name> | mark none] [marked <name> | marked any] [gateway-down default | block]\n        [remember source | destination in <group> for <minutes> | remember nothing]\n        [app <application | category:<name>>[,<more>] | app any]\n        [site <name>[,<name>] | site any] [carried <megabytes> | any] [faster-than <kbit/s> | any]\n        [all-connections <number> | any] [addresses <number> | any] [idle-time <minutes> | default] [tracking on | off]\n        [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | until never] [note \"<text>\"]",
+  "More": "It goes last on its interface. The first rule that matches decides, so put a block above a wider pass with move rule. An interface's rules are for what comes in on it: rules of lan are for your own devices.",
+  "Level": "edit",
+  "Examples": [
+   "add rule lan block protocol tcp to any port 25 note \"No mail from devices\"  # then: move rule lan <its number> above 1",
+   "add rule lan block from 192.168.2.77 note \"Not this device\"",
+   "add rule wan pass protocol icmp icmp-type echo-request to firewall note \"Answer pings\"",
+   "add rule lan pass protocol tcp to group:servers port 443  # a group made with add group",
+   "add rule lan pass from user-group:staff note \"Staff, wherever they sign in\"  # see show signed-in",
+   "add rule wan pass protocol tcp to 192.168.2.10 port 22 remember source in seen for 60  # first: add group seen timed",
+   "add rule lan block site *.example.com note \"Not this site\"",
+   "add rule lan block from group:students app tiktok,category:gaming schedule school note \"Not in school hours\"",
+   "add rule lan pass from group:teachers app youtube  # an exception: move it above the rule that blocks video",
+   "add rule lan pass from 192.168.2.77 until 2h note \"A visitor\"  # it ends by itself; also until 17:30 or until 2026-12-31",
+   "add rule lan mark office from 192.168.2.0/25  # the rules below can ask for: marked office"
+  ]
+ },
+ {
+  "Path": "add interface",
+  "Help": "A port of this firewall, as the internet or a network inside",
+  "Usage": "<name> on <card> role wan | lan [the options of change interface]",
+  "More": "A port of this firewall, or a VLAN's own device, becomes the internet (wan) or a network inside (lan). The cards are in show cards. A wan asks for its address by DHCP unless you type one. The first interface also hands the network over to the firewall: add the WAN and the LAN, read review, then apply.",
+  "Level": "edit",
+  "Examples": [
+   "add interface wan on enp1s0 role wan  # its address by DHCP",
+   "add interface wan on enp1s0 role wan address 203.0.113.2/24 gateway 203.0.113.1",
+   "add interface lan on enp2s0 role lan address 192.168.1.1/24",
+   "add interface Guests on enp3s0 role lan address 192.168.20.1/24 note \"Visitors\""
+  ]
+ },
+ {
+  "Path": "add heading",
+  "Help": "A heading above a group of rules or of port forwards",
+  "Usage": "\"<text>\" above <interface | floating | forward | outbound | one-to-one> <number> | last <the same> [color grey | blue | green | amber | red]",
+  "More": "It changes nothing on the firewall; it keeps long lists readable.",
+  "Level": "edit",
+  "Examples": [
+   "add heading \"Staff\" above lan 1 color blue",
+   "add heading \"Cameras\" last forward"
+  ]
+ },
+ {
+  "Path": "add route",
+  "Help": "A static route",
+  "Usage": "<network> via <gateway> [note \"<text>\"]",
+  "More": "For a network behind another router. Add that router as a gateway first.",
+  "Level": "edit",
+  "Examples": [
+   "add route 10.20.0.0/16 via OFFICE_GW note \"Second office\""
+  ]
+ },
+ {
+  "Path": "add reservation",
+  "Help": "An address DHCP always gives to one device",
+  "Usage": "<mac> address <address> on <interface> [name <name>] [note \"<text>\"]\n        [gateway same | none | <address>] [dns same | <address>[,<address>]] [lease same | <seconds>]\n        [option <number> none | <kind> <value>]",
+  "More": "show leases and show neighbours have the hardware addresses.",
+  "Level": "edit",
+  "Examples": [
+   "add reservation 52:54:00:12:34:56 address 192.168.2.50 on lan name printer"
+  ]
+ },
+ {
+  "Path": "add forwarder",
+  "Help": "A server the DNS resolver forwards to",
+  "Usage": "<address> [secure <name on its certificate> | https <name>[/<path>]] [port <port>] [via <gateway>] [name \"<text>\"]",
+  "More": "With secure, the questions are encrypted (DNS over TLS).",
+  "Level": "edit",
+  "Examples": [
+   "add forwarder 1.1.1.1 secure cloudflare-dns.com name \"Cloudflare\"",
+   "add forwarder 192.168.2.5",
+   "add forwarder 9.9.9.9 https dns.quad9.net via WAN2_GW  # over HTTPS, out by the second line"
+  ]
+ },
+ {
+  "Path": "add dynamic-dns-name",
+  "Help": "A name kept pointing at the firewall's address",
+  "Usage": "<name> account \"<account>\" [records A | AAAA | A+AAAA] [interface <interface>] [ttl <seconds>] [create] [note \"<text>\"]",
+  "More": "The account is made in the web interface, DNS > Dynamic DNS. Without create, the record has to be there already.",
+  "Level": "edit",
+  "Examples": [
+   "add dynamic-dns-name home.example.com account \"Cloudflare home\" create",
+   "add dynamic-dns-name vpn.example.com account \"Own DNS\" records A+AAAA interface wan2"
+  ]
+ },
+ {
+  "Path": "add ssh-key",
+  "Help": "A public key of an account, for SSH",
+  "Usage": "<account> <type> <key> [<comment>]   (the line of id_ed25519.pub, after the account)",
+  "More": "Paste the account's name, then the line of its .pub file. An account may have several keys. Whether a key alone signs in is change ssh accountAuth: password, key (a key, then the password), key-only, or key-or-password.",
+  "Level": "edit",
+  "Examples": [
+   "add ssh-key anna ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl anna@laptop",
+   "change ssh accountAuth key-only  # then the key alone signs anna in, with her role"
+  ]
+ },
+ {
+  "Path": "add guest-portal",
+  "Help": "A further portal with a page of its own, for other interfaces",
+  "Usage": "<name> interfaces <interface>[,<interface>] [number <n>] [method accept | voucher | account | any] [minutes <n>]\n        [up <kbit/s>] [down <kbit/s>] [data <MB>] [idle <minutes>] [trial <minutes>]",
+  "More": "Portal 1 is the captive-portal settings; a further portal guards other interfaces with its own page, ways in and limits. Speeds are in kbit/s, data in MB, idle in minutes; 0 or left out is no limit. Its page starts as a copy of portal 1's.",
+  "Level": "edit",
+  "Examples": [
+   "add guest-portal \"Hall B\" interfaces opt2 method voucher minutes 240 down 10000 up 2000",
+   "add guest-portal Lobby interfaces opt3 method accept minutes 60 data 500 idle 15 trial 10  # 10 free minutes once a day"
+  ]
+ },
+ {
+  "Path": "add route-filter",
+  "Help": "A line at the end of a route filter; the filter is made when it is new",
+  "Usage": "<name> allow | deny <block> | any [from <length>] [to <length>] [note \"<text>\"]",
+  "More": "Lines are looked at in order; the first that matches decides, and a route no line matches is refused. from and to take the smaller blocks inside too, by length. A filter only narrows: a neighbour still takes and tells no more than its settings allow.",
+  "Level": "edit",
+  "Examples": [
+   "add route-filter customers allow 198.51.100.0/22 to 24 note \"Our customers' blocks\"",
+   "add route-filter no-private deny 10.0.0.0/8 to 32",
+   "add route-filter no-private allow any"
+  ]
+ },
+ {
+  "Path": "add domain-server",
+  "Help": "DNS servers of its own for one domain, such as Active Directory",
+  "Usage": "<domain | network> <address>[,<address>] [note \"<text>\"]",
+  "More": "A Windows domain (Active Directory) needs this: its devices look for services under names only its own servers know. A network sends the names of its addresses there.",
+  "Level": "edit",
+  "Examples": [
+   "add domain-server corp.example 192.168.2.10,192.168.2.11 note \"Active Directory\"",
+   "add domain-server 192.168.10.0/24 192.168.2.10"
+  ]
+ },
+ {
+  "Path": "add dns-record",
+  "Help": "A name the resolver answers itself",
+  "Usage": "<name> address <address> [note \"<text>\"]",
+  "More": "A name only your own network knows. An address, or another name it stands for. *.apps stands for every name below apps.",
+  "Level": "edit",
+  "Examples": [
+   "add dns-record nas.home.arpa address 192.168.2.60 note \"Storage\"",
+   "add dns-record files name nas",
+   "add dns-record *.apps address 192.168.2.61"
+  ]
+ },
+ {
+  "Path": "add gateway",
+  "Help": "A router, a VPN or a tunnel to send traffic through",
+  "Usage": "<name> on <interface> address <address> | <name> through <tunnel> [address <other end>] [nat on | nat off]  [watch <address> | watch off] [weight <number>] [note \"<text>\"]",
+  "More": "A name is letters, digits and underscores. The firewall pings the address it watches to know whether the way is open. A gateway through a VPN or a tunnel goes in a gateway group or in rules, never alone as the default; nat on hides your LANs behind the tunnel address.",
+  "Level": "edit",
+  "Examples": [
+   "add gateway OFFICE_GW on lan address 192.168.2.254 watch 10.20.0.1",
+   "add gateway BRANCH_GW through branch address 10.99.0.2 nat off"
+  ]
+ },
+ {
+  "Path": "add suppression",
+  "Help": "An intrusion rule that raises no alert",
+  "Usage": "<rule number> [source <address> | destination <address>] [note \"<text>\"]",
+  "More": "For a rule that keeps raising false alarms. show blocked-threats has the rule numbers.",
+  "Level": "edit",
+  "Examples": [
+   "add suppression 2010935  # for everyone",
+   "add suppression 2010935 source 192.168.2.10 note \"Our scanner\""
+  ]
+ },
+ {
+  "Path": "add service-limit",
+  "Help": "A rate limit for one service, such as SSH",
+  "Usage": "<name> tcp | udp <ports> <number> each second | minute [burst <number>]",
+  "More": "What one address may open; more is dropped. Needs rate-limits on.",
+  "Level": "edit",
+  "Examples": [
+   "add service-limit ssh tcp 22 5 each minute burst 5  # slows down password guessing"
+  ]
+ },
+ {
+  "Path": "add gateway-group",
+  "Help": "Gateways in tiers: the first carries traffic, the next takes over",
+  "Usage": "<name> <gateway> tier <1-5> [<gateway> tier <1-5>] ... [when offline | loss | latency | loss-or-latency] [note \"<text>\"]",
+  "More": "Gateways of the same tier share the traffic; the next tier takes over when they fail.",
+  "Level": "edit",
+  "Examples": [
+   "add gateway-group both-lines WAN_GW tier 1 WAN2_GW tier 1  # share",
+   "add gateway-group backup-line WAN_GW tier 1 WAN2_GW tier 2 when offline  # only when the first is down"
+  ]
+ },
+ {
+  "Path": "add zone",
+  "Help": "A zone: interfaces grouped for the rules",
+  "Usage": "<name> [interfaces <interface>[,<interface>]] [allow-inside] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "add zone inside interfaces lan note \"Own networks\""
+  ]
+ },
+ {
+  "Path": "add virtual-ip",
+  "Help": "A further address the firewall answers for",
+  "Usage": "<address | network | first-last> on <interface> [kind alias | proxy-arp | other] [announce | quiet] [note \"<text>\"]",
+  "More": "A further address on an interface, for a port forward or one-to-one.",
+  "Level": "edit",
+  "Examples": [
+   "add virtual-ip 203.0.113.11 on wan note \"Mail server\""
+  ]
+ },
+ {
+  "Path": "add group",
+  "Help": "An address or port group",
+  "Usage": "<name> hosts | networks | ports | timed | from <group> [note \"<text>\"]",
+  "More": "An empty group first, then its values. Rules name it as group:<name>.",
+  "Level": "edit",
+  "Examples": [
+   "add group servers hosts note \"Web servers\"  # then: change group servers add 192.168.2.10",
+   "add group web ports  # then: change group web add 80 443",
+   "add group servers2 from servers  # a copy"
+  ]
+ },
+ {
+  "Path": "add forward",
+  "Help": "A port forward: a port of the WAN address to a device inside",
+  "Usage": "on <interface>[,<interface>] protocol tcp | udp | both | ping | esp | ah | gre port <ports | group:<name>>\n        to <address> | exception | no-exception  [to-port <port>]\n        [at | not-at own | any | <virtual address> | <address> | group:<name>]\n        [from | not-from <address | group:<name> | any>] [from-port <ports | any>] [let-in ports | first | rule | none]\n        [reflect | no-reflect] [syn-proxy | no-syn-proxy] [mark <name> | mark none] [note \"<text>\"]",
+  "More": "People outside reach a device inside through a port of the WAN address. The firewall lets the traffic in by itself; no rule is needed.",
+  "Level": "edit",
+  "Examples": [
+   "add forward on wan protocol tcp port 8443 to 192.168.2.10 to-port 443 note \"Web server\"",
+   "add forward on wan protocol udp port 51820 to 192.168.2.20 from 198.51.100.7  # only for that address",
+   "add forward on wan protocol tcp port 8443 exception from group:office  # these are not forwarded; then: move forward 2 above 1",
+   "add forward on lan protocol both port 53 at any not-from 192.168.2.10 to 192.168.2.10 note \"DNS questions to my own server\"",
+   "add forward on wan protocol gre to 192.168.2.30  # a protocol without ports"
+  ]
+ },
+ {
+  "Path": "add outbound",
+  "Help": "An outbound translation rule, for the hybrid and manual modes",
+  "Usage": "on <interface> as interface | none | <address | first-last | network> [family ipv4 | ipv6] [from <address | group:<name> | any>]\n        [to | not-to <address | group:<name> | any>] [protocol any | tcp | udp | both | ping | esp | ah | gre] [port <ports>] [from-port <ports>]\n        [share per-device | spread | same-place] [as-ports <first-last> | as-ports any] [random-ports | keep-ports | fixed-ports] [marked <name> | marked any] [note \"<text>\"]",
+  "More": "Used in the hybrid and manual modes. Usually the automatic mode is all you need.",
+  "Level": "edit",
+  "Examples": [
+   "add outbound on wan as 203.0.113.11 from 192.168.2.10 note \"Mail leaves by its own address\"",
+   "add outbound on wan as 203.0.113.4-203.0.113.6 from 192.168.2.0/24  # a device keeps one of the three",
+   "add outbound on wan as interface from 192.168.2.30 protocol udp from-port 5060 fixed-ports  # the port never changes"
+  ]
+ },
+ {
+  "Path": "add one-to-one",
+  "Help": "A whole outside address for one device inside",
+  "Usage": "on <interface> outside <address | network> inside <address | network> [exception | no-exception]\n        [toward | not-toward <address | group:<name> | any>] [reflect | no-reflect] [note \"<text>\"]",
+  "More": "A whole outside address for one device, both ways. Every port of it goes to the device, so protect it with rules.",
+  "Level": "edit",
+  "Examples": [
+   "add one-to-one on wan outside 203.0.113.12 inside 192.168.2.30 note \"Phone system\"",
+   "add one-to-one on wan outside 203.0.113.16/29 inside 192.168.2.16/29  # address by address"
+  ]
+ },
+ {
+  "Path": "add prefix-map",
+  "Help": "An IPv6 prefix that becomes another one on an interface (NPt)",
+  "Usage": "on <interface> inside <IPv6 prefix> outside <IPv6 prefix | delegated> [subnet <number>] [note \"<text>\"]",
+  "More": "For a network with an IPv6 prefix of its own inside. delegated uses the prefix the provider gives and follows it; subnet is the number of the /64 in it.",
+  "Level": "edit",
+  "Examples": [
+   "add prefix-map on wan inside fd12:3456:789a:1::/64 outside delegated subnet 5",
+   "add prefix-map on wan inside fd12:3456:789a::/56 outside 2001:db8:12:100::/56"
+  ]
+ },
+ {
+  "Path": "add vlan",
+  "Help": "A VLAN on a network card or a link aggregation",
+  "Usage": "<tag> on <card | link aggregation> [priority <0-7>] [name \"<text>\"]",
+  "More": "The switch must carry the same tag. A VLAN may also run on a link aggregation (bond1). Then give the new interface its address with change interface.",
+  "Level": "edit",
+  "Examples": [
+   "add vlan 20 on enp2s0 name \"Guests\"",
+   "add vlan 100 on bond1",
+   "add vlan 500 on enp1s0 priority 6"
+  ]
+ },
+ {
+  "Path": "add bridge",
+  "Help": "A bridge: cards, VLANs, link aggregations or VXLAN tunnels joined as a switch",
+  "Usage": "<member>[,<member>...] [vlans-per-port on | off] [untagged-vlan <n>] [dhcp-guard on | off] [radius <server> | none]\n        [spanning-tree on | off] [note \"<text>\"]\n        [port <card> [untagged-vlan <n> | bridge] [tagged <n>[,<n>...] | none] [kept-apart on | off] [dhcp-trusted on | off] [802.1x on | off]] ...",
+  "More": "Members may be network cards, VLANs, link aggregations and VXLAN tunnels; none may be in use by an interface. GRE and IP-in-IP tunnels cannot join. It takes the settings of change bridge too.",
+  "Level": "edit",
+  "Examples": [
+   "add bridge enp0s9,enp0s10 note \"Two ports as one switch\"",
+   "add bridge enp0s9,enp0s10.30,bond1,tun1",
+   "add bridge enp0s9,enp0s10 port enp0s10 kept-apart on"
+  ]
+ },
+ {
+  "Path": "add device-group",
+  "Help": "A group of devices, such as Kids",
+  "Usage": "<name> [note \"<text>\"]",
+  "More": "Give it a filtering profile with add profile-use group:<name>.",
+  "Level": "edit",
+  "Examples": [
+   "add device-group kids note \"The children's devices\""
+  ]
+ },
+ {
+  "Path": "add device-group-member",
+  "Help": "A device in a group of devices",
+  "Usage": "<group> <hardware address>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "add device-group-member kids 52:54:00:12:34:56"
+  ]
+ },
+ {
+  "Path": "add link-aggregation",
+  "Help": "Several network cards made one link",
+  "Usage": "lacp | failover | load-balance | round-robin | broadcast <card>[,<card>...] [hash layer2 | layer2+3 | layer3+4] [lacp-rate slow | fast] [note \"<text>\"]",
+  "More": "lacp needs a switch set up for it; failover works with any.",
+  "Level": "edit",
+  "Examples": [
+   "add link-aggregation failover enp0s9,enp0s10",
+   "add link-aggregation lacp enp0s9,enp0s10 hash layer3+4"
+  ]
+ },
+ {
+  "Path": "add schedule",
+  "Help": "Schedules: times a rule or a profile can be limited to",
+  "Usage": "<name> days <mon-fri | sat,sun | daily> time <08:00-17:00> [from-date <2026-12-20> | any] [until-date <2026-12-20> | any] [off-on <2026-12-20>[:<2027-01-02>][,...] | none] [note \"<text>\"]",
+  "More": "A weekly time. Give days and time again for a second one.",
+  "Level": "edit",
+  "Examples": [
+   "add schedule school days mon-fri time 08:00-14:00",
+   "add schedule night days daily time 22:00-06:00 note \"Over midnight\"",
+   "add schedule office days mon-fri time 08:00-17:00 days sat time 09:00-12:00"
+  ]
+ },
+ {
+  "Path": "add profile",
+  "Help": "Filtering profiles: what kinds of sites a device cannot open",
+  "Usage": "<name> [block <category>[,<category>]] [unblock <category>[,<category>]] [safe-search on | off] [youtube off | moderate | strict] [only-during <schedule> | always] [except-during <schedule>] [note \"<text>\"]",
+  "More": "What its devices cannot open. Then say who gets it with add profile-use. show profiles lists the categories; one without a list blocks nothing yet: add blocklist.",
+  "Level": "edit",
+  "Examples": [
+   "add profile kids block adult,gambling safe-search on youtube strict",
+   "add profile staff block malware note \"Office computers\""
+  ]
+ },
+ {
+  "Path": "add profile-use",
+  "Help": "Who gets which filtering profile: an interface, a device, a network or a group of devices",
+  "Usage": "<interface | hardware address | address | network | group:<device group>> profile <profile> | none [note \"<text>\"]",
+  "More": "The most exact one counts: a device before its network. A hardware address needs a reservation.",
+  "Level": "edit",
+  "Examples": [
+   "add profile-use lan profile kids  # everyone on lan",
+   "add profile-use 192.168.2.50 profile none  # this one is not filtered",
+   "add profile-use group:kids profile kids  # a device group"
+  ]
+ },
+ {
+  "Path": "add domain-rule",
+  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Custom rules)",
+  "Usage": "<site> action block | allow | redirect [to <address>] [profile <profile> | all] [note \"<text>\"]",
+  "More": "Comes before the categories. A name counts with everything below it.",
+  "Level": "edit",
+  "Examples": [
+   "add domain-rule tiktok.com action block  # for everyone who is filtered",
+   "add domain-rule example.com action allow profile kids",
+   "add domain-rule intranet.example.com action redirect to 192.168.2.10"
+  ]
+ },
+ {
+  "Path": "add blocklist",
+  "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
+  "Usage": "<ready-made list | name> [url <address>] [category <category>] [format auto | hosts | domains | adblock] [note \"<text>\"]",
+  "More": "A ready-made list needs only its name; show blocklists has the names. The firewall fetches it after apply.",
+  "Level": "edit",
+  "Examples": [
+   "add blocklist my-list url https://lists.example.com/ads.txt category ads  # your own"
+  ]
+ },
+ {
+  "Path": "add threat-feed",
+  "Help": "Lists of known bad addresses (Security > Threat intelligence)",
+  "Usage": "<ready-made feed | name> [url <address>] [direction inbound | outbound | both] [action drop | reject] [log yes | no] [note \"<text>\"]",
+  "More": "A ready-made feed needs only its name; show threat-feeds has the names. turn on threat-intel makes them count.",
+  "Level": "edit",
+  "Examples": [
+   "add threat-feed my-feed url https://lists.example.com/bad.txt direction both"
+  ]
+ },
+ {
+  "Path": "add limiter",
+  "Help": "A speed limit for a network, a device or a group (Network > Traffic shaping)",
+  "Usage": "<name> for <interface | address | network | hardware address | group:<name>> [down <rate> | off] [up <rate> | off] [each-device yes | no] [total-down <rate> | off] [total-up <rate> | off] [burst-down <rate> | off] [burst-up <rate> | off] [burst-time <seconds>] [during <schedule> | always] [inside <limiter> | none] [promised-down <rate> | off] [promised-up <rate> | off] [on <interface>] [note \"<text>\"]",
+  "More": "M is Mbit/s, K is kbit/s. Without each-device, everyone in it shares the one limit. burst-down lets a quiet device go faster for burst-time seconds; during holds the caps only inside a schedule; inside puts a limiter under a shared one, with a promised share.",
+  "Level": "edit",
+  "Examples": [
+   "add limiter guests for lan down 50M up 10M each-device yes",
+   "add limiter tv for 192.168.2.60 down 8M burst-down 20M burst-time 5",
+   "add limiter school for opt1 down 100M during School-hours",
+   "add limiter staff for 10.0.5.0/26 inside school promised-down 60M"
+  ]
+ },
+ {
+  "Path": "add queue",
+  "Help": "The queue of an internet line: keeps calls and games smooth while the line is full",
+  "Usage": "<wan> down <rate> | off up <rate> | off [link <kind of line>] [share hosts | flows | triple]",
+  "More": "Give a little less than the line's real speed, about 90 to 95 percent: then the firewall, not the modem, decides what waits.",
+  "Level": "edit",
+  "Examples": [
+   "add queue wan down 95M up 19M link pppoe"
+  ]
+ },
+ {
+  "Path": "add priority-rule",
+  "Help": "What goes first in the queues: voice, video, besteffort or bulk",
+  "Usage": "<name> class voice | video | besteffort | bulk [protocol any | tcp | udp | both] [from <address | network | group:<name> | any>] [to <address | network | group:<name> | any>] [port <ports | group:<name>>] [dscp <mark>]",
+  "More": "Works in the queues. voice goes first, then video, besteffort and bulk.",
+  "Level": "edit",
+  "Examples": [
+   "add priority-rule backups class bulk from 192.168.2.60",
+   "add priority-rule calls class voice protocol udp port 3478,3479"
+  ]
+ },
+ {
+  "Path": "add automation",
+  "Help": "When something happens, do something by itself (System > Automation)",
+  "Usage": "<name> when <what happens> [gateway <gateway>] [watch <watched service> | any] [rule <firewall rule that blocks> | any] [times <how often it must block>] [device <hardware address>] [kinds <kind of attack>[,<kind>]] [least low | medium | high] [from any | outside | inside] [minutes <how long it must last>] [at <07:30>] [days <mon-fri | daily>] do message | cut | siege | wake | ping [text \"<text>\"] [for <minutes>] [machine <machine>] [target <address>] [rest <minutes>]",
+  "More": "show automations lists what it can wait for. Several do words are done in their order. rest is how long it then keeps still. rule-blocks waits for a firewall rule that stops something: rule says which, times and minutes how often within how long; all of it comes in one message.",
+  "Level": "edit",
+  "Examples": [
+   "add automation line-down when gateway-down minutes 5 do message text \"The internet line is down\"",
+   "add automation flood when attack kinds flood least high do siege for 30 do message text \"Siege mode is on\"",
+   "add automation morning when time at 07:30 days mon-fri do ping target 1.1.1.1 rest 60",
+   "add automation tiktok-tried when rule-blocks rule no-tiktok times 5 minutes 10 do message rest 60"
+  ]
+ },
+ {
+  "Path": "add vpn-tunnel",
+  "Help": "A WireGuard tunnel devices and sites connect to",
+  "Usage": "<name> [port <port>] [address <10.8.0.1/24>] [on wans | <wan>[,<wan>]] [endpoint <host name or address devices dial>] [note \"<text>\"]",
+  "More": "The port, the addresses and the key are chosen for you unless you name them.",
+  "Level": "edit",
+  "Examples": [
+   "add vpn-tunnel devices  # for phones and laptops",
+   "add vpn-tunnel office on wan port 51821 address 10.8.9.1/24"
+  ]
+ },
+ {
+  "Path": "add vpn-user",
+  "Help": "Who may connect with OpenVPN",
+  "Usage": "<name> [days <how long the certificate lasts>] [networks <network>[,<network>] | none] [note \"<text>\"] [servers <server>[,<server>] | all] [address <IPv4 address> | none] [address6 <IPv6 address> | none] [routes <network>[,<network>] | none] [dns <address>[,<address>] | none] [at-once <connections> | 0] [devices <device>[,<device>] | none] [devices-off <device>[,<device>] | none]",
+  "More": "The server itself: change openvpn, turn on openvpn. The user's file: run vpn-file.",
+  "Level": "edit",
+  "Examples": [
+   "add vpn-user aina days 365 note \"Laptop\""
+  ]
+ },
+ {
+  "Path": "add openvpn-server",
+  "Help": "More OpenVPN servers, each with its own port, network and sign-in (server 1 is change openvpn)",
+  "Usage": "<name> [protocol udp | tcp] port <port> network <IPv4 network> [network6 <IPv6 network> | none] [endpoint <host> | none] [sign-in certificate | code | password | password-code | shared] [accounts servers | firewall | both] [groups <group>[,<group>] | none] [hours <hours signed in>] [dns firewall | custom | none] [dns-servers <address>[,<address>] | none] [send all | networks] [networks <network | net:<interface>>[,...] | none] [open-on wans | list] [interfaces <interface>[,<interface>] | none] [mss <bytes> | 0]",
+  "More": "Server 1 is change openvpn. Each server has its own port and network; users may use every server unless their servers word says otherwise.",
+  "Level": "edit",
+  "Examples": [
+   "add openvpn-server partners port 1195 network 10.19.0.0/24 sign-in password accounts firewall",
+   "add openvpn-server staff-tcp protocol tcp port 443 network 10.29.0.0/24 network6 fd00:29::/64"
+  ]
+ },
+ {
+  "Path": "add user-group",
+  "Help": "Groups of users a rule can be for",
+  "Usage": "<name> users <user>[,<user>] | none [note \"<text>\"]",
+  "More": "For rules: add rule lan pass from user-group:staff. Users are known by the name they sign in with.",
+  "Level": "edit",
+  "Examples": [
+   "add user-group staff users ali,siti",
+   "add user-group \"Night shift\" users omar note \"Until June\""
+  ]
+ },
+ {
+  "Path": "add data-limit",
+  "Help": "How much data a device or a group may use (Devices > Data limits)",
+  "Usage": "<name> for <hardware address | device-group:<name> | all> amount <50G | 500M | 1T> [per <day | month | week>] [from-day <1-28>] [counts <both | down>] [then <slow | stop | tell>] [slow-to <rate> | off] [shared yes | no] [warn <percent>]",
+  "More": "G is a gigabyte, M a megabyte. Without per, it is a month; without then, the device is slowed to 1 Mbit/s.",
+  "Level": "edit",
+  "Examples": [
+   "add data-limit kids for device-group:kids amount 50G per month then slow slow-to 1M",
+   "add data-limit camera for 52:54:00:12:34:56 amount 2G per day then stop"
+  ]
+ },
+ {
+  "Path": "add ipsec-tunnel",
+  "Help": "An IPsec tunnel to another office or a cloud",
+  "Usage": "<name> [remote <address or host name of the other gateway>] [connect yes | no] local net:<interface>|<network>[,...] networks <network>[,<network>] [version ikev2 | ikev1] [aggressive yes | no] [local-id <identity>] [remote-id <identity>] [algorithms modern | compatible | custom] [ike-ciphers <cipher>[,...]] [ike-hashes <hash>[,...]] [ike-groups <group>[,...]] [esp-ciphers <cipher>[,...]] [esp-hashes <hash>[,...] | none] [pfs <group>[,...] | none] [ike-minutes <minutes, 0 for 4 hours>] [key-minutes <minutes, 0 for 1 hour>] [per-pair yes | no] [ipv6 yes | no] [line <wan> | none] [failover <wan> | none] [translate <network>=<as network>[,...] | none] [mss off | auto | <bytes>] [note \"<text>\"]",
+  "More": "A key is made for it; enter the same key, identities and networks on the other gateway. Rules for the tunnel are on its own tab, ipsec1 and so on: until there is one, nothing passes.",
+  "Level": "edit",
+  "Examples": [
+   "add ipsec-tunnel branch remote 203.0.113.9 local net:lan networks 10.20.0.0/24  # IKEv2, modern algorithms",
+   "add ipsec-tunnel old-router remote 198.51.100.7 local net:lan networks 10.30.0.0/24 version ikev1 algorithms compatible  # an older gateway"
+  ]
+ },
+ {
+  "Path": "add watch",
+  "Help": "A machine or service checked by ping, port, web page or DNS (Monitoring > Watched services)",
+  "Usage": "<name> kind ping | port | web | dns [host <address | name>] [port <port>] [url <http(s)://...>] [status <answer code>] [text \"<text the page holds>\"] [question <name asked>] [answer <address>] [every <seconds>] [timeout <ms>] [max-delay <ms>] [max-loss <percent>] [down-after <failed checks>] [note \"<text>\"]",
+  "More": "kind says how it is checked: ping an address, connect to a port, fetch a web page (with the answer code and a text it must hold), or ask a DNS server for a name (with an address the answer must hold). It is down after down-after failed checks in a row, and slow over max-delay or max-loss. An automation can wait for it with when watch-down.",
+  "Level": "edit",
+  "Examples": [
+   "add watch nas kind ping host 192.168.1.10",
+   "add watch shop kind web url https://shop.example.com/health text OK every 60 max-delay 800",
+   "add watch mail kind port host 192.168.1.20 port 25 down-after 2",
+   "add watch own-dns kind dns host 127.0.0.1 question example.com"
+  ]
+ },
+ {
+  "Path": "add port-knock",
+  "Help": "Port knocking: ports knocked on in order let a source in for a while (Firewall > Port knocking)",
+  "Usage": "<name> [on <interface>[,<interface>] | wans] [protocol tcp | udp] ports <port>,<port>[,<port>...] [within <seconds>] into <timed group> [for <minutes>] [opens none | firewall <tcp|udp>/<ports> | forward <tcp|udp>/<ports>] [note \"<text>\"]",
+  "More": "A source that knocks on the ports in order, each within the seconds given, goes into the timed group for the minutes given; a wrong port on the way starts it again. Make the timed group first (add group <name> timed). Choose ports nothing listens on.",
+  "Level": "edit",
+  "Examples": [
+   "add port-knock ssh-door ports 7000,8000,9000 into knocked opens firewall:tcp/22  # SSH for those who knocked",
+   "add port-knock nas on wan protocol udp ports 4100,4200,4300 within 5 into knocked for 30 opens forward:tcp/8443",
+   "add port-knock list-only ports 7100,7200 into knocked  # only the group: your own rules decide what it may reach"
+  ]
+ },
+ {
+  "Path": "add vpn-device",
+  "Help": "A phone or laptop that connects with WireGuard",
+  "Usage": "<name> [to <tunnel>] [note \"<text>\"]",
+  "More": "Rules decide what it reaches, as for any interface. After apply, run vpn-file has its file or code.",
+  "Level": "edit",
+  "Examples": [
+   "add vpn-device phone to devices"
+  ]
+ },
+ {
+  "Path": "add vpn-site",
+  "Help": "Another site, connected with WireGuard",
+  "Usage": "<name> key <its public key> networks <network>[,<network>] [endpoint <host:port>] [to <tunnel>] [note \"<text>\"]",
+  "More": "The other firewall shows its public key; it needs this tunnel's key in turn.",
+  "Level": "edit",
+  "Examples": [
+   "add vpn-site branch key 5SG2ncpkCFyeANcOe2OrbWB6b0HVvAn8fE0TCmBxgUc= networks 192.168.50.0/24 endpoint branch.example.com:51820 to devices"
+  ]
+ },
+ {
+  "Path": "add refused-file",
+  "Help": "A file that is always refused, by its hash",
+  "Usage": "<SHA-256> [note \"<text>\"]",
+  "More": "show files has the SHA-256 of what was seen.",
+  "Level": "edit",
+  "Examples": [
+   "add refused-file 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f note \"Fake invoice\""
+  ]
+ },
+ {
+  "Path": "add allowed-file",
+  "Help": "A file that always passes, by its hash",
+  "Usage": "<SHA-256> [note \"<text>\"]",
+  "More": "It passes although its kind is refused, or a service calls it harmful.",
+  "Level": "edit",
+  "Examples": [
+   "add allowed-file 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f note \"Our own tool\""
+  ]
+ },
+ {
+  "Path": "add wifi-user",
+  "Help": "A person who joins a Wi-Fi network with their own name and password",
+  "Usage": "<network> <name> password <password> [note \"<text>\"]",
+  "More": "The network must be WPA2 or WPA3 Enterprise with the firewall's own list (Network > Wireless). The person types their name and password on the device; the device trusts the firewall's Wi-Fi authority, which the page lets you download.",
+  "Level": "edit",
+  "Examples": [
+   "add wifi-user ap1 aisyah password \"long secret words\"",
+   "add wifi-user Office ravi password Kuning-Pintu-42 note \"Accounts\""
+  ]
+ },
+ {
+  "Path": "add ipv6-broker",
+  "Help": "IPv6 through a tunnel broker (6in4)",
+  "Usage": "\"<name>\" remote <broker IPv4> address <IPv6 address/prefix> [local <IPv4>] [routed <network>[,<network>]] [default] [update-url <https address>]",
+  "More": "The broker's page gives its IPv4 address, our IPv6 address on the tunnel and the networks it routes to us. With default, the IPv6 internet goes through it. The update address is called when the WAN's IPv4 address changes, never in tests.",
+  "Level": "edit",
+  "Examples": [
+   "add ipv6-broker \"HE Singapore\" remote 203.0.113.9 address 2001:db8:1f0a::2/64 routed 2001:db8:1f0b::/64,2001:db8:a00::/48 default"
+  ]
+ },
+ {
+  "Path": "add sync-section",
+  "Help": "A group of settings config sync sends to the other firewall",
+  "Usage": "<group>",
+  "More": "Groups: rules, nat, vips, dhcp, resolver, filtering, threats, webproxy, ddns, devices, shaping, routing, vpn, certificates, portal, accounts. The other firewall must tick the same group to take it.",
+  "Level": "edit",
+  "Examples": [
+   "add sync-section vpn",
+   "add sync-section accounts"
+  ]
+ },
+ {
+  "Path": "remove rule",
+  "Help": "A firewall rule",
+  "Usage": "<interface> <number>",
+  "More": "show rules lan gives the numbers. The rules after it move up.",
+  "Level": "edit",
+  "Examples": [
+   "remove rule lan 3"
+  ]
+ },
+ {
+  "Path": "remove interface",
+  "Help": "An interface; its port is no longer used",
+  "Usage": "<name>",
+  "More": "The firewall stops using that port. What uses the interface, such as its rules or its DHCP server, must go first: the firewall says what.",
+  "Level": "edit",
+  "Examples": [
+   "remove interface guests"
+  ]
+ },
+ {
+  "Path": "remove heading",
+  "Help": "A heading; what is under it stays",
+  "Usage": "\"<text>\" | translation \"<text>\"",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove heading \"Staff\"",
+   "remove heading translation \"Cameras\""
+  ]
+ },
+ {
+  "Path": "remove route",
+  "Help": "A static route",
+  "Usage": "<network>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove route 10.20.0.0/16"
+  ]
+ },
+ {
+  "Path": "remove group",
+  "Help": "An address or port group",
+  "Usage": "<name>",
+  "More": "A group that something uses cannot go; the answer names what uses it.",
+  "Level": "edit",
+  "Examples": [
+   "remove group servers"
+  ]
+ },
+ {
+  "Path": "remove zone",
+  "Help": "A zone",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove zone inside"
+  ]
+ },
+ {
+  "Path": "remove virtual-ip",
+  "Help": "A virtual IP",
+  "Usage": "<number | ID | address | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove virtual-ip 203.0.113.11"
+  ]
+ },
+ {
+  "Path": "remove gateway",
+  "Help": "A gateway that was added",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove gateway OFFICE_GW"
+  ]
+ },
+ {
+  "Path": "remove gateway-group",
+  "Help": "A gateway group",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove gateway-group backup-line"
+  ]
+ },
+ {
+  "Path": "remove suppression",
+  "Help": "The suppression of an intrusion rule",
+  "Usage": "<rule number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove suppression 2010935"
+  ]
+ },
+ {
+  "Path": "remove service-limit",
+  "Help": "A rate limit for one service",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove service-limit ssh"
+  ]
+ },
+ {
+  "Path": "remove reservation",
+  "Help": "A reserved address",
+  "Usage": "<mac | address | name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove reservation printer"
+  ]
+ },
+ {
+  "Path": "remove lease",
+  "Help": "Forget a DHCP lease, at once",
+  "Usage": "<interface> <address | all>",
+  "More": "At once, without apply. A device that is still there keeps its address until it asks again.",
+  "Level": "edit",
+  "Examples": [
+   "remove lease lan 192.168.2.117",
+   "remove lease lan all"
+  ]
+ },
+ {
+  "Path": "remove forwarder",
+  "Help": "A DNS forwarder",
+  "Usage": "<address | number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove forwarder 1.1.1.1"
+  ]
+ },
+ {
+  "Path": "remove domain-server",
+  "Help": "The DNS servers of one domain",
+  "Usage": "<domain>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove domain-server corp.example"
+  ]
+ },
+ {
+  "Path": "remove dynamic-dns-name",
+  "Help": "A name of Dynamic DNS",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove dynamic-dns-name home.example.com"
+  ]
+ },
+ {
+  "Path": "remove ssh-key",
+  "Help": "A public key of an account",
+  "Usage": "<account> <number | fingerprint>",
+  "More": "show ssh-keys gives each account's keys by number, with their fingerprints.",
+  "Level": "edit",
+  "Examples": [
+   "remove ssh-key anna 1",
+   "remove ssh-key anna SHA256:47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU"
+  ]
+ },
+ {
+  "Path": "remove guest-portal",
+  "Help": "A further portal of the captive portal",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove guest-portal Lobby"
+  ]
+ },
+ {
+  "Path": "remove route-filter",
+  "Help": "A route filter, or one of its lines",
+  "Usage": "<name> [line <number>]",
+  "More": "A filter that a neighbour or OSPF uses cannot go: take it off them first.",
+  "Level": "edit",
+  "Examples": [
+   "remove route-filter customers line 2",
+   "remove route-filter customers"
+  ]
+ },
+ {
+  "Path": "remove dns-record",
+  "Help": "A local DNS record",
+  "Usage": "<name> [<address>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove dns-record nas.home.arpa"
+  ]
+ },
+ {
+  "Path": "remove forward",
+  "Help": "A port forward",
+  "Usage": "<number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove forward 1"
+  ]
+ },
+ {
+  "Path": "remove outbound",
+  "Help": "An outbound translation rule",
+  "Usage": "<number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove outbound 1"
+  ]
+ },
+ {
+  "Path": "remove one-to-one",
+  "Help": "A one-to-one mapping",
+  "Usage": "<number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove one-to-one 1"
+  ]
+ },
+ {
+  "Path": "remove prefix-map",
+  "Help": "An IPv6 prefix map",
+  "Usage": "<number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove prefix-map 1"
+  ]
+ },
+ {
+  "Path": "remove vlan",
+  "Help": "A VLAN",
+  "Usage": "<tag>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove vlan 20"
+  ]
+ },
+ {
+  "Path": "remove bridge",
+  "Help": "A bridge",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove bridge br0"
+  ]
+ },
+ {
+  "Path": "remove device-group",
+  "Help": "A group of devices",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove device-group kids"
+  ]
+ },
+ {
+  "Path": "remove device-group-member",
+  "Help": "A device in a group of devices",
+  "Usage": "<group> <hardware address>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove device-group-member kids 52:54:00:12:34:56"
+  ]
+ },
+ {
+  "Path": "remove link-aggregation",
+  "Help": "A link aggregation",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove link-aggregation bond0"
+  ]
+ },
+ {
+  "Path": "remove schedule",
+  "Help": "Schedules: times a rule or a profile can be limited to",
+  "Usage": "<name>",
+  "More": "One that a rule or profile uses cannot go.",
+  "Level": "edit",
+  "Examples": [
+   "remove schedule school"
+  ]
+ },
+ {
+  "Path": "remove profile",
+  "Help": "Filtering profiles: what kinds of sites a device cannot open",
+  "Usage": "<name>",
+  "More": "Remove the profile-uses that name it first.",
+  "Level": "edit",
+  "Examples": [
+   "remove profile kids"
+  ]
+ },
+ {
+  "Path": "remove profile-use",
+  "Help": "Who gets which filtering profile: an interface, a device, a network or a group of devices",
+  "Usage": "<interface | hardware address | address | network | group:<device group>>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove profile-use lan"
+  ]
+ },
+ {
+  "Path": "remove domain-rule",
+  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Custom rules)",
+  "Usage": "<site>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove domain-rule tiktok.com"
+  ]
+ },
+ {
+  "Path": "remove blocklist",
+  "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
+  "Usage": "<ready-made list | name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove blocklist my-list"
+  ]
+ },
+ {
+  "Path": "remove threat-feed",
+  "Help": "Lists of known bad addresses (Security > Threat intelligence)",
+  "Usage": "<ready-made feed | name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove threat-feed my-feed"
+  ]
+ },
+ {
+  "Path": "remove limiter",
+  "Help": "A speed limit for a network, a device or a group (Network > Traffic shaping)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove limiter guests"
+  ]
+ },
+ {
+  "Path": "remove queue",
+  "Help": "The queue of an internet line: keeps calls and games smooth while the line is full",
+  "Usage": "<wan>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove queue wan"
+  ]
+ },
+ {
+  "Path": "remove priority-rule",
+  "Help": "What goes first in the queues: voice, video, besteffort or bulk",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove priority-rule backups"
+  ]
+ },
+ {
+  "Path": "remove automation",
+  "Help": "When something happens, do something by itself (System > Automation)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove automation line-down"
+  ]
+ },
+ {
+  "Path": "remove vpn-tunnel",
+  "Help": "A WireGuard tunnel devices and sites connect to",
+  "Usage": "<name>",
+  "More": "Its devices and sites go with it.",
+  "Level": "edit",
+  "Examples": [
+   "remove vpn-tunnel office"
+  ]
+ },
+ {
+  "Path": "remove vpn-user",
+  "Help": "Who may connect with OpenVPN",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove vpn-user aina"
+  ]
+ },
+ {
+  "Path": "remove openvpn-server",
+  "Help": "More OpenVPN servers, each with its own port, network and sign-in (server 1 is change openvpn)",
+  "Usage": "<name>",
+  "More": "Its clients are cut off at the next apply. Users limited to it need another server first.",
+  "Level": "edit",
+  "Examples": [
+   "remove openvpn-server partners"
+  ]
+ },
+ {
+  "Path": "remove user-group",
+  "Help": "Groups of users a rule can be for",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove user-group staff"
+  ]
+ },
+ {
+  "Path": "remove data-limit",
+  "Help": "How much data a device or a group may use (Devices > Data limits)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove data-limit kids"
+  ]
+ },
+ {
+  "Path": "remove ipsec-tunnel",
+  "Help": "An IPsec tunnel to another office or a cloud",
+  "Usage": "<name>",
+  "More": "It closes at apply; the others stay connected.",
+  "Level": "edit",
+  "Examples": [
+   "remove ipsec-tunnel branch"
+  ]
+ },
+ {
+  "Path": "remove watch",
+  "Help": "A machine or service checked by ping, port, web page or DNS (Monitoring > Watched services)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove watch nas"
+  ]
+ },
+ {
+  "Path": "remove port-knock",
+  "Help": "Port knocking: ports knocked on in order let a source in for a while (Firewall > Port knocking)",
+  "Usage": "<name>",
+  "More": "The addresses already in the timed group stay there until their time is up.",
+  "Level": "edit",
+  "Examples": [
+   "remove port-knock ssh-door"
+  ]
+ },
+ {
+  "Path": "remove refused-file",
+  "Help": "Take a file off the list of refused files",
+  "Usage": "<SHA-256>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove refused-file 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
+  ]
+ },
+ {
+  "Path": "remove allowed-file",
+  "Help": "Take a file off the list of allowed files",
+  "Usage": "<SHA-256>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove allowed-file 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
+  ]
+ },
+ {
+  "Path": "remove vpn-peer",
+  "Help": "A WireGuard device or site",
+  "Usage": "<name>",
+  "More": "A device or a site.",
+  "Level": "edit",
+  "Examples": [
+   "remove vpn-peer phone"
+  ]
+ },
+ {
+  "Path": "remove wifi-user",
+  "Help": "A person of a Wi-Fi network",
+  "Usage": "<network> <name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove wifi-user ap1 aisyah"
+  ]
+ },
+ {
+  "Path": "remove ipv6-broker",
+  "Help": "An IPv6 tunnel broker",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove ipv6-broker \"HE Singapore\""
+  ]
+ },
+ {
+  "Path": "remove sync-section",
+  "Help": "A group of settings config sync sends",
+  "Usage": "<group>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove sync-section portal"
+  ]
+ },
+ {
+  "Path": "move rule",
+  "Help": "A firewall rule, among the rules of its interface",
+  "Usage": "<interface> <number> above | below <number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "move rule lan 4 above 1  # to the top",
+   "move rule lan 1 below 3"
+  ]
+ },
+ {
+  "Path": "move forward",
+  "Help": "A port forward: the first that matches decides",
+  "Usage": "<number | ID | note> above | below <number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "move forward 3 above 1  # an exception goes above the forward it is for"
+  ]
+ },
+ {
+  "Path": "move outbound",
+  "Help": "An outbound translation rule",
+  "Usage": "<number | ID | note> above | below <number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "move outbound 2 above 1"
+  ]
+ },
+ {
+  "Path": "move one-to-one",
+  "Help": "A one-to-one mapping",
+  "Usage": "<number | ID | note> above | below <number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "move one-to-one 2 above 1"
+  ]
+ },
+ {
+  "Path": "turn on intrusion",
+  "Help": "Intrusion detection, alerts only (change intrusion mode prevent also blocks)",
+  "Usage": "",
+  "More": "This raises alerts only. change intrusion mode prevent also blocks. It knows attacks only with a rule set on (show rulesets).",
+  "Level": "edit",
+  "Examples": [
+   "turn on intrusion",
+   "change intrusion mode prevent"
+  ]
+ },
+ {
+  "Path": "turn on threat-intel",
+  "Help": "Threat intelligence",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn on web-filter",
+  "Help": "The web filter",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn on antivirus",
+  "Help": "Gateway antivirus",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn on suppression",
+  "Help": "The suppression of an intrusion rule",
+  "Usage": "<rule number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on suppression 2010935"
+  ]
+ },
+ {
+  "Path": "turn on rate-limits",
+  "Help": "Rate limits",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn on honeypot",
+  "Help": "The decoy ports",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn on syn-limit",
+  "Help": "The limit on SYN packets from one source",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn on service-limit",
+  "Help": "A rate limit for one service",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on service-limit ssh"
+  ]
+ },
+ {
+  "Path": "turn on rule",
+  "Help": "A firewall rule",
+  "Usage": "<interface> <number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on rule lan 3"
+  ]
+ },
+ {
+  "Path": "turn on route",
+  "Help": "A static route",
+  "Usage": "<network>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on route 10.20.0.0/16"
+  ]
+ },
+ {
+  "Path": "turn on forward",
+  "Help": "A port forward",
+  "Usage": "<number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on forward 1"
+  ]
+ },
+ {
+  "Path": "turn on outbound",
+  "Help": "An outbound translation rule",
+  "Usage": "<number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on outbound 1"
+  ]
+ },
+ {
+  "Path": "turn on one-to-one",
+  "Help": "A one-to-one mapping",
+  "Usage": "<number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on one-to-one 1"
+  ]
+ },
+ {
+  "Path": "turn on prefix-map",
+  "Help": "An IPv6 prefix map",
+  "Usage": "<number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on prefix-map 1"
+  ]
+ },
+ {
+  "Path": "turn on nat64",
+  "Help": "IPv4 sites for devices with only IPv6",
+  "Usage": "",
+  "More": "Pick the networks first. The rules for IPv4 addresses, groups and services also hold for these devices.",
+  "Level": "edit",
+  "Examples": [
+   "turn on nat64"
+  ]
+ },
+ {
+  "Path": "turn on virtual-ip",
+  "Help": "A virtual IP",
+  "Usage": "<number | ID | address | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on virtual-ip 1"
+  ]
+ },
+ {
+  "Path": "turn on interface",
+  "Help": "A network interface",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on interface lan"
+  ]
+ },
+ {
+  "Path": "turn on gateway",
+  "Help": "A gateway",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on gateway OFFICE_GW"
+  ]
+ },
+ {
+  "Path": "turn on dhcp",
+  "Help": "The DHCP server on an interface",
+  "Usage": "<interface>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on dhcp lan"
+  ]
+ },
+ {
+  "Path": "turn on advertisements",
+  "Help": "IPv6 router advertisements on an interface",
+  "Usage": "<interface>",
+  "More": "Devices then get IPv6 from the firewall.",
+  "Level": "edit",
+  "Examples": [
+   "turn on advertisements lan"
+  ]
+ },
+ {
+  "Path": "turn on reservation",
+  "Help": "A reserved address",
+  "Usage": "<mac | address | name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on reservation printer"
+  ]
+ },
+ {
+  "Path": "turn on domain-server",
+  "Help": "The DNS servers of one domain",
+  "Usage": "<domain>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on domain-server corp.example"
+  ]
+ },
+ {
+  "Path": "turn on dynamic-dns-name",
+  "Help": "A name of Dynamic DNS",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on dynamic-dns-name home.example.com"
+  ]
+ },
+ {
+  "Path": "turn on guest-portal",
+  "Help": "A further portal of the captive portal",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on guest-portal Lobby"
+  ]
+ },
+ {
+  "Path": "turn on resolver",
+  "Help": "The DNS resolver",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn on dnssec",
+  "Help": "Checking of signed DNS answers",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn on dns-record",
+  "Help": "A local DNS record",
+  "Usage": "<name> [<address>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on dns-record nas.home.arpa"
+  ]
+ },
+ {
+  "Path": "turn on profile",
+  "Help": "Filtering profiles: what kinds of sites a device cannot open",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on profile kids"
+  ]
+ },
+ {
+  "Path": "turn on domain-rule",
+  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Custom rules)",
+  "Usage": "<site>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on domain-rule tiktok.com"
+  ]
+ },
+ {
+  "Path": "turn on blocklist",
+  "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
+  "Usage": "<ready-made list | name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on blocklist my-list"
+  ]
+ },
+ {
+  "Path": "turn on threat-feed",
+  "Help": "Lists of known bad addresses (Security > Threat intelligence)",
+  "Usage": "<ready-made feed | name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on threat-feed my-feed"
+  ]
+ },
+ {
+  "Path": "turn on limiter",
+  "Help": "A speed limit for a network, a device or a group (Network > Traffic shaping)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on limiter guests"
+  ]
+ },
+ {
+  "Path": "turn on queue",
+  "Help": "The queue of an internet line: keeps calls and games smooth while the line is full",
+  "Usage": "<wan>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on queue wan"
+  ]
+ },
+ {
+  "Path": "turn on priority-rule",
+  "Help": "What goes first in the queues: voice, video, besteffort or bulk",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on priority-rule backups"
+  ]
+ },
+ {
+  "Path": "turn on automation",
+  "Help": "When something happens, do something by itself (System > Automation)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on automation line-down"
+  ]
+ },
+ {
+  "Path": "turn on vpn-tunnel",
+  "Help": "A WireGuard tunnel devices and sites connect to",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on vpn-tunnel devices"
+  ]
+ },
+ {
+  "Path": "turn on vpn-user",
+  "Help": "Who may connect with OpenVPN",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on vpn-user aina"
+  ]
+ },
+ {
+  "Path": "turn on openvpn-server",
+  "Help": "More OpenVPN servers, each with its own port, network and sign-in (server 1 is change openvpn)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on openvpn-server partners"
+  ]
+ },
+ {
+  "Path": "turn on data-limit",
+  "Help": "How much data a device or a group may use (Devices > Data limits)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on data-limit kids"
+  ]
+ },
+ {
+  "Path": "turn on ipsec-tunnel",
+  "Help": "An IPsec tunnel to another office or a cloud",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on ipsec-tunnel branch"
+  ]
+ },
+ {
+  "Path": "turn on watch",
+  "Help": "A machine or service checked by ping, port, web page or DNS (Monitoring > Watched services)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on watch nas"
+  ]
+ },
+ {
+  "Path": "turn on port-knock",
+  "Help": "Port knocking: ports knocked on in order let a source in for a while (Firewall > Port knocking)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on port-knock ssh-door"
+  ]
+ },
+ {
+  "Path": "turn on health-event",
+  "Help": "One event of the messages about the firewall's health",
+  "Usage": "<event>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on health-event update"
+  ]
+ },
+ {
+  "Path": "turn on file-blocking",
+  "Help": "File blocking: what the files are that pass the web proxy",
+  "Usage": "",
+  "More": "It works inside the web proxy, so turn that on too. HTTPS is seen only with encrypted traffic inspection.",
+  "Level": "edit",
+  "Examples": [
+   "turn on file-blocking",
+   "change file-blocking block script,macro,locked  # the kinds refused"
+  ]
+ },
+ {
+  "Path": "turn on online-service",
+  "Help": "An online service, for rules to name",
+  "Usage": "<name>",
+  "More": "The provider's own list of addresses is fetched every day, so a rule for it needs no editing.",
+  "Level": "edit",
+  "Examples": [
+   "turn on online-service zoom  # then: add rule lan pass to service:zoom gateway line2",
+   "turn on online-service cloudflare  # then: add rule wan pass from service:cloudflare to 192.168.1.10 protocol tcp port 443"
+  ]
+ },
+ {
+  "Path": "turn on ruleset",
+  "Help": "An intrusion rule set",
+  "Usage": "<name>",
+  "More": "show rulesets lists them. The intrusion engine knows attacks only with one on.",
+  "Level": "edit",
+  "Examples": [
+   "turn on ruleset et-open"
+  ]
+ },
+ {
+  "Path": "turn on shaping",
+  "Help": "Traffic shaping",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn on vpn-peer",
+  "Help": "A WireGuard device or site",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on vpn-peer phone"
+  ]
+ },
+ {
+  "Path": "turn on openvpn",
+  "Help": "The OpenVPN server",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn on auto-cut-off",
+  "Help": "Cutting attackers off by itself (Security > Attacks)",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn on wifi-user",
+  "Help": "A person of a Wi-Fi network",
+  "Usage": "<network> <name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on wifi-user ap1 aisyah"
+  ]
+ },
+ {
+  "Path": "turn on ipv6-broker",
+  "Help": "An IPv6 tunnel broker",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on ipv6-broker \"HE Singapore\""
+  ]
+ },
+ {
+  "Path": "turn on ipv6",
+  "Help": "IPv6 on every card",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on ipv6"
+  ]
+ },
+ {
+  "Path": "turn on vpn-on-active-only",
+  "Help": "The VPNs run only on the firewall that holds the shared addresses",
+  "Usage": "",
+  "More": "For a pair of firewalls: IPsec, OpenVPN and WireGuard run only on the one that holds the shared addresses, and start on the other when it takes over.",
+  "Level": "edit",
+  "Examples": [
+   "turn on vpn-on-active-only"
+  ]
+ },
+ {
+  "Path": "turn off intrusion",
+  "Help": "Intrusion detection",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn off threat-intel",
+  "Help": "Threat intelligence",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn off web-filter",
+  "Help": "The web filter",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn off antivirus",
+  "Help": "Gateway antivirus",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn off suppression",
+  "Help": "The suppression of an intrusion rule",
+  "Usage": "<rule number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off suppression 2010935"
+  ]
+ },
+ {
+  "Path": "turn off rate-limits",
+  "Help": "Rate limits",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn off honeypot",
+  "Help": "The decoy ports",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn off syn-limit",
+  "Help": "The limit on SYN packets from one source",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn off service-limit",
+  "Help": "A rate limit for one service",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off service-limit ssh"
+  ]
+ },
+ {
+  "Path": "turn off rule",
+  "Help": "A firewall rule",
+  "Usage": "<interface> <number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off rule lan 3  # it stays, and does nothing"
+  ]
+ },
+ {
+  "Path": "turn off route",
+  "Help": "A static route",
+  "Usage": "<network>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off route 10.20.0.0/16"
+  ]
+ },
+ {
+  "Path": "turn off forward",
+  "Help": "A port forward",
+  "Usage": "<number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off forward 1  # closed for now"
+  ]
+ },
+ {
+  "Path": "turn off outbound",
+  "Help": "An outbound translation rule",
+  "Usage": "<number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off outbound 1"
+  ]
+ },
+ {
+  "Path": "turn off one-to-one",
+  "Help": "A one-to-one mapping",
+  "Usage": "<number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off one-to-one 1"
+  ]
+ },
+ {
+  "Path": "turn off prefix-map",
+  "Help": "An IPv6 prefix map",
+  "Usage": "<number | ID | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off prefix-map 1"
+  ]
+ },
+ {
+  "Path": "turn off nat64",
+  "Help": "IPv4 sites for devices with only IPv6",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off nat64"
+  ]
+ },
+ {
+  "Path": "turn off virtual-ip",
+  "Help": "A virtual IP",
+  "Usage": "<number | ID | address | note>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off virtual-ip 1"
+  ]
+ },
+ {
+  "Path": "turn off interface",
+  "Help": "A network interface",
+  "Usage": "<name>",
+  "More": "Everything behind it loses its connection.",
+  "Level": "edit",
+  "Examples": [
+   "turn off interface lan"
+  ]
+ },
+ {
+  "Path": "turn off gateway",
+  "Help": "A gateway",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off gateway OFFICE_GW"
+  ]
+ },
+ {
+  "Path": "turn off dhcp",
+  "Help": "The DHCP server on an interface",
+  "Usage": "<interface>",
+  "More": "Devices get no address there any more, unless another server gives them one.",
+  "Level": "edit",
+  "Examples": [
+   "turn off dhcp lan"
+  ]
+ },
+ {
+  "Path": "turn off advertisements",
+  "Help": "IPv6 router advertisements on an interface",
+  "Usage": "<interface>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off advertisements lan"
+  ]
+ },
+ {
+  "Path": "turn off reservation",
+  "Help": "A reserved address",
+  "Usage": "<mac | address | name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off reservation printer"
+  ]
+ },
+ {
+  "Path": "turn off domain-server",
+  "Help": "The DNS servers of one domain",
+  "Usage": "<domain>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off domain-server corp.example"
+  ]
+ },
+ {
+  "Path": "turn off dynamic-dns-name",
+  "Help": "A name of Dynamic DNS",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off dynamic-dns-name home.example.com"
+  ]
+ },
+ {
+  "Path": "turn off guest-portal",
+  "Help": "A further portal of the captive portal",
+  "Usage": "<name>",
+  "More": "Its interfaces are then open, unless portal 1 guards them.",
+  "Level": "edit",
+  "Examples": [
+   "turn off guest-portal Lobby"
+  ]
+ },
+ {
+  "Path": "turn off resolver",
+  "Help": "The DNS resolver",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn off dnssec",
+  "Help": "Checking of signed DNS answers",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn off dns-record",
+  "Help": "A local DNS record",
+  "Usage": "<name> [<address>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off dns-record nas.home.arpa"
+  ]
+ },
+ {
+  "Path": "turn off profile",
+  "Help": "Filtering profiles: what kinds of sites a device cannot open",
+  "Usage": "<name>",
+  "More": "Its devices are not filtered while it is off.",
+  "Level": "edit",
+  "Examples": [
+   "turn off profile kids"
+  ]
+ },
+ {
+  "Path": "turn off domain-rule",
+  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Custom rules)",
+  "Usage": "<site>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off domain-rule tiktok.com"
+  ]
+ },
+ {
+  "Path": "turn off blocklist",
+  "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
+  "Usage": "<ready-made list | name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off blocklist my-list"
+  ]
+ },
+ {
+  "Path": "turn off threat-feed",
+  "Help": "Lists of known bad addresses (Security > Threat intelligence)",
+  "Usage": "<ready-made feed | name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off threat-feed my-feed"
+  ]
+ },
+ {
+  "Path": "turn off limiter",
+  "Help": "A speed limit for a network, a device or a group (Network > Traffic shaping)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off limiter guests"
+  ]
+ },
+ {
+  "Path": "turn off queue",
+  "Help": "The queue of an internet line: keeps calls and games smooth while the line is full",
+  "Usage": "<wan>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off queue wan"
+  ]
+ },
+ {
+  "Path": "turn off priority-rule",
+  "Help": "What goes first in the queues: voice, video, besteffort or bulk",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off priority-rule backups"
+  ]
+ },
+ {
+  "Path": "turn off automation",
+  "Help": "When something happens, do something by itself (System > Automation)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off automation line-down"
+  ]
+ },
+ {
+  "Path": "turn off vpn-tunnel",
+  "Help": "A WireGuard tunnel devices and sites connect to",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off vpn-tunnel devices"
+  ]
+ },
+ {
+  "Path": "turn off vpn-user",
+  "Help": "Who may connect with OpenVPN",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off vpn-user aina"
+  ]
+ },
+ {
+  "Path": "turn off openvpn-server",
+  "Help": "More OpenVPN servers, each with its own port, network and sign-in (server 1 is change openvpn)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off openvpn-server partners"
+  ]
+ },
+ {
+  "Path": "turn off data-limit",
+  "Help": "How much data a device or a group may use (Devices > Data limits)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off data-limit kids"
+  ]
+ },
+ {
+  "Path": "turn off ipsec-tunnel",
+  "Help": "An IPsec tunnel to another office or a cloud",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off ipsec-tunnel branch"
+  ]
+ },
+ {
+  "Path": "turn off watch",
+  "Help": "A machine or service checked by ping, port, web page or DNS (Monitoring > Watched services)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off watch nas"
+  ]
+ },
+ {
+  "Path": "turn off port-knock",
+  "Help": "Port knocking: ports knocked on in order let a source in for a while (Firewall > Port knocking)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off port-knock ssh-door"
+  ]
+ },
+ {
+  "Path": "turn off health-event",
+  "Help": "One event of the messages about the firewall's health",
+  "Usage": "<event>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off health-event update"
+  ]
+ },
+ {
+  "Path": "turn off file-blocking",
+  "Help": "File blocking: what the files are that pass the web proxy",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off file-blocking"
+  ]
+ },
+ {
+  "Path": "turn off online-service",
+  "Help": "An online service, for rules to name",
+  "Usage": "<name>",
+  "More": "One that a rule names cannot be turned off.",
+  "Level": "edit",
+  "Examples": [
+   "turn off online-service zoom"
+  ]
+ },
+ {
+  "Path": "turn off ruleset",
+  "Help": "An intrusion rule set",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off ruleset et-open"
+  ]
+ },
+ {
+  "Path": "turn off shaping",
+  "Help": "Traffic shaping",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn off vpn-peer",
+  "Help": "A WireGuard device or site",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off vpn-peer phone"
+  ]
+ },
+ {
+  "Path": "turn off openvpn",
+  "Help": "The OpenVPN server",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn off auto-cut-off",
+  "Help": "Cutting attackers off by itself (Security > Attacks)",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "turn off wifi-user",
+  "Help": "A person of a Wi-Fi network",
+  "Usage": "<network> <name>",
+  "More": "A person turned off cannot join; their password stays for when they are turned on again.",
+  "Level": "edit",
+  "Examples": [
+   "turn off wifi-user ap1 aisyah"
+  ]
+ },
+ {
+  "Path": "turn off ipv6-broker",
+  "Help": "An IPv6 tunnel broker",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off ipv6-broker \"HE Singapore\""
+  ]
+ },
+ {
+  "Path": "turn off ipv6",
+  "Help": "IPv6 on every card, with one switch",
+  "Usage": "",
+  "More": "One switch: IPv6 stops on every card, router advertisements and DHCPv6 stop, and IPv6 rules have nothing to match. The settings stay for when it is turned on again.",
+  "Level": "edit",
+  "Examples": [
+   "turn off ipv6"
+  ]
+ },
+ {
+  "Path": "turn off vpn-on-active-only",
+  "Help": "The VPNs run on both firewalls",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off vpn-on-active-only"
+  ]
+ },
+ {
+  "Path": "review",
+  "Help": "Show the draft against what is running",
+  "Usage": "",
+  "More": "+ is new, - is gone, ~ is changed.",
+  "Level": "edit",
+  "Examples": [
+   "review  # look before you apply"
+  ]
+ },
+ {
+  "Path": "apply",
+  "Help": "Make the draft take effect",
+  "Usage": "[note \"<text>\"]",
+  "More": "A risky change, such as one that could cut you off, is applied on trial: it goes back by itself unless you type keep.",
+  "Level": "edit",
+  "Examples": [
+   "apply  # make the draft take effect",
+   "apply note \"New printer\"  # with a note for the history"
+  ]
+ },
+ {
+  "Path": "keep",
+  "Help": "Keep a change that is on trial",
+  "Usage": "",
+  "More": "Only while a change is on trial. Without it the firewall goes back by itself, so a change that cuts you off does no harm.",
+  "Level": "admin",
+  "Examples": [
+   "keep  # I can still reach the firewall: keep it"
+  ]
+ },
+ {
+  "Path": "restore version",
+  "Help": "The settings as they were at an earlier version",
+  "Usage": "<number>",
+  "More": "It replaces what waits in the draft, and nothing changes until apply. show history has the numbers.",
+  "Level": "edit",
+  "Examples": [
+   "restore version 12  # then: review, apply, keep"
+  ]
+ },
+ {
+  "Path": "discard",
+  "Help": "Drop the draft's changes",
+  "Usage": "",
+  "More": "Everything in the draft goes, also what someone else put there in the web interface.",
+  "Level": "edit",
+  "Examples": [
+   "discard  # back to what is running"
+  ]
+ },
+ {
+  "Path": "done",
+  "Help": "Leave editing",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "exit",
+  "Help": "Sign out",
+  "Usage": "",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "publish forward",
+  "Help": "A port forward to a web server, through the reverse proxy with the WAF and request limits",
+  "Usage": "<number | ID | note> domain <name>[,<name>] [tls auto | letsencrypt | none]\n        [waf detect | balanced | strict] [limits] [then remove | off | keep] [take-ports] [name \"<site name>\"]",
+  "More": "A forward to a web server hands the server to the whole internet as it is. Published through the reverse proxy instead, every request is checked by the WAF and held to the request limits first. The forward is removed unless you say then off or then keep; take-ports moves the proxy to the forward's port (80 or 443).",
+  "Level": "edit",
+  "Examples": [
+   "publish forward 1 domain www.example.com  # a certificate the firewall makes, the balanced WAF",
+   "publish forward 2 domain shop.example.com,example.com tls letsencrypt limits take-ports",
+   "publish forward 3 domain intranet.example.com waf detect then off  # try the WAF first, the forward stays off"
+  ]
+ }
+]
