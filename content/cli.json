@@ -883,6 +883,18 @@
   "Examples": []
  },
  {
+  "Path": "show attack-sources",
+  "Help": "Every address an attack came from: country, web requests, whether it was cut off",
+  "Usage": "[<number>] [find <text>] [count] [as json]",
+  "More": "Without a number it is the newest attack; 2 is the one before it, as show attacks lists them. The addresses with the most requests come first.",
+  "Level": "view",
+  "Examples": [
+   "show attack-sources",
+   "show attack-sources 2",
+   "show attack-sources find 203.0.113"
+  ]
+ },
+ {
   "Path": "show neighbours",
   "Help": "The devices the firewall has spoken to, with their MAC addresses (ARP and NDP)",
   "Usage": "[ipv4 | ipv6] [find <text>] [count] [as json]",

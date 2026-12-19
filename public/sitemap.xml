@@ -241,6 +241,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-geoip/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-suppressions/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-web-flood/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-attack-sources/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-infected/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-files/</loc></url>
