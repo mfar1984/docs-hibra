@@ -1,0 +1,9 @@
+# The server's folder is this repository; visitors only ever get public/.
+RewriteEngine On
+RewriteBase /
+# Left alone for the certificate check of cPanel's AutoSSL.
+RewriteRule ^\.well-known/ - [L]
+# /cli becomes /cli/, without showing the folder's real place.
+RewriteCond %{DOCUMENT_ROOT}/public/$1 -d
+RewriteRule ^(?!public/)(.+[^/])$ /$1/ [R=301,L]
+RewriteRule ^(?!public/)(.*)$ public/$1 [L]

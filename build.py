@@ -2,11 +2,10 @@
 
     python build.py            from what content/ holds
     python build.py --export   first reads the commands and the menu again from the firewall's code
-    python build.py --zip      also packs public/ as docs-hibra-org.zip, for cPanel
 
 Run it with --export after every change to the firewall's CLI, API or menu.
 """
-import hashlib, html, json, os, re, shutil, subprocess, sys, zipfile
+import hashlib, html, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIREWALL = os.environ.get('HIBRA_FIREWALL', os.path.join(HERE, '..', 'Firewall'))
@@ -246,8 +245,4 @@ write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 to = {h for p in pages.values() for h in re.findall(r'(?:href|src)="(/[^"#?]*)', p['html'])} | {f[2] for f in find}
 bad = [h for h in to if h not in pages and not os.path.isfile(os.path.join(OUT_DIR, h.lstrip('/')))]
 if bad: sys.exit('Links that lead nowhere: ' + ', '.join(sorted(bad)))
-if '--zip' in sys.argv:
-    with zipfile.ZipFile(os.path.join(HERE, 'docs-hibra-org.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
-        for root, _, fs in os.walk(OUT_DIR):
-            for f in sorted(fs): z.write(os.path.join(root, f), os.path.relpath(os.path.join(root, f), OUT_DIR).replace(os.sep, '/'))
 print(f'{len(pages)} pages, {len(CLI)} commands, {sum(p["index"] for p in pages.values())} pages with their text written, {len(find)} search entries')
