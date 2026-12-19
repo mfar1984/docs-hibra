@@ -2563,9 +2563,13 @@
   "Path": "change web-ui",
   "Help": "The web interface: ports, certificate, timeout",
   "Usage": "<setting> <value>     (\"show settings web-ui draft\" lists the settings)",
-  "More": "",
+  "More": "The ports of the web interface. redirect opens the HTTP port, which sends visitors on to HTTPS. httpPages gives them the pages over plain HTTP instead: inside for devices behind the firewall, everyone for anyone Access lets in, \"\" for nobody. Plain HTTP shows the password to anyone on the way, so inside is as far as most networks should go.",
   "Level": "edit",
-  "Examples": []
+  "Examples": [
+   "change web-ui redirect on",
+   "change web-ui httpPages inside  # http opens the pages, from inside only",
+   "change web-ui httpPages \"\"  # back to HTTPS only"
+  ]
  },
  {
   "Path": "change web-guard",
