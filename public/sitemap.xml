@@ -236,11 +236,13 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-rulesets/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-blocked-threats/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-web-flood/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-site-flood/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-malware/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-geoip/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-suppressions/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-web-flood/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-site-flood/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attack-sources/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-infected/</loc></url>
@@ -248,6 +250,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-threat-feeds/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-blocked-threats/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-web-flood/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/reset-site-flood/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-infected/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-block/</loc></url>
@@ -262,6 +265,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-rulesets/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-blocked-threats/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-web-flood/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-site-flood/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-malware/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-geoip/</loc></url>

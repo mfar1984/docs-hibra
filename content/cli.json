@@ -600,6 +600,14 @@
   "Examples": []
  },
  {
+  "Path": "show settings site-flood",
+  "Help": "Floods of requests on the sites the reverse proxy publishes: stop, only watch or off, how many make a flood, how long an address is cut",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show settings attack-history",
   "Help": "Attack history: what counts as an attack, how many are kept",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -864,6 +872,17 @@
   "Examples": [
    "show web-flood",
    "show web-flood draft"
+  ]
+ },
+ {
+  "Path": "show site-flood",
+  "Help": "Requests to the published sites: stopped and let through, floods, addresses that are cut",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "Counts what comes from outside to all sites of the reverse proxy together, so it also sees a flood from many addresses that each stay under the proxy's own limits. While a flood lasts, visitors must pass a short check in their browser, programs get a small allowance, and an address that keeps asking is cut off. Your own networks are not checked.",
+  "Level": "view",
+  "Examples": [
+   "show site-flood",
+   "show site-flood draft"
   ]
  },
  {
@@ -1870,6 +1889,14 @@
   "Examples": []
  },
  {
+  "Path": "reset site-flood",
+  "Help": "Lift the bans of floods on published sites",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
   "Path": "reset infected",
   "Help": "Empty the list of devices that show signs of malware",
   "Usage": "",
@@ -2778,6 +2805,18 @@
    "change web-flood perSecond 200  # more visitors than usual are normal here",
    "change web-flood mode watch  # count and write down, stop nothing",
    "change web-flood banMinutes 30"
+  ]
+ },
+ {
+  "Path": "change site-flood",
+  "Help": "Floods of requests on the sites the reverse proxy publishes: stop, only watch or off, how many make a flood, how long an address is cut",
+  "Usage": "<setting> <value>     (\"show settings site-flood draft\" lists the settings)",
+  "More": "protect stops a flood and is what a firewall starts with; watch only writes it down. Set perSecond well above your busiest hour. Programs that cannot pass the check, such as an app's servers, belong on the list of addresses that are never limited (change rate-limits).",
+  "Level": "edit",
+  "Examples": [
+   "change site-flood perSecond 1000  # busy sites",
+   "change site-flood mode watch  # count and write down, stop nothing",
+   "change site-flood banMinutes 30"
   ]
  },
  {
