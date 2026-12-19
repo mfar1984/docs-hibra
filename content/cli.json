@@ -244,7 +244,7 @@
  },
  {
   "Path": "show blocked-threats",
-  "Help": "Alerts the intrusion engine raised",
+  "Help": "What the intrusion engine and application control blocked or noted",
   "Usage": "[find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
