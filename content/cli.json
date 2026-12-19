@@ -5299,7 +5299,7 @@
  },
  {
   "Path": "turn on auto-cut-off",
-  "Help": "Cutting attackers off by itself (Security > Attacks)",
+  "Help": "Blocking attackers by itself (Security > Attacks)",
   "Usage": "",
   "More": "",
   "Level": "edit",
@@ -5825,7 +5825,7 @@
  },
  {
   "Path": "turn off auto-cut-off",
-  "Help": "Cutting attackers off by itself (Security > Attacks)",
+  "Help": "Blocking attackers by itself (Security > Attacks)",
   "Usage": "",
   "More": "",
   "Level": "edit",
