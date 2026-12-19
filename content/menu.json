@@ -65,6 +65,7 @@
  "DDOS": [
   "Overview",
   "Rate limits",
+  "Web floods",
   "Adaptive defense",
   "Siege mode",
   "Challenge settings",

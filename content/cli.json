@@ -592,6 +592,14 @@
   "Examples": []
  },
  {
+  "Path": "show settings web-flood",
+  "Help": "Floods of requests on the firewall's own web interface: stop, only watch or off, how many make a flood, how long an address is cut",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show settings attack-history",
   "Help": "Attack history: what counts as an attack, how many are kept",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -846,6 +854,17 @@
   "More": "",
   "Level": "view",
   "Examples": []
+ },
+ {
+  "Path": "show web-flood",
+  "Help": "Requests to the firewall's web interface: stopped and let through, floods, addresses that are cut",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "Counts what comes to the web interface from people who have not signed in. Stopped also holds the packets the rate limits dropped and what published sites refused. While a flood lasts, visitors must pass a short check in their browser, and an address that keeps asking is cut off.",
+  "Level": "view",
+  "Examples": [
+   "show web-flood",
+   "show web-flood draft"
+  ]
  },
  {
   "Path": "show siege",
@@ -1831,6 +1850,14 @@
   "Examples": []
  },
  {
+  "Path": "reset web-flood",
+  "Help": "Lift the bans of web floods",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
   "Path": "reset infected",
   "Help": "Empty the list of devices that show signs of malware",
   "Usage": "",
@@ -2724,6 +2751,18 @@
   "More": "",
   "Level": "edit",
   "Examples": []
+ },
+ {
+  "Path": "change web-flood",
+  "Help": "Floods of requests on the firewall's own web interface: stop, only watch or off, how many make a flood, how long an address is cut",
+  "Usage": "<setting> <value>     (\"show settings web-flood draft\" lists the settings)",
+  "More": "protect stops a flood and is what a firewall starts with; watch only writes it down. Admins who are signed in, access tokens, SSH and this command line are never stopped.",
+  "Level": "edit",
+  "Examples": [
+   "change web-flood perSecond 200  # more visitors than usual are normal here",
+   "change web-flood mode watch  # count and write down, stop nothing",
+   "change web-flood banMinutes 30"
+  ]
  },
  {
   "Path": "change attack-history",
