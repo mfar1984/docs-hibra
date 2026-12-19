@@ -258,10 +258,12 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-geoip/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-threat-feed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-suppression/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-inspected-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-threat-feed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-refused-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-allowed-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-suppression/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-inspected-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-threat-feed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-refused-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-allowed-file/</loc></url>

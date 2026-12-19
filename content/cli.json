@@ -516,7 +516,7 @@
  },
  {
   "Path": "show settings inspection",
-  "Help": "Encrypted traffic inspection: mode and what is exempt",
+  "Help": "Encrypted traffic inspection: mode, whose HTTPS is opened, what is exempt",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -2638,7 +2638,7 @@
  },
  {
   "Path": "change inspection",
-  "Help": "Encrypted traffic inspection: mode and what is exempt",
+  "Help": "Encrypted traffic inspection: mode, whose HTTPS is opened, what is exempt",
   "Usage": "<setting> <value>     (\"show settings inspection draft\" lists the settings)",
   "More": "",
   "Level": "edit",
@@ -3792,6 +3792,18 @@
   ]
  },
  {
+  "Path": "add inspected-device",
+  "Help": "A device whose HTTPS encrypted traffic inspection opens",
+  "Usage": "<name | address | hardware address> | group <device group>",
+  "More": "Only devices picked this way are opened, so only they need the firewall's authority installed. The others go directly, without the web proxy, and the web filter still blocks sites by name for them.",
+  "Level": "edit",
+  "Examples": [
+   "add inspected-device office-pc",
+   "add inspected-device group staff  # everyone in the device group",
+   "change inspection mode inspect  # then save, to open their HTTPS"
+  ]
+ },
+ {
   "Path": "add link-aggregation",
   "Help": "Several network cards made one link",
   "Usage": "lacp | failover | load-balance | round-robin | broadcast <card>[,<card>...] [hash layer2 | layer2+3 | layer3+4] [lacp-rate slow | fast] [note \"<text>\"]",
@@ -4363,6 +4375,17 @@
   ]
  },
  {
+  "Path": "remove inspected-device",
+  "Help": "A device whose HTTPS is opened; it stays unopened from then on",
+  "Usage": "<name | address | hardware address> | group <device group>",
+  "More": "change inspection openFor everyone opens every device's HTTPS again.",
+  "Level": "edit",
+  "Examples": [
+   "remove inspected-device office-pc",
+   "remove inspected-device group staff"
+  ]
+ },
+ {
   "Path": "remove link-aggregation",
   "Help": "A link aggregation",
   "Usage": "<name>",
@@ -4676,9 +4699,12 @@
   "Path": "turn on web-filter",
   "Help": "The web filter",
   "Usage": "",
-  "More": "",
+  "More": "It blocks sites by category, name and keyword for every device on the LANs. It needs no web proxy and no certificate; paths and file types do.",
   "Level": "edit",
-  "Examples": []
+  "Examples": [
+   "turn on web-filter",
+   "show web-filter  # what it blocks and what it sees"
+  ]
  },
  {
   "Path": "turn on antivirus",
