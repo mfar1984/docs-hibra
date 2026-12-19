@@ -223,6 +223,9 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-rulesets/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-app-control/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-web-proxy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-web-guard/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-waf-events/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-web-guard/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-intrusion/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-app-control/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-threat-intel/</loc></url>
@@ -244,6 +247,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/reset-infected/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-block/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-web-guard/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-intrusion/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-app-control/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-threat-intel/</loc></url>

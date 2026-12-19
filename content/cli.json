@@ -371,6 +371,27 @@
   "Examples": []
  },
  {
+  "Path": "show web-guard",
+  "Help": "The WAF in front of the firewall's own web interface, and how much it refused",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "The WAF looks at what arrives before anyone has signed in to the web interface. Who is signed in, and this command line, are not checked.",
+  "Level": "view",
+  "Examples": [
+   "show web-guard"
+  ]
+ },
+ {
+  "Path": "show waf-events",
+  "Help": "Requests the WAF refused or noted, on this firewall's web interface and on published sites",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Newest first: who sent it, where to, and which rules matched. The site this-firewall is the firewall's own web interface.",
+  "Level": "view",
+  "Examples": [
+   "show waf-events find this-firewall",
+   "show waf-events count"
+  ]
+ },
+ {
   "Path": "show history",
   "Help": "Applied versions: number, who, when, note",
   "Usage": "[find <text>] [count] [as json]",
@@ -397,6 +418,14 @@
  {
   "Path": "show settings web-ui",
   "Help": "The web interface: ports, certificate, timeout",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings web-guard",
+  "Help": "The WAF in front of the firewall's own web interface: how strict, and rules switched off",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -2510,6 +2539,18 @@
   "More": "",
   "Level": "edit",
   "Examples": []
+ },
+ {
+  "Path": "change web-guard",
+  "Help": "The WAF in front of the firewall's own web interface: how strict, and rules switched off",
+  "Usage": "<setting> <value>     (\"show settings web-guard draft\" lists the settings)",
+  "More": "balanced refuses clear attacks and is what a firewall starts with; strict also refuses what is only suspicious; detect writes down and refuses nothing. off lists the rules, by number, that are not used. If it refuses you by mistake, change it here: the command line never passes through it.",
+  "Level": "edit",
+  "Examples": [
+   "change web-guard profile strict",
+   "change web-guard profile detect  # only write it down",
+   "change web-guard off 5008,5001  # without these two rules"
+  ]
  },
  {
   "Path": "change ssh",
