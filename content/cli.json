@@ -3800,7 +3800,7 @@
   "Examples": [
    "add inspected-device office-pc",
    "add inspected-device group staff  # everyone in the device group",
-   "change inspection mode inspect  # then save, to open their HTTPS"
+   "change inspection mode inspect  # then apply, to open their HTTPS"
   ]
  },
  {
