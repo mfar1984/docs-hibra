@@ -282,6 +282,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/reset-infected/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-block/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/reset-refused-certificate/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-web-log/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-set-protection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-web-guard/</loc></url>

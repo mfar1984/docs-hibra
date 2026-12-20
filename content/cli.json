@@ -2293,6 +2293,16 @@
   ]
  },
  {
+  "Path": "reset refused-certificate",
+  "Help": "Open the HTTPS of a device again after it refused the firewall's certificate",
+  "Usage": "<address>",
+  "More": "A device that does not trust the firewall's authority refuses the certificates of encrypted traffic inspection, so the firewall passes its HTTPS on unopened for twelve hours. Use this once the authority is installed on the device. show inspection lists the devices left alone.",
+  "Level": "admin",
+  "Examples": [
+   "reset refused-certificate 192.168.1.70"
+  ]
+ },
+ {
   "Path": "reset site-cache",
   "Help": "Throw away the answers of published sites kept in memory",
   "Usage": "[<site>]",

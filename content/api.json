@@ -329,7 +329,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-20T00:04:06.5116178Z",
+     "created": "2026-12-20T12:54:05.0559249Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +338,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-20T00:04:06.5116178Z",
+     "passwordChanged": "2026-12-20T12:54:05.0559249Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -2948,7 +2948,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-20T00:04:06Z",
+   "now": "2026-12-20T12:54:05Z",
    "running": {
     "list": []
    },
@@ -5521,7 +5521,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-20T00:04:06Z",
+   "now": "2026-12-20T12:54:05Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -9560,7 +9560,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-20T00:04:06.5116178Z",
+   "passwordChanged": "2026-12-20T12:54:05.0559249Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -11516,6 +11516,7 @@
     "exemptDomains": [],
     "exemptSources": [],
     "helpers": 5,
+    "keepRefusing": false,
     "mode": "off",
     "openDevices": [],
     "openFor": "picked"
@@ -11548,6 +11549,7 @@
     "exemptDomains": [],
     "exemptSources": [],
     "helpers": 5,
+    "keepRefusing": false,
     "mode": "off",
     "openDevices": [],
     "openFor": "picked"
@@ -11559,6 +11561,15 @@
  {
   "method": "PUT",
   "path": "/api/v1/threats/inspection",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/inspection/open-again",
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
@@ -13117,7 +13128,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd2b:3988:17b4:1::1/64",
+    "address6": "fdd3:4794:c43b:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
