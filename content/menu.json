@@ -48,6 +48,7 @@
   "Rule hit counters"
  ],
  "THR": [
+  "Protection level",
   "Attacks",
   "Intrusion detection",
   "Application control",
@@ -181,6 +182,7 @@
   "Setup wizard",
   "General",
   "Users and access",
+  "Other firewalls",
   "Updates",
   "Licence",
   "Backup and restore",

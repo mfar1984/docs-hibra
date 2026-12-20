@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firewall - API - HibraOS documentation</title>
+<meta name="description" content="Rules, address translation, aliases, zones, schedules and virtual addresses. HibraOS API endpoints.">
+<link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/firewall/">
+<meta property="og:title" content="Firewall - API - HibraOS documentation"><meta property="og:description" content="Rules, address translation, aliases, zones, schedules and virtual addresses. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/firewall/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/docs.css?7611f2137e">
+<script src="/docs.js?7611f2137e" defer></script>
+</head>
+<body class="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
+        <path fill="#2468f2" d="M100 96 C90 72 66 56 66 32 C69 14 90 10 100 21 Z M109.5 102.9 C129.2 86 137 58.2 159.9 50.8 C177.9 48.1 188.2 66.8 180.8 79.7 Z M105.9 114.1 C128.1 127.6 156.9 126.5 171 145.9 C179.2 162.2 164.5 177.8 150 174.8 Z M94.1 114.1 C88.1 139.4 98.1 166.4 84 185.9 C71 198.7 51.7 189.5 50 174.8 Z M90.5 102.9 C64.6 105 41.9 122.9 19.1 115.5 C2.9 107.1 5.6 85.8 19.2 79.7 Z"/>
+        <path fill="#8db4ff" d="M100 96 C110 72 134 56 134 32 C131 14 110 10 100 21 Z M109.5 102.9 C135.4 105 158.1 122.9 180.9 115.5 C197.1 107.1 194.4 85.8 180.8 79.7 Z M105.9 114.1 C111.9 139.4 101.9 166.4 116 185.9 C129 198.7 148.3 189.5 150 174.8 Z M94.1 114.1 C71.9 127.6 43.1 126.5 29 145.9 C20.8 162.2 35.5 177.8 50 174.8 Z M90.5 102.9 C70.8 86 63 58.2 40.1 50.8 C22.1 48.1 11.8 66.8 19.2 79.7 Z"/>
+    </symbol></svg>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/" class=on aria-current=page>Firewall</a><div class="in"><a href="#aliases">Aliases</a><a href="#blocked-devices">Blocked devices</a><a href="#geoip">GeoIP</a><a href="#knocking">Knocking</a><a href="#nat">NAT</a><a href="#people">People</a><a href="#rules">Rules</a><a href="#schedules">Schedules</a><a href="#security-profiles">Security profiles</a><a href="#services">Services</a><a href="#tester">Tester</a><a href="#virtual-ips">Virtual ips</a><a href="#zones">Zones</a></div><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>Firewall</h1><p class="lead">Rules, address translation, aliases, zones, schedules and virtual addresses.</p><h2 id="aliases">Aliases</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>aliases</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>aliases</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>aliases/<wbr>find</code><small>Read find. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>aliases/<wbr>timed/<wbr>add</code><small>Add. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>aliases/<wbr>timed/<wbr>remove</code><small>Remove. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>aliases/<wbr>update</code><small>Update it. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/aliases answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;list&quot;: []
+ },
+ &quot;limits&quot;: {
+  &quot;aliases&quot;: 200,
+  &quot;description&quot;: 120,
+  &quot;entries&quot;: 5000,
+  &quot;name&quot;: 32,
+  &quot;refreshHours&quot;: 168
+ },
+ &quot;ready&quot;: [
+  {
+   &quot;entry&quot;: &quot;ready:private&quot;,
+   &quot;name&quot;: &quot;Private networks&quot;,
+   &quot;networks&quot;: [
+    &quot;10.0.0.0/8&quot;,
+    &quot;172.16.0.0/12&quot;
+   ]
+  },
+  {
+   &quot;entry&quot;: &quot;ready:reserved&quot;,
+   &quot;name&quot;: &quot;Reserved networks&quot;,
+   &quot;networks&quot;: [
+    &quot;0.0.0.0/8&quot;,
+    &quot;100.64.0.0/10&quot;
+   ]
+  }
+ ],
+ &quot;running&quot;: {
+  &quot;list&quot;: []
+ },
+ &quot;sources&quot;: {},
+ &quot;timed&quot;: {},
+ &quot;timedReady&quot;: [],
+ &quot;usedBy&quot;: {}
+}</pre></details><h2 id="blocked-devices">Blocked devices</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>blocked-devices/<wbr><u>{mac}</<wbr>u></code><small>Change one. <i>Firewall: change.</i></small></td></tr></tbody></table></div><h2 id="geoip">GeoIP</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip/<wbr>lookup</code><small>Look one up. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip/<wbr>update</code><small>Update it. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/geoip answers on a new firewall</summary><pre>{
+ &quot;attribution&quot;: {
+  &quot;note&quot;: &quot;The country data is DB-IP&#x27;s \&quot;IP to Country Lite\&quot; database, licensed under CC BY 4.0. Part of it is sourced from GeoNames (CC BY).&quot;,
+  &quot;text&quot;: &quot;IP Geolocation by DB-IP&quot;,
+  &quot;url&quot;: &quot;https://db-ip.com&quot;
+ },
+ &quot;countries&quot;: [
+  {
+   &quot;code&quot;: &quot;AF&quot;,
+   &quot;name&quot;: &quot;Afghanistan&quot;,
+   &quot;ranges&quot;: 0
+  },
+  {
+   &quot;code&quot;: &quot;AL&quot;,
+   &quot;name&quot;: &quot;Albania&quot;,
+   &quot;ranges&quot;: 0
+  }
+ ],
+ &quot;draft&quot;: {
+  &quot;action&quot;: &quot;drop&quot;,
+  &quot;allow&quot;: [],
+  &quot;autoUpdate&quot;: true,
+  &quot;countries&quot;: [],
+  &quot;direction&quot;: &quot;both&quot;,
+  &quot;enabled&quot;: false,
+  &quot;log&quot;: false
+ },
+ &quot;maxAllow&quot;: 64,
+ &quot;missing&quot;: [],
+ &quot;running&quot;: {
+  &quot;action&quot;: &quot;drop&quot;,
+  &quot;allow&quot;: [],
+  &quot;autoUpdate&quot;: true,
+  &quot;countries&quot;: [],
+  &quot;direction&quot;: &quot;both&quot;,
+  &quot;enabled&quot;: false,
+  &quot;log&quot;: false
+ },
+ &quot;status&quot;: {
+  &quot;due&quot;: &quot;&quot;,
+  &quot;fetching&quot;: false,
+  &quot;hasData&quot;: false,
+  &quot;loads&quot;: {},
+  &quot;state&quot;: {
+   &quot;bytes&quot;: 0,
+   &quot;countries&quot;: null,
+   &quot;error&quot;: &quot;&quot;,
+   &quot;month&quot;: &quot;&quot;,
+   &quot;ranges&quot;: 0,
+   &quot;v4&quot;: 0,
+   &quot;v6&quot;: 0
+  }
+ }
+}</pre></details><h2 id="knocking">Knocking</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>knocking</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>knocking</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/knocking answers on a new firewall</summary><pre>{
+ &quot;aliases&quot;: [],
+ &quot;draft&quot;: {
+  &quot;knocks&quot;: []
+ },
+ &quot;interfaces&quot;: [],
+ &quot;limits&quot;: {
+  &quot;knocks&quot;: 32,
+  &quot;maxMinutes&quot;: 43200,
+  &quot;maxPorts&quot;: 8,
+  &quot;maxStep&quot;: 60,
+  &quot;minPorts&quot;: 2
+ },
+ &quot;lines&quot;: {},
+ &quot;running&quot;: {
+  &quot;knocks&quot;: []
+ }
+}</pre></details><h2 id="nat">NAT</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>nat</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>nat</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>nat/<wbr>publish</code><small>Publish. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/nat answers on a new firewall</summary><pre>{
+ &quot;aliases&quot;: [],
+ &quot;automatic&quot;: [],
+ &quot;draft&quot;: {
+  &quot;access&quot;: &quot;rules&quot;,
+  &quot;forwards&quot;: [],
+  &quot;nat64&quot;: {
+   &quot;dns&quot;: true,
+   &quot;enabled&quot;: false,
+   &quot;interfaces&quot;: [],
+   &quot;pool&quot;: &quot;198.18.64.0/20&quot;
+  },
+  &quot;npt&quot;: {
+   &quot;mode&quot;: &quot;automatic&quot;
+  },
+  &quot;oneToOne&quot;: [],
+  &quot;outbound&quot;: {
+   &quot;mode&quot;: &quot;automatic&quot;,
+   &quot;rules&quot;: []
+  }
+ },
+ &quot;headingColors&quot;: [
+  &quot;grey&quot;,
+  &quot;blue&quot;
+ ],
+ &quot;interfaces&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;marks&quot;: [],
+ &quot;nat64&quot;: null,
+ &quot;npt&quot;: {
+  &quot;active&quot;: false,
+  &quot;defaultV6Name&quot;: &quot;Automatic&quot;,
+  &quot;here&quot;: false,
+  &quot;mappings&quot;: [],
+  &quot;multiWan6&quot;: false,
+  &quot;raw&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# NPt comes from Firewall &gt; NAT &gt; NPt (FW-02, wave 11c): the entries made by hand, and ...&quot;,
+  &quot;wans&quot;: []
+ },
+ &quot;ownPorts&quot;: [
+  443,
+  80
+ ],
+ &quot;rules&quot;: {
+  &quot;automatic&quot;: [],
+  &quot;forwards&quot;: {},
+  &quot;inactive&quot;: &quot;the firewall does not run the network yet (Network &gt; Interfaces).&quot;,
+  &quot;oneToOne&quot;: {},
+  &quot;outbound&quot;: {},
+  &quot;reflection&quot;: []
+ },
+ &quot;running&quot;: {
+  &quot;access&quot;: &quot;rules&quot;,
+  &quot;forwards&quot;: [],
+  &quot;nat64&quot;: {
+   &quot;dns&quot;: true,
+   &quot;enabled&quot;: false,
+   &quot;interfaces&quot;: [],
+   &quot;pool&quot;: &quot;198.18.64.0/20&quot;
+  },
+  &quot;npt&quot;: {
+   &quot;mode&quot;: &quot;automatic&quot;
+  },
+  &quot;oneToOne&quot;: [],
+  &quot;outbound&quot;: {
+   &quot;mode&quot;: &quot;automatic&quot;,
+   &quot;rules&quot;: []
+  }
+ },
+ &quot;stamps&quot;: {},
+ &quot;virtualIps&quot;: [],
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="people">People</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>people</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>people</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/people answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;groups&quot;: []
+ },
+ &quot;known&quot;: {
+  &quot;groups&quot;: [],
+  &quot;users&quot;: []
+ },
+ &quot;limits&quot;: {
+  &quot;groups&quot;: 64,
+  &quot;members&quot;: 500
+ },
+ &quot;running&quot;: {
+  &quot;groups&quot;: []
+ },
+ &quot;signedIn&quot;: [],
+ &quot;sources&quot;: {
+  &quot;ikev2&quot;: false,
+  &quot;openvpn&quot;: false,
+  &quot;portal&quot;: false,
+  &quot;pppoe&quot;: false
+ },
+ &quot;usedBy&quot;: {}
+}</pre></details><h2 id="rules">Rules</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>rules</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>rules</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>rules/<wbr>hits</code><small>Read hits. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>rules/<wbr>hits/<wbr>reset</code><small>Reset. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/rules answers on a new firewall</summary><pre>{
+ &quot;aliases&quot;: [],
+ &quot;appCategories&quot;: [
+  {
+   &quot;description&quot;: &quot;Feeds, posts and short videos.&quot;,
+   &quot;id&quot;: &quot;social&quot;,
+   &quot;name&quot;: &quot;Social media&quot;
+  },
+  {
+   &quot;description&quot;: &quot;Streaming services. They use the most bandwidth.&quot;,
+   &quot;id&quot;: &quot;video&quot;,
+   &quot;name&quot;: &quot;Video and music&quot;
+  }
+ ],
+ &quot;apps&quot;: [
+  {
+   &quot;category&quot;: &quot;social&quot;,
+   &quot;id&quot;: &quot;facebook&quot;,
+   &quot;name&quot;: &quot;Facebook&quot;,
+   &quot;note&quot;: &quot;Pictures and videos come from fbcdn.net, which Instagram and Messenger share, so that name is left out.&quot;
+  },
+  {
+   &quot;category&quot;: &quot;social&quot;,
+   &quot;id&quot;: &quot;instagram&quot;,
+   &quot;name&quot;: &quot;Instagram&quot;,
+   &quot;note&quot;: &quot;Some pictures come from fbcdn.net, shared with Facebook, which is left out.&quot;
+  }
+ ],
+ &quot;counting&quot;: true,
+ &quot;deviceGroups&quot;: [],
+ &quot;draft&quot;: {
+  &quot;known&quot;: [],
+  &quot;list&quot;: []
+ },
+ &quot;dscp&quot;: [
+  &quot;cs0&quot;,
+  &quot;le&quot;
+ ],
+ &quot;fixed&quot;: [],
+ &quot;forwarding&quot;: false,
+ &quot;gateways&quot;: [],
+ &quot;headingColors&quot;: [
+  &quot;grey&quot;,
+  &quot;blue&quot;
+ ],
+ &quot;icmpTypes&quot;: [
+  {
+   &quot;id&quot;: &quot;echo-request&quot;,
+   &quot;label&quot;: &quot;Echo request (ping)&quot;,
+   &quot;v4&quot;: &quot;echo-request&quot;,
+   &quot;v6&quot;: &quot;echo-request&quot;
+  },
+  {
+   &quot;id&quot;: &quot;echo-reply&quot;,
+   &quot;label&quot;: &quot;Echo reply&quot;,
+   &quot;v4&quot;: &quot;echo-reply&quot;,
+   &quot;v6&quot;: &quot;echo-reply&quot;
+  }
+ ],
+ &quot;interfaces&quot;: [],
+ &quot;limits&quot;: {
+  &quot;apps&quot;: 50,
+  &quot;carriedMB&quot;: 10000000,
+  &quot;description&quot;: 120,
+  &quot;heading&quot;: 60,
+  &quot;headings&quot;: 100,
+  &quot;idleMinutes&quot;: 10080,
+  &quot;kbps&quot;: 10000000,
+  &quot;mark&quot;: 24,
+  &quot;ports&quot;: 30,
+  &quot;remember&quot;: 43200,
+  &quot;rules&quot;: 500,
+  &quot;sites&quot;: 50,
+  &quot;sources&quot;: 65535
+ },
+ &quot;managed&quot;: false,
+ &quot;people&quot;: {
+  &quot;groups&quot;: [],
+  &quot;users&quot;: []
+ },
+ &quot;rendered&quot;: {},
+ &quot;running&quot;: {
+  &quot;known&quot;: [],
+  &quot;list&quot;: []
+ },
+ &quot;runningManaged&quot;: false,
+ &quot;schedules&quot;: [],
+ &quot;services&quot;: [],
+ &quot;stamps&quot;: {}
+}</pre></details><h2 id="schedules">Schedules</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>schedules</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>schedules</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/schedules answers on a new firewall</summary><pre>{
+ &quot;active&quot;: {},
+ &quot;draft&quot;: {
+  &quot;list&quot;: []
+ },
+ &quot;limits&quot;: {
+  &quot;description&quot;: 120,
+  &quot;except&quot;: 40,
+  &quot;name&quot;: 32,
+  &quot;schedules&quot;: 32,
+  &quot;windows&quot;: 8
+ },
+ &quot;now&quot;: &quot;2026-12-20T00:04:06Z&quot;,
+ &quot;running&quot;: {
+  &quot;list&quot;: []
+ },
+ &quot;terms&quot;: {},
+ &quot;timezone&quot;: &quot;Etc/UTC&quot;,
+ &quot;usedBy&quot;: {}
+}</pre></details><h2 id="security-profiles">Security profiles</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>security-profiles</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>security-profiles</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>security-profiles/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>security-profiles/<wbr><u>{id}</<wbr>u>/<wbr>drop-connections</code><small>Drop connections, for one. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/security-profiles answers on a new firewall</summary><pre>{
+ &quot;canDrop&quot;: false,
+ &quot;checks&quot;: {
+  &quot;antivirus&quot;: {
+   &quot;on&quot;: false,
+   &quot;state&quot;: &quot;The gateway antivirus is off, so Skip has no effect.&quot;
+  },
+  &quot;engine&quot;: {
+   &quot;on&quot;: false,
+   &quot;state&quot;: &quot;The intrusion engine is off, so Skip has no effect.&quot;
+  },
+  &quot;engineMode&quot;: &quot;off&quot;,
+  &quot;https&quot;: {
+   &quot;on&quot;: false,
+   &quot;state&quot;: &quot;Encrypted traffic inspection opens nothing, so Never open has no effect.&quot;
+  },
+  &quot;intercepts&quot;: [],
+  &quot;proxy&quot;: {
+   &quot;on&quot;: false,
+   &quot;state&quot;: &quot;The web proxy is off, so the antivirus and HTTPS choices have no effect. The web filter reads the names of sites without it.&quot;
+  },
+  &quot;served&quot;: [],
+  &quot;webFilter&quot;: {
+   &quot;on&quot;: false,
+   &quot;state&quot;: &quot;The web filter is off or blocks nothing, so Skip has no effect.&quot;
+  }
+ },
+ &quot;draft&quot;: [],
+ &quot;limits&quot;: {
+  &quot;description&quot;: 120,
+  &quot;name&quot;: 32,
+  &quot;profiles&quot;: 15
+ },
+ &quot;managed&quot;: false,
+ &quot;nextSlot&quot;: 1,
+ &quot;rendered&quot;: {
+  &quot;antivirus&quot;: [],
+  &quot;forwardLine&quot;: &quot;&quot;,
+  &quot;inspection&quot;: [],
+  &quot;ips&quot;: [],
+  &quot;proxy&quot;: [],
+  &quot;replay&quot;: &quot;&quot;,
+  &quot;statements&quot;: {},
+  &quot;tls&quot;: [],
+  &quot;webFilter&quot;: [],
+  &quot;webFilterTls&quot;: []
+ },
+ &quot;rulesHidden&quot;: false,
+ &quot;running&quot;: [],
+ &quot;squidChoices&quot;: true,
+ &quot;usedBy&quot;: {},
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="services">Services</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services/<wbr>lookup</code><small>Look one up. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services/<wbr>update</code><small>Update it. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/services answers on a new firewall</summary><pre>{
+ &quot;catalogue&quot;: [
+  {
+   &quot;about&quot;: &quot;Exchange Online, Teams, SharePoint, OneDrive, signing in and the rest of Microsoft 365. Parts that Microsoft serves from shared networks have names only, no ...&quot;,
+   &quot;group&quot;: &quot;work&quot;,
+   &quot;id&quot;: &quot;microsoft365&quot;,
+   &quot;name&quot;: &quot;Microsoft 365&quot;,
+   &quot;ports&quot;: &quot;TCP 443, 80, 25, 587, 143, 993, 995; UDP 443, 3478-3481&quot;,
+   &quot;source&quot;: &quot;endpoints.office.com&quot;,
+   &quot;status&quot;: {
+    &quot;error&quot;: &quot;&quot;,
+    &quot;fetching&quot;: false,
+    &quot;loaded&quot;: false,
+    &quot;ready&quot;: false,
+    &quot;v4&quot;: 0,
+    &quot;v6&quot;: 0
+   },
+   &quot;usedBy&quot;: []
+  },
+  {
+   &quot;about&quot;: &quot;Mail only. Signing in is in Microsoft 365.&quot;,
+   &quot;group&quot;: &quot;work&quot;,
+   &quot;id&quot;: &quot;m365_exchange&quot;,
+   &quot;name&quot;: &quot;Exchange Online and Outlook&quot;,
+   &quot;ports&quot;: &quot;TCP 443, 80, 25, 587, 143, 993, 995; UDP 443&quot;,
+   &quot;source&quot;: &quot;endpoints.office.com&quot;,
+   &quot;status&quot;: {
+    &quot;error&quot;: &quot;&quot;,
+    &quot;fetching&quot;: false,
+    &quot;loaded&quot;: false,
+    &quot;ready&quot;: false,
+    &quot;v4&quot;: 0,
+    &quot;v6&quot;: 0
+   },
+   &quot;usedBy&quot;: []
+  }
+ ],
+ &quot;draft&quot;: {
+  &quot;services&quot;: []
+ },
+ &quot;running&quot;: {
+  &quot;services&quot;: []
+ }
+}</pre></details><h2 id="tester">Tester</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>tester</code><small>Read tester. <i>Firewall: view.</i></small></td></tr></tbody></table></div><h2 id="virtual-ips">Virtual ips</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>virtual-ips</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>virtual-ips</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/virtual-ips answers on a new firewall</summary><pre>{
+ &quot;clashes&quot;: [],
+ &quot;draft&quot;: [],
+ &quot;interfaces&quot;: [],
+ &quot;limits&quot;: {
+  &quot;maxProxyPerEntry&quot;: 256,
+  &quot;maxProxyTotal&quot;: 1024,
+  &quot;maxVips&quot;: 64,
+  &quot;minOtherBits&quot;: 16,
+  &quot;minProxyBits&quot;: 24
+ },
+ &quot;managed&quot;: false,
+ &quot;running&quot;: [],
+ &quot;status&quot;: {
+  &quot;cards&quot;: [],
+  &quot;dummies&quot;: [
+   {
+    &quot;device&quot;: &quot;fwvip0&quot;,
+    &quot;mediumId&quot;: &quot;&quot;,
+    &quot;present&quot;: false,
+    &quot;routes&quot;: []
+   },
+   {
+    &quot;device&quot;: &quot;fwvip1&quot;,
+    &quot;mediumId&quot;: &quot;&quot;,
+    &quot;present&quot;: false,
+    &quot;routes&quot;: []
+   }
+  ],
+  &quot;forwarding&quot;: &quot;&quot;,
+  &quot;known&quot;: false,
+  &quot;vips&quot;: []
+ },
+ &quot;system&quot;: {
+  &quot;exempt&quot;: &quot;&quot;,
+  &quot;files&quot;: {},
+  &quot;forwarding&quot;: false,
+  &quot;sysctl&quot;: []
+ },
+ &quot;users&quot;: {},
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="zones">Zones</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>zones</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>zones</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/zones answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;list&quot;: []
+ },
+ &quot;fixed&quot;: [],
+ &quot;interfaces&quot;: [],
+ &quot;limits&quot;: {
+  &quot;description&quot;: 120,
+  &quot;name&quot;: 24,
+  &quot;zones&quot;: 32
+ },
+ &quot;managed&quot;: false,
+ &quot;matrix&quot;: {
+  &quot;cells&quot;: [],
+  &quot;cols&quot;: [
+   {
+    &quot;id&quot;: &quot;self&quot;,
+    &quot;key&quot;: &quot;self&quot;,
+    &quot;kind&quot;: &quot;self&quot;,
+    &quot;members&quot;: [],
+    &quot;name&quot;: &quot;The firewall itself&quot;
+   }
+  ],
+  &quot;rows&quot;: []
+ },
+ &quot;problems&quot;: [],
+ &quot;rendered&quot;: {},
+ &quot;rules&quot;: {},
+ &quot;running&quot;: {
+  &quot;list&quot;: []
+ },
+ &quot;runningManaged&quot;: false,
+ &quot;status&quot;: [],
+ &quot;statusChecked&quot;: false,
+ &quot;suggest&quot;: [],
+ &quot;usedBy&quot;: {},
+ &quot;warnings&quot;: []
+}</pre></details><a class="next" href="/api/every-endpoint/threats/">Next: Security</a></main></div>
+</body>
+</html>

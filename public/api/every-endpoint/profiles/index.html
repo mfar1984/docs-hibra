@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profiles - API - HibraOS documentation</title>
+<meta name="description" content="What each person or device may open. HibraOS API endpoints.">
+<link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/profiles/">
+<meta property="og:title" content="Profiles - API - HibraOS documentation"><meta property="og:description" content="What each person or device may open. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/profiles/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/docs.css?7611f2137e">
+<script src="/docs.js?7611f2137e" defer></script>
+</head>
+<body class="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
+        <path fill="#2468f2" d="M100 96 C90 72 66 56 66 32 C69 14 90 10 100 21 Z M109.5 102.9 C129.2 86 137 58.2 159.9 50.8 C177.9 48.1 188.2 66.8 180.8 79.7 Z M105.9 114.1 C128.1 127.6 156.9 126.5 171 145.9 C179.2 162.2 164.5 177.8 150 174.8 Z M94.1 114.1 C88.1 139.4 98.1 166.4 84 185.9 C71 198.7 51.7 189.5 50 174.8 Z M90.5 102.9 C64.6 105 41.9 122.9 19.1 115.5 C2.9 107.1 5.6 85.8 19.2 79.7 Z"/>
+        <path fill="#8db4ff" d="M100 96 C110 72 134 56 134 32 C131 14 110 10 100 21 Z M109.5 102.9 C135.4 105 158.1 122.9 180.9 115.5 C197.1 107.1 194.4 85.8 180.8 79.7 Z M105.9 114.1 C111.9 139.4 101.9 166.4 116 185.9 C129 198.7 148.3 189.5 150 174.8 Z M94.1 114.1 C71.9 127.6 43.1 126.5 29 145.9 C20.8 162.2 35.5 177.8 50 174.8 Z M90.5 102.9 C70.8 86 63 58.2 40.1 50.8 C22.1 48.1 11.8 66.8 19.2 79.7 Z"/>
+    </symbol></svg>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/" class=on aria-current=page>Profiles</a><div class="in"><a href="#all">Profiles</a><a href="#bypass">Bypass</a><a href="#categories">Categories</a><a href="#check">Check</a><a href="#devices">Devices</a><a href="#rules">Rules</a><a href="#safe-search">Safe search</a><a href="#schedules">Schedules</a></div><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>Profiles</h1><p class="lead">What each person or device may open.</p><h2 id="all">Profiles</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles</code><small>Read the settings. <i>Profiles: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles</code><small>Change the settings. <i>Profiles: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/profiles answers on a new firewall</summary><pre>{
+ &quot;allowed&quot;: [],
+ &quot;categories&quot;: [
+  {
+   &quot;active&quot;: true,
+   &quot;description&quot;: &quot;Servers that deliver adverts to web pages and apps.&quot;,
+   &quot;id&quot;: &quot;ads&quot;,
+   &quot;name&quot;: &quot;Advertising&quot;
+  },
+  {
+   &quot;active&quot;: true,
+   &quot;description&quot;: &quot;Servers that follow what people do across sites and apps.&quot;,
+   &quot;id&quot;: &quot;trackers&quot;,
+   &quot;name&quot;: &quot;Trackers&quot;
+  }
+ ],
+ &quot;defaultState&quot;: {
+  &quot;id&quot;: &quot;&quot;,
+  &quot;inForce&quot;: false,
+  &quot;networks&quot;: [],
+  &quot;why&quot;: &quot;&quot;
+ },
+ &quot;draft&quot;: {
+  &quot;default&quot;: &quot;&quot;,
+  &quot;exceptions&quot;: [],
+  &quot;list&quot;: []
+ },
+ &quot;groups&quot;: [],
+ &quot;interfaces&quot;: [],
+ &quot;leases&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;presets&quot;: [
+  {
+   &quot;categories&quot;: [
+    &quot;malware&quot;,
+    &quot;phishing&quot;
+   ],
+   &quot;description&quot;: &quot;Blocks names known for malware and phishing. A good start for every network.&quot;,
+   &quot;id&quot;: &quot;basic&quot;,
+   &quot;missing&quot;: 0,
+   &quot;name&quot;: &quot;Basic protection&quot;
+  },
+  {
+   &quot;categories&quot;: [
+    &quot;malware&quot;,
+    &quot;phishing&quot;
+   ],
+   &quot;description&quot;: &quot;Basic protection, plus adult content and gambling.&quot;,
+   &quot;id&quot;: &quot;family&quot;,
+   &quot;missing&quot;: 0,
+   &quot;name&quot;: &quot;Family&quot;
+  }
+ ],
+ &quot;resolver&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;ruleCounts&quot;: {
+  &quot;*&quot;: 0
+ },
+ &quot;running&quot;: {
+  &quot;default&quot;: &quot;&quot;,
+  &quot;exceptions&quot;: [],
+  &quot;list&quot;: []
+ },
+ &quot;states&quot;: [],
+ &quot;use&quot;: {}
+}</pre></details><h2 id="bypass">Bypass</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass</code><small>Read the settings. <i>Profiles: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass</code><small>Change the settings. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>active/<wbr><u>{addr}</<wbr>u></code><small>Remove one. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>codes</code><small>Codes. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>codes/<wbr><u>{id}</<wbr>u></code><small>Remove one. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>redeem</code><small>Redeem. <i>No token needed.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/profiles/bypass answers on a new firewall</summary><pre>{
+ &quot;active&quot;: [],
+ &quot;codes&quot;: [],
+ &quot;draft&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;minutes&quot;: 30,
+  &quot;uses&quot;: 1
+ },
+ &quot;here&quot;: false,
+ &quot;limits&quot;: {
+  &quot;codes&quot;: 100,
+  &quot;days&quot;: 30,
+  &quot;label&quot;: 40,
+  &quot;minutes&quot;: 1440,
+  &quot;uses&quot;: 100
+ },
+ &quot;path&quot;: &quot;/bypass&quot;,
+ &quot;resolver&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;running&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;minutes&quot;: 30,
+  &quot;uses&quot;: 1
+ }
+}</pre></details><h2 id="categories">Categories</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>categories</code><small>Read the settings. <i>Profiles: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>categories</code><small>Change the settings. <i>Profiles: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/profiles/categories answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: [
+  {
+   &quot;description&quot;: &quot;Servers that deliver adverts to web pages and apps.&quot;,
+   &quot;id&quot;: &quot;ads&quot;,
+   &quot;name&quot;: &quot;Advertising&quot;
+  },
+  {
+   &quot;description&quot;: &quot;Servers that follow what people do across sites and apps.&quot;,
+   &quot;id&quot;: &quot;trackers&quot;,
+   &quot;name&quot;: &quot;Trackers&quot;
+  }
+ ],
+ &quot;dryRun&quot;: false,
+ &quot;here&quot;: false,
+ &quot;info&quot;: [
+  {
+   &quot;active&quot;: true,
+   &quot;builtin&quot;: true,
+   &quot;id&quot;: &quot;ads&quot;,
+   &quot;own&quot;: 203,
+   &quot;ownUsed&quot;: true,
+   &quot;sources&quot;: [],
+   &quot;state&quot;: {
+    &quot;allowed&quot;: 0,
+    &quot;covered&quot;: 0,
+    &quot;error&quot;: &quot;&quot;,
+    &quot;exists&quot;: false,
+    &quot;file&quot;: &quot;&quot;,
+    &quot;id&quot;: &quot;ads&quot;,
+    &quot;names&quot;: 0,
+    &quot;neverBlocked&quot;: 0,
+    &quot;own&quot;: 0,
+    &quot;passed&quot;: 0,
+    &quot;resolver&quot;: &quot;&quot;,
+    &quot;total&quot;: 0
+   }
+  },
+  {
+   &quot;active&quot;: true,
+   &quot;builtin&quot;: true,
+   &quot;id&quot;: &quot;trackers&quot;,
+   &quot;own&quot;: 128,
+   &quot;ownUsed&quot;: true,
+   &quot;sources&quot;: [],
+   &quot;state&quot;: {
+    &quot;allowed&quot;: 0,
+    &quot;covered&quot;: 0,
+    &quot;error&quot;: &quot;&quot;,
+    &quot;exists&quot;: false,
+    &quot;file&quot;: &quot;&quot;,
+    &quot;id&quot;: &quot;trackers&quot;,
+    &quot;names&quot;: 0,
+    &quot;neverBlocked&quot;: 0,
+    &quot;own&quot;: 0,
+    &quot;passed&quot;: 0,
+    &quot;resolver&quot;: &quot;&quot;,
+    &quot;total&quot;: 0
+   }
+  }
+ ],
+ &quot;limits&quot;: {
+  &quot;defaultMaxNames&quot;: 200000,
+  &quot;maxAllowNames&quot;: 200,
+  &quot;maxCategories&quot;: 80,
+  &quot;maxCategoryNames&quot;: 500,
+  &quot;maxListBytes&quot;: 67108864,
+  &quot;maxMaxNames&quot;: 10000000,
+  &quot;maxSourceNames&quot;: 2000000,
+  &quot;maxSources&quot;: 50,
+  &quot;maxUpdateHours&quot;: 168,
+  &quot;minMaxNames&quot;: 1000,
+  &quot;minUpdateHours&quot;: 6
+ },
+ &quot;maxNames&quot;: 200000,
+ &quot;ownLists&quot;: {
+  &quot;neverBlock&quot;: [
+   &quot;accounts.google.com&quot;,
+   &quot;android.clients.google.com&quot;
+  ],
+  &quot;total&quot;: 1731,
+  &quot;version&quot;: &quot;2026.12.20&quot;
+ },
+ &quot;resolver&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;running&quot;: [
+  {
+   &quot;description&quot;: &quot;Servers that deliver adverts to web pages and apps.&quot;,
+   &quot;id&quot;: &quot;ads&quot;,
+   &quot;name&quot;: &quot;Advertising&quot;
+  },
+  {
+   &quot;description&quot;: &quot;Servers that follow what people do across sites and apps.&quot;,
+   &quot;id&quot;: &quot;trackers&quot;,
+   &quot;name&quot;: &quot;Trackers&quot;
+  }
+ ]
+}</pre></details><h2 id="check">Check</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>check</code><small>Check it now. <i>Profiles: change.</i></small></td></tr></tbody></table></div><h2 id="devices">Devices</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>devices/<wbr><u>{mac}</<wbr>u></code><small>Change one. <i>Profiles: change.</i></small></td></tr></tbody></table></div><h2 id="rules">Rules</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>rules</code><small>Read the settings. <i>Profiles: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>rules</code><small>Change the settings. <i>Profiles: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/profiles/rules answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;profiles&quot;: [],
+ &quot;resolver&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;running&quot;: [],
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="safe-search">Safe search</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>safe-search</code><small>Read the settings. <i>Profiles: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>safe-search</code><small>Change the settings. <i>Profiles: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/profiles/safe-search answers on a new firewall</summary><pre>{
+ &quot;covered&quot;: {
+  &quot;engines&quot;: [
+   &quot;Google&quot;,
+   &quot;Bing&quot;
+  ],
+  &quot;search&quot;: [
+   {
+    &quot;name&quot;: &quot;www.google.com&quot;,
+    &quot;to&quot;: &quot;forcesafesearch.google.com&quot;
+   },
+   {
+    &quot;name&quot;: &quot;www.google.ae&quot;,
+    &quot;to&quot;: &quot;forcesafesearch.google.com&quot;
+   }
+  ],
+  &quot;youtubeModerate&quot;: [
+   {
+    &quot;name&quot;: &quot;www.youtube.com&quot;,
+    &quot;to&quot;: &quot;restrictmoderate.youtube.com&quot;
+   },
+   {
+    &quot;name&quot;: &quot;m.youtube.com&quot;,
+    &quot;to&quot;: &quot;restrictmoderate.youtube.com&quot;
+   }
+  ],
+  &quot;youtubeStrict&quot;: [
+   {
+    &quot;name&quot;: &quot;www.youtube.com&quot;,
+    &quot;to&quot;: &quot;restrict.youtube.com&quot;
+   },
+   {
+    &quot;name&quot;: &quot;m.youtube.com&quot;,
+    &quot;to&quot;: &quot;restrict.youtube.com&quot;
+   }
+  ]
+ },
+ &quot;draft&quot;: {
+  &quot;list&quot;: []
+ },
+ &quot;profiles&quot;: [],
+ &quot;resolver&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;running&quot;: {
+  &quot;list&quot;: []
+ }
+}</pre></details><h2 id="schedules">Schedules</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>schedules</code><small>Read the settings. <i>Profiles: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>schedules</code><small>Change the settings. <i>Profiles: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/profiles/schedules answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;list&quot;: []
+ },
+ &quot;now&quot;: &quot;2026-12-20T00:04:06Z&quot;,
+ &quot;profiles&quot;: [],
+ &quot;resolver&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;running&quot;: {
+  &quot;list&quot;: []
+ },
+ &quot;schedules&quot;: [],
+ &quot;state&quot;: {},
+ &quot;timezone&quot;: &quot;Etc/UTC&quot;
+}</pre></details><a class="next" href="/api/every-endpoint/ha/">Next: High availability</a></main></div>
+</body>
+</html>

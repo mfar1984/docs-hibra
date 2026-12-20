@@ -16,6 +16,8 @@ sys.path.insert(0, os.path.join(HERE, 'content'))
 def export():
     out = subprocess.run(['go', 'run', './cmd/fw-docs'], cwd=os.path.join(FIREWALL, 'backend'), check=True, capture_output=True).stdout
     json.loads(out)
+    api = os.path.abspath(os.path.join(HERE, 'content', 'api.json'))
+    subprocess.run(['go', 'test', './internal/api', '-run', 'TestExportForDocs', '-count=1'], cwd=os.path.join(FIREWALL, 'backend'), check=True, capture_output=True, env={**os.environ, 'FW_DOCS_API': api})
     with open(os.path.join(HERE, 'content', 'cli.json'), 'wb') as f: f.write(out)
     nav = open(os.path.join(FIREWALL, 'ui', 'src', 'lib', 'nav.ts'), encoding='utf-8').read()
     secs = {m[1]: [x.replace("\\'", "'") for x in re.findall(r"label: '((?:[^'\\]|\\.)+)'", m[3])]
@@ -28,6 +30,7 @@ if '--export' in sys.argv: export()
 from topics import TOPICS, OUT
 from guide import GUIDE, check
 from docs import DOCS, PATH, SEC
+import api as A
 
 CLI = json.load(open(os.path.join(HERE, 'content', 'cli.json'), encoding='utf-8'))
 e = lambda s: html.escape(s, quote=True)
@@ -49,6 +52,11 @@ if lost: sys.exit('These commands have no topic; add their word to content/topic
 if len({c['url'] for c in CLI}) != len(CLI): sys.exit('Two commands have the same address.')
 check([c['Path'] for c in CLI])
 ALL = [d for g in DOCS for d in g[1]]
+lost = sorted({A.part(r) for r in A.ROUTES} - {p[0] for p in A.PARTS})
+if lost: sys.exit('These parts of the API have no name; add them to content/api.py: ' + ', '.join(lost))
+for d in ALL:
+    for c in d['c']:
+        if d['n'] == 'API' and c['n'] in A.TEXT: c['b'] = A.TEXT[c['n']]
 used = {x for d in ALL if d['n'] == 'Administrator guide' for c in d['c'] for x in c['s']}
 missing = [x for s in SEC.values() for x in s if x not in used]
 if missing: sys.exit('The firewall has menu pages the administrator guide does not name: ' + ', '.join(missing))
@@ -189,6 +197,43 @@ for n, lead, _ in TOPICS:
         page(c['url'], c['Path'], f"{c['Help']}. HibraOS command, with its form and examples.", frame(cli_left(n), mid(c), view, bar('>', words)), 'CLI')
 
 
+# --- the API's endpoints: a page for each part, by page of the web interface
+method = lambda m: f'<span class="lv {m.lower()}-m">{m}</span>'
+need = lambda r: 'A key of the portal' if A.part(r) == 'portal-api' else 'No token needed' if not r['signIn'] else 'Web interface only' if not r['token'] else f"{r['areaLabel']}: {'change' if r['level'] == 'edit' else 'view'}" if r['area'] else 'Any account'
+path = lambda p: re.sub(r'\{.*?\}', lambda m: f'<u>{m[0]}</u>', e(p)).replace('/', '/<wbr>')
+part_url = {p[0]: f'/api/every-endpoint/{p[0]}/' for p in A.PARTS}
+
+
+def endpoints():
+    rows = [[f'<a href="{part_url[k]}">{e(n)}</a>', e(t), str(sum(A.part(r) == k for r in A.ROUTES))] for k, n, t in A.PARTS]
+    return (f'<p>{len(A.ROUTES)} endpoints, from the code of the newest version. Words in braces, such as {{id}}, are for you to fill in.</p>' + table(['Part', 'What is there', 'Endpoints'], rows))
+
+
+def api_pages(d):
+    at = {}
+    for r in A.ROUTES: at.setdefault(r['path'], set()).add(r['method'])
+    for i, (k, n, t) in enumerate(A.PARTS):
+        groups = {}
+        for r in A.ROUTES:
+            if A.part(r) == k: groups.setdefault(A.group(r), []).append(r)
+        anchor = lambda g: slug(g) or 'all'
+        name = lambda g: A.title(g) if g else n
+        view = f'<h1>{e(n)}</h1><p class="lead">{e(t)}</p>'
+        for g, rs in groups.items():
+            view += f'<h2 id="{anchor(g)}">{e(name(g))}</h2><div class="tb"><table class="ep"><tbody>'
+            view += ''.join(f'<tr><td>{method(r["method"])}</td><td><code>{path(r["path"])}</code><small>{e(A.says(r, at[r["path"]]))}. <i>{e(need(r))}.</i></small></td></tr>' for r in rs) + '</tbody></table></div>'
+            for r in rs:
+                if r.get('answer') is not None:
+                    view += f'<details><summary>What {e(r["path"])} answers on a new firewall</summary><pre>{e(json.dumps(r["answer"], indent=1, ensure_ascii=False))}</pre></details>'
+        n2 = A.PARTS[i + 1] if i + 1 < len(A.PARTS) else None
+        view += nxt(part_url[n2[0]], n2[1]) if n2 else ''
+        mid = '<h4>API</h4>' + ''.join(link(c['url'], c['n'], False) for c in d['c']) + '<h4>Every endpoint</h4>'
+        for p in A.PARTS:
+            mid += link(part_url[p[0]], p[1], p[0] == k)
+            if p[0] == k and len(groups) > 1: mid += '<div class="in">' + ''.join(f'<a href="#{anchor(g)}">{e(name(g))}</a>' for g in groups) + '</div>'
+        page(part_url[k], f'{n} - API', f'{t} HibraOS API endpoints.', frame(doc_left(d), mid, view), 'API')
+
+
 # --- the other documents
 def doc_left(on): return ''.join(f'<h4>{g[0]}</h4>' + ''.join(link(doc_url[d['n']], d['n'], d is on) for d in g[1]) for g in DOCS)
 
@@ -198,10 +243,13 @@ for i, d in enumerate(ALL):
         n = d['c'][k + 1] if k + 1 < len(d['c']) else None
         after = nxt(n['url'], n['n']) if n else nxt(doc_url[ALL[i + 1]['n']], ALL[i + 1]['n']) if i + 1 < len(ALL) else ''
         text = c.get('b')  # a chapter whose text is written has blocks, as the CLI's guides have
-        body = ''.join(map(block, text)) if text else '<h2>In this chapter</h2><ul class="toc">' + ''.join(f'<li>{e(x)}</li>' for x in c['s']) + '</ul>'
+        if d['n'] == 'API' and c['n'] == 'Every endpoint': body, text = endpoints(), True
+        else: body = ''.join(map(block, text)) if text else '<h2>In this chapter</h2><ul class="toc">' + ''.join(f'<li>{e(x)}</li>' for x in c['s']) + '</ul>'
         mid = f"<h4>{e(d['n'])}</h4>" + ''.join(link(x['url'], x['n'], x is c) for x in d['c'])
         title = c['n'] if c['n'] == d['n'] else f"{c['n']} - {d['n']}"
         page(c['url'], title, c['l'], frame(doc_left(d), mid, f"<h1>{e(c['n'])}</h1><p class=\"lead\">{e(c['l'])}</p>{body}{after}"), 'API' if d['n'] == 'API' else '', index=bool(text))
+
+api_pages(next(d for d in ALL if d['n'] == 'API'))
 
 # --- the front page
 two = [('CLI', f'The command line, from turning on SSH to every command. {len(CLI)} commands in {len(TOPICS)} topics.', '$ ssh admin@192.168.1.1\n> show interfaces', 'Open the CLI documentation'),
@@ -221,6 +269,8 @@ for d in ALL:
     for c in d['c']:
         if c['n'] != d['n']: find.append([c['n'], d['n'], c['url'], c['l']])
         find += [[x, f"{d['n']}, {c['n']}", c['url'], ''] for x in c['s']]
+find += [[n, 'API endpoints', part_url[k], t] for k, n, t in A.PARTS]
+find += [[r['method'] + ' ' + r['path'], 'API', part_url[A.part(r)] + '#' + (slug(A.group(r)) or 'all'), ''] for r in A.ROUTES]
 find += [[p['n'], 'CLI', p['url'], p['k'] + ' ' + p['lead']] for p in GUIDE]
 find += [[n, 'CLI topic', topic_url[n], t] for n, t, _ in TOPICS]
 find += [[c['Path'], 'CLI command', c['url'], c['Help']] for c in CLI]
@@ -242,7 +292,7 @@ write('search.json', json.dumps(find, ensure_ascii=False, separators=(',', ':'))
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u, p in pages.items() if p['index']) + '</urlset>\n')
 # every link inside the site must lead somewhere
-to = {h for p in pages.values() for h in re.findall(r'(?:href|src)="(/[^"#?]*)', p['html'])} | {f[2] for f in find}
+to = {h for p in pages.values() for h in re.findall(r'(?:href|src)="(/[^"#?]*)', p['html'])} | {f[2].split('#')[0] for f in find}
 bad = [h for h in to if h not in pages and not os.path.isfile(os.path.join(OUT_DIR, h.lstrip('/')))]
 if bad: sys.exit('Links that lead nowhere: ' + ', '.join(sorted(bad)))
 print(f'{len(pages)} pages, {len(CLI)} commands, {sum(p["index"] for p in pages.values())} pages with their text written, {len(find)} search entries')

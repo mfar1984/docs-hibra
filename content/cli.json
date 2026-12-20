@@ -381,6 +381,14 @@
   ]
  },
  {
+  "Path": "show reverse-proxy",
+  "Help": "The reverse proxy now: where it listens, each site, its servers and what visitors got, banned addresses",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show waf-events",
   "Help": "Requests the WAF refused or noted, on this firewall's web interface and on published sites",
   "Usage": "[find <text>] [count] [as json]",
@@ -584,6 +592,70 @@
   "Examples": []
  },
  {
+  "Path": "show settings reverse-proxy",
+  "Help": "The reverse proxy: ports, where it is open, limits for each visitor, memory for kept answers",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings adaptive-defense",
+  "Help": "Adaptive defense: how far above the usual traffic counts as an attack, and what it then turns on",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings bgp",
+  "Help": "Dynamic routing: BGP, OSPF and BFD, and the community for addresses given up",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings encrypted-dns",
+  "Help": "Encrypted DNS for devices outside: DoH and DoT, name, ports, certificate",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings bypass-codes",
+  "Help": "Codes that lift filtering for a while: on or off, how long, how many uses",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings web-log",
+  "Help": "The web log: whether requests are kept, how many, for how long, and what of the device",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings boards",
+  "Help": "Monitor boards: where the firewall is on the map",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings sign-in-services",
+  "Help": "Signing in with Google, Microsoft or another service: the address people open the web interface at",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show settings siege",
   "Help": "Siege mode: the limits it enforces, and when it turns off by itself",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -633,7 +705,7 @@
  },
  {
   "Path": "show settings attacks",
-  "Help": "Attacks: the popup, cutting off by itself, port scan detection, addresses never cut off",
+  "Help": "Attacks: the popup, blocking by itself, port scan detection, addresses never blocked",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -808,6 +880,14 @@
   "Examples": []
  },
  {
+  "Path": "show settings shared-policy",
+  "Help": "What other firewalls get of this one's settings (groups; see show policy-groups), and whether it goes by itself (auto)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show settings health-messages",
   "Help": "Messages about the firewall's health: quiet time, and whether back to normal is sent",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -867,7 +947,7 @@
   "Path": "show web-flood",
   "Help": "Requests to the firewall's web interface: stopped and let through, floods, addresses that are cut",
   "Usage": "[draft] [find <text>] [count] [as json]",
-  "More": "Counts what comes to the web interface from people who have not signed in. Stopped also holds the packets the rate limits dropped and what published sites refused. While a flood lasts, visitors must pass a short check in their browser, and an address that keeps asking is cut off.",
+  "More": "Counts what comes to the web interface from people who have not signed in. Stopped also holds the packets the rate limits dropped and what published sites refused. While a flood lasts, visitors must pass a short check in their browser, and an address that keeps asking is blocked.",
   "Level": "view",
   "Examples": [
    "show web-flood",
@@ -878,7 +958,7 @@
   "Path": "show site-flood",
   "Help": "Requests to the published sites: stopped and let through, floods, addresses that are cut",
   "Usage": "[draft] [find <text>] [count] [as json]",
-  "More": "Counts what comes from outside to all sites of the reverse proxy together, so it also sees a flood from many addresses that each stay under the proxy's own limits. While a flood lasts, visitors must pass a short check in their browser, programs get a small allowance, and an address that keeps asking is cut off. Your own networks are not checked.",
+  "More": "Counts what comes from outside to all sites of the reverse proxy together, so it also sees a flood from many addresses that each stay under the proxy's own limits. While a flood lasts, visitors must pass a short check in their browser, programs get a small allowance, and an address that keeps asking is blocked. Your own networks are not checked.",
   "Level": "view",
   "Examples": [
    "show site-flood",
@@ -903,7 +983,7 @@
  },
  {
   "Path": "show attack-sources",
-  "Help": "Every address an attack came from: country, web requests, whether it was cut off",
+  "Help": "Every address an attack came from: country, web requests, whether it was blocked",
   "Usage": "[<number>] [find <text>] [count] [as json]",
   "More": "Without a number it is the newest attack; 2 is the one before it, as show attacks lists them. The addresses with the most requests come first.",
   "Level": "view",
@@ -1618,6 +1698,110 @@
   "Examples": []
  },
  {
+  "Path": "show sites",
+  "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show waf-rules",
+  "Help": "Your own rules for what a request to a published site may hold (Services > WAF)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show given-up-addresses",
+  "Help": "Addresses of yours under a flood that the internet provider is asked to throw away (BGP blackhole)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show security-profiles",
+  "Help": "Which checks the traffic of a rule goes through (Firewall > Security profiles)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show dns-devices",
+  "Help": "Phones and laptops outside that use this firewall's DNS (DNS > Encrypted endpoints)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show wake-machines",
+  "Help": "Computers the firewall can switch on (Wake on LAN)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show managed-networks",
+  "Help": "Wi-Fi networks the access points are to offer (Network > Wireless controller)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show access-points",
+  "Help": "Access points of other makes, watched and given their networks from here",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show report-mails",
+  "Help": "Reports sent by e-mail at set times (Reports > Scheduled reports)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show monitor-boards",
+  "Help": "Monitor boards: whole pages for a screen on the wall",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show kernel-settings",
+  "Help": "Kernel settings of your own, beyond those of the other pages (System > Advanced)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show sign-in-services",
+  "Help": "Google, Microsoft or another service that admins sign in with (System > Sign-in services)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show other-firewalls",
+  "Help": "Firewalls looked after from this one (System > Other firewalls)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show vpn-connections",
   "Help": "The VPN connections that can be connected, disconnected or restarted",
   "Usage": "[find <text>] [count] [as json]",
@@ -1633,6 +1817,150 @@
   "Level": "admin",
   "Examples": [
    "show ipsec-key branch"
+  ]
+ },
+ {
+  "Path": "show site",
+  "Help": "Everything about one published site",
+  "Usage": "<name> [draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show site shop",
+   "show site www.example.com draft"
+  ]
+ },
+ {
+  "Path": "show waf-exceptions",
+  "Help": "Where a rule of the WAF is left out",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show waf-pack",
+  "Help": "The WAF's own rules: number, kind and what each catches",
+  "Usage": "[<kind> | <number>] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show waf-pack sqli",
+   "show waf-pack 5001  # one rule, with an example it catches"
+  ]
+ },
+ {
+  "Path": "show challenges",
+  "Help": "The check visitors of a published site pass in their browser, and how many did",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show bypass-codes",
+  "Help": "Codes that lift filtering for a while, and the devices not filtered now",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show adaptive-defense",
+  "Help": "Adaptive defense: whether it tightened, why, and what it turns on",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show discovery",
+  "Help": "What each device looks like, from its name and the ports it answers on",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show unknown-devices",
+  "Help": "Devices nobody has named or approved",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show uptime",
+  "Help": "How much of the time the firewall and each internet line were up",
+  "Usage": "[target <percent>]",
+  "More": "MISSED marks a time below the target.",
+  "Level": "view",
+  "Examples": [
+   "show uptime",
+   "show uptime target 99.5"
+  ]
+ },
+ {
+  "Path": "show web-requests",
+  "Help": "The requests the web proxy passed or refused, newest first (Logs > Web log)",
+  "Usage": "[device <address>] [site <name>] [blocked] [last <number>]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show web-requests blocked last 20",
+   "show web-requests device 192.168.1.23",
+   "show web-requests site example.com"
+  ]
+ },
+ {
+  "Path": "show web-use",
+  "Help": "The sites asked for most, refused most, and who asked, in 24 hours",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show split-tunnel",
+  "Help": "What the clients of each VPN send through the tunnel",
+  "Usage": "[draft]",
+  "More": "Change it with the VPN itself: send all, or send networks with the networks you name.",
+  "Level": "view",
+  "Examples": [
+   "show split-tunnel"
+  ]
+ },
+ {
+  "Path": "show report",
+  "Help": "A report of the last day, week or month",
+  "Usage": "<summary | devices | security | bandwidth | compliance> [day | week | month]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show report summary",
+   "show report bandwidth month"
+  ]
+ },
+ {
+  "Path": "show firewalls-state",
+  "Help": "How each firewall looked after from here is: version, internet lines, security score, attacks, policy",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Each is asked once a minute. AWAY means it did not answer the last time.",
+  "Level": "view",
+  "Examples": [
+   "show firewalls-state"
+  ]
+ },
+ {
+  "Path": "show policy-groups",
+  "Help": "The parts of the settings that can be shared with other firewalls, and what each keeps of its own",
+  "Usage": "",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show policy-groups",
+   "change shared-policy groups attacks,apps,web",
+   "change shared-policy auto yes"
   ]
  },
  {
@@ -1673,11 +2001,45 @@
  },
  {
   "Path": "show attackers",
-  "Help": "Who attacks now or lately, and who is cut off (Security > Attacks)",
+  "Help": "Who attacks now or lately, and who is blocked (Security > Attacks)",
   "Usage": "[find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
   "Examples": []
+ },
+ {
+  "Path": "show security-events",
+  "Help": "What every protection blocked, let through or saw, in one list (Security > Attacks)",
+  "Usage": "[blocked | passed | seen] [from <protection>] [severity low | medium | high] [days <n>] [last <n>] [<word to find>]",
+  "More": "Every protection writes here: intrusion detection, the WAF, floods, scans, threat lists, malware, the antivirus, mail, and what your own filters refused. The same thing within a minute is one line with a count. With a word it shows the lines that hold it.",
+  "Level": "view",
+  "Examples": [
+   "show security-events",
+   "show security-events blocked from intel days 7",
+   "show security-events 198.51.100.7  # one address"
+  ]
+ },
+ {
+  "Path": "show protection-levels",
+  "Help": "The protection levels: home, school, office, government",
+  "Usage": "[<level>] [find <text>] [count] [as json]",
+  "More": "A level is one choice that turns on the protections for a kind of place. Name a level to see what it does and what it would change here.",
+  "Level": "view",
+  "Examples": [
+   "show protection-levels",
+   "show protection-levels school"
+  ]
+ },
+ {
+  "Path": "show security-check",
+  "Help": "The security score of the whole firewall, and what is open",
+  "Usage": "[all] [find <text>] [count] [as json]",
+  "More": "It looks at the protections, at what is published, at rules that let the whole internet in, at accounts, backups and updates, and at the firewall's own settings. 100 is the best score.",
+  "Level": "view",
+  "Examples": [
+   "show security-check",
+   "show security-check all  # also what is in order"
+  ]
  },
  {
   "Path": "show device",
@@ -1931,13 +2293,32 @@
   ]
  },
  {
-  "Path": "reset cut-off",
-  "Help": "Let an address through again that was cut off",
-  "Usage": "<address | hardware address>",
-  "More": "show attackers lists who is cut off.",
+  "Path": "reset site-cache",
+  "Help": "Throw away the answers of published sites kept in memory",
+  "Usage": "[<site>]",
+  "More": "",
   "Level": "admin",
   "Examples": [
-   "reset cut-off 198.51.100.7"
+   "reset site-cache  # of every site",
+   "reset site-cache shop"
+  ]
+ },
+ {
+  "Path": "reset web-log",
+  "Help": "Empty the web log",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "reset block-address",
+  "Help": "Let an address through again that was blocked",
+  "Usage": "<address | hardware address>",
+  "More": "show attackers lists who is blocked.",
+  "Level": "admin",
+  "Examples": [
+   "reset block-address 198.51.100.7"
   ]
  },
  {
@@ -2515,14 +2896,197 @@
   ]
  },
  {
-  "Path": "run cut-off",
-  "Help": "Cut an attacker off at once, for a while (not part of the draft)",
+  "Path": "run sign-everyone-out",
+  "Help": "End every sign-in on the page before the published sites",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run dns-address",
+  "Help": "What is typed into a device that uses this firewall's DNS from outside (it holds a secret)",
+  "Usage": "<device>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run dns-address laptop"
+  ]
+ },
+ {
+  "Path": "run make-bypass-code",
+  "Help": "Make a code that lifts filtering for one device for a while",
+  "Usage": "[minutes <n>] [uses <n>] [valid <hours>] [for \"<whom>\"]",
+  "More": "For one device that needs a blocked site for a while. The code is shown this once.",
+  "Level": "admin",
+  "Examples": [
+   "run make-bypass-code",
+   "run make-bypass-code minutes 60 uses 1 valid 8 for \"Aisyah, homework\""
+  ]
+ },
+ {
+  "Path": "run end-bypass",
+  "Help": "End a code, or filter a device again at once",
+  "Usage": "<code ID | device address>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run end-bypass 192.168.1.23  # filter this device again now"
+  ]
+ },
+ {
+  "Path": "run tighten-defense",
+  "Help": "Switch the adaptive defense on now, by hand",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run relax-defense",
+  "Help": "Switch the adaptive defense off now",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run wake",
+  "Help": "Switch a computer on (Wake on LAN)",
+  "Usage": "<name | hardware address>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run wake office-pc",
+   "run wake 52:54:00:12:34:56  # one that is not in the list"
+  ]
+ },
+ {
+  "Path": "run check-access-points",
+  "Help": "Ask each access point what it does now",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run send-wifi",
+  "Help": "Give an access point its Wi-Fi networks",
+  "Usage": "<access point>",
+  "More": "It replaces the networks the firewall gave it before, and leaves others alone. Who is on them loses the connection for a moment.",
+  "Level": "admin",
+  "Examples": [
+   "run send-wifi hall"
+  ]
+ },
+ {
+  "Path": "run discover-devices",
+  "Help": "Look which ports the devices that are online answer on",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run send-report",
+  "Help": "Send a scheduled report now",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run send-report Weekly"
+  ]
+ },
+ {
+  "Path": "run test-sign-in-service",
+  "Help": "Ask a sign-in service whether it answers",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run test-sign-in-service Office"
+  ]
+ },
+ {
+  "Path": "run check-firewalls",
+  "Help": "Ask every firewall looked after from here how it is",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": []
+ },
+ {
+  "Path": "run look-firewall",
+  "Help": "Show the certificate of a firewall, to accept it once",
+  "Usage": "<https://address>",
+  "More": "Nothing is sent to it.",
+  "Level": "admin",
+  "Examples": [
+   "run look-firewall https://10.20.0.1:8443"
+  ]
+ },
+ {
+  "Path": "run compare-policy",
+  "Help": "What sending the policy would change on a firewall; nothing is changed",
+  "Usage": "<firewall>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run compare-policy Branch"
+  ]
+ },
+ {
+  "Path": "run send-policy",
+  "Help": "Give a firewall the policy of this one",
+  "Usage": "<firewall>",
+  "More": "What runs here goes, not the draft. The other firewall applies it at once, and goes back by itself within two minutes when this one cannot reach it afterwards.",
+  "Level": "admin",
+  "Examples": [
+   "run compare-policy Branch",
+   "run send-policy Branch"
+  ]
+ },
+ {
+  "Path": "run update-firewall",
+  "Help": "Look for a new version on a firewall and install it there",
+  "Usage": "<firewall>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run update-firewall Branch"
+  ]
+ },
+ {
+  "Path": "run set-protection",
+  "Help": "Put the settings of a protection level into the draft",
+  "Usage": "<home | school | office | government>",
+  "More": "It only turns on: a stronger setting of yours stays, and each setting can be changed on its own afterwards. Nothing changes before apply.",
+  "Level": "edit",
+  "Examples": [
+   "run set-protection school",
+   "run set-protection government"
+  ]
+ },
+ {
+  "Path": "run fix-finding",
+  "Help": "Put the fix of a finding of the security check into the draft",
+  "Usage": "<finding>",
+  "More": "show security-check lists the findings and which of them have a fix. Nothing changes before apply.",
+  "Level": "edit",
+  "Examples": [
+   "run fix-finding protect.auto-block  # block attackers by itself",
+   "run fix-finding sites.waf  # the WAF on every published site"
+  ]
+ },
+ {
+  "Path": "run block-address",
+  "Help": "Block an attacker at once, for a while (not part of the draft)",
   "Usage": "<address | hardware address> [<minutes>]",
   "More": "Nothing from that address gets through, and its open connections end. It comes back by itself. For good, add a rule.",
   "Level": "admin",
   "Examples": [
-   "run cut-off 198.51.100.7  # for an hour",
-   "run cut-off 198.51.100.7 1440  # for a day"
+   "run block-address 198.51.100.7  # for an hour",
+   "run block-address 198.51.100.7 1440  # for a day"
   ]
  },
  {
@@ -2561,7 +3125,7 @@
   "Path": "run openvpn-disconnect",
   "Help": "Cut one OpenVPN user or session off now",
   "Usage": "<user> | <session number>",
-  "More": "A user is cut off on every server and device; a number ends one session. Someone who signs in with a certificate alone comes back by itself: turn off vpn-user keeps them out.",
+  "More": "A user is disconnected on every server and device; a number ends one session. Someone who signs in with a certificate alone comes back by itself: turn off vpn-user keeps them out.",
   "Level": "admin",
   "Examples": [
    "run openvpn-disconnect aina",
@@ -2788,6 +3352,70 @@
   "Examples": []
  },
  {
+  "Path": "change reverse-proxy",
+  "Help": "The reverse proxy: ports, where it is open, limits for each visitor, memory for kept answers",
+  "Usage": "<setting> <value>     (\"show settings reverse-proxy draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change adaptive-defense",
+  "Help": "Adaptive defense: how far above the usual traffic counts as an attack, and what it then turns on",
+  "Usage": "<setting> <value>     (\"show settings adaptive-defense draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change bgp",
+  "Help": "Dynamic routing: BGP, OSPF and BFD, and the community for addresses given up",
+  "Usage": "<setting> <value>     (\"show settings bgp draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change encrypted-dns",
+  "Help": "Encrypted DNS for devices outside: DoH and DoT, name, ports, certificate",
+  "Usage": "<setting> <value>     (\"show settings encrypted-dns draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change bypass-codes",
+  "Help": "Codes that lift filtering for a while: on or off, how long, how many uses",
+  "Usage": "<setting> <value>     (\"show settings bypass-codes draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change web-log",
+  "Help": "The web log: whether requests are kept, how many, for how long, and what of the device",
+  "Usage": "<setting> <value>     (\"show settings web-log draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change boards",
+  "Help": "Monitor boards: where the firewall is on the map",
+  "Usage": "<setting> <value>     (\"show settings boards draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change sign-in-services",
+  "Help": "Signing in with Google, Microsoft or another service: the address people open the web interface at",
+  "Usage": "<setting> <value>     (\"show settings sign-in-services draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
   "Path": "change siege",
   "Help": "Siege mode: the limits it enforces, and when it turns off by itself",
   "Usage": "<setting> <value>     (\"show settings siege draft\" lists the settings)",
@@ -2845,7 +3473,7 @@
  },
  {
   "Path": "change attacks",
-  "Help": "Attacks: the popup, cutting off by itself, port scan detection, addresses never cut off",
+  "Help": "Attacks: the popup, blocking by itself, port scan detection, addresses never blocked",
   "Usage": "<setting> <value>     (\"show settings attacks draft\" lists the settings)",
   "More": "",
   "Level": "edit",
@@ -3015,6 +3643,14 @@
   "Path": "change self-restart",
   "Help": "Restart the firewall when an address stops answering (off by default)",
   "Usage": "<setting> <value>     (\"show settings self-restart draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change shared-policy",
+  "Help": "What other firewalls get of this one's settings (groups; see show policy-groups), and whether it goes by itself (auto)",
+  "Usage": "<setting> <value>     (\"show settings shared-policy draft\" lists the settings)",
   "More": "",
   "Level": "edit",
   "Examples": []
@@ -3229,7 +3865,7 @@
   "Path": "change outbound",
   "Help": "Outbound translation: its mode, or one of its rules",
   "Usage": "automatic | hybrid | manual | off  |  <number | ID | note> on <interface> as interface | none | <address | first-last | network> [family ipv4 | ipv6] [from <address | group:<name> | any>]\n        [to | not-to <address | group:<name> | any>] [protocol any | tcp | udp | both | ping | esp | ah | gre] [port <ports>] [from-port <ports>]\n        [share per-device | spread | same-place] [as-ports <first-last> | as-ports any] [random-ports | keep-ports | fixed-ports] [marked <name> | marked any] [note \"<text>\"]",
-  "More": "A mode, or one of the rules. The manual mode starts with copies of the automatic rules, so nothing is cut off.",
+  "More": "A mode, or one of the rules. The manual mode starts with copies of the automatic rules, so nothing loses the internet.",
   "Level": "edit",
   "Examples": [
    "change outbound hybrid  # your rules first, then the automatic ones",
@@ -3566,6 +4202,144 @@
   "Examples": [
    "change port-knock ssh-door for 120",
    "change port-knock ssh-door ports 7001,8001,9001 within 15"
+  ]
+ },
+ {
+  "Path": "change site",
+  "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
+  "Usage": "<name> [domains <name>[,<name>]] [servers <http://address:port>[,...]] [certificate auto | letsencrypt | public | import | none] [waf off | detect | balanced | strict] [choose in-turn | least-busy | same-visitor] [redirect yes | no] [hsts yes | no] [keep-host yes | no] [from <address | network>[,...] | none] [countries any | only:<code>[,...] | not:<code>[,...]] [sign-in yes | no] [sign-in-groups <group>[,...] | none] [sign-in-hours <hours>] [login-form <path>[,...] | none] [login-tries <number>] [login-minutes <minutes>] [scan-uploads yes | no] [json-only <path>[,...] | none] [waf-skip <path>[,...] | none] [waf-off <rule>[,...] | none] [headers yes | no] [compress yes | no] [cache yes | no] [challenge off | busy | always] [challenge-work <bits>] [challenge-minutes <minutes>] [challenge-skip <path>[,...] | none] [health <path>] [any-certificate yes | no] [largest-upload <MB>] [name <new name>]",
+  "More": "Only what you name changes. login-form is the path the site's own sign-in form is sent to: an address that keeps guessing there is stopped. json-only are paths of an API: anything else than JSON is refused there. countries needs GeoIP on, scan-uploads the antivirus. challenge asks visitors to pass a short check in the browser: busy only while much is asked, always for everyone; never for programs such as apt.",
+  "Level": "edit",
+  "Examples": [
+   "change site shop countries only:MY,SG",
+   "change site shop login-form /login login-tries 8 login-minutes 15",
+   "change site shop scan-uploads yes largest-upload 50",
+   "change site shop waf strict waf-off 5008",
+   "change site shop cache yes compress yes",
+   "change site shop challenge busy"
+  ]
+ },
+ {
+  "Path": "change waf-rule",
+  "Help": "Your own rules for what a request to a published site may hold (Services > WAF)",
+  "Usage": "<name> [action refuse | note | allow] [look-at fields | field-names | path | address | cookies | browser | headers | body | files | method] [named <field | header>] [that contains | is | starts-with | ends-with | matches] [text \"<text>\"] [path <path>] [method <method>] [sites <site>[,...] | all] [name <new name>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change waf-rule Monitor action note",
+   "change waf-rule \"No export\" sites all"
+  ]
+ },
+ {
+  "Path": "change given-up",
+  "Help": "Addresses of yours under a flood that the internet provider is asked to throw away (BGP blackhole)",
+  "Usage": "<address> [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change given-up 203.0.113.10 note \"Asked the provider too\""
+  ]
+ },
+ {
+  "Path": "change security-profile",
+  "Help": "Which checks the traffic of a rule goes through (Firewall > Security profiles)",
+  "Usage": "<name> [intrusion inspect | skip] [web-filter filter | skip] [antivirus scan | skip] [open-https follow | never] [web-proxy follow | direct] [name <new name>] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change security-profile Backup intrusion skip"
+  ]
+ },
+ {
+  "Path": "change dns-device",
+  "Help": "Phones and laptops outside that use this firewall's DNS (DNS > Encrypted endpoints)",
+  "Usage": "<name> [profile <profile> | none] [secret new] [name <new name>] [note \"<text>\"]",
+  "More": "secret new makes a new address; the old one stops working when you apply.",
+  "Level": "edit",
+  "Examples": [
+   "change dns-device laptop profile none",
+   "change dns-device laptop secret new"
+  ]
+ },
+ {
+  "Path": "change wake-machine",
+  "Help": "Computers the firewall can switch on (Wake on LAN)",
+  "Usage": "<name> [mac <hardware address>] [on <interface> | every] [name <new name>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change wake-machine office-pc on every"
+  ]
+ },
+ {
+  "Path": "change managed-wifi",
+  "Help": "Wi-Fi networks the access points are to offer (Network > Wireless controller)",
+  "Usage": "<name> [security open | wpa2 | wpa2-wpa3 | wpa3] [password <password>] [band both | 2.4 | 5] [hidden yes | no] [isolate yes | no] [name <new name>]",
+  "More": "A password that is not named stays.",
+  "Level": "edit",
+  "Examples": [
+   "change managed-wifi Guests band 2.4"
+  ]
+ },
+ {
+  "Path": "change access-point",
+  "Help": "Access points of other makes, watched and given their networks from here",
+  "Usage": "<name> [kind openwrt | routeros] [address <address>] [port <port>] [https yes | no] [username <name>] [password <password>] [accept <fingerprint>] [bridge <lan | bridge>] [offers <network>[,...] | none] [name <new name>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change access-point hall offers Office"
+  ]
+ },
+ {
+  "Path": "change report-mail",
+  "Help": "Reports sent by e-mail at set times (Reports > Scheduled reports)",
+  "Usage": "<name> [about summary | devices | security | bandwidth | compliance] [every daily | weekly | monthly] [on <mon ... sun | 1 ... 28>] [hour <0-23>] [to <e-mail address>[,...] | none] [spreadsheet yes | no] [name <new name>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change report-mail Weekly hour 8"
+  ]
+ },
+ {
+  "Path": "change board",
+  "Help": "Monitor boards: whole pages for a screen on the wall",
+  "Usage": "<name> [design grid | night-map | wall | radar | flow] [widgets <widget>[,...] | none] [name <new name>]",
+  "More": "widgets replaces the whole layout.",
+  "Level": "edit",
+  "Examples": [
+   "change board Wall design radar"
+  ]
+ },
+ {
+  "Path": "change kernel-setting",
+  "Help": "Kernel settings of your own, beyond those of the other pages (System > Advanced)",
+  "Usage": "<setting> [value <value>] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change kernel-setting net.core.somaxconn value 4096"
+  ]
+ },
+ {
+  "Path": "change sign-in-service",
+  "Help": "Google, Microsoft or another service that admins sign in with (System > Sign-in services)",
+  "Usage": "<name> [kind google | microsoft | oidc] [tenant <directory>] [issuer <https address>] [client-id <ID>] [client-secret <secret>] [domains <domain>[,...] | none] [people <e-mail>:<role>[,...] | none] [groups-in <name>] [group-roles <group>:<role>[,...] | none] [everyone-else <role> | none] [name <new name>]",
+  "More": "A secret that is not named stays.",
+  "Level": "edit",
+  "Examples": [
+   "change sign-in-service Office groups-in groups group-roles it:admin,helpdesk:viewer"
+  ]
+ },
+ {
+  "Path": "change other-firewall",
+  "Help": "Firewalls looked after from this one (System > Other firewalls)",
+  "Usage": "<name> [address <https://address>] [token <access token made there>] [accept <certificate>] [follow yes | no] [note <text>] [name <new name>]",
+  "More": "A token that is not named stays, unless the address changes.",
+  "Level": "edit",
+  "Examples": [
+   "change other-firewall Branch follow yes",
+   "change other-firewall Branch address https://branch.example.com"
   ]
  },
  {
@@ -4154,6 +4928,169 @@
   ]
  },
  {
+  "Path": "add site",
+  "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
+  "Usage": "<name> domains <name>[,<name>] servers <http://address:port>[,...] [certificate auto | letsencrypt | public | import | none] [waf off | detect | balanced | strict] [choose in-turn | least-busy | same-visitor] [redirect yes | no] [hsts yes | no] [keep-host yes | no] [from <address | network>[,...] | none] [countries any | only:<code>[,...] | not:<code>[,...]] [sign-in yes | no] [sign-in-groups <group>[,...] | none] [sign-in-hours <hours>] [login-form <path>[,...] | none] [login-tries <number>] [login-minutes <minutes>] [scan-uploads yes | no] [json-only <path>[,...] | none] [waf-skip <path>[,...] | none] [waf-off <rule>[,...] | none] [headers yes | no] [compress yes | no] [cache yes | no] [challenge off | busy | always] [challenge-work <bits>] [challenge-minutes <minutes>] [challenge-skip <path>[,...] | none] [health <path>] [any-certificate yes | no] [largest-upload <MB>]",
+  "More": "The firewall answers for the site and passes the requests on, so the WAF, the limits and the flood protection stand before the server. Publish a server this way rather than with a port forward. certificate auto is one the firewall makes (browsers warn), letsencrypt gets one over port 80, public uses the one of Services > Certificates. The firewall opens the proxy's ports by itself; their numbers are in show settings reverse-proxy.",
+  "Level": "edit",
+  "Examples": [
+   "add site shop domains shop.example.com servers http://192.168.2.10:8080 certificate public waf balanced",
+   "add site intranet domains intra.example.com servers 192.168.2.11 certificate public sign-in yes sign-in-groups staff  # people sign in on the firewall first",
+   "add site repo domains repo.example.com servers 192.168.2.12:8790 certificate none  # plain HTTP, for apt"
+  ]
+ },
+ {
+  "Path": "add waf-rule",
+  "Help": "Your own rules for what a request to a published site may hold (Services > WAF)",
+  "Usage": "<name> action refuse | note | allow [look-at fields | field-names | path | address | cookies | browser | headers | body | files | method] [named <field | header>] [that contains | is | starts-with | ends-with | matches] [text \"<text>\"] [path <path>] [method <method>] [sites <site>[,...] | all]",
+  "More": "Your own rules are asked before the firewall's, in their order. refuse stops the request whatever else it holds, note writes it down, allow lets it through without asking the other rules. Without a text, the path and the method alone decide. Text is compared without regard to capitals; matches takes a pattern.",
+  "Level": "edit",
+  "Examples": [
+   "add waf-rule \"No export\" action refuse path /export method GET sites shop",
+   "add waf-rule \"Old plugin\" action refuse path /plugins/old look-at fields named id that matches text \"[^0-9]\"  # only numbers belong there",
+   "add waf-rule Monitor action allow look-at browser that contains text uptime-probe"
+  ]
+ },
+ {
+  "Path": "add given-up",
+  "Help": "Addresses of yours under a flood that the internet provider is asked to throw away (BGP blackhole)",
+  "Usage": "<address> [note \"<text>\"]",
+  "More": "When a flood on one address fills the whole line, the firewall cannot help: the line is full before it. This asks your provider, over BGP, to throw the traffic for that address away, so the rest of your network is reached again. That address is off the internet until you remove it here. It must be in a network you announce, and the provider must know the community (show settings bgp).",
+  "Level": "edit",
+  "Examples": [
+   "add given-up 203.0.113.10 note \"Flood since noon\""
+  ]
+ },
+ {
+  "Path": "add security-profile",
+  "Help": "Which checks the traffic of a rule goes through (Firewall > Security profiles)",
+  "Usage": "<name> [intrusion inspect | skip] [web-filter filter | skip] [antivirus scan | skip] [open-https follow | never] [web-proxy follow | direct] [note \"<text>\"]",
+  "More": "For traffic that should go through fewer checks: a backup to the cloud, a camera recorder. Everything starts checked; name what is left out. Then give it to a rule.",
+  "Level": "edit",
+  "Examples": [
+   "add security-profile Backup antivirus skip web-proxy direct",
+   "add security-profile Cameras intrusion skip note \"Too much video\""
+  ]
+ },
+ {
+  "Path": "add dns-device",
+  "Help": "Phones and laptops outside that use this firewall's DNS (DNS > Encrypted endpoints)",
+  "Usage": "<name> [profile <profile> | none] [secret new] [note \"<text>\"]",
+  "More": "The device gets an address of its own with a secret in it, and the filtering profile you choose, wherever it is. First: change encrypted-dns name dns.example.com, with a name that points at this firewall, and change encrypted-dns enabled yes.",
+  "Level": "edit",
+  "Examples": [
+   "add dns-device \"Ali phone\" profile kids",
+   "add dns-device laptop"
+  ]
+ },
+ {
+  "Path": "add wake-machine",
+  "Help": "Computers the firewall can switch on (Wake on LAN)",
+  "Usage": "<name> mac <hardware address> [on <interface> | every]",
+  "More": "The computer must allow Wake on LAN in its BIOS and its system.",
+  "Level": "edit",
+  "Examples": [
+   "add wake-machine office-pc mac 52:54:00:12:34:56 on lan"
+  ]
+ },
+ {
+  "Path": "add managed-wifi",
+  "Help": "Wi-Fi networks the access points are to offer (Network > Wireless controller)",
+  "Usage": "<name> [security open | wpa2 | wpa2-wpa3 | wpa3] [password <password>] [band both | 2.4 | 5] [hidden yes | no] [isolate yes | no]",
+  "More": "A network the access points offer. Nothing is sent until run send-wifi.",
+  "Level": "edit",
+  "Examples": [
+   "add managed-wifi Office security wpa2-wpa3 password \"long secret words\"",
+   "add managed-wifi Guests security wpa2 password \"other words here\" isolate yes"
+  ]
+ },
+ {
+  "Path": "add access-point",
+  "Help": "Access points of other makes, watched and given their networks from here",
+  "Usage": "<name> kind openwrt | routeros address <address> [port <port>] [https yes | no] username <name> password <password> [accept <fingerprint>] [bridge <lan | bridge>] [offers <network>[,...] | none]",
+  "More": "OpenWrt with its ubus web service, or RouterOS 7 with its REST service. After apply, run check-access-points prints its certificate, to accept it once.",
+  "Level": "edit",
+  "Examples": [
+   "add access-point hall kind openwrt address 192.168.1.5 username root password \"its password\" bridge lan offers Office,Guests"
+  ]
+ },
+ {
+  "Path": "add report-mail",
+  "Help": "Reports sent by e-mail at set times (Reports > Scheduled reports)",
+  "Usage": "<name> about summary | devices | security | bandwidth | compliance [every daily | weekly | monthly] [on <mon ... sun | 1 ... 28>] [hour <0-23>] [to <e-mail address>[,...] | none] [spreadsheet yes | no]",
+  "More": "Needs the mail server of System > Notifications.",
+  "Level": "edit",
+  "Examples": [
+   "add report-mail Weekly about summary every weekly on mon hour 7 to boss@example.com",
+   "add report-mail Month about bandwidth every monthly on 1 spreadsheet yes"
+  ]
+ },
+ {
+  "Path": "add board",
+  "Help": "Monitor boards: whole pages for a screen on the wall",
+  "Usage": "<name> design grid | night-map | wall | radar | flow [widgets <widget>[,...] | none]",
+  "More": "grid is made of widgets; the others are whole screens around a map. The widgets are laid out three in a row; move them in the web interface.",
+  "Level": "edit",
+  "Examples": [
+   "add board Wall design night-map",
+   "add board Office design grid widgets interfaces,threats,dns,gateways"
+  ]
+ },
+ {
+  "Path": "add kernel-setting",
+  "Help": "Kernel settings of your own, beyond those of the other pages (System > Advanced)",
+  "Usage": "<setting> value <value> [note \"<text>\"]",
+  "More": "Only for settings no other page holds. A wrong value can make the firewall slow or unreachable: try one at a time.",
+  "Level": "edit",
+  "Examples": [
+   "add kernel-setting net.core.somaxconn value 8192 note \"Busy proxy\""
+  ]
+ },
+ {
+  "Path": "add sign-in-service",
+  "Help": "Google, Microsoft or another service that admins sign in with (System > Sign-in services)",
+  "Usage": "<name> kind google | microsoft | oidc [tenant <directory>] [issuer <https address>] client-id <ID> client-secret <secret> [domains <domain>[,...] | none] [people <e-mail>:<role>[,...] | none] [groups-in <name>] [group-roles <group>:<role>[,...] | none] [everyone-else <role> | none]",
+  "More": "The service gives you the client ID and secret when you register the firewall there; show sign-in-services prints the address to register. Whoever nothing names is refused, unless everyone-else has a role.",
+  "Level": "edit",
+  "Examples": [
+   "add sign-in-service Office kind microsoft tenant example.com client-id 1234 client-secret abcd people boss@example.com:admin",
+   "add sign-in-service Google kind google client-id 1234 client-secret abcd domains example.com everyone-else viewer"
+  ]
+ },
+ {
+  "Path": "add other-firewall",
+  "Help": "Firewalls looked after from this one (System > Other firewalls)",
+  "Usage": "<name> address <https://address> [token <access token made there>] [accept <certificate>] [follow yes | no] [note <text>]",
+  "More": "First, on the other firewall: make an access token (System > API) for an administrator's account. Then look at its certificate with run look-firewall, and accept it here. follow yes lets it take the policy of this one.",
+  "Level": "edit",
+  "Examples": [
+   "run look-firewall https://10.20.0.1",
+   "add other-firewall Branch address https://10.20.0.1 token fwt_... accept 3f9a... follow yes"
+  ]
+ },
+ {
+  "Path": "add waf-exception",
+  "Help": "Leave a rule of the WAF out for one field or below one path",
+  "Usage": "<site> [rule <number>] [field <name>] [path <path>]",
+  "More": "For a request that was good and was refused. show waf-events names the rule and the field. Leaving one rule out for one field is better than switching it off for the site.",
+  "Level": "edit",
+  "Examples": [
+   "add waf-exception shop rule 5008 field comment",
+   "add waf-exception shop rule 6002 path /admin/editor"
+  ]
+ },
+ {
+  "Path": "add known-device",
+  "Help": "Say that a device is known",
+  "Usage": "<hardware address> | all",
+  "More": "A known device raises no message about a new device.",
+  "Level": "edit",
+  "Examples": [
+   "add known-device 52:54:00:12:34:56",
+   "add known-device all  # everything seen so far"
+  ]
+ },
+ {
   "Path": "add vpn-device",
   "Help": "A phone or laptop that connects with WireGuard",
   "Usage": "<name> [to <tunnel>] [note \"<text>\"]",
@@ -4654,7 +5591,7 @@
   "Path": "remove openvpn-server",
   "Help": "More OpenVPN servers, each with its own port, network and sign-in (server 1 is change openvpn)",
   "Usage": "<name>",
-  "More": "Its clients are cut off at the next apply. Users limited to it need another server first.",
+  "More": "Its clients are disconnected at the next apply. Users limited to it need another server first.",
   "Level": "edit",
   "Examples": [
    "remove openvpn-server partners"
@@ -4708,6 +5645,156 @@
   "Level": "edit",
   "Examples": [
    "remove port-knock ssh-door"
+  ]
+ },
+ {
+  "Path": "remove site",
+  "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
+  "Usage": "<name>",
+  "More": "Its certificate goes with it when you apply.",
+  "Level": "edit",
+  "Examples": [
+   "remove site shop"
+  ]
+ },
+ {
+  "Path": "remove waf-rule",
+  "Help": "Your own rules for what a request to a published site may hold (Services > WAF)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove waf-rule Monitor"
+  ]
+ },
+ {
+  "Path": "remove given-up",
+  "Help": "Addresses of yours under a flood that the internet provider is asked to throw away (BGP blackhole)",
+  "Usage": "<address>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove given-up 203.0.113.10  # then: apply"
+  ]
+ },
+ {
+  "Path": "remove security-profile",
+  "Help": "Which checks the traffic of a rule goes through (Firewall > Security profiles)",
+  "Usage": "<name>",
+  "More": "Not while a rule still names it.",
+  "Level": "edit",
+  "Examples": [
+   "remove security-profile Backup"
+  ]
+ },
+ {
+  "Path": "remove dns-device",
+  "Help": "Phones and laptops outside that use this firewall's DNS (DNS > Encrypted endpoints)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove dns-device laptop"
+  ]
+ },
+ {
+  "Path": "remove wake-machine",
+  "Help": "Computers the firewall can switch on (Wake on LAN)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove wake-machine office-pc"
+  ]
+ },
+ {
+  "Path": "remove managed-wifi",
+  "Help": "Wi-Fi networks the access points are to offer (Network > Wireless controller)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove managed-wifi Guests"
+  ]
+ },
+ {
+  "Path": "remove access-point",
+  "Help": "Access points of other makes, watched and given their networks from here",
+  "Usage": "<name>",
+  "More": "It keeps the networks it has.",
+  "Level": "edit",
+  "Examples": [
+   "remove access-point hall"
+  ]
+ },
+ {
+  "Path": "remove report-mail",
+  "Help": "Reports sent by e-mail at set times (Reports > Scheduled reports)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove report-mail Weekly"
+  ]
+ },
+ {
+  "Path": "remove board",
+  "Help": "Monitor boards: whole pages for a screen on the wall",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove board Wall"
+  ]
+ },
+ {
+  "Path": "remove kernel-setting",
+  "Help": "Kernel settings of your own, beyond those of the other pages (System > Advanced)",
+  "Usage": "<setting>",
+  "More": "The kernel keeps the value until the next restart.",
+  "Level": "edit",
+  "Examples": [
+   "remove kernel-setting net.core.somaxconn"
+  ]
+ },
+ {
+  "Path": "remove sign-in-service",
+  "Help": "Google, Microsoft or another service that admins sign in with (System > Sign-in services)",
+  "Usage": "<name>",
+  "More": "Accounts it brought can no longer sign in with it.",
+  "Level": "edit",
+  "Examples": [
+   "remove sign-in-service Office"
+  ]
+ },
+ {
+  "Path": "remove other-firewall",
+  "Help": "Firewalls looked after from this one (System > Other firewalls)",
+  "Usage": "<name>",
+  "More": "Nothing changes on it. Revoke its token there.",
+  "Level": "edit",
+  "Examples": [
+   "remove other-firewall Branch"
+  ]
+ },
+ {
+  "Path": "remove waf-exception",
+  "Help": "Use the rule there again",
+  "Usage": "<site> <number>",
+  "More": "show waf-exceptions numbers them.",
+  "Level": "edit",
+  "Examples": [
+   "remove waf-exception shop 1"
+  ]
+ },
+ {
+  "Path": "remove known-device",
+  "Help": "Count a device as unknown again",
+  "Usage": "<hardware address>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove known-device 52:54:00:12:34:56"
   ]
  },
  {
@@ -5230,6 +6317,94 @@
   ]
  },
  {
+  "Path": "turn on site",
+  "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on site shop"
+  ]
+ },
+ {
+  "Path": "turn on waf-rule",
+  "Help": "Your own rules for what a request to a published site may hold (Services > WAF)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on waf-rule Monitor"
+  ]
+ },
+ {
+  "Path": "turn on given-up",
+  "Help": "Addresses of yours under a flood that the internet provider is asked to throw away (BGP blackhole)",
+  "Usage": "<address>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on given-up 203.0.113.10"
+  ]
+ },
+ {
+  "Path": "turn on dns-device",
+  "Help": "Phones and laptops outside that use this firewall's DNS (DNS > Encrypted endpoints)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on dns-device laptop"
+  ]
+ },
+ {
+  "Path": "turn on report-mail",
+  "Help": "Reports sent by e-mail at set times (Reports > Scheduled reports)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on report-mail Weekly"
+  ]
+ },
+ {
+  "Path": "turn on kernel-setting",
+  "Help": "Kernel settings of your own, beyond those of the other pages (System > Advanced)",
+  "Usage": "<setting>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on kernel-setting net.core.somaxconn"
+  ]
+ },
+ {
+  "Path": "turn on sign-in-service",
+  "Help": "Google, Microsoft or another service that admins sign in with (System > Sign-in services)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on sign-in-service Office"
+  ]
+ },
+ {
+  "Path": "turn on other-firewall",
+  "Help": "Firewalls looked after from this one (System > Other firewalls)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on other-firewall Branch"
+  ]
+ },
+ {
+  "Path": "turn on reverse-proxy",
+  "Help": "Publishing the sites of the reverse proxy",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
   "Path": "turn on health-event",
   "Help": "One event of the messages about the firewall's health",
   "Usage": "<event>",
@@ -5298,7 +6473,7 @@
   "Examples": []
  },
  {
-  "Path": "turn on auto-cut-off",
+  "Path": "turn on auto-block",
   "Help": "Blocking attackers by itself (Security > Attacks)",
   "Usage": "",
   "More": "",
@@ -5758,6 +6933,94 @@
   ]
  },
  {
+  "Path": "turn off site",
+  "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
+  "Usage": "<name>",
+  "More": "Visitors get the page for an unknown name.",
+  "Level": "edit",
+  "Examples": [
+   "turn off site shop"
+  ]
+ },
+ {
+  "Path": "turn off waf-rule",
+  "Help": "Your own rules for what a request to a published site may hold (Services > WAF)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off waf-rule Monitor"
+  ]
+ },
+ {
+  "Path": "turn off given-up",
+  "Help": "Addresses of yours under a flood that the internet provider is asked to throw away (BGP blackhole)",
+  "Usage": "<address>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off given-up 203.0.113.10"
+  ]
+ },
+ {
+  "Path": "turn off dns-device",
+  "Help": "Phones and laptops outside that use this firewall's DNS (DNS > Encrypted endpoints)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off dns-device laptop"
+  ]
+ },
+ {
+  "Path": "turn off report-mail",
+  "Help": "Reports sent by e-mail at set times (Reports > Scheduled reports)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off report-mail Weekly"
+  ]
+ },
+ {
+  "Path": "turn off kernel-setting",
+  "Help": "Kernel settings of your own, beyond those of the other pages (System > Advanced)",
+  "Usage": "<setting>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off kernel-setting net.core.somaxconn"
+  ]
+ },
+ {
+  "Path": "turn off sign-in-service",
+  "Help": "Google, Microsoft or another service that admins sign in with (System > Sign-in services)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off sign-in-service Office"
+  ]
+ },
+ {
+  "Path": "turn off other-firewall",
+  "Help": "Firewalls looked after from this one (System > Other firewalls)",
+  "Usage": "<name>",
+  "More": "It is not asked any more, and gets nothing.",
+  "Level": "edit",
+  "Examples": [
+   "turn off other-firewall Branch"
+  ]
+ },
+ {
+  "Path": "turn off reverse-proxy",
+  "Help": "Publishing the sites of the reverse proxy",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
   "Path": "turn off health-event",
   "Help": "One event of the messages about the firewall's health",
   "Usage": "<event>",
@@ -5824,7 +7087,7 @@
   "Examples": []
  },
  {
-  "Path": "turn off auto-cut-off",
+  "Path": "turn off auto-block",
   "Help": "Blocking attackers by itself (Security > Attacks)",
   "Usage": "",
   "More": "",

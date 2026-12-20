@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostics - API - HibraOS documentation</title>
+<meta name="description" content="Tests, captures, logs and tables. HibraOS API endpoints.">
+<link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/diagnostics/">
+<meta property="og:title" content="Diagnostics - API - HibraOS documentation"><meta property="og:description" content="Tests, captures, logs and tables. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/diagnostics/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/docs.css?7611f2137e">
+<script src="/docs.js?7611f2137e" defer></script>
+</head>
+<body class="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
+        <path fill="#2468f2" d="M100 96 C90 72 66 56 66 32 C69 14 90 10 100 21 Z M109.5 102.9 C129.2 86 137 58.2 159.9 50.8 C177.9 48.1 188.2 66.8 180.8 79.7 Z M105.9 114.1 C128.1 127.6 156.9 126.5 171 145.9 C179.2 162.2 164.5 177.8 150 174.8 Z M94.1 114.1 C88.1 139.4 98.1 166.4 84 185.9 C71 198.7 51.7 189.5 50 174.8 Z M90.5 102.9 C64.6 105 41.9 122.9 19.1 115.5 C2.9 107.1 5.6 85.8 19.2 79.7 Z"/>
+        <path fill="#8db4ff" d="M100 96 C110 72 134 56 134 32 C131 14 110 10 100 21 Z M109.5 102.9 C135.4 105 158.1 122.9 180.9 115.5 C197.1 107.1 194.4 85.8 180.8 79.7 Z M105.9 114.1 C111.9 139.4 101.9 166.4 116 185.9 C129 198.7 148.3 189.5 150 174.8 Z M94.1 114.1 C71.9 127.6 43.1 126.5 29 145.9 C20.8 162.2 35.5 177.8 50 174.8 Z M90.5 102.9 C70.8 86 63 58.2 40.1 50.8 C22.1 48.1 11.8 66.8 19.2 79.7 Z"/>
+    </symbol></svg>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/" class=on aria-current=page>Diagnostics</a><div class="in"><a href="#all">Diagnostics</a><a href="#capture">Capture</a><a href="#disks">Disks</a><a href="#hop">Hop</a><a href="#logs">Logs</a><a href="#lookup">Lookup</a><a href="#monitor">Monitor</a><a href="#neighbours">Neighbours</a><a href="#nftables">Nftables</a><a href="#ping">Ping</a><a href="#port">Port</a><a href="#port-scan">Port scan</a><a href="#routes">Routes</a><a href="#sockets">Sockets</a><a href="#speed">Speed</a><a href="#speed-internet">Speed internet</a><a href="#speed-server">Speed server</a><a href="#states">States</a><a href="#support">Support</a><a href="#suricata">Suricata</a></div><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>Diagnostics</h1><p class="lead">Tests, captures, logs and tables.</p><h2 id="all">Diagnostics</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics</code><small>Read it. <i>Diagnostics: view.</i></small></td></tr></tbody></table></div><h2 id="capture">Capture</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>capture</code><small>Read the list. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>capture</code><small>Add one. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>capture/<wbr>live</code><small>Read live. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>capture/<wbr>stop</code><small>Stop it. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>capture/<wbr><u>{id}</<wbr>u></code><small>Remove one. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>capture/<wbr><u>{id}</<wbr>u>/<wbr>download</code><small>Download it as a file. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>capture/<wbr><u>{id}</<wbr>u>/<wbr>text</code><small>Read text. <i>Diagnostics: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/diagnostics/capture answers on a new firewall</summary><pre>{
+ &quot;captures&quot;: [],
+ &quot;keeps&quot;: 8,
+ &quot;live&quot;: false,
+ &quot;maxCount&quot;: 50000,
+ &quot;maxSeconds&quot;: 600,
+ &quot;maxSize&quot;: 65535,
+ &quot;protos&quot;: [
+  &quot;tcp&quot;,
+  &quot;udp&quot;
+ ],
+ &quot;tunnels&quot;: [],
+ &quot;tzspPort&quot;: 37008
+}</pre></details><h2 id="disks">Disks</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>disks</code><small>Read disks. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>disks/<wbr>self-tests</code><small>Read the list. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>disks/<wbr>self-tests</code><small>Add one. <i>Diagnostics: change.</i></small></td></tr></tbody></table></div><h2 id="hop">Hop</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>hop</code><small>Hop. <i>Diagnostics: change.</i></small></td></tr></tbody></table></div><h2 id="logs">Logs</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>logs</code><small>Read logs. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>logs/<wbr>download</code><small>Download it as a file. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>logs/<wbr>packets</code><small>Read packets. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>logs/<wbr>packets/<wbr>download</code><small>Download it as a file. <i>Diagnostics: view.</i></small></td></tr></tbody></table></div><h2 id="lookup">Lookup</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>lookup</code><small>Look one up. <i>Diagnostics: change.</i></small></td></tr></tbody></table></div><h2 id="monitor">Monitor</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>gateways</code><small>Read gateways. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>graphs</code><small>Read graphs. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>interfaces</code><small>Read interfaces. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>queues</code><small>Read queues. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>resources</code><small>Read resources. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>services</code><small>Read services. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>services/<wbr><u>{id}</<wbr>u>/<wbr>restart</code><small>Restart it, for one. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>services/<wbr><u>{id}</<wbr>u>/<wbr>start</code><small>Start it, for one. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>services/<wbr><u>{id}</<wbr>u>/<wbr>stop</code><small>Stop it, for one. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>talkers</code><small>Read talkers. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>traffic</code><small>Read traffic. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>uptime</code><small>Read uptime. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>watch</code><small>Read the settings. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>watch</code><small>Change the settings. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>watch/<wbr>try</code><small>Try. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>monitor/<wbr>world</code><small>Read world. <i>Diagnostics: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/diagnostics/monitor/watch answers on a new firewall</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;draft&quot;: {
+  &quot;targets&quot;: []
+ },
+ &quot;kinds&quot;: [
+  &quot;ping&quot;,
+  &quot;port&quot;
+ ],
+ &quot;live&quot;: false,
+ &quot;maxTargets&quot;: 50,
+ &quot;running&quot;: {
+  &quot;targets&quot;: []
+ },
+ &quot;states&quot;: [],
+ &quot;window&quot;: 10
+}</pre></details><h2 id="neighbours">Neighbours</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>neighbours</code><small>Read neighbours. <i>Diagnostics: view.</i></small></td></tr></tbody></table></div><h2 id="nftables">Nftables</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>nftables</code><small>Read nftables. <i>Diagnostics: view.</i></small></td></tr></tbody></table></div><h2 id="ping">Ping</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>ping</code><small>Ping. <i>Diagnostics: change.</i></small></td></tr></tbody></table></div><h2 id="port">Port</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>port</code><small>Port. <i>Diagnostics: change.</i></small></td></tr></tbody></table></div><h2 id="port-scan">Port scan</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>port-scan</code><small>Read the list. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>port-scan</code><small>Add one. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>port-scan/<wbr>stop</code><small>Stop it. <i>Diagnostics: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/diagnostics/port-scan answers on a new firewall</summary><pre>{
+ &quot;addresses&quot;: 0,
+ &quot;by&quot;: &quot;&quot;,
+ &quot;common&quot;: [
+  7,
+  13
+ ],
+ &quot;done&quot;: 0,
+ &quot;failed&quot;: 0,
+ &quot;hosts&quot;: [],
+ &quot;maxHosts&quot;: 1024,
+ &quot;maxProbes&quot;: 300000,
+ &quot;networks&quot;: [],
+ &quot;phase&quot;: &quot;&quot;,
+ &quot;ports&quot;: 0,
+ &quot;problem&quot;: &quot;&quot;,
+ &quot;request&quot;: {
+  &quot;identify&quot;: false,
+  &quot;outside&quot;: false,
+  &quot;ports&quot;: &quot;&quot;,
+  &quot;silent&quot;: false,
+  &quot;speed&quot;: &quot;&quot;,
+  &quot;targets&quot;: &quot;&quot;
+ },
+ &quot;running&quot;: false,
+ &quot;total&quot;: 0
+}</pre></details><h2 id="routes">Routes</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>routes</code><small>Read routes. <i>Diagnostics: view.</i></small></td></tr></tbody></table></div><h2 id="sockets">Sockets</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>sockets</code><small>Read sockets. <i>Diagnostics: view.</i></small></td></tr></tbody></table></div><h2 id="speed">Speed</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>speed</code><small>Speed. <i>Diagnostics: change.</i></small></td></tr></tbody></table></div><h2 id="speed-internet">Speed internet</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>speed-internet</code><small>Read speed internet. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>speed-internet/<wbr>servers</code><small>Servers. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>speed-internet/<wbr>start</code><small>Start it. <i>Diagnostics: change.</i></small></td></tr></tbody></table></div><h2 id="speed-server">Speed server</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>speed-server</code><small>Read the settings. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>speed-server</code><small>Change the settings. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>speed-server/<wbr>start</code><small>Start it. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>speed-server/<wbr>stop</code><small>Stop it. <i>Diagnostics: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/diagnostics/speed-server answers on a new firewall</summary><pre>{
+ &quot;available&quot;: false,
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;enabled&quot;: false,
+  &quot;interfaces&quot;: [],
+  &quot;port&quot;: 8180,
+  &quot;stopMinutes&quot;: 60
+ },
+ &quot;interfaces&quot;: [],
+ &quot;maxStop&quot;: 1440,
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;enabled&quot;: false,
+  &quot;interfaces&quot;: [],
+  &quot;port&quot;: 8180,
+  &quot;stopMinutes&quot;: 60
+ },
+ &quot;state&quot;: {
+  &quot;by&quot;: &quot;&quot;,
+  &quot;port&quot;: 0,
+  &quot;problem&quot;: &quot;&quot;,
+  &quot;results&quot;: [],
+  &quot;running&quot;: false,
+  &quot;tests&quot;: 0
+ },
+ &quot;urls&quot;: []
+}</pre></details><h2 id="states">States</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>states</code><small>Read states. <i>Diagnostics: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>states/<wbr>close</code><small>Close. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>states/<wbr>download</code><small>Download it as a file. <i>Diagnostics: view.</i></small></td></tr></tbody></table></div><h2 id="support">Support</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>support</code><small>Read the list. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>support</code><small>Add one. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>support/<wbr>files/<wbr><u>{name}</<wbr>u></code><small>Read one. <i>Diagnostics: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>support/<wbr>files/<wbr><u>{name}</<wbr>u></code><small>Remove one. <i>Diagnostics: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/diagnostics/support answers on a new firewall</summary><pre>{
+ &quot;files&quot;: [],
+ &quot;kept&quot;: 10,
+ &quot;live&quot;: false,
+ &quot;logHours&quot;: 6
+}</pre></details><h2 id="suricata">Suricata</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>diagnostics/<wbr>suricata</code><small>Read suricata. <i>Diagnostics: view.</i></small></td></tr></tbody></table></div><a class="next" href="/api/every-endpoint/overview/">Next: Overview</a></main></div>
+</body>
+</html>

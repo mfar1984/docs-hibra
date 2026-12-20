@@ -1,0 +1,1744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System - API - HibraOS documentation</title>
+<meta name="description" content="Name, time, updates, licence, backups, power, notifications and other firewalls. HibraOS API endpoints.">
+<link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/system/">
+<meta property="og:title" content="System - API - HibraOS documentation"><meta property="og:description" content="Name, time, updates, licence, backups, power, notifications and other firewalls. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/system/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/docs.css?7611f2137e">
+<script src="/docs.js?7611f2137e" defer></script>
+</head>
+<body class="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
+        <path fill="#2468f2" d="M100 96 C90 72 66 56 66 32 C69 14 90 10 100 21 Z M109.5 102.9 C129.2 86 137 58.2 159.9 50.8 C177.9 48.1 188.2 66.8 180.8 79.7 Z M105.9 114.1 C128.1 127.6 156.9 126.5 171 145.9 C179.2 162.2 164.5 177.8 150 174.8 Z M94.1 114.1 C88.1 139.4 98.1 166.4 84 185.9 C71 198.7 51.7 189.5 50 174.8 Z M90.5 102.9 C64.6 105 41.9 122.9 19.1 115.5 C2.9 107.1 5.6 85.8 19.2 79.7 Z"/>
+        <path fill="#8db4ff" d="M100 96 C110 72 134 56 134 32 C131 14 110 10 100 21 Z M109.5 102.9 C135.4 105 158.1 122.9 180.9 115.5 C197.1 107.1 194.4 85.8 180.8 79.7 Z M105.9 114.1 C111.9 139.4 101.9 166.4 116 185.9 C129 198.7 148.3 189.5 150 174.8 Z M94.1 114.1 C71.9 127.6 43.1 126.5 29 145.9 C20.8 162.2 35.5 177.8 50 174.8 Z M90.5 102.9 C70.8 86 63 58.2 40.1 50.8 C22.1 48.1 11.8 66.8 19.2 79.7 Z"/>
+    </symbol></svg>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/" class=on aria-current=page>System</a><div class="in"><a href="#advanced">Advanced</a><a href="#ai">AI</a><a href="#api">API</a><a href="#automation">Automation</a><a href="#backup">Backup</a><a href="#fleet">Fleet</a><a href="#general">General</a><a href="#general-access">Access</a><a href="#general-alerts">Alerts</a><a href="#general-boards">Boards</a><a href="#general-changes">Changes</a><a href="#general-cli">Command line</a><a href="#general-connections">Connections</a><a href="#general-console">Console</a><a href="#general-encryption">Encryption</a><a href="#general-hardware-info">Hardware info</a><a href="#general-hardware-power">Hardware power</a><a href="#general-kernel">Kernel</a><a href="#general-logging">Logging</a><a href="#general-name-resolution">Name resolution</a><a href="#general-notifications">Notifications</a><a href="#general-performance">Performance</a><a href="#general-power">Power</a><a href="#general-privacy">Privacy</a><a href="#general-reports">Reports</a><a href="#general-security-check">Security check</a><a href="#general-self-restart">Self restart</a><a href="#general-signin">Sign-in</a><a href="#general-ssh">SSH</a><a href="#general-web">Web</a><a href="#general-web-guard">Web guard</a><a href="#licence">Licence</a><a href="#plugins">Plugins</a><a href="#restore-defaults">Restore defaults</a><a href="#status">Status</a><a href="#timezones">Timezones</a><a href="#updates">Updates</a><a href="#wizard">Wizard</a></div><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>System</h1><p class="lead">Name, time, updates, licence, backups, power, notifications and other firewalls.</p><h2 id="advanced">Advanced</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>advanced</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>advanced</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/advanced answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;sysctls&quot;: []
+ },
+ &quot;limits&quot;: {
+  &quot;note&quot;: 120,
+  &quot;settings&quot;: 64,
+  &quot;value&quot;: 200
+ },
+ &quot;numbers&quot;: [
+  {
+   &quot;href&quot;: &quot;/system?tab=connections&quot;,
+   &quot;key&quot;: &quot;net.netfilter.nf_conntrack_count&quot;,
+   &quot;label&quot;: &quot;Connections tracked now&quot;,
+   &quot;page&quot;: &quot;Connections&quot;,
+   &quot;value&quot;: &quot;&quot;
+  },
+  {
+   &quot;href&quot;: &quot;/system?tab=connections&quot;,
+   &quot;key&quot;: &quot;net.netfilter.nf_conntrack_max&quot;,
+   &quot;label&quot;: &quot;Most connections tracked&quot;,
+   &quot;page&quot;: &quot;Connections&quot;,
+   &quot;value&quot;: &quot;&quot;
+  }
+ ],
+ &quot;roots&quot;: [
+  &quot;net.&quot;,
+  &quot;vm.&quot;
+ ],
+ &quot;rows&quot;: [],
+ &quot;running&quot;: {
+  &quot;sysctls&quot;: []
+ }
+}</pre></details><h2 id="ai">AI</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>ai</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>ai</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>ai/<wbr>check</code><small>Check it now. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/ai answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;effort&quot;: &quot;low&quot;,
+  &quot;enabled&quot;: false,
+  &quot;hide&quot;: true,
+  &quot;key&quot;: &quot;&quot;,
+  &quot;mayPropose&quot;: true,
+  &quot;model&quot;: &quot;gpt-6.2-sol&quot;,
+  &quot;monthUsd&quot;: 5,
+  &quot;priceCached&quot;: 0.1,
+  &quot;priceIn&quot;: 2,
+  &quot;priceOut&quot;: 10,
+  &quot;provider&quot;: &quot;openai&quot;,
+  &quot;url&quot;: &quot;&quot;
+ },
+ &quot;keySet&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;models&quot;: [
+  {
+   &quot;about&quot;: &quot;Balanced: the one to start with&quot;,
+   &quot;cached&quot;: 0.1,
+   &quot;id&quot;: &quot;gpt-6.2-sol&quot;,
+   &quot;in&quot;: 2,
+   &quot;out&quot;: 10
+  },
+  {
+   &quot;about&quot;: &quot;The most capable, and the most expensive&quot;,
+   &quot;cached&quot;: 0.4,
+   &quot;id&quot;: &quot;gpt-6.3-astra&quot;,
+   &quot;in&quot;: 8,
+   &quot;out&quot;: 40
+  }
+ ],
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;effort&quot;: &quot;low&quot;,
+  &quot;enabled&quot;: false,
+  &quot;hide&quot;: true,
+  &quot;key&quot;: &quot;&quot;,
+  &quot;mayPropose&quot;: true,
+  &quot;model&quot;: &quot;gpt-6.2-sol&quot;,
+  &quot;monthUsd&quot;: 5,
+  &quot;priceCached&quot;: 0.1,
+  &quot;priceIn&quot;: 2,
+  &quot;priceOut&quot;: 10,
+  &quot;provider&quot;: &quot;openai&quot;,
+  &quot;url&quot;: &quot;&quot;
+ },
+ &quot;usage&quot;: []
+}</pre></details><h2 id="api">API</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>api/<wbr>routes</code><small>Read routes. <i>Any account.</i></small></td></tr></tbody></table></div><h2 id="automation">Automation</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>automation</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>automation</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>automation/<wbr>clear</code><small>Clear it. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>automation/<wbr>try</code><small>Try. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/automation answers on a new firewall</summary><pre>{
+ &quot;actions&quot;: [
+  &quot;message&quot;,
+  &quot;cut&quot;
+ ],
+ &quot;blockRules&quot;: [],
+ &quot;devices&quot;: [],
+ &quot;draft&quot;: {
+  &quot;rules&quot;: []
+ },
+ &quot;gateways&quot;: [],
+ &quot;kinds&quot;: [
+  &quot;scan&quot;,
+  &quot;intrusion&quot;
+ ],
+ &quot;last&quot;: null,
+ &quot;machines&quot;: [],
+ &quot;maxActions&quot;: 5,
+ &quot;maxPerHour&quot;: 60,
+ &quot;maxRules&quot;: 50,
+ &quot;messages&quot;: false,
+ &quot;running&quot;: {
+  &quot;rules&quot;: []
+ },
+ &quot;runs&quot;: [],
+ &quot;skipped&quot;: 0,
+ &quot;trace&quot;: true,
+ &quot;triggers&quot;: [
+  &quot;attack&quot;,
+  &quot;gateway-down&quot;
+ ],
+ &quot;watches&quot;: []
+}</pre></details><h2 id="backup">Backup</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup</code><small>Read the settings. <i>Backup and restore: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup</code><small>Change the settings. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup/<wbr>factory</code><small>Factory. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup/<wbr>file</code><small>File. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup/<wbr>files/<wbr><u>{name}</<wbr>u></code><small>Read one. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup/<wbr>files/<wbr><u>{name}</<wbr>u></code><small>Remove one. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup/<wbr>make</code><small>Make. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup/<wbr>open</code><small>Open. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup/<wbr>passphrase</code><small>Passphrase. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup/<wbr>remote/<wbr>test</code><small>Try it. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup/<wbr>restore</code><small>Restore. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup/<wbr>undo</code><small>Undo. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup/<wbr>versions</code><small>Read versions. <i>Backup and restore: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup/<wbr>versions/<wbr><u>{version}</<wbr>u></code><small>Read one. <i>Backup and restore: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>backup/<wbr>versions/<wbr><u>{version}</<wbr>u>/<wbr>restore</code><small>Restore, for one. <i>Backup and restore: change.</i></small></td></tr></tbody></table></div><h2 id="fleet">Fleet</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>fleet</code><small>Read the settings. <i>Users and access: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>fleet</code><small>Change the settings. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>fleet/<wbr>certificate</code><small>Certificate. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>fleet/<wbr>check</code><small>Check it now. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>fleet/<wbr>compare</code><small>Compare. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>fleet/<wbr>send</code><small>Send it now. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>fleet/<wbr>update</code><small>Update it. <i>Users and access: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/fleet answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;auto&quot;: false,
+  &quot;firewalls&quot;: [],
+  &quot;groups&quot;: []
+ },
+ &quot;groups&quot;: [
+  {
+   &quot;id&quot;: &quot;objects&quot;,
+   &quot;keeps&quot;: &quot;Nothing: aliases and schedules made on the other firewall go away. One that a rule there still uses stops the whole sending.&quot;,
+   &quot;label&quot;: &quot;Aliases, schedules, security profiles and online services&quot;
+  },
+  {
+   &quot;id&quot;: &quot;filtering&quot;,
+   &quot;keeps&quot;: &quot;Which device or network has which profile, and the bypass codes.&quot;,
+   &quot;label&quot;: &quot;Filtering profiles, custom rules and blocklists&quot;
+  }
+ ],
+ &quot;running&quot;: {
+  &quot;auto&quot;: false,
+  &quot;firewalls&quot;: [],
+  &quot;groups&quot;: []
+ },
+ &quot;states&quot;: [],
+ &quot;tokenSet&quot;: {},
+ &quot;version&quot;: &quot;test&quot;
+}</pre></details><h2 id="general">General</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;domain&quot;: &quot;home.arpa&quot;,
+  &quot;hostname&quot;: &quot;firewall&quot;,
+  &quot;ntpServers&quot;: [
+   &quot;pool.ntp.org&quot;,
+   &quot;time.cloudflare.com&quot;
+  ],
+  &quot;timezone&quot;: &quot;Etc/UTC&quot;
+ },
+ &quot;running&quot;: {
+  &quot;domain&quot;: &quot;home.arpa&quot;,
+  &quot;hostname&quot;: &quot;firewall&quot;,
+  &quot;ntpServers&quot;: [
+   &quot;pool.ntp.org&quot;,
+   &quot;time.cloudflare.com&quot;
+  ],
+  &quot;timezone&quot;: &quot;Etc/UTC&quot;
+ }
+}</pre></details><h2 id="general-access">Access</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>access</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>access</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/access answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;insideOnly&quot;: true,
+  &quot;keepWayIn&quot;: true,
+  &quot;ping&quot;: &quot;private&quot;,
+  &quot;ssh&quot;: false,
+  &quot;sshFrom&quot;: [],
+  &quot;webAnywhere&quot;: false,
+  &quot;webFrom&quot;: []
+ },
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;insideOnly&quot;: true,
+  &quot;keepWayIn&quot;: true,
+  &quot;ping&quot;: &quot;private&quot;,
+  &quot;ssh&quot;: false,
+  &quot;sshFrom&quot;: [],
+  &quot;webAnywhere&quot;: false,
+  &quot;webFrom&quot;: []
+ },
+ &quot;you&quot;: {
+  &quot;address&quot;: &quot;192.168.1.50&quot;,
+  &quot;allowedAfter&quot;: true,
+  &quot;allowedNow&quot;: true
+ }
+}</pre></details><h2 id="general-alerts">Alerts</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>alerts</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>alerts</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/alerts answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;events&quot;: [
+   {
+    &quot;enabled&quot;: true,
+    &quot;kind&quot;: &quot;service&quot;,
+    &quot;limit&quot;: 0,
+    &quot;minutes&quot;: 2
+   },
+   {
+    &quot;enabled&quot;: true,
+    &quot;kind&quot;: &quot;disk&quot;,
+    &quot;limit&quot;: 0,
+    &quot;minutes&quot;: 0
+   }
+  ],
+  &quot;quietMinutes&quot;: 60,
+  &quot;recovered&quot;: true
+ },
+ &quot;kinds&quot;: [
+  &quot;service&quot;,
+  &quot;disk&quot;
+ ],
+ &quot;live&quot;: false,
+ &quot;messages&quot;: false,
+ &quot;open&quot;: [],
+ &quot;running&quot;: {
+  &quot;events&quot;: [
+   {
+    &quot;enabled&quot;: true,
+    &quot;kind&quot;: &quot;service&quot;,
+    &quot;limit&quot;: 0,
+    &quot;minutes&quot;: 2
+   },
+   {
+    &quot;enabled&quot;: true,
+    &quot;kind&quot;: &quot;disk&quot;,
+    &quot;limit&quot;: 0,
+    &quot;minutes&quot;: 0
+   }
+  ],
+  &quot;quietMinutes&quot;: 60,
+  &quot;recovered&quot;: true
+ },
+ &quot;sent&quot;: [],
+ &quot;ups&quot;: false
+}</pre></details><h2 id="general-boards">Boards</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>boards</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>boards</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/boards answers on a new firewall</summary><pre>{
+ &quot;columns&quot;: 12,
+ &quot;countries&quot;: [
+  {
+   &quot;code&quot;: &quot;AF&quot;,
+   &quot;name&quot;: &quot;Afghanistan&quot;
+  },
+  {
+   &quot;code&quot;: &quot;AL&quot;,
+   &quot;name&quot;: &quot;Albania&quot;
+  }
+ ],
+ &quot;designs&quot;: [
+  &quot;grid&quot;,
+  &quot;nightmap&quot;
+ ],
+ &quot;draft&quot;: {
+  &quot;boards&quot;: [],
+  &quot;location&quot;: {
+   &quot;country&quot;: &quot;&quot;,
+   &quot;lat&quot;: 0,
+   &quot;lon&quot;: 0,
+   &quot;place&quot;: &quot;&quot;
+  },
+  &quot;sites&quot;: []
+ },
+ &quot;links&quot;: [],
+ &quot;maxBoards&quot;: 6,
+ &quot;maxRows&quot;: 60,
+ &quot;maxSites&quot;: 64,
+ &quot;maxWidgets&quot;: 24,
+ &quot;running&quot;: {
+  &quot;boards&quot;: [],
+  &quot;location&quot;: {
+   &quot;country&quot;: &quot;&quot;,
+   &quot;lat&quot;: 0,
+   &quot;lon&quot;: 0,
+   &quot;place&quot;: &quot;&quot;
+  },
+  &quot;sites&quot;: []
+ },
+ &quot;types&quot;: [
+  &quot;interfaces&quot;,
+  &quot;devices&quot;
+ ]
+}</pre></details><h2 id="general-changes">Changes</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>changes</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>changes</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/changes answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;noteRequired&quot;: false,
+  &quot;trialEveryChange&quot;: false,
+  &quot;trialMinutes&quot;: 1,
+  &quot;versionsKept&quot;: 100
+ },
+ &quot;fixedTrialSeconds&quot;: 0,
+ &quot;running&quot;: {
+  &quot;noteRequired&quot;: false,
+  &quot;trialEveryChange&quot;: false,
+  &quot;trialMinutes&quot;: 1,
+  &quot;versionsKept&quot;: 100
+ }
+}</pre></details><h2 id="general-cli">Command line</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>cli/<wbr>support</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>cli/<wbr>support</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>cli/<wbr>unlock-password</code><small>Save. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/cli/support answers on a new firewall</summary><pre>{
+ &quot;open&quot;: false
+}</pre></details><h2 id="general-connections">Connections</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>connections</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>connections</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/connections answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;accounting&quot;: true,
+  &quot;adaptive&quot;: true,
+  &quot;beLiberal&quot;: false,
+  &quot;configured&quot;: true,
+  &quot;helpers&quot;: [],
+  &quot;logDropped&quot;: false,
+  &quot;logDroppedOn&quot;: [],
+  &quot;logInvalid&quot;: &quot;off&quot;,
+  &quot;logNoise&quot;: false,
+  &quot;logReasons&quot;: false,
+  &quot;max&quot;: 0,
+  &quot;onWanChange&quot;: &quot;old&quot;,
+  &quot;tcpTracking&quot;: &quot;strict&quot;,
+  &quot;timeoutValues&quot;: {
+   &quot;generic&quot;: 600,
+   &quot;icmp&quot;: 30,
+   &quot;tcpCloseWait&quot;: 60,
+   &quot;tcpEstablished&quot;: 432000,
+   &quot;tcpFinWait&quot;: 120,
+   &quot;tcpLastAck&quot;: 30,
+   &quot;tcpSynRecv&quot;: 60,
+   &quot;tcpSynSent&quot;: 120,
+   &quot;tcpTimeWait&quot;: 120,
+   &quot;tcpUnack&quot;: 300,
+   &quot;udp&quot;: 30,
+   &quot;udpStream&quot;: 120
+  },
+  &quot;timeouts&quot;: &quot;normal&quot;,
+  &quot;timestamps&quot;: true,
+  &quot;warnPercent&quot;: 80
+ },
+ &quot;found&quot;: {
+  &quot;autoMax&quot;: 0,
+  &quot;helpers&quot;: [
+   {
+    &quot;label&quot;: &quot;FTP&quot;,
+    &quot;name&quot;: &quot;ftp&quot;,
+    &quot;parts&quot;: [
+     {
+      &quot;kernel&quot;: &quot;ftp&quot;,
+      &quot;port&quot;: 21,
+      &quot;protocol&quot;: &quot;tcp&quot;
+     }
+    ]
+   },
+   {
+    &quot;label&quot;: &quot;TFTP&quot;,
+    &quot;name&quot;: &quot;tftp&quot;,
+    &quot;parts&quot;: [
+     {
+      &quot;kernel&quot;: &quot;tftp&quot;,
+      &quot;port&quot;: 69,
+      &quot;protocol&quot;: &quot;udp&quot;
+     }
+    ]
+   }
+  ],
+  &quot;helpersLoaded&quot;: [],
+  &quot;interfaces&quot;: {},
+  &quot;live&quot;: {
+   &quot;accounting&quot;: false,
+   &quot;beLiberal&quot;: false,
+   &quot;buckets&quot;: 0,
+   &quot;known&quot;: false,
+   &quot;tcpLoose&quot;: false,
+   &quot;timeouts&quot;: {
+    &quot;generic&quot;: 0,
+    &quot;icmp&quot;: 0,
+    &quot;tcpCloseWait&quot;: 0,
+    &quot;tcpEstablished&quot;: 0,
+    &quot;tcpFinWait&quot;: 0,
+    &quot;tcpLastAck&quot;: 0,
+    &quot;tcpSynRecv&quot;: 0,
+    &quot;tcpSynSent&quot;: 0,
+    &quot;tcpTimeWait&quot;: 0,
+    &quot;tcpUnack&quot;: 0,
+    &quot;udp&quot;: 0,
+    &quot;udpStream&quot;: 0
+   },
+   &quot;timestamps&quot;: false
+  },
+  &quot;memoryMiB&quot;: 0,
+  &quot;profiles&quot;: {
+   &quot;latency&quot;: {
+    &quot;generic&quot;: 600,
+    &quot;icmp&quot;: 60,
+    &quot;tcpCloseWait&quot;: 120,
+    &quot;tcpEstablished&quot;: 432000,
+    &quot;tcpFinWait&quot;: 240,
+    &quot;tcpLastAck&quot;: 60,
+    &quot;tcpSynRecv&quot;: 120,
+    &quot;tcpSynSent&quot;: 240,
+    &quot;tcpTimeWait&quot;: 120,
+    &quot;tcpUnack&quot;: 600,
+    &quot;udp&quot;: 60,
+    &quot;udpStream&quot;: 240
+   },
+   &quot;long&quot;: {
+    &quot;generic&quot;: 1200,
+    &quot;icmp&quot;: 30,
+    &quot;tcpCloseWait&quot;: 120,
+    &quot;tcpEstablished&quot;: 432000,
+    &quot;tcpFinWait&quot;: 240,
+    &quot;tcpLastAck&quot;: 60,
+    &quot;tcpSynRecv&quot;: 60,
+    &quot;tcpSynSent&quot;: 120,
+    &quot;tcpTimeWait&quot;: 120,
+    &quot;tcpUnack&quot;: 600,
+    &quot;udp&quot;: 60,
+    &quot;udpStream&quot;: 300
+   },
+   &quot;normal&quot;: {
+    &quot;generic&quot;: 600,
+    &quot;icmp&quot;: 30,
+    &quot;tcpCloseWait&quot;: 60,
+    &quot;tcpEstablished&quot;: 432000,
+    &quot;tcpFinWait&quot;: 120,
+    &quot;tcpLastAck&quot;: 30,
+    &quot;tcpSynRecv&quot;: 60,
+    &quot;tcpSynSent&quot;: 120,
+    &quot;tcpTimeWait&quot;: 120,
+    &quot;tcpUnack&quot;: 300,
+    &quot;udp&quot;: 30,
+    &quot;udpStream&quot;: 120
+   },
+   &quot;short&quot;: {
+    &quot;generic&quot;: 300,
+    &quot;icmp&quot;: 15,
+    &quot;tcpCloseWait&quot;: 30,
+    &quot;tcpEstablished&quot;: 86400,
+    &quot;tcpFinWait&quot;: 60,
+    &quot;tcpLastAck&quot;: 30,
+    &quot;tcpSynRecv&quot;: 30,
+    &quot;tcpSynSent&quot;: 60,
+    &quot;tcpTimeWait&quot;: 60,
+    &quot;tcpUnack&quot;: 120,
+    &quot;udp&quot;: 15,
+    &quot;udpStream&quot;: 60
+   }
+  },
+  &quot;short&quot;: {
+   &quot;generic&quot;: 300,
+   &quot;icmp&quot;: 15,
+   &quot;tcpCloseWait&quot;: 30,
+   &quot;tcpEstablished&quot;: 86400,
+   &quot;tcpFinWait&quot;: 60,
+   &quot;tcpLastAck&quot;: 30,
+   &quot;tcpSynRecv&quot;: 30,
+   &quot;tcpSynSent&quot;: 60,
+   &quot;tcpTimeWait&quot;: 60,
+   &quot;tcpUnack&quot;: 120,
+   &quot;udp&quot;: 15,
+   &quot;udpStream&quot;: 60
+  },
+  &quot;stats&quot;: {},
+  &quot;watch&quot;: {
+   &quot;count&quot;: 0,
+   &quot;history&quot;: [],
+   &quot;known&quot;: false,
+   &quot;max&quot;: 0,
+   &quot;peak&quot;: {
+    &quot;count&quot;: 0,
+    &quot;max&quot;: 0,
+    &quot;time&quot;: &quot;0001-01-01T00:00:00Z&quot;
+   },
+   &quot;percent&quot;: 0,
+   &quot;short&quot;: false,
+   &quot;wan&quot;: [],
+   &quot;warn&quot;: false
+  }
+ },
+ &quot;running&quot;: {
+  &quot;accounting&quot;: true,
+  &quot;adaptive&quot;: true,
+  &quot;beLiberal&quot;: false,
+  &quot;configured&quot;: true,
+  &quot;helpers&quot;: [],
+  &quot;logDropped&quot;: false,
+  &quot;logDroppedOn&quot;: [],
+  &quot;logInvalid&quot;: &quot;off&quot;,
+  &quot;logNoise&quot;: false,
+  &quot;logReasons&quot;: false,
+  &quot;max&quot;: 0,
+  &quot;onWanChange&quot;: &quot;old&quot;,
+  &quot;tcpTracking&quot;: &quot;strict&quot;,
+  &quot;timeoutValues&quot;: {
+   &quot;generic&quot;: 600,
+   &quot;icmp&quot;: 30,
+   &quot;tcpCloseWait&quot;: 60,
+   &quot;tcpEstablished&quot;: 432000,
+   &quot;tcpFinWait&quot;: 120,
+   &quot;tcpLastAck&quot;: 30,
+   &quot;tcpSynRecv&quot;: 60,
+   &quot;tcpSynSent&quot;: 120,
+   &quot;tcpTimeWait&quot;: 120,
+   &quot;tcpUnack&quot;: 300,
+   &quot;udp&quot;: 30,
+   &quot;udpStream&quot;: 120
+  },
+  &quot;timeouts&quot;: &quot;normal&quot;,
+  &quot;timestamps&quot;: true,
+  &quot;warnPercent&quot;: 80
+ }
+}</pre></details><h2 id="general-console">Console</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>console</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>console</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/console answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;bootWait&quot;: 2,
+  &quot;configured&quot;: true,
+  &quot;ctrlAltDel&quot;: &quot;nothing&quot;,
+  &quot;issue&quot;: &quot;full&quot;,
+  &quot;keyboard&quot;: &quot;us&quot;,
+  &quot;keyboardVariant&quot;: &quot;&quot;,
+  &quot;primary&quot;: &quot;screen&quot;,
+  &quot;serial&quot;: false,
+  &quot;serialPort&quot;: &quot;ttyS0&quot;,
+  &quot;serialSpeed&quot;: 115200,
+  &quot;signInToReset&quot;: false,
+  &quot;sysrq&quot;: &quot;safe&quot;
+ },
+ &quot;found&quot;: {
+  &quot;cmdline&quot;: &quot;&quot;,
+  &quot;serialPorts&quot;: []
+ },
+ &quot;issue&quot;: &quot;HibraOS on firewall.home.arpa (tty1)\n\nWeb interface:  https://192.0.2.1/\n\n&quot;,
+ &quot;layouts&quot;: [
+  {
+   &quot;label&quot;: &quot;English (US)&quot;,
+   &quot;value&quot;: &quot;us&quot;,
+   &quot;variants&quot;: [
+    {
+     &quot;label&quot;: &quot;International, with dead keys&quot;,
+     &quot;value&quot;: &quot;intl&quot;
+    },
+    {
+     &quot;label&quot;: &quot;International, AltGr dead keys&quot;,
+     &quot;value&quot;: &quot;altgr-intl&quot;
+    }
+   ]
+  },
+  {
+   &quot;label&quot;: &quot;English (UK)&quot;,
+   &quot;value&quot;: &quot;gb&quot;,
+   &quot;variants&quot;: [
+    {
+     &quot;label&quot;: &quot;Extended, Windows keys&quot;,
+     &quot;value&quot;: &quot;extd&quot;
+    },
+    {
+     &quot;label&quot;: &quot;International, with dead keys&quot;,
+     &quot;value&quot;: &quot;intl&quot;
+    }
+   ]
+  }
+ ],
+ &quot;running&quot;: {
+  &quot;bootWait&quot;: 2,
+  &quot;configured&quot;: true,
+  &quot;ctrlAltDel&quot;: &quot;nothing&quot;,
+  &quot;issue&quot;: &quot;full&quot;,
+  &quot;keyboard&quot;: &quot;us&quot;,
+  &quot;keyboardVariant&quot;: &quot;&quot;,
+  &quot;primary&quot;: &quot;screen&quot;,
+  &quot;serial&quot;: false,
+  &quot;serialPort&quot;: &quot;ttyS0&quot;,
+  &quot;serialSpeed&quot;: 115200,
+  &quot;signInToReset&quot;: false,
+  &quot;sysrq&quot;: &quot;safe&quot;
+ }
+}</pre></details><h2 id="general-encryption">Encryption</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>encryption</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>encryption</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>encryption/<wbr>clients/<wbr>clear</code><small>Clear it. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>encryption/<wbr>impact</code><small>Impact. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/encryption answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;legacyReason&quot;: &quot;&quot;,
+  &quot;profile&quot;: &quot;compatible&quot;,
+  &quot;record&quot;: true,
+  &quot;recordDays&quot;: 30,
+  &quot;sshCiphers&quot;: [
+   &quot;chacha20-poly1305@openssh.com&quot;,
+   &quot;aes128-gcm@openssh.com&quot;
+  ],
+  &quot;sshHostKeys&quot;: [
+   &quot;ssh-ed25519&quot;,
+   &quot;ecdsa-sha2-nistp256&quot;
+  ],
+  &quot;sshKex&quot;: [
+   &quot;mlkem768x25519-sha256&quot;,
+   &quot;sntrup761x25519-sha512&quot;
+  ],
+  &quot;sshMacs&quot;: [
+   &quot;umac-128-etm@openssh.com&quot;,
+   &quot;hmac-sha2-256-etm@openssh.com&quot;
+  ],
+  &quot;tls13Only&quot;: false,
+  &quot;tlsGroups&quot;: [
+   &quot;X25519MLKEM768&quot;,
+   &quot;SecP256r1MLKEM768&quot;
+  ],
+  &quot;tlsSuites&quot;: [
+   &quot;...&quot;,
+   &quot;...&quot;
+  ]
+ },
+ &quot;found&quot;: {
+  &quot;blocked&quot;: [],
+  &quot;catalogue&quot;: {
+   &quot;sshCiphers&quot;: [
+    {
+     &quot;grade&quot;: &quot;recommended&quot;,
+     &quot;name&quot;: &quot;chacha20-poly1305@openssh.com&quot;
+    },
+    {
+     &quot;grade&quot;: &quot;recommended&quot;,
+     &quot;name&quot;: &quot;aes128-gcm@openssh.com&quot;
+    }
+   ],
+   &quot;sshHostKeys&quot;: [
+    {
+     &quot;grade&quot;: &quot;recommended&quot;,
+     &quot;name&quot;: &quot;ssh-ed25519&quot;
+    },
+    {
+     &quot;grade&quot;: &quot;acceptable&quot;,
+     &quot;name&quot;: &quot;ecdsa-sha2-nistp256&quot;,
+     &quot;note&quot;: &quot;Needs the ECDSA host key (SSH tab)&quot;
+    }
+   ],
+   &quot;sshKex&quot;: [
+    {
+     &quot;grade&quot;: &quot;recommended&quot;,
+     &quot;name&quot;: &quot;mlkem768x25519-sha256&quot;,
+     &quot;postQuantum&quot;: true
+    },
+    {
+     &quot;grade&quot;: &quot;recommended&quot;,
+     &quot;name&quot;: &quot;sntrup761x25519-sha512&quot;,
+     &quot;postQuantum&quot;: true
+    }
+   ],
+   &quot;sshMacs&quot;: [
+    {
+     &quot;grade&quot;: &quot;recommended&quot;,
+     &quot;name&quot;: &quot;umac-128-etm@openssh.com&quot;
+    },
+    {
+     &quot;grade&quot;: &quot;recommended&quot;,
+     &quot;name&quot;: &quot;hmac-sha2-256-etm@openssh.com&quot;
+    }
+   ],
+   &quot;tlsGroups&quot;: [
+    {
+     &quot;grade&quot;: &quot;recommended&quot;,
+     &quot;name&quot;: &quot;X25519MLKEM768&quot;,
+     &quot;note&quot;: &quot;TLS 1.3 only; what current browsers use&quot;,
+     &quot;postQuantum&quot;: true
+    },
+    {
+     &quot;grade&quot;: &quot;recommended&quot;,
+     &quot;name&quot;: &quot;SecP256r1MLKEM768&quot;,
+     &quot;note&quot;: &quot;TLS 1.3 only&quot;,
+     &quot;postQuantum&quot;: true
+    }
+   ],
+   &quot;tlsSuites&quot;: [
+    {
+     &quot;grade&quot;: &quot;recommended&quot;,
+     &quot;name&quot;: &quot;...&quot;
+    },
+    {
+     &quot;grade&quot;: &quot;recommended&quot;,
+     &quot;name&quot;: &quot;...&quot;
+    }
+   ]
+  },
+  &quot;clients&quot;: [],
+  &quot;defaults&quot;: {
+   &quot;configured&quot;: true,
+   &quot;legacyReason&quot;: &quot;&quot;,
+   &quot;profile&quot;: &quot;compatible&quot;,
+   &quot;record&quot;: true,
+   &quot;recordDays&quot;: 30,
+   &quot;sshCiphers&quot;: [
+    &quot;chacha20-poly1305@openssh.com&quot;,
+    &quot;aes128-gcm@openssh.com&quot;
+   ],
+   &quot;sshHostKeys&quot;: [
+    &quot;ssh-ed25519&quot;,
+    &quot;ecdsa-sha2-nistp256&quot;
+   ],
+   &quot;sshKex&quot;: [
+    &quot;mlkem768x25519-sha256&quot;,
+    &quot;sntrup761x25519-sha512&quot;
+   ],
+   &quot;sshMacs&quot;: [
+    &quot;umac-128-etm@openssh.com&quot;,
+    &quot;hmac-sha2-256-etm@openssh.com&quot;
+   ],
+   &quot;tls13Only&quot;: false,
+   &quot;tlsGroups&quot;: [
+    &quot;X25519MLKEM768&quot;,
+    &quot;SecP256r1MLKEM768&quot;
+   ],
+   &quot;tlsSuites&quot;: [
+    &quot;...&quot;,
+    &quot;...&quot;
+   ]
+  },
+  &quot;inventory&quot;: [
+   {
+    &quot;connections&quot;: 0,
+    &quot;date&quot;: &quot;2026-12-14&quot;,
+    &quot;groups&quot;: {},
+    &quot;postQuantum&quot;: 0,
+    &quot;suites&quot;: {},
+    &quot;versions&quot;: {}
+   },
+   {
+    &quot;connections&quot;: 0,
+    &quot;date&quot;: &quot;2026-12-15&quot;,
+    &quot;groups&quot;: {},
+    &quot;postQuantum&quot;: 0,
+    &quot;suites&quot;: {},
+    &quot;versions&quot;: {}
+   }
+  ],
+  &quot;profiles&quot;: [
+   {
+    &quot;id&quot;: &quot;compatible&quot;,
+    &quot;settings&quot;: {
+     &quot;configured&quot;: false,
+     &quot;legacyReason&quot;: &quot;&quot;,
+     &quot;profile&quot;: &quot;&quot;,
+     &quot;record&quot;: false,
+     &quot;recordDays&quot;: 0,
+     &quot;sshCiphers&quot;: [
+      &quot;chacha20-poly1305@openssh.com&quot;,
+      &quot;aes128-gcm@openssh.com&quot;
+     ],
+     &quot;sshHostKeys&quot;: [
+      &quot;ssh-ed25519&quot;,
+      &quot;ecdsa-sha2-nistp256&quot;
+     ],
+     &quot;sshKex&quot;: [
+      &quot;mlkem768x25519-sha256&quot;,
+      &quot;sntrup761x25519-sha512&quot;
+     ],
+     &quot;sshMacs&quot;: [
+      &quot;umac-128-etm@openssh.com&quot;,
+      &quot;hmac-sha2-256-etm@openssh.com&quot;
+     ],
+     &quot;tls13Only&quot;: false,
+     &quot;tlsGroups&quot;: [
+      &quot;X25519MLKEM768&quot;,
+      &quot;SecP256r1MLKEM768&quot;
+     ],
+     &quot;tlsSuites&quot;: [
+      &quot;...&quot;,
+      &quot;...&quot;
+     ]
+    }
+   },
+   {
+    &quot;id&quot;: &quot;modern&quot;,
+    &quot;settings&quot;: {
+     &quot;configured&quot;: false,
+     &quot;legacyReason&quot;: &quot;&quot;,
+     &quot;profile&quot;: &quot;&quot;,
+     &quot;record&quot;: false,
+     &quot;recordDays&quot;: 0,
+     &quot;sshCiphers&quot;: [
+      &quot;chacha20-poly1305@openssh.com&quot;,
+      &quot;aes128-gcm@openssh.com&quot;
+     ],
+     &quot;sshHostKeys&quot;: [
+      &quot;ssh-ed25519&quot;,
+      &quot;ecdsa-sha2-nistp256&quot;
+     ],
+     &quot;sshKex&quot;: [
+      &quot;mlkem768x25519-sha256&quot;,
+      &quot;sntrup761x25519-sha512&quot;
+     ],
+     &quot;sshMacs&quot;: [
+      &quot;umac-128-etm@openssh.com&quot;,
+      &quot;hmac-sha2-256-etm@openssh.com&quot;
+     ],
+     &quot;tls13Only&quot;: true,
+     &quot;tlsGroups&quot;: [
+      &quot;X25519MLKEM768&quot;,
+      &quot;SecP256r1MLKEM768&quot;
+     ],
+     &quot;tlsSuites&quot;: []
+    }
+   }
+  ]
+ },
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;legacyReason&quot;: &quot;&quot;,
+  &quot;profile&quot;: &quot;compatible&quot;,
+  &quot;record&quot;: true,
+  &quot;recordDays&quot;: 30,
+  &quot;sshCiphers&quot;: [
+   &quot;chacha20-poly1305@openssh.com&quot;,
+   &quot;aes128-gcm@openssh.com&quot;
+  ],
+  &quot;sshHostKeys&quot;: [
+   &quot;ssh-ed25519&quot;,
+   &quot;ecdsa-sha2-nistp256&quot;
+  ],
+  &quot;sshKex&quot;: [
+   &quot;mlkem768x25519-sha256&quot;,
+   &quot;sntrup761x25519-sha512&quot;
+  ],
+  &quot;sshMacs&quot;: [
+   &quot;umac-128-etm@openssh.com&quot;,
+   &quot;hmac-sha2-256-etm@openssh.com&quot;
+  ],
+  &quot;tls13Only&quot;: false,
+  &quot;tlsGroups&quot;: [
+   &quot;X25519MLKEM768&quot;,
+   &quot;SecP256r1MLKEM768&quot;
+  ],
+  &quot;tlsSuites&quot;: [
+   &quot;...&quot;,
+   &quot;...&quot;
+  ]
+ }
+}</pre></details><h2 id="general-hardware-info">Hardware info</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>hardware-info</code><small>Read hardware info. <i>System settings: view.</i></small></td></tr></tbody></table></div><h2 id="general-hardware-power">Hardware power</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>hardware-power</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>hardware-power</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>hardware-power/<wbr>ups-check</code><small>Ups check. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>hardware-power/<wbr>watchdog-guard/<wbr>clear</code><small>Clear it. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/hardware-power answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;crash&quot;: &quot;restart&quot;,
+  &quot;crashRestartSec&quot;: 10,
+  &quot;crypto&quot;: &quot;auto&quot;,
+  &quot;hotShutdown&quot;: false,
+  &quot;hotShutdownC&quot;: 100,
+  &quot;hotShutdownMin&quot;: 2,
+  &quot;powerButton&quot;: &quot;poweroff&quot;,
+  &quot;tempAlarm&quot;: &quot;auto&quot;,
+  &quot;tempAlarmC&quot;: 85,
+  &quot;tmpPercent&quot;: 25,
+  &quot;ups&quot;: {
+   &quot;authPassword&quot;: &quot;&quot;,
+   &quot;community&quot;: &quot;&quot;,
+   &quot;driver&quot;: &quot;usbhid-ups&quot;,
+   &quot;host&quot;: &quot;&quot;,
+   &quot;killPower&quot;: true,
+   &quot;mode&quot;: &quot;none&quot;,
+   &quot;monitorPassword&quot;: &quot;&quot;,
+   &quot;name&quot;: &quot;ups&quot;,
+   &quot;password&quot;: &quot;&quot;,
+   &quot;port&quot;: 3493,
+   &quot;privPassword&quot;: &quot;&quot;,
+   &quot;shutdownCharge&quot;: 30,
+   &quot;shutdownMin&quot;: 5,
+   &quot;shutdownWhen&quot;: &quot;low&quot;,
+   &quot;snmpUser&quot;: &quot;&quot;,
+   &quot;snmpVersion&quot;: &quot;v2c&quot;,
+   &quot;user&quot;: &quot;&quot;
+  },
+  &quot;watchdog&quot;: &quot;auto&quot;,
+  &quot;watchdogSec&quot;: 60,
+  &quot;zram&quot;: &quot;auto&quot;
+ },
+ &quot;found&quot;: {
+  &quot;cpu&quot;: {
+   &quot;cores&quot;: 0,
+   &quot;features&quot;: [],
+   &quot;microcode&quot;: &quot;&quot;,
+   &quot;model&quot;: &quot;&quot;
+  },
+  &quot;crypto&quot;: [],
+  &quot;guard&quot;: {
+   &quot;lastByWatchdog&quot;: false,
+   &quot;resets&quot;: [],
+   &quot;tripped&quot;: false
+  },
+  &quot;lastRestart&quot;: &quot;&quot;,
+  &quot;memoryMiB&quot;: 0,
+  &quot;thermal&quot;: {
+   &quot;alarm&quot;: false,
+   &quot;alarmC&quot;: 85,
+   &quot;hottestC&quot;: 0,
+   &quot;limitC&quot;: 95,
+   &quot;limitKnown&quot;: false,
+   &quot;sensors&quot;: [],
+   &quot;shuttingDown&quot;: false
+  },
+  &quot;tmpMiB&quot;: 0,
+  &quot;upsDrivers&quot;: [
+   &quot;usbhid-ups&quot;,
+   &quot;nutdrv_qx&quot;
+  ],
+  &quot;usbUpses&quot;: [],
+  &quot;watchdog&quot;: {
+   &quot;device&quot;: &quot;&quot;,
+   &quot;found&quot;: false,
+   &quot;identity&quot;: &quot;&quot;,
+   &quot;nowayout&quot;: false,
+   &quot;resetByWatchdog&quot;: false,
+   &quot;state&quot;: &quot;&quot;,
+   &quot;timeLeft&quot;: 0,
+   &quot;timeout&quot;: 0
+  },
+  &quot;zramMiB&quot;: 0
+ },
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;crash&quot;: &quot;restart&quot;,
+  &quot;crashRestartSec&quot;: 10,
+  &quot;crypto&quot;: &quot;auto&quot;,
+  &quot;hotShutdown&quot;: false,
+  &quot;hotShutdownC&quot;: 100,
+  &quot;hotShutdownMin&quot;: 2,
+  &quot;powerButton&quot;: &quot;poweroff&quot;,
+  &quot;tempAlarm&quot;: &quot;auto&quot;,
+  &quot;tempAlarmC&quot;: 85,
+  &quot;tmpPercent&quot;: 25,
+  &quot;ups&quot;: {
+   &quot;authPassword&quot;: &quot;&quot;,
+   &quot;community&quot;: &quot;&quot;,
+   &quot;driver&quot;: &quot;usbhid-ups&quot;,
+   &quot;host&quot;: &quot;&quot;,
+   &quot;killPower&quot;: true,
+   &quot;mode&quot;: &quot;none&quot;,
+   &quot;monitorPassword&quot;: &quot;&quot;,
+   &quot;name&quot;: &quot;ups&quot;,
+   &quot;password&quot;: &quot;&quot;,
+   &quot;port&quot;: 3493,
+   &quot;privPassword&quot;: &quot;&quot;,
+   &quot;shutdownCharge&quot;: 30,
+   &quot;shutdownMin&quot;: 5,
+   &quot;shutdownWhen&quot;: &quot;low&quot;,
+   &quot;snmpUser&quot;: &quot;&quot;,
+   &quot;snmpVersion&quot;: &quot;v2c&quot;,
+   &quot;user&quot;: &quot;&quot;
+  },
+  &quot;watchdog&quot;: &quot;auto&quot;,
+  &quot;watchdogSec&quot;: 60,
+  &quot;zram&quot;: &quot;auto&quot;
+ },
+ &quot;secretsSet&quot;: {
+  &quot;draft&quot;: {
+   &quot;authPassword&quot;: false,
+   &quot;community&quot;: false,
+   &quot;password&quot;: false,
+   &quot;privPassword&quot;: false
+  },
+  &quot;running&quot;: {
+   &quot;authPassword&quot;: false,
+   &quot;community&quot;: false,
+   &quot;password&quot;: false,
+   &quot;privPassword&quot;: false
+  }
+ }
+}</pre></details><h2 id="general-kernel">Kernel</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>kernel</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>kernel</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/kernel answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;acceptRedirects&quot;: false,
+  &quot;arp&quot;: &quot;own&quot;,
+  &quot;bpf&quot;: &quot;reboot&quot;,
+  &quot;configured&quot;: true,
+  &quot;dmesg&quot;: true,
+  &quot;fragMiB&quot;: 0,
+  &quot;icmpRateMs&quot;: 1000,
+  &quot;ignoreBroadcastPings&quot;: true,
+  &quot;kexec&quot;: &quot;reboot&quot;,
+  &quot;kptr&quot;: &quot;users&quot;,
+  &quot;logMartians&quot;: false,
+  &quot;mitigations&quot;: &quot;auto&quot;,
+  &quot;neigh1&quot;: 4096,
+  &quot;neigh2&quot;: 16384,
+  &quot;neigh3&quot;: 32768,
+  &quot;neighAuto&quot;: true,
+  &quot;perf&quot;: &quot;admins&quot;,
+  &quot;portsHigh&quot;: 60999,
+  &quot;portsLow&quot;: 32768,
+  &quot;ptrace&quot;: &quot;admins&quot;,
+  &quot;rfc1337&quot;: true,
+  &quot;rpFilter&quot;: &quot;loose&quot;,
+  &quot;sendRedirects&quot;: false,
+  &quot;smt&quot;: true,
+  &quot;sourceRoute&quot;: false,
+  &quot;userns&quot;: false
+ },
+ &quot;found&quot;: {
+  &quot;catalogue&quot;: [
+   {
+    &quot;applied&quot;: &quot;0&quot;,
+    &quot;configured&quot;: &quot;0&quot;,
+    &quot;debian&quot;: &quot;1&quot;,
+    &quot;default&quot;: &quot;0&quot;,
+    &quot;group&quot;: &quot;network&quot;,
+    &quot;id&quot;: &quot;accept-redirects&quot;,
+    &quot;keys&quot;: [
+     &quot;net.ipv4.conf.*.accept_redirects&quot;,
+     &quot;net.ipv6.conf.*.accept_redirects&quot;
+    ],
+    &quot;label&quot;: &quot;Accept ICMP redirects&quot;,
+    &quot;live&quot;: [
+     &quot;&quot;,
+     &quot;&quot;
+    ]
+   },
+   {
+    &quot;applied&quot;: &quot;0&quot;,
+    &quot;configured&quot;: &quot;0&quot;,
+    &quot;debian&quot;: &quot;1&quot;,
+    &quot;default&quot;: &quot;0&quot;,
+    &quot;group&quot;: &quot;network&quot;,
+    &quot;id&quot;: &quot;send-redirects&quot;,
+    &quot;keys&quot;: [
+     &quot;net.ipv4.conf.*.send_redirects&quot;
+    ],
+    &quot;label&quot;: &quot;Send ICMP redirects&quot;,
+    &quot;live&quot;: [
+     &quot;&quot;
+    ]
+   }
+  ],
+  &quot;defaults&quot;: {
+   &quot;acceptRedirects&quot;: false,
+   &quot;arp&quot;: &quot;own&quot;,
+   &quot;bpf&quot;: &quot;reboot&quot;,
+   &quot;configured&quot;: true,
+   &quot;dmesg&quot;: true,
+   &quot;fragMiB&quot;: 0,
+   &quot;icmpRateMs&quot;: 1000,
+   &quot;ignoreBroadcastPings&quot;: true,
+   &quot;kexec&quot;: &quot;reboot&quot;,
+   &quot;kptr&quot;: &quot;users&quot;,
+   &quot;logMartians&quot;: false,
+   &quot;mitigations&quot;: &quot;auto&quot;,
+   &quot;neigh1&quot;: 4096,
+   &quot;neigh2&quot;: 16384,
+   &quot;neigh3&quot;: 32768,
+   &quot;neighAuto&quot;: true,
+   &quot;perf&quot;: &quot;admins&quot;,
+   &quot;portsHigh&quot;: 60999,
+   &quot;portsLow&quot;: 32768,
+   &quot;ptrace&quot;: &quot;admins&quot;,
+   &quot;rfc1337&quot;: true,
+   &quot;rpFilter&quot;: &quot;loose&quot;,
+   &quot;sendRedirects&quot;: false,
+   &quot;smt&quot;: true,
+   &quot;sourceRoute&quot;: false,
+   &quot;userns&quot;: false
+  },
+  &quot;missing&quot;: []
+ },
+ &quot;running&quot;: {
+  &quot;acceptRedirects&quot;: false,
+  &quot;arp&quot;: &quot;own&quot;,
+  &quot;bpf&quot;: &quot;reboot&quot;,
+  &quot;configured&quot;: true,
+  &quot;dmesg&quot;: true,
+  &quot;fragMiB&quot;: 0,
+  &quot;icmpRateMs&quot;: 1000,
+  &quot;ignoreBroadcastPings&quot;: true,
+  &quot;kexec&quot;: &quot;reboot&quot;,
+  &quot;kptr&quot;: &quot;users&quot;,
+  &quot;logMartians&quot;: false,
+  &quot;mitigations&quot;: &quot;auto&quot;,
+  &quot;neigh1&quot;: 4096,
+  &quot;neigh2&quot;: 16384,
+  &quot;neigh3&quot;: 32768,
+  &quot;neighAuto&quot;: true,
+  &quot;perf&quot;: &quot;admins&quot;,
+  &quot;portsHigh&quot;: 60999,
+  &quot;portsLow&quot;: 32768,
+  &quot;ptrace&quot;: &quot;admins&quot;,
+  &quot;rfc1337&quot;: true,
+  &quot;rpFilter&quot;: &quot;loose&quot;,
+  &quot;sendRedirects&quot;: false,
+  &quot;smt&quot;: true,
+  &quot;sourceRoute&quot;: false,
+  &quot;userns&quot;: false
+ }
+}</pre></details><h2 id="general-logging">Logging</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>logging</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>logging</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/logging answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;auditFileMb&quot;: 4,
+  &quot;auditFiles&quot;: 2,
+  &quot;configured&quot;: true,
+  &quot;journalCompress&quot;: true,
+  &quot;journalDays&quot;: 0,
+  &quot;journalMaxMb&quot;: 500,
+  &quot;journalOnDisk&quot;: true
+ },
+ &quot;found&quot;: {
+  &quot;logs&quot;: [
+   {
+    &quot;id&quot;: &quot;journal&quot;,
+    &quot;keeps&quot;: &quot;Up to 500 MB&quot;,
+    &quot;name&quot;: &quot;System log and firewall log&quot;,
+    &quot;page&quot;: &quot;&quot;
+   },
+   {
+    &quot;id&quot;: &quot;audit&quot;,
+    &quot;keeps&quot;: &quot;2 files of up to 4 MB&quot;,
+    &quot;name&quot;: &quot;Audit log&quot;,
+    &quot;page&quot;: &quot;&quot;
+   }
+  ],
+  &quot;usage&quot;: null
+ },
+ &quot;running&quot;: {
+  &quot;auditFileMb&quot;: 4,
+  &quot;auditFiles&quot;: 2,
+  &quot;configured&quot;: true,
+  &quot;journalCompress&quot;: true,
+  &quot;journalDays&quot;: 0,
+  &quot;journalMaxMb&quot;: 500,
+  &quot;journalOnDisk&quot;: true
+ }
+}</pre></details><h2 id="general-name-resolution">Name resolution</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>name-resolution</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>name-resolution</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>name-resolution/<wbr>lookup</code><small>Look one up. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/name-resolution answers on a new firewall</summary><pre>{
+ &quot;domain&quot;: &quot;home.arpa&quot;,
+ &quot;draft&quot;: {
+  &quot;attempts&quot;: 2,
+  &quot;configured&quot;: true,
+  &quot;fallback&quot;: [],
+  &quot;mode&quot;: &quot;system&quot;,
+  &quot;preferIpv4&quot;: false,
+  &quot;search&quot;: [],
+  &quot;timeout&quot;: 2,
+  &quot;trustAd&quot;: &quot;auto&quot;
+ },
+ &quot;running&quot;: {
+  &quot;attempts&quot;: 2,
+  &quot;configured&quot;: true,
+  &quot;fallback&quot;: [],
+  &quot;mode&quot;: &quot;system&quot;,
+  &quot;preferIpv4&quot;: false,
+  &quot;search&quot;: [],
+  &quot;timeout&quot;: 2,
+  &quot;trustAd&quot;: &quot;auto&quot;
+ },
+ &quot;status&quot;: {
+  &quot;drift&quot;: false,
+  &quot;found&quot;: false,
+  &quot;managed&quot;: false,
+  &quot;servers&quot;: []
+ }
+}</pre></details><h2 id="general-notifications">Notifications</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>notifications</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>notifications</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>notifications/<wbr>test</code><small>Try it. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/notifications answers on a new firewall</summary><pre>{
+ &quot;canSend&quot;: false,
+ &quot;draft&quot;: {
+  &quot;appTokenSet&quot;: false,
+  &quot;botTokenSet&quot;: false,
+  &quot;email&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;from&quot;: &quot;&quot;,
+   &quot;host&quot;: &quot;&quot;,
+   &quot;password&quot;: &quot;&quot;,
+   &quot;port&quot;: 587,
+   &quot;security&quot;: &quot;starttls&quot;,
+   &quot;to&quot;: [],
+   &quot;username&quot;: &quot;&quot;
+  },
+  &quot;passwordSet&quot;: false,
+  &quot;pushover&quot;: {
+   &quot;appToken&quot;: &quot;&quot;,
+   &quot;device&quot;: &quot;&quot;,
+   &quot;enabled&quot;: false,
+   &quot;userKey&quot;: &quot;&quot;
+  },
+  &quot;slack&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;url&quot;: &quot;&quot;
+  },
+  &quot;slackUrlSet&quot;: false,
+  &quot;telegram&quot;: {
+   &quot;botToken&quot;: &quot;&quot;,
+   &quot;chatId&quot;: &quot;&quot;,
+   &quot;enabled&quot;: false
+  },
+  &quot;urlSet&quot;: false,
+  &quot;userKeySet&quot;: false,
+  &quot;webhook&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;url&quot;: &quot;&quot;
+  }
+ },
+ &quot;dropped&quot;: 0,
+ &quot;results&quot;: {},
+ &quot;running&quot;: {
+  &quot;appTokenSet&quot;: false,
+  &quot;botTokenSet&quot;: false,
+  &quot;email&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;from&quot;: &quot;&quot;,
+   &quot;host&quot;: &quot;&quot;,
+   &quot;password&quot;: &quot;&quot;,
+   &quot;port&quot;: 587,
+   &quot;security&quot;: &quot;starttls&quot;,
+   &quot;to&quot;: [],
+   &quot;username&quot;: &quot;&quot;
+  },
+  &quot;passwordSet&quot;: false,
+  &quot;pushover&quot;: {
+   &quot;appToken&quot;: &quot;&quot;,
+   &quot;device&quot;: &quot;&quot;,
+   &quot;enabled&quot;: false,
+   &quot;userKey&quot;: &quot;&quot;
+  },
+  &quot;slack&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;url&quot;: &quot;&quot;
+  },
+  &quot;slackUrlSet&quot;: false,
+  &quot;telegram&quot;: {
+   &quot;botToken&quot;: &quot;&quot;,
+   &quot;chatId&quot;: &quot;&quot;,
+   &quot;enabled&quot;: false
+  },
+  &quot;urlSet&quot;: false,
+  &quot;userKeySet&quot;: false,
+  &quot;webhook&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;url&quot;: &quot;&quot;
+  }
+ }
+}</pre></details><h2 id="general-performance">Performance</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>performance</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>performance</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/performance answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;congestion&quot;: &quot;cubic&quot;,
+  &quot;epp&quot;: &quot;balance_performance&quot;,
+  &quot;fastPath&quot;: &quot;auto&quot;,
+  &quot;governor&quot;: &quot;auto&quot;,
+  &quot;hwOffload&quot;: false,
+  &quot;profile&quot;: &quot;balanced&quot;,
+  &quot;rps&quot;: &quot;auto&quot;,
+  &quot;turbo&quot;: true
+ },
+ &quot;found&quot;: {
+  &quot;congestion&quot;: {
+   &quot;available&quot;: [],
+   &quot;current&quot;: &quot;&quot;
+  },
+  &quot;cpu&quot;: {
+   &quot;cores&quot;: [],
+   &quot;driver&quot;: &quot;&quot;,
+   &quot;epp&quot;: &quot;&quot;,
+   &quot;epps&quot;: [],
+   &quot;governor&quot;: &quot;&quot;,
+   &quot;governors&quot;: [],
+   &quot;turbo&quot;: false,
+   &quot;turboControl&quot;: &quot;&quot;
+  },
+  &quot;devices&quot;: [],
+  &quot;fastPath&quot;: {
+   &quot;arrived&quot;: 0,
+   &quot;fast&quot;: 0,
+   &quot;flows&quot;: -1,
+   &quot;loaded&quot;: false,
+   &quot;prerouting&quot;: 0,
+   &quot;slow&quot;: 0
+  },
+  &quot;governor&quot;: &quot;&quot;,
+  &quot;interrupts&quot;: [],
+  &quot;profiles&quot;: {
+   &quot;balanced&quot;: {
+    &quot;configured&quot;: false,
+    &quot;congestion&quot;: &quot;cubic&quot;,
+    &quot;epp&quot;: &quot;balance_performance&quot;,
+    &quot;fastPath&quot;: &quot;auto&quot;,
+    &quot;governor&quot;: &quot;auto&quot;,
+    &quot;hwOffload&quot;: false,
+    &quot;profile&quot;: &quot;balanced&quot;,
+    &quot;rps&quot;: &quot;auto&quot;,
+    &quot;turbo&quot;: true
+   },
+   &quot;latency&quot;: {
+    &quot;configured&quot;: false,
+    &quot;congestion&quot;: &quot;cubic&quot;,
+    &quot;epp&quot;: &quot;performance&quot;,
+    &quot;fastPath&quot;: &quot;auto&quot;,
+    &quot;governor&quot;: &quot;performance&quot;,
+    &quot;hwOffload&quot;: false,
+    &quot;profile&quot;: &quot;latency&quot;,
+    &quot;rps&quot;: &quot;auto&quot;,
+    &quot;turbo&quot;: true
+   },
+   &quot;power&quot;: {
+    &quot;configured&quot;: false,
+    &quot;congestion&quot;: &quot;cubic&quot;,
+    &quot;epp&quot;: &quot;power&quot;,
+    &quot;fastPath&quot;: &quot;auto&quot;,
+    &quot;governor&quot;: &quot;powersave&quot;,
+    &quot;hwOffload&quot;: false,
+    &quot;profile&quot;: &quot;power&quot;,
+    &quot;rps&quot;: &quot;off&quot;,
+    &quot;turbo&quot;: false
+   },
+   &quot;throughput&quot;: {
+    &quot;configured&quot;: false,
+    &quot;congestion&quot;: &quot;bbr&quot;,
+    &quot;epp&quot;: &quot;performance&quot;,
+    &quot;fastPath&quot;: &quot;auto&quot;,
+    &quot;governor&quot;: &quot;performance&quot;,
+    &quot;hwOffload&quot;: false,
+    &quot;profile&quot;: &quot;throughput&quot;,
+    &quot;rps&quot;: &quot;auto&quot;,
+    &quot;turbo&quot;: true
+   }
+  }
+ },
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;congestion&quot;: &quot;cubic&quot;,
+  &quot;epp&quot;: &quot;balance_performance&quot;,
+  &quot;fastPath&quot;: &quot;auto&quot;,
+  &quot;governor&quot;: &quot;auto&quot;,
+  &quot;hwOffload&quot;: false,
+  &quot;profile&quot;: &quot;balanced&quot;,
+  &quot;rps&quot;: &quot;auto&quot;,
+  &quot;turbo&quot;: true
+ }
+}</pre></details><h2 id="general-power">Power</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>power</code><small>Read the list. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>power</code><small>Add one. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/power answers on a new firewall</summary><pre>{
+ &quot;actions&quot;: [
+  {
+   &quot;action&quot;: &quot;reboot&quot;,
+   &quot;command&quot;: [
+    &quot;systemctl&quot;,
+    &quot;reboot&quot;
+   ]
+  },
+  {
+   &quot;action&quot;: &quot;shutdown&quot;,
+   &quot;command&quot;: [
+    &quot;systemctl&quot;,
+    &quot;poweroff&quot;
+   ]
+  }
+ ],
+ &quot;booted&quot;: null,
+ &quot;dryRun&quot;: true,
+ &quot;pending&quot;: 0
+}</pre></details><h2 id="general-privacy">Privacy</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>privacy</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>privacy</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>privacy/<wbr>proxy-check</code><small>Proxy check. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/privacy answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;offline&quot;: false,
+  &quot;offlineTime&quot;: true,
+  &quot;proxy&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;host&quot;: &quot;&quot;,
+   &quot;password&quot;: &quot;&quot;,
+   &quot;port&quot;: 3128,
+   &quot;user&quot;: &quot;&quot;
+  }
+ },
+ &quot;endpoints&quot;: [
+  {
+   &quot;active&quot;: true,
+   &quot;hosts&quot;: [
+    &quot;pool.ntp.org&quot;,
+    &quot;time.cloudflare.com&quot;
+   ],
+   &quot;name&quot;: &quot;Time servers&quot;,
+   &quot;proxied&quot;: false,
+   &quot;service&quot;: &quot;chrony&quot;,
+   &quot;stoppedBy&quot;: &quot;Offline mode with time sync off&quot;,
+   &quot;why&quot;: &quot;Keeps the clock right: certificates, logs and schedules depend on it.&quot;
+  },
+  {
+   &quot;active&quot;: true,
+   &quot;hosts&quot;: [
+    &quot;deb.debian.org&quot;,
+    &quot;security.debian.org&quot;
+   ],
+   &quot;name&quot;: &quot;Debian packages, in the background&quot;,
+   &quot;proxied&quot;: true,
+   &quot;service&quot;: &quot;apt-daily.timer, apt-daily-upgrade.timer&quot;,
+   &quot;stoppedBy&quot;: &quot;Offline mode&quot;,
+   &quot;why&quot;: &quot;Downloads the package lists daily, so updates are ready to install.&quot;
+  }
+ ],
+ &quot;passwordSet&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;offline&quot;: false,
+  &quot;offlineTime&quot;: true,
+  &quot;proxy&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;host&quot;: &quot;&quot;,
+   &quot;password&quot;: &quot;&quot;,
+   &quot;port&quot;: 3128,
+   &quot;user&quot;: &quot;&quot;
+  }
+ }
+}</pre></details><h2 id="general-reports">Reports</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>reports</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>reports</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>reports/<wbr>send</code><small>Send it now. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/reports answers on a new firewall</summary><pre>{
+ &quot;defaultRecipients&quot;: [],
+ &quot;draft&quot;: {
+  &quot;schedules&quot;: []
+ },
+ &quot;kinds&quot;: [
+  {
+   &quot;id&quot;: &quot;summary&quot;,
+   &quot;title&quot;: &quot;Summary&quot;
+  },
+  {
+   &quot;id&quot;: &quot;devices&quot;,
+   &quot;title&quot;: &quot;Per device&quot;
+  }
+ ],
+ &quot;mailReady&quot;: false,
+ &quot;maxRecipients&quot;: 10,
+ &quot;maxSchedules&quot;: 12,
+ &quot;rows&quot;: [],
+ &quot;running&quot;: {
+  &quot;schedules&quot;: []
+ },
+ &quot;sending&quot;: false,
+ &quot;timezone&quot;: &quot;Etc/UTC&quot;
+}</pre></details><h2 id="general-security-check">Security check</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>security-check</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>security-check</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>security-check/<wbr>exempt</code><small>Exempt. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>security-check/<wbr>fix</code><small>Fix. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>security-check/<wbr>run</code><small>Run it now. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>security-check/<wbr>unexempt</code><small>Unexempt. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/security-check answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;every&quot;: 4,
+  &quot;exemptions&quot;: [],
+  &quot;notify&quot;: &quot;high&quot;
+ },
+ &quot;history&quot;: [],
+ &quot;report&quot;: {
+  &quot;draftScore&quot;: 97,
+  &quot;findings&quot;: [
+   {
+    &quot;detail&quot;: &quot;This box does not say whether its clock is synchronised.&quot;,
+    &quot;draft&quot;: &quot;unknown&quot;,
+    &quot;draftExemption&quot;: false,
+    &quot;group&quot;: &quot;&quot;,
+    &quot;id&quot;: &quot;time.unsynced&quot;,
+    &quot;menu&quot;: &quot;SYS-02.2&quot;,
+    &quot;page&quot;: &quot;/system?tab=time&quot;,
+    &quot;severity&quot;: &quot;high&quot;,
+    &quot;status&quot;: &quot;unknown&quot;,
+    &quot;tab&quot;: &quot;time&quot;,
+    &quot;title&quot;: &quot;The clock is not synchronised&quot;,
+    &quot;why&quot;: &quot;Certificates, logs and sign-in codes rely on the right time. A clock that drifts breaks certificate checks and makes logs useless as evidence.&quot;
+   },
+   {
+    &quot;detail&quot;: &quot;2 time servers are set.&quot;,
+    &quot;draft&quot;: &quot;open&quot;,
+    &quot;draftDetail&quot;: &quot;2 time servers are set.&quot;,
+    &quot;draftExemption&quot;: false,
+    &quot;group&quot;: &quot;&quot;,
+    &quot;id&quot;: &quot;time.few-servers&quot;,
+    &quot;menu&quot;: &quot;SYS-02.2&quot;,
+    &quot;page&quot;: &quot;/system?tab=time&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;status&quot;: &quot;open&quot;,
+    &quot;tab&quot;: &quot;time&quot;,
+    &quot;title&quot;: &quot;Fewer than three time servers&quot;,
+    &quot;why&quot;: &quot;With three or more servers the firewall can tell which one is wrong. With one or two, a single bad or forged server sets the clock.&quot;
+   }
+  ],
+  &quot;open&quot;: {
+   &quot;high&quot;: 0,
+   &quot;info&quot;: 0,
+   &quot;low&quot;: 1,
+   &quot;medium&quot;: 0
+  },
+  &quot;score&quot;: 97
+ },
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;every&quot;: 4,
+  &quot;exemptions&quot;: [],
+  &quot;notify&quot;: &quot;high&quot;
+ },
+ &quot;weights&quot;: {
+  &quot;high&quot;: 20,
+  &quot;info&quot;: 0,
+  &quot;low&quot;: 3,
+  &quot;medium&quot;: 8
+ }
+}</pre></details><h2 id="general-self-restart">Self restart</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>self-restart</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>self-restart</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>self-restart/<wbr>clear</code><small>Clear it. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/self-restart answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;host&quot;: &quot;&quot;,
+  &quot;minutes&quot;: 10
+ },
+ &quot;guardTripped&quot;: false,
+ &quot;live&quot;: false,
+ &quot;maxPerHour&quot;: 2,
+ &quot;running&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;host&quot;: &quot;&quot;,
+  &quot;minutes&quot;: 10
+ },
+ &quot;state&quot;: {
+  &quot;note&quot;: &quot;&quot;,
+  &quot;restarts&quot;: [],
+  &quot;status&quot;: &quot;off&quot;
+ }
+}</pre></details><h2 id="general-signin">Sign-in</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>signin</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>signin</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/signin answers on a new firewall</summary><pre>{
+ &quot;accounts&quot;: 1,
+ &quot;aliases&quot;: [],
+ &quot;draft&quot;: {
+  &quot;blockMinutes&quot;: 15,
+  &quot;hideName&quot;: false,
+  &quot;idleMinutes&quot;: 30,
+  &quot;maxFailures&quot;: 5,
+  &quot;maxHours&quot;: 8,
+  &quot;minPasswordLength&quot;: 12,
+  &quot;neverLockOut&quot;: [],
+  &quot;notice&quot;: &quot;&quot;,
+  &quot;overLimit&quot;: &quot;oldest&quot;,
+  &quot;passwordHistory&quot;: 5,
+  &quot;sessionsPerUser&quot;: 5,
+  &quot;twoStep&quot;: &quot;optional&quot;
+ },
+ &quot;passwordChanged&quot;: &quot;2026-12-20T00:04:06.5116178Z&quot;,
+ &quot;running&quot;: {
+  &quot;blockMinutes&quot;: 15,
+  &quot;hideName&quot;: false,
+  &quot;idleMinutes&quot;: 30,
+  &quot;maxFailures&quot;: 5,
+  &quot;maxHours&quot;: 8,
+  &quot;minPasswordLength&quot;: 12,
+  &quot;neverLockOut&quot;: [],
+  &quot;notice&quot;: &quot;&quot;,
+  &quot;overLimit&quot;: &quot;oldest&quot;,
+  &quot;passwordHistory&quot;: 5,
+  &quot;sessionsPerUser&quot;: 5,
+  &quot;twoStep&quot;: &quot;optional&quot;
+ },
+ &quot;sessions&quot;: 1,
+ &quot;user&quot;: &quot;admin&quot;,
+ &quot;warnings&quot;: [],
+ &quot;withoutTwoStep&quot;: 1
+}</pre></details><h2 id="general-ssh">SSH</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>ssh</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>ssh</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/ssh answers on a new firewall</summary><pre>{
+ &quot;accessSsh&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;accountKeys&quot;: [],
+ &quot;draft&quot;: {
+  &quot;accountAuth&quot;: &quot;password&quot;,
+  &quot;accountKeys&quot;: [],
+  &quot;agentForwarding&quot;: false,
+  &quot;aliveCount&quot;: 3,
+  &quot;aliveInterval&quot;: 60,
+  &quot;auth&quot;: &quot;keys&quot;,
+  &quot;configured&quot;: true,
+  &quot;forwarding&quot;: &quot;web&quot;,
+  &quot;hostKeyEcdsa&quot;: true,
+  &quot;hostKeyRsa&quot;: true,
+  &quot;keyTypes&quot;: [
+   &quot;ed25519&quot;,
+   &quot;ecdsa&quot;
+  ],
+  &quot;loginGraceSeconds&quot;: 30,
+  &quot;maxAuthTries&quot;: 3,
+  &quot;minRsaBits&quot;: 3072,
+  &quot;penalties&quot;: true,
+  &quot;perSourceStartups&quot;: 4,
+  &quot;port&quot;: 22,
+  &quot;rootKeys&quot;: [],
+  &quot;rootLogin&quot;: false,
+  &quot;skVerify&quot;: false,
+  &quot;startupsBegin&quot;: 10,
+  &quot;startupsFull&quot;: 60,
+  &quot;startupsRate&quot;: 30,
+  &quot;verbose&quot;: true
+ },
+ &quot;hostKeys&quot;: [],
+ &quot;keys&quot;: [],
+ &quot;running&quot;: {
+  &quot;accountAuth&quot;: &quot;password&quot;,
+  &quot;accountKeys&quot;: [],
+  &quot;agentForwarding&quot;: false,
+  &quot;aliveCount&quot;: 3,
+  &quot;aliveInterval&quot;: 60,
+  &quot;auth&quot;: &quot;keys&quot;,
+  &quot;configured&quot;: true,
+  &quot;forwarding&quot;: &quot;web&quot;,
+  &quot;hostKeyEcdsa&quot;: true,
+  &quot;hostKeyRsa&quot;: true,
+  &quot;keyTypes&quot;: [
+   &quot;ed25519&quot;,
+   &quot;ecdsa&quot;
+  ],
+  &quot;loginGraceSeconds&quot;: 30,
+  &quot;maxAuthTries&quot;: 3,
+  &quot;minRsaBits&quot;: 3072,
+  &quot;penalties&quot;: true,
+  &quot;perSourceStartups&quot;: 4,
+  &quot;port&quot;: 22,
+  &quot;rootKeys&quot;: [],
+  &quot;rootLogin&quot;: false,
+  &quot;skVerify&quot;: false,
+  &quot;startupsBegin&quot;: 10,
+  &quot;startupsFull&quot;: 60,
+  &quot;startupsRate&quot;: 30,
+  &quot;verbose&quot;: true
+ }
+}</pre></details><h2 id="general-web">Web</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>web</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>web</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>web/<wbr>certificate</code><small>Read certificate. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>web/<wbr>certificate/<wbr>renew</code><small>Renew. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/web answers on a new firewall</summary><pre>{
+ &quot;certificate&quot;: null,
+ &quot;connection&quot;: {
+  &quot;postQuantum&quot;: false,
+  &quot;tls&quot;: false
+ },
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;hosts&quot;: [],
+  &quot;hsts&quot;: true,
+  &quot;hstsDays&quot;: 365,
+  &quot;httpPages&quot;: &quot;&quot;,
+  &quot;httpPort&quot;: 80,
+  &quot;httpsPort&quot;: 443,
+  &quot;localPort&quot;: 8080,
+  &quot;publicCertificate&quot;: false,
+  &quot;redirect&quot;: true
+ },
+ &quot;fixedLocal&quot;: &quot;&quot;,
+ &quot;listeners&quot;: [],
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;hosts&quot;: [],
+  &quot;hsts&quot;: true,
+  &quot;hstsDays&quot;: 365,
+  &quot;httpPages&quot;: &quot;&quot;,
+  &quot;httpPort&quot;: 80,
+  &quot;httpsPort&quot;: 443,
+  &quot;localPort&quot;: 8080,
+  &quot;publicCertificate&quot;: false,
+  &quot;redirect&quot;: true
+ },
+ &quot;served&quot;: []
+}</pre></details><h2 id="general-web-guard">Web guard</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>web-guard</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>general/<wbr>web-guard</code><small>Change the settings. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/general/web-guard answers on a new firewall</summary><pre>{
+ &quot;blocked&quot;: 0,
+ &quot;draft&quot;: {
+  &quot;off&quot;: [],
+  &quot;profile&quot;: &quot;balanced&quot;
+ },
+ &quot;running&quot;: {
+  &quot;off&quot;: [],
+  &quot;profile&quot;: &quot;balanced&quot;
+ },
+ &quot;seen&quot;: 0
+}</pre></details><h2 id="licence">Licence</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>licence</code><small>Read licence. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>licence/<wbr>activate</code><small>Activate. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>licence/<wbr>check</code><small>Check it now. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>licence/<wbr>privacy</code><small>Save. <i>System settings: change.</i></small></td></tr></tbody></table></div><h2 id="plugins">Plugins</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>plugins</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>plugins</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>plugins/<wbr>catalogue</code><small>Catalogue. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>plugins/<wbr>file</code><small>File. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>plugins/<wbr>install</code><small>Install. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>plugins/<wbr>log</code><small>Its log. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>plugins/<wbr>offer</code><small>Offer. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>plugins/<wbr>remove</code><small>Remove. <i>Users and access: change.</i></small></td></tr></tbody></table></div><h2 id="restore-defaults">Restore defaults</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>restore-defaults</code><small>Restore defaults. <i>Backup and restore: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>restore-defaults/<wbr>preview</code><small>See what it would change, without changing it. <i>Backup and restore: view.</i></small></td></tr></tbody></table></div><h2 id="status">Status</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>status</code><small>Its state now. <i>Any account.</i></small></td></tr></tbody></table></div><h2 id="timezones">Timezones</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>timezones</code><small>Read timezones. <i>Any account.</i></small></td></tr></tbody></table></div><h2 id="updates">Updates</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>check</code><small>Check it now. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>debian</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>debian</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>debian/<wbr>check</code><small>Check it now. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>debian/<wbr>install</code><small>Install. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>file</code><small>File. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>file</code><small>Remove it. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>file/<wbr>install</code><small>Install. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>install</code><small>Install. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>lists</code><small>Lists. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>snapshots</code><small>Read the list. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>snapshots</code><small>Add one. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>snapshots/<wbr><u>{name}</<wbr>u></code><small>Remove one. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>updates/<wbr>snapshots/<wbr><u>{name}</<wbr>u>/<wbr>restore</code><small>Restore, for one. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/updates answers on a new firewall</summary><pre>{
+ &quot;available&quot;: false,
+ &quot;build&quot;: &quot;test&quot;,
+ &quot;builtinKey&quot;: false,
+ &quot;busy&quot;: false,
+ &quot;draft&quot;: {
+  &quot;autoCheck&quot;: false,
+  &quot;components&quot;: &quot;&quot;,
+  &quot;debian&quot;: {
+   &quot;autoCheck&quot;: false,
+   &quot;autoInstall&quot;: false,
+   &quot;enabled&quot;: false,
+   &quot;installHour&quot;: 3,
+   &quot;mirror&quot;: &quot;http://deb.debian.org/debian&quot;,
+   &quot;scope&quot;: &quot;security&quot;,
+   &quot;securityMirror&quot;: &quot;http://security.debian.org/debian-security&quot;
+  },
+  &quot;key&quot;: &quot;&quot;,
+  &quot;lists&quot;: false,
+  &quot;source&quot;: &quot;&quot;,
+  &quot;suite&quot;: &quot;&quot;,
+  &quot;unsigned&quot;: false
+ },
+ &quot;dryRun&quot;: true,
+ &quot;history&quot;: [],
+ &quot;installed&quot;: &quot;&quot;,
+ &quot;licensed&quot;: true,
+ &quot;list&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# The repository of System &gt; Updates (SYS-06): new versions of the firewall itself.\n# No ...&quot;,
+ &quot;listFile&quot;: &quot;/etc/apt/sources.list.d/fw-updates.list&quot;,
+ &quot;lists&quot;: {
+  &quot;candidate&quot;: &quot;&quot;,
+  &quot;installed&quot;: &quot;&quot;,
+  &quot;names&quot;: 1731,
+  &quot;version&quot;: &quot;2026.12.20&quot;
+ },
+ &quot;offline&quot;: false,
+ &quot;releases&quot;: {},
+ &quot;running&quot;: {
+  &quot;autoCheck&quot;: false,
+  &quot;components&quot;: &quot;&quot;,
+  &quot;debian&quot;: {
+   &quot;autoCheck&quot;: false,
+   &quot;autoInstall&quot;: false,
+   &quot;enabled&quot;: false,
+   &quot;installHour&quot;: 3,
+   &quot;mirror&quot;: &quot;http://deb.debian.org/debian&quot;,
+   &quot;scope&quot;: &quot;security&quot;,
+   &quot;securityMirror&quot;: &quot;http://security.debian.org/debian-security&quot;
+  },
+  &quot;key&quot;: &quot;&quot;,
+  &quot;lists&quot;: false,
+  &quot;source&quot;: &quot;&quot;,
+  &quot;suite&quot;: &quot;&quot;,
+  &quot;unsigned&quot;: false
+ },
+ &quot;unit&quot;: &quot;fw-update&quot;
+}</pre></details><details><summary>What /api/v1/system/updates/debian answers on a new firewall</summary><pre>{
+ &quot;busy&quot;: false,
+ &quot;codename&quot;: &quot;&quot;,
+ &quot;draft&quot;: {
+  &quot;autoCheck&quot;: false,
+  &quot;autoInstall&quot;: false,
+  &quot;enabled&quot;: false,
+  &quot;installHour&quot;: 3,
+  &quot;mirror&quot;: &quot;http://deb.debian.org/debian&quot;,
+  &quot;scope&quot;: &quot;security&quot;,
+  &quot;securityMirror&quot;: &quot;http://security.debian.org/debian-security&quot;
+ },
+ &quot;dryRun&quot;: true,
+ &quot;hosts&quot;: [],
+ &quot;listFile&quot;: &quot;/etc/fw/debian-updates.list&quot;,
+ &quot;offline&quot;: false,
+ &quot;reboot&quot;: false,
+ &quot;rebootPackages&quot;: [],
+ &quot;running&quot;: {
+  &quot;autoCheck&quot;: false,
+  &quot;autoInstall&quot;: false,
+  &quot;enabled&quot;: false,
+  &quot;installHour&quot;: 3,
+  &quot;mirror&quot;: &quot;http://deb.debian.org/debian&quot;,
+  &quot;scope&quot;: &quot;security&quot;,
+  &quot;securityMirror&quot;: &quot;http://security.debian.org/debian-security&quot;
+ },
+ &quot;unit&quot;: &quot;fw-debian-update&quot;
+}</pre></details><details><summary>What /api/v1/system/updates/snapshots answers on a new firewall</summary><pre>{
+ &quot;copies&quot;: [],
+ &quot;keep&quot;: 3,
+ &quot;live&quot;: false
+}</pre></details><h2 id="wizard">Wizard</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>wizard</code><small>Read wizard. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>wizard/<wbr>dismiss</code><small>Dismiss. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>wizard/<wbr>finish</code><small>Finish. <i>System settings: change.</i></small></td></tr></tbody></table></div><a class="next" href="/api/every-endpoint/network/">Next: Network</a></main></div>
+</body>
+</html>

@@ -45,7 +45,7 @@ DOCS = [
   doc('API', 'Read and change the firewall from your programs', 'api',
    ch('Start here', 'From a key to the first answer.', 'Make a key', 'The first request', 'Rights, limits and networks a key may come from'),
    ch('How it answers', 'The same for every part.', 'Answers and dates', 'Errors', 'Changes: draft, then apply'),
-   ch('Every endpoint', 'By part of the firewall.', 'system', 'network', 'firewall', 'threats', 'vpn', 'services', 'dns', 'devices', 'profiles', 'access', 'ha', 'config'),
+   ch('Every endpoint', 'By part of the firewall.'),
    ch('Changes between versions', 'What to look at before you update.', 'Added', 'Changed', 'Removed')),
   doc('Integrations', 'Connect what you already use', 'integrations',
    ch('Logs and monitoring', 'Send what the firewall sees to your own systems.', 'Syslog', 'SNMP', 'NetFlow and IPFIX'),

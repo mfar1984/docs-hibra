@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS - API - HibraOS documentation</title>
+<meta name="description" content="The resolver, records, blocklists and dynamic names. HibraOS API endpoints.">
+<link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/dns/">
+<meta property="og:title" content="DNS - API - HibraOS documentation"><meta property="og:description" content="The resolver, records, blocklists and dynamic names. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/dns/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/docs.css?7611f2137e">
+<script src="/docs.js?7611f2137e" defer></script>
+</head>
+<body class="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
+        <path fill="#2468f2" d="M100 96 C90 72 66 56 66 32 C69 14 90 10 100 21 Z M109.5 102.9 C129.2 86 137 58.2 159.9 50.8 C177.9 48.1 188.2 66.8 180.8 79.7 Z M105.9 114.1 C128.1 127.6 156.9 126.5 171 145.9 C179.2 162.2 164.5 177.8 150 174.8 Z M94.1 114.1 C88.1 139.4 98.1 166.4 84 185.9 C71 198.7 51.7 189.5 50 174.8 Z M90.5 102.9 C64.6 105 41.9 122.9 19.1 115.5 C2.9 107.1 5.6 85.8 19.2 79.7 Z"/>
+        <path fill="#8db4ff" d="M100 96 C110 72 134 56 134 32 C131 14 110 10 100 21 Z M109.5 102.9 C135.4 105 158.1 122.9 180.9 115.5 C197.1 107.1 194.4 85.8 180.8 79.7 Z M105.9 114.1 C111.9 139.4 101.9 166.4 116 185.9 C129 198.7 148.3 189.5 150 174.8 Z M94.1 114.1 C71.9 127.6 43.1 126.5 29 145.9 C20.8 162.2 35.5 177.8 50 174.8 Z M90.5 102.9 C70.8 86 63 58.2 40.1 50.8 C22.1 48.1 11.8 66.8 19.2 79.7 Z"/>
+    </symbol></svg>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/" class=on aria-current=page>DNS</a><div class="in"><a href="#blocklists">Blocklists</a><a href="#ddns">Dynamic DNS</a><a href="#endpoints">Endpoints</a><a href="#log">Log</a><a href="#protection">Protection</a><a href="#queries">Queries</a><a href="#records">Records</a><a href="#resolver">Resolver</a><a href="#stats">Figures</a><a href="#timeline">Timeline</a></div><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>DNS</h1><p class="lead">The resolver, records, blocklists and dynamic names.</p><h2 id="blocklists">Blocklists</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists</code><small>Read the settings. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists</code><small>Change the settings. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists/<wbr>lookup</code><small>Look one up. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists/<wbr>try</code><small>Try. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists/<wbr>update</code><small>Update it. <i>DNS: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/dns/blocklists answers on a new firewall</summary><pre>{
+ &quot;categories&quot;: [
+  {
+   &quot;builtin&quot;: true,
+   &quot;id&quot;: &quot;ads&quot;,
+   &quot;name&quot;: &quot;Advertising&quot;
+  },
+  {
+   &quot;builtin&quot;: true,
+   &quot;id&quot;: &quot;trackers&quot;,
+   &quot;name&quot;: &quot;Trackers&quot;
+  }
+ ],
+ &quot;draft&quot;: {
+  &quot;allowNames&quot;: [],
+  &quot;maxNames&quot;: 200000,
+  &quot;page&quot;: false,
+  &quot;sources&quot;: [],
+  &quot;updateHours&quot;: 24
+ },
+ &quot;dryRun&quot;: false,
+ &quot;here&quot;: false,
+ &quot;limits&quot;: {
+  &quot;defaultMaxNames&quot;: 200000,
+  &quot;maxAllowNames&quot;: 200,
+  &quot;maxCategories&quot;: 80,
+  &quot;maxCategoryNames&quot;: 500,
+  &quot;maxListBytes&quot;: 67108864,
+  &quot;maxMaxNames&quot;: 10000000,
+  &quot;maxSourceNames&quot;: 2000000,
+  &quot;maxSources&quot;: 50,
+  &quot;maxUpdateHours&quot;: 168,
+  &quot;minMaxNames&quot;: 1000,
+  &quot;minUpdateHours&quot;: 6
+ },
+ &quot;offline&quot;: false,
+ &quot;presets&quot;: [
+  {
+   &quot;category&quot;: &quot;ads&quot;,
+   &quot;description&quot;: &quot;Adverts and malware, merged from several well-kept lists. A good first list.&quot;,
+   &quot;format&quot;: &quot;hosts&quot;,
+   &quot;home&quot;: &quot;https://github.com/StevenBlack/hosts&quot;,
+   &quot;id&quot;: &quot;stevenblack&quot;,
+   &quot;name&quot;: &quot;StevenBlack unified hosts&quot;,
+   &quot;publisher&quot;: &quot;Steven Black&quot;,
+   &quot;url&quot;: &quot;https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts&quot;
+  },
+  {
+   &quot;category&quot;: &quot;ads&quot;,
+   &quot;description&quot;: &quot;Adverts and trackers, the list AdGuard&#x27;s own DNS service uses.&quot;,
+   &quot;format&quot;: &quot;adblock&quot;,
+   &quot;home&quot;: &quot;https://github.com/AdguardTeam/AdGuardSDNSFilter&quot;,
+   &quot;id&quot;: &quot;adguard-dns&quot;,
+   &quot;name&quot;: &quot;AdGuard DNS filter&quot;,
+   &quot;publisher&quot;: &quot;AdGuard&quot;,
+   &quot;url&quot;: &quot;https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt&quot;
+  }
+ ],
+ &quot;resolver&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;running&quot;: {
+  &quot;allowNames&quot;: [],
+  &quot;maxNames&quot;: 200000,
+  &quot;page&quot;: false,
+  &quot;sources&quot;: [],
+  &quot;updateHours&quot;: 24
+ },
+ &quot;state&quot;: {
+  &quot;categories&quot;: [],
+  &quot;queued&quot;: [],
+  &quot;sources&quot;: [],
+  &quot;updating&quot;: &quot;&quot;
+ },
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="ddns">Dynamic DNS</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>ddns</code><small>Read the settings. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>ddns</code><small>Change the settings. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>ddns/<wbr>check-address</code><small>Check address. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>ddns/<wbr>connect</code><small>Connect. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>ddns/<wbr>status</code><small>Its state now. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>ddns/<wbr>update</code><small>Update it. <i>DNS: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/dns/ddns answers on a new firewall</summary><pre>{
+ &quot;awaiting&quot;: false,
+ &quot;checkPresets&quot;: [
+  {
+   &quot;format&quot;: &quot;plain&quot;,
+   &quot;home&quot;: &quot;https://www.ipify.org/&quot;,
+   &quot;id&quot;: &quot;ipify&quot;,
+   &quot;name&quot;: &quot;ipify&quot;,
+   &quot;v4&quot;: &quot;https://api.ipify.org&quot;,
+   &quot;v6&quot;: &quot;https://api6.ipify.org&quot;
+  },
+  {
+   &quot;format&quot;: &quot;plain&quot;,
+   &quot;home&quot;: &quot;https://major.io/p/a-new-future-for-icanhazip/&quot;,
+   &quot;id&quot;: &quot;icanhazip&quot;,
+   &quot;name&quot;: &quot;icanhazip&quot;,
+   &quot;v4&quot;: &quot;https://ipv4.icanhazip.com&quot;,
+   &quot;v6&quot;: &quot;https://ipv6.icanhazip.com&quot;
+  }
+ ],
+ &quot;draft&quot;: {
+  &quot;accounts&quot;: [],
+  &quot;checkMinutes&quot;: 5,
+  &quot;checkV4&quot;: &quot;&quot;,
+  &quot;checkV6&quot;: &quot;&quot;,
+  &quot;names&quot;: [],
+  &quot;publishPrivate&quot;: false,
+  &quot;resendDays&quot;: 25,
+  &quot;settleSeconds&quot;: 10,
+  &quot;verifyHours&quot;: 24
+ },
+ &quot;dryRun&quot;: false,
+ &quot;here&quot;: false,
+ &quot;interfaces&quot;: [],
+ &quot;limits&quot;: {
+  &quot;connectMinutes&quot;: 10,
+  &quot;connectSeconds&quot;: 60,
+  &quot;connectsPer&quot;: 30,
+  &quot;defaultCheckMinutes&quot;: 5,
+  &quot;maxAccounts&quot;: 16,
+  &quot;maxNames&quot;: 64
+ },
+ &quot;managed&quot;: false,
+ &quot;offline&quot;: false,
+ &quot;problems&quot;: [],
+ &quot;providers&quot;: [
+  {
+   &quot;autoTtl&quot;: 1,
+   &quot;bothInOne&quot;: false,
+   &quot;canCreate&quot;: true,
+   &quot;canList&quot;: true,
+   &quot;fields&quot;: [
+    {
+     &quot;advanced&quot;: false,
+     &quot;default&quot;: &quot;&quot;,
+     &quot;help&quot;: &quot;Never shown again once saved. Removing it here does not revoke it: revoke it at the provider.&quot;,
+     &quot;key&quot;: &quot;token&quot;,
+     &quot;kind&quot;: &quot;secret&quot;,
+     &quot;label&quot;: &quot;API token&quot;,
+     &quot;max&quot;: 512,
+     &quot;options&quot;: null,
+     &quot;pattern&quot;: &quot;&quot;,
+     &quot;required&quot;: true
+    }
+   ],
+   &quot;home&quot;: &quot;https://developers.cloudflare.com/api/&quot;,
+   &quot;hosts&quot;: [
+    &quot;api.cloudflare.com&quot;
+   ],
+   &quot;id&quot;: &quot;cloudflare&quot;,
+   &quot;kind&quot;: &quot;api&quot;,
+   &quot;maxTtl&quot;: 86400,
+   &quot;minGapSeconds&quot;: 60,
+   &quot;minTtl&quot;: 60,
+   &quot;name&quot;: &quot;Cloudflare&quot;,
+   &quot;nameFields&quot;: [
+    {
+     &quot;advanced&quot;: true,
+     &quot;default&quot;: &quot;&quot;,
+     &quot;help&quot;: &quot;Proxied: visitors reach Cloudflare&#x27;s addresses, which pass the traffic on to the firewall. Keep leaves the record as it is.&quot;,
+     &quot;key&quot;: &quot;proxied&quot;,
+     &quot;kind&quot;: &quot;select&quot;,
+     &quot;label&quot;: &quot;Cloudflare proxy&quot;,
+     &quot;max&quot;: 0,
+     &quot;options&quot;: [
+      {
+       &quot;label&quot;: &quot;Keep the record&#x27;s setting&quot;,
+       &quot;value&quot;: &quot;&quot;
+      },
+      {
+       &quot;label&quot;: &quot;Proxied&quot;,
+       &quot;value&quot;: &quot;true&quot;
+      }
+     ],
+     &quot;pattern&quot;: &quot;&quot;,
+     &quot;required&quot;: false
+    }
+   ],
+   &quot;nameHint&quot;: &quot;home.example.com&quot;,
+   &quot;namePattern&quot;: &quot;&quot;,
+   &quot;nameSuffix&quot;: &quot;&quot;,
+   &quot;needsZone&quot;: false,
+   &quot;notes&quot;: [
+    &quot;Cloudflare allows 1200 API requests per 5 minutes for each user.&quot;
+   ],
+   &quot;omitsFamilySafely&quot;: false,
+   &quot;presets&quot;: null,
+   &quot;records&quot;: [
+    &quot;A&quot;,
+    &quot;AAAA&quot;
+   ],
+   &quot;tokenHelp&quot;: &quot;In the Cloudflare dashboard, My Profile &gt; API Tokens &gt; Create Token. Give it Zone &gt; Zone &gt; Read and Zone &gt; DNS &gt; Edit, for the zones you want the firewall to ...&quot;,
+   &quot;wildcards&quot;: true
+  },
+  {
+   &quot;autoTtl&quot;: 0,
+   &quot;bothInOne&quot;: true,
+   &quot;canCreate&quot;: false,
+   &quot;canList&quot;: false,
+   &quot;fields&quot;: [
+    {
+     &quot;advanced&quot;: false,
+     &quot;default&quot;: &quot;&quot;,
+     &quot;help&quot;: &quot;The token shown at the top of your DuckDNS page. Never shown again once saved. Removing it here does not revoke it: revoke it at the provider.&quot;,
+     &quot;key&quot;: &quot;token&quot;,
+     &quot;kind&quot;: &quot;secret&quot;,
+     &quot;label&quot;: &quot;Token&quot;,
+     &quot;max&quot;: 64,
+     &quot;options&quot;: null,
+     &quot;pattern&quot;: &quot;^[0-9a-fA-F-]{36}$&quot;,
+     &quot;required&quot;: true
+    }
+   ],
+   &quot;home&quot;: &quot;https://www.duckdns.org/spec.jsp&quot;,
+   &quot;hosts&quot;: [
+    &quot;www.duckdns.org&quot;
+   ],
+   &quot;id&quot;: &quot;duckdns&quot;,
+   &quot;kind&quot;: &quot;update&quot;,
+   &quot;maxTtl&quot;: 0,
+   &quot;minGapSeconds&quot;: 300,
+   &quot;minTtl&quot;: 0,
+   &quot;name&quot;: &quot;DuckDNS&quot;,
+   &quot;nameFields&quot;: null,
+   &quot;nameHint&quot;: &quot;myhost.duckdns.org&quot;,
+   &quot;namePattern&quot;: &quot;^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.duckdns\\.org$&quot;,
+   &quot;nameSuffix&quot;: &quot;.duckdns.org&quot;,
+   &quot;needsZone&quot;: false,
+   &quot;notes&quot;: [
+    &quot;DuckDNS has no way to check a token without changing a record. The first update shows whether it works.&quot;,
+    &quot;DuckDNS fills in the IPv4 address from where the request came from when none is sent, so a DuckDNS name always has an A record.&quot;
+   ],
+   &quot;omitsFamilySafely&quot;: false,
+   &quot;presets&quot;: null,
+   &quot;records&quot;: [
+    &quot;A&quot;,
+    &quot;AAAA&quot;
+   ],
+   &quot;tokenHelp&quot;: &quot;Sign in at duckdns.org: the token is at the top of the page.&quot;,
+   &quot;wildcards&quot;: false
+  }
+ ],
+ &quot;running&quot;: {
+  &quot;accounts&quot;: [],
+  &quot;checkMinutes&quot;: 5,
+  &quot;checkV4&quot;: &quot;&quot;,
+  &quot;checkV6&quot;: &quot;&quot;,
+  &quot;names&quot;: [],
+  &quot;publishPrivate&quot;: false,
+  &quot;resendDays&quot;: 25,
+  &quot;settleSeconds&quot;: 10,
+  &quot;verifyHours&quot;: 24
+ },
+ &quot;state&quot;: {
+  &quot;names&quot;: [],
+  &quot;note&quot;: &quot;&quot;,
+  &quot;running&quot;: false
+ },
+ &quot;users&quot;: {},
+ &quot;wanInUse&quot;: {},
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="endpoints">Endpoints</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>endpoints</code><small>Read the settings. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>endpoints</code><small>Change the settings. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>endpoints/<wbr>certificate</code><small>Certificate. <i>DNS: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/dns/endpoints answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;devices&quot;: [],
+  &quot;doh&quot;: true,
+  &quot;dohPort&quot;: 8853,
+  &quot;dot&quot;: true,
+  &quot;dotPort&quot;: 853,
+  &quot;enabled&quot;: false,
+  &quot;interfaces&quot;: [],
+  &quot;name&quot;: &quot;&quot;,
+  &quot;tls&quot;: &quot;auto&quot;
+ },
+ &quot;here&quot;: false,
+ &quot;interfaces&quot;: [],
+ &quot;limits&quot;: {
+  &quot;devices&quot;: 100,
+  &quot;name&quot;: 40,
+  &quot;note&quot;: 120
+ },
+ &quot;ports&quot;: [],
+ &quot;profiles&quot;: [],
+ &quot;resolver&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;running&quot;: {
+  &quot;devices&quot;: [],
+  &quot;doh&quot;: true,
+  &quot;dohPort&quot;: 8853,
+  &quot;dot&quot;: true,
+  &quot;dotPort&quot;: 853,
+  &quot;enabled&quot;: false,
+  &quot;interfaces&quot;: [],
+  &quot;name&quot;: &quot;&quot;,
+  &quot;tls&quot;: &quot;auto&quot;
+ },
+ &quot;status&quot;: {
+  &quot;cert&quot;: {
+   &quot;fingerprint&quot;: &quot;&quot;,
+   &quot;issuer&quot;: &quot;&quot;,
+   &quot;names&quot;: null,
+   &quot;notAfter&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+   &quot;notBefore&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+   &quot;problem&quot;: &quot;&quot;,
+   &quot;source&quot;: &quot;&quot;
+  },
+  &quot;devices&quot;: {},
+  &quot;doh&quot;: {
+   &quot;error&quot;: &quot;&quot;,
+   &quot;listening&quot;: false,
+   &quot;port&quot;: 0
+  },
+  &quot;dot&quot;: {
+   &quot;error&quot;: &quot;&quot;,
+   &quot;listening&quot;: false,
+   &quot;port&quot;: 0
+  },
+  &quot;live&quot;: false
+ }
+}</pre></details><h2 id="log">Log</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>log</code><small>Its log. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>log</code><small>Change the settings. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>log/<wbr>clear</code><small>Clear it. <i>DNS: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/dns/log answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;enabled&quot;: true,
+  &quot;hideClients&quot;: false,
+  &quot;keepDays&quot;: 7,
+  &quot;maxQueries&quot;: 20000,
+  &quot;skipClients&quot;: [],
+  &quot;skipNames&quot;: []
+ },
+ &quot;resolver&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;enabled&quot;: true,
+  &quot;hideClients&quot;: false,
+  &quot;keepDays&quot;: 7,
+  &quot;maxQueries&quot;: 20000,
+  &quot;skipClients&quot;: [],
+  &quot;skipNames&quot;: []
+ },
+ &quot;state&quot;: {
+  &quot;diskError&quot;: &quot;&quot;,
+  &quot;file&quot;: &quot;&quot;,
+  &quot;here&quot;: false,
+  &quot;kept&quot;: 0,
+  &quot;lastError&quot;: &quot;&quot;,
+  &quot;lastErrorAt&quot;: null,
+  &quot;limit&quot;: 0,
+  &quot;lines&quot;: 0,
+  &quot;oldest&quot;: null,
+  &quot;reading&quot;: false,
+  &quot;recording&quot;: false,
+  &quot;since&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+  &quot;source&quot;: &quot;&quot;,
+  &quot;tails&quot;: 0,
+  &quot;unpaired&quot;: 0,
+  &quot;unparsed&quot;: 0,
+  &quot;why&quot;: &quot;No resolver runs here, so there are no queries to record.&quot;
+ }
+}</pre></details><h2 id="protection">Protection</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>protection</code><small>Read the settings. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>protection</code><small>Change the settings. <i>DNS: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/dns/protection answers on a new firewall</summary><pre>{
+ &quot;cards&quot;: {
+  &quot;draft&quot;: [],
+  &quot;running&quot;: []
+ },
+ &quot;draft&quot;: {
+  &quot;blockDoH&quot;: false,
+  &quot;blockDoT&quot;: false,
+  &quot;exempt&quot;: [],
+  &quot;extraDoH&quot;: [],
+  &quot;force&quot;: false,
+  &quot;keepECH&quot;: false
+ },
+ &quot;max&quot;: 64,
+ &quot;rebind&quot;: {
+  &quot;draft&quot;: true,
+  &quot;running&quot;: true
+ },
+ &quot;resolver&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;running&quot;: {
+  &quot;blockDoH&quot;: false,
+  &quot;blockDoT&quot;: false,
+  &quot;exempt&quot;: [],
+  &quot;extraDoH&quot;: [],
+  &quot;force&quot;: false,
+  &quot;keepECH&quot;: false
+ },
+ &quot;servers&quot;: 40,
+ &quot;stripsECH&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ }
+}</pre></details><h2 id="queries">Queries</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>queries</code><small>Read queries. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>queries/<wbr>download</code><small>Download it as a file. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>queries/<wbr>stream</code><small>Read stream. <i>DNS: view.</i></small></td></tr></tbody></table></div><h2 id="records">Records</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>records</code><small>Read the settings. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>records</code><small>Change the settings. <i>DNS: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/dns/records answers on a new firewall</summary><pre>{
+ &quot;devices&quot;: [],
+ &quot;domain&quot;: &quot;home.arpa&quot;,
+ &quot;draft&quot;: [],
+ &quot;hostname&quot;: &quot;firewall&quot;,
+ &quot;ownNames&quot;: [],
+ &quot;resolver&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;running&quot;: [],
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="resolver">Resolver</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>resolver</code><small>Read the settings. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>resolver</code><small>Change the settings. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>resolver/<wbr>flush</code><small>Flush. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>resolver/<wbr>lookup</code><small>Look one up. <i>DNS: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/dns/resolver answers on a new firewall</summary><pre>{
+ &quot;autoThreads&quot;: 1,
+ &quot;canFlush&quot;: false,
+ &quot;domain&quot;: &quot;home.arpa&quot;,
+ &quot;draft&quot;: {
+  &quot;allowNetworks&quot;: [],
+  &quot;configured&quot;: true,
+  &quot;deviceNames&quot;: &quot;all&quot;,
+  &quot;dnssec&quot;: true,
+  &quot;domains&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;forwardFirst&quot;: false,
+  &quot;hideIdentity&quot;: true,
+  &quot;interfaces&quot;: [],
+  &quot;listen&quot;: &quot;lans&quot;,
+  &quot;localZone&quot;: &quot;static&quot;,
+  &quot;maxTtl&quot;: 86400,
+  &quot;minTtl&quot;: 0,
+  &quot;mode&quot;: &quot;recursive&quot;,
+  &quot;msgCacheMb&quot;: 8,
+  &quot;prefetch&quot;: true,
+  &quot;privateDomains&quot;: [],
+  &quot;qnameMinimisation&quot;: true,
+  &quot;rebindProtection&quot;: true,
+  &quot;rrsetCacheMb&quot;: 16,
+  &quot;serveExpired&quot;: false,
+  &quot;threads&quot;: 0,
+  &quot;upstreams&quot;: []
+ },
+ &quot;gateways&quot;: [],
+ &quot;hostname&quot;: &quot;firewall&quot;,
+ &quot;interfaces&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;namesMode&quot;: &quot;system&quot;,
+ &quot;ownNames&quot;: [],
+ &quot;presets&quot;: [
+  {
+   &quot;address&quot;: &quot;1.1.1.1&quot;,
+   &quot;gateway&quot;: &quot;&quot;,
+   &quot;https&quot;: false,
+   &quot;id&quot;: &quot;cloudflare&quot;,
+   &quot;name&quot;: &quot;Cloudflare&quot;,
+   &quot;path&quot;: &quot;&quot;,
+   &quot;port&quot;: 853,
+   &quot;tls&quot;: true,
+   &quot;tlsName&quot;: &quot;cloudflare-dns.com&quot;
+  },
+  {
+   &quot;address&quot;: &quot;1.0.0.1&quot;,
+   &quot;gateway&quot;: &quot;&quot;,
+   &quot;https&quot;: false,
+   &quot;id&quot;: &quot;cloudflare-2&quot;,
+   &quot;name&quot;: &quot;Cloudflare (second)&quot;,
+   &quot;path&quot;: &quot;&quot;,
+   &quot;port&quot;: 853,
+   &quot;tls&quot;: true,
+   &quot;tlsName&quot;: &quot;cloudflare-dns.com&quot;
+  }
+ ],
+ &quot;running&quot;: {
+  &quot;allowNetworks&quot;: [],
+  &quot;configured&quot;: true,
+  &quot;deviceNames&quot;: &quot;all&quot;,
+  &quot;dnssec&quot;: true,
+  &quot;domains&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;forwardFirst&quot;: false,
+  &quot;hideIdentity&quot;: true,
+  &quot;interfaces&quot;: [],
+  &quot;listen&quot;: &quot;lans&quot;,
+  &quot;localZone&quot;: &quot;static&quot;,
+  &quot;maxTtl&quot;: 86400,
+  &quot;minTtl&quot;: 0,
+  &quot;mode&quot;: &quot;recursive&quot;,
+  &quot;msgCacheMb&quot;: 8,
+  &quot;prefetch&quot;: true,
+  &quot;privateDomains&quot;: [],
+  &quot;qnameMinimisation&quot;: true,
+  &quot;rebindProtection&quot;: true,
+  &quot;rrsetCacheMb&quot;: 16,
+  &quot;serveExpired&quot;: false,
+  &quot;threads&quot;: 0,
+  &quot;upstreams&quot;: []
+ },
+ &quot;speeds&quot;: [],
+ &quot;state&quot;: {
+  &quot;averageMs&quot;: 0,
+  &quot;cacheHits&quot;: 0,
+  &quot;cacheMisses&quot;: 0,
+  &quot;cachedMessages&quot;: 0,
+  &quot;cachedRrsets&quot;: 0,
+  &quot;expired&quot;: 0,
+  &quot;here&quot;: false,
+  &quot;noErrors&quot;: 0,
+  &quot;nxDomains&quot;: 0,
+  &quot;prefetches&quot;: 0,
+  &quot;queries&quot;: 0,
+  &quot;running&quot;: false,
+  &quot;servFails&quot;: 0,
+  &quot;threads&quot;: 0,
+  &quot;uptimeSeconds&quot;: 0,
+  &quot;version&quot;: &quot;&quot;
+ },
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="stats">Figures</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>stats</code><small>Its figures. <i>DNS: view.</i></small></td></tr></tbody></table></div><h2 id="timeline">Timeline</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>timeline</code><small>Read timeline. <i>DNS: view.</i></small></td></tr></tbody></table></div><a class="next" href="/api/every-endpoint/devices/">Next: Devices</a></main></div>
+</body>
+</html>

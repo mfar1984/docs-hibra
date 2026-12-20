@@ -2,7 +2,7 @@
 
 The documentation of HibraOS, as plain pages: no server program and no database.
 
-- `content/` is what the pages say. `cli.json` and `menu.json` come from the firewall's code; do not edit them.
+- `content/` is what the pages say. `cli.json`, `menu.json` and `api.json` come from the firewall's code; do not edit them.
 - `static/` is the look, the search and the files copied as they are.
 - `build.py` makes `public/`, which is the site.
 

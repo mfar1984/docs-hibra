@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts and roles - API - HibraOS documentation</title>
+<meta name="description" content="Who may sign in, with which rights, and every access token. HibraOS API endpoints.">
+<link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/access/">
+<meta property="og:title" content="Accounts and roles - API - HibraOS documentation"><meta property="og:description" content="Who may sign in, with which rights, and every access token. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/access/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/docs.css?7611f2137e">
+<script src="/docs.js?7611f2137e" defer></script>
+</head>
+<body class="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
+        <path fill="#2468f2" d="M100 96 C90 72 66 56 66 32 C69 14 90 10 100 21 Z M109.5 102.9 C129.2 86 137 58.2 159.9 50.8 C177.9 48.1 188.2 66.8 180.8 79.7 Z M105.9 114.1 C128.1 127.6 156.9 126.5 171 145.9 C179.2 162.2 164.5 177.8 150 174.8 Z M94.1 114.1 C88.1 139.4 98.1 166.4 84 185.9 C71 198.7 51.7 189.5 50 174.8 Z M90.5 102.9 C64.6 105 41.9 122.9 19.1 115.5 C2.9 107.1 5.6 85.8 19.2 79.7 Z"/>
+        <path fill="#8db4ff" d="M100 96 C110 72 134 56 134 32 C131 14 110 10 100 21 Z M109.5 102.9 C135.4 105 158.1 122.9 180.9 115.5 C197.1 107.1 194.4 85.8 180.8 79.7 Z M105.9 114.1 C111.9 139.4 101.9 166.4 116 185.9 C129 198.7 148.3 189.5 150 174.8 Z M94.1 114.1 C71.9 127.6 43.1 126.5 29 145.9 C20.8 162.2 35.5 177.8 50 174.8 Z M90.5 102.9 C70.8 86 63 58.2 40.1 50.8 C22.1 48.1 11.8 66.8 19.2 79.7 Z"/>
+    </symbol></svg>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/" class=on aria-current=page>Accounts and roles</a><div class="in"><a href="#authservers">Authservers</a><a href="#blocked">Blocked</a><a href="#groups">Groups</a><a href="#roles">Roles</a><a href="#sessions">Sessions</a><a href="#signinwith">Signinwith</a><a href="#tokens">Tokens</a><a href="#users">Users</a></div><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>Accounts and roles</h1><p class="lead">Who may sign in, with which rights, and every access token.</p><h2 id="authservers">Authservers</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>authservers</code><small>Read the settings. <i>Users and access: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>authservers</code><small>Change the settings. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>authservers/<wbr>test</code><small>Try it. <i>Users and access: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/access/authservers answers on a new firewall</summary><pre>{
+ &quot;accounts&quot;: {},
+ &quot;defaultAdFilter&quot;: &quot;(&amp;(objectClass=user)(sAMAccountName={user}))&quot;,
+ &quot;defaultLdapFilter&quot;: &quot;(&amp;(objectClass=person)(uid={user}))&quot;,
+ &quot;draft&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;graceMinutes&quot;: 60,
+  &quot;recheckMinutes&quot;: 15,
+  &quot;servers&quot;: []
+ },
+ &quot;limits&quot;: {
+  &quot;groupRoles&quot;: 50,
+  &quot;servers&quot;: 8
+ },
+ &quot;roles&quot;: [
+  {
+   &quot;id&quot;: &quot;admin&quot;,
+   &quot;name&quot;: &quot;Administrator&quot;
+  },
+  {
+   &quot;id&quot;: &quot;operator&quot;,
+   &quot;name&quot;: &quot;Operator&quot;
+  }
+ ],
+ &quot;running&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;graceMinutes&quot;: 60,
+  &quot;recheckMinutes&quot;: 15,
+  &quot;servers&quot;: []
+ },
+ &quot;saved&quot;: {}
+}</pre></details><h2 id="blocked">Blocked</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>blocked/<wbr>unblock</code><small>Unblock. <i>Users and access: change.</i></small></td></tr></tbody></table></div><h2 id="groups">Groups</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>groups</code><small>Read the list. <i>Users and access: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>groups</code><small>Add one. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>groups/<wbr><u>{id}</<wbr>u></code><small>Change one. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>groups/<wbr><u>{id}</<wbr>u></code><small>Remove one. <i>Users and access: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/access/groups answers on a new firewall</summary><pre>{
+ &quot;groups&quot;: [],
+ &quot;max&quot;: 64
+}</pre></details><h2 id="roles">Roles</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>roles</code><small>Read the list. <i>Users and access: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>roles</code><small>Add one. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>roles/<wbr><u>{id}</<wbr>u></code><small>Change one. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>roles/<wbr><u>{id}</<wbr>u></code><small>Remove one. <i>Users and access: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/access/roles answers on a new firewall</summary><pre>{
+ &quot;areas&quot;: [
+  {
+   &quot;edit&quot;: &quot;Change those settings and run their checks. Changes wait as pending until someone applies them.&quot;,
+   &quot;id&quot;: &quot;system&quot;,
+   &quot;label&quot;: &quot;System settings&quot;,
+   &quot;view&quot;: &quot;See System &gt; General and the firewall&#x27;s status.&quot;
+  },
+  {
+   &quot;edit&quot;: &quot;Assign network cards and VLANs, change addresses, PPPoE connections, routes, gateways, Multi-WAN and traffic shaping, ask for a new DHCP lease, reconnect a ...&quot;,
+   &quot;id&quot;: &quot;network&quot;,
+   &quot;label&quot;: &quot;Network&quot;,
+   &quot;view&quot;: &quot;See the interfaces, VLANs, PPPoE connections, routes, gateways, Multi-WAN and traffic shaping, and their state.&quot;
+  }
+ ],
+ &quot;max&quot;: 32,
+ &quot;roles&quot;: [
+  {
+   &quot;builtIn&quot;: true,
+   &quot;description&quot;: &quot;Everything, including accounts and roles.&quot;,
+   &quot;grants&quot;: {
+    &quot;access&quot;: &quot;edit&quot;,
+    &quot;audit&quot;: &quot;view&quot;,
+    &quot;changes&quot;: &quot;edit&quot;,
+    &quot;devices&quot;: &quot;edit&quot;,
+    &quot;diagnostics&quot;: &quot;edit&quot;,
+    &quot;dns&quot;: &quot;edit&quot;,
+    &quot;firewall&quot;: &quot;edit&quot;,
+    &quot;ha&quot;: &quot;edit&quot;,
+    &quot;network&quot;: &quot;edit&quot;,
+    &quot;profiles&quot;: &quot;edit&quot;,
+    &quot;restore&quot;: &quot;edit&quot;,
+    &quot;services&quot;: &quot;edit&quot;,
+    &quot;system&quot;: &quot;edit&quot;,
+    &quot;threats&quot;: &quot;edit&quot;,
+    &quot;vpn&quot;: &quot;edit&quot;,
+    &quot;web&quot;: &quot;edit&quot;
+   },
+   &quot;groups&quot;: [],
+   &quot;id&quot;: &quot;admin&quot;,
+   &quot;name&quot;: &quot;Administrator&quot;,
+   &quot;users&quot;: [
+    &quot;admin&quot;
+   ]
+  },
+  {
+   &quot;builtIn&quot;: true,
+   &quot;description&quot;: &quot;Changes and applies settings. Cannot see or change accounts.&quot;,
+   &quot;grants&quot;: {
+    &quot;access&quot;: &quot;&quot;,
+    &quot;audit&quot;: &quot;view&quot;,
+    &quot;changes&quot;: &quot;edit&quot;,
+    &quot;devices&quot;: &quot;edit&quot;,
+    &quot;diagnostics&quot;: &quot;edit&quot;,
+    &quot;dns&quot;: &quot;edit&quot;,
+    &quot;firewall&quot;: &quot;edit&quot;,
+    &quot;ha&quot;: &quot;view&quot;,
+    &quot;network&quot;: &quot;edit&quot;,
+    &quot;profiles&quot;: &quot;edit&quot;,
+    &quot;restore&quot;: &quot;&quot;,
+    &quot;services&quot;: &quot;edit&quot;,
+    &quot;system&quot;: &quot;edit&quot;,
+    &quot;threats&quot;: &quot;edit&quot;,
+    &quot;vpn&quot;: &quot;edit&quot;,
+    &quot;web&quot;: &quot;edit&quot;
+   },
+   &quot;groups&quot;: [],
+   &quot;id&quot;: &quot;operator&quot;,
+   &quot;name&quot;: &quot;Operator&quot;,
+   &quot;users&quot;: []
+  }
+ ]
+}</pre></details><h2 id="sessions">Sessions</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>sessions</code><small>Who is connected now. <i>Users and access: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>sessions/<wbr>end</code><small>End. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>sessions/<wbr><u>{id}</<wbr>u></code><small>Remove one. <i>Users and access: change.</i></small></td></tr></tbody></table></div><h2 id="signinwith">Signinwith</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>signinwith</code><small>Read the settings. <i>Users and access: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>signinwith</code><small>Change the settings. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>signinwith/<wbr>test</code><small>Try it. <i>Users and access: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/access/signinwith answers on a new firewall</summary><pre>{
+ &quot;accounts&quot;: {},
+ &quot;callback&quot;: &quot;/api/v1/auth/sso/callback&quot;,
+ &quot;draft&quot;: {
+  &quot;address&quot;: &quot;&quot;,
+  &quot;providers&quot;: []
+ },
+ &quot;max&quot;: 6,
+ &quot;names&quot;: [
+  &quot;firewall.home.arpa&quot;
+ ],
+ &quot;roles&quot;: [
+  {
+   &quot;id&quot;: &quot;admin&quot;,
+   &quot;name&quot;: &quot;Administrator&quot;
+  },
+  {
+   &quot;id&quot;: &quot;operator&quot;,
+   &quot;name&quot;: &quot;Operator&quot;
+  }
+ ],
+ &quot;running&quot;: {
+  &quot;address&quot;: &quot;&quot;,
+  &quot;providers&quot;: []
+ },
+ &quot;saved&quot;: {}
+}</pre></details><h2 id="tokens">Tokens</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>tokens</code><small>Read tokens. <i>Users and access: view.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>tokens/<wbr><u>{id}</<wbr>u></code><small>Remove one. <i>Users and access: change.</i></small></td></tr></tbody></table></div><h2 id="users">Users</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>users</code><small>Read the list. <i>Users and access: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>users</code><small>Add one. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>users/<wbr><u>{name}</<wbr>u></code><small>Change one. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>users/<wbr><u>{name}</<wbr>u></code><small>Remove one. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>users/<wbr><u>{name}</<wbr>u>/<wbr>password</code><small>Password, for one. <i>Users and access: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>access/<wbr>users/<wbr><u>{name}</<wbr>u>/<wbr>two-step/<wbr>reset</code><small>Reset, for one. <i>Users and access: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/access/users answers on a new firewall</summary><pre>{
+ &quot;max&quot;: 200,
+ &quot;minPasswordLength&quot;: 12,
+ &quot;servers&quot;: [],
+ &quot;users&quot;: [
+  {
+   &quot;created&quot;: &quot;2026-12-20T00:04:06.5116178Z&quot;,
+   &quot;disabled&quot;: false,
+   &quot;expired&quot;: false,
+   &quot;expires&quot;: &quot;&quot;,
+   &quot;fullName&quot;: &quot;&quot;,
+   &quot;groups&quot;: [],
+   &quot;mustChange&quot;: false,
+   &quot;name&quot;: &quot;admin&quot;,
+   &quot;note&quot;: &quot;&quot;,
+   &quot;passwordChanged&quot;: &quot;2026-12-20T00:04:06.5116178Z&quot;,
+   &quot;permissions&quot;: {
+    &quot;access&quot;: &quot;edit&quot;,
+    &quot;audit&quot;: &quot;view&quot;,
+    &quot;changes&quot;: &quot;edit&quot;,
+    &quot;devices&quot;: &quot;edit&quot;,
+    &quot;diagnostics&quot;: &quot;edit&quot;,
+    &quot;dns&quot;: &quot;edit&quot;,
+    &quot;firewall&quot;: &quot;edit&quot;,
+    &quot;ha&quot;: &quot;edit&quot;,
+    &quot;network&quot;: &quot;edit&quot;,
+    &quot;profiles&quot;: &quot;edit&quot;,
+    &quot;restore&quot;: &quot;edit&quot;,
+    &quot;services&quot;: &quot;edit&quot;,
+    &quot;system&quot;: &quot;edit&quot;,
+    &quot;threats&quot;: &quot;edit&quot;,
+    &quot;vpn&quot;: &quot;edit&quot;,
+    &quot;web&quot;: &quot;edit&quot;
+   },
+   &quot;role&quot;: &quot;admin&quot;,
+   &quot;roleName&quot;: &quot;Administrator&quot;,
+   &quot;sessions&quot;: 1,
+   &quot;twoStep&quot;: false,
+   &quot;you&quot;: true
+  }
+ ]
+}</pre></details><a class="next" href="/api/every-endpoint/diagnostics/">Next: Diagnostics</a></main></div>
+</body>
+</html>

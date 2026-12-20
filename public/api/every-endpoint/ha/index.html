@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High availability - API - HibraOS documentation</title>
+<meta name="description" content="The pair, its state and what it keeps the same. HibraOS API endpoints.">
+<link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/ha/">
+<meta property="og:title" content="High availability - API - HibraOS documentation"><meta property="og:description" content="The pair, its state and what it keeps the same. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/ha/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/docs.css?7611f2137e">
+<script src="/docs.js?7611f2137e" defer></script>
+</head>
+<body class="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
+        <path fill="#2468f2" d="M100 96 C90 72 66 56 66 32 C69 14 90 10 100 21 Z M109.5 102.9 C129.2 86 137 58.2 159.9 50.8 C177.9 48.1 188.2 66.8 180.8 79.7 Z M105.9 114.1 C128.1 127.6 156.9 126.5 171 145.9 C179.2 162.2 164.5 177.8 150 174.8 Z M94.1 114.1 C88.1 139.4 98.1 166.4 84 185.9 C71 198.7 51.7 189.5 50 174.8 Z M90.5 102.9 C64.6 105 41.9 122.9 19.1 115.5 C2.9 107.1 5.6 85.8 19.2 79.7 Z"/>
+        <path fill="#8db4ff" d="M100 96 C110 72 134 56 134 32 C131 14 110 10 100 21 Z M109.5 102.9 C135.4 105 158.1 122.9 180.9 115.5 C197.1 107.1 194.4 85.8 180.8 79.7 Z M105.9 114.1 C111.9 139.4 101.9 166.4 116 185.9 C129 198.7 148.3 189.5 150 174.8 Z M94.1 114.1 C71.9 127.6 43.1 126.5 29 145.9 C20.8 162.2 35.5 177.8 50 174.8 Z M90.5 102.9 C70.8 86 63 58.2 40.1 50.8 C22.1 48.1 11.8 66.8 19.2 79.7 Z"/>
+    </symbol></svg>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/" class=on aria-current=page>High availability</a><div class="in"><a href="#config-sync">Config sync</a><a href="#events">Events</a><a href="#failover">Failover</a><a href="#state-sync">State sync</a><a href="#status">Status</a></div><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>High availability</h1><p class="lead">The pair, its state and what it keeps the same.</p><h2 id="config-sync">Config sync</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>config-sync</code><small>Read the settings. <i>High availability: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>config-sync</code><small>Change the settings. <i>High availability: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>config-sync/<wbr>confirm</code><small>Keep the change that is on trial. <i>High availability: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>config-sync/<wbr>key</code><small>Key. <i>High availability: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>config-sync/<wbr>pair</code><small>Pair. <i>High availability: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>config-sync/<wbr>send-now</code><small>Send now. <i>High availability: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>config-sync/<wbr>status</code><small>Its state now. <i>High availability: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>config-sync/<wbr>unpair</code><small>Unpair. <i>High availability: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/ha/config-sync answers on a new firewall</summary><pre>{
+ &quot;applied&quot;: {
+  &quot;accept&quot;: true,
+  &quot;enabled&quot;: false,
+  &quot;port&quot;: 9443,
+  &quot;sections&quot;: [
+   &quot;rules&quot;,
+   &quot;nat&quot;
+  ]
+ },
+ &quot;dryRun&quot;: false,
+ &quot;firewall&quot;: [],
+ &quot;node&quot;: {
+  &quot;configured&quot;: false,
+  &quot;link&quot;: &quot;&quot;,
+  &quot;linkName&quot;: &quot;&quot;,
+  &quot;name&quot;: &quot;firewall&quot;,
+  &quot;on&quot;: false,
+  &quot;ownAddress&quot;: &quot;&quot;,
+  &quot;peerAddress&quot;: &quot;&quot;,
+  &quot;peerName&quot;: &quot;&quot;,
+  &quot;role&quot;: &quot;primary&quot;
+ },
+ &quot;notSynced&quot;: [
+  &quot;Interfaces, VLANs and bridges (Network &gt; Interfaces): both firewalls need the same interface IDs, set up on each.&quot;,
+  &quot;High availability itself, and the System settings but for notifications, automation, reports, monitor boards, the WAF of the web interface and the sign-in ...&quot;
+ ],
+ &quot;pending&quot;: false,
+ &quot;problems&quot;: [],
+ &quot;running&quot;: false,
+ &quot;sections&quot;: [
+  {
+   &quot;areaNames&quot;: [
+    &quot;Firewall&quot;,
+    &quot;Threat protection&quot;
+   ],
+   &quot;areas&quot;: [
+    &quot;firewall&quot;,
+    &quot;threats&quot;
+   ],
+   &quot;default&quot;: true,
+   &quot;id&quot;: &quot;rules&quot;,
+   &quot;label&quot;: &quot;Rules, aliases, zones, security profiles, schedules, groups of people and online services&quot;,
+   &quot;mayEdit&quot;: true
+  },
+  {
+   &quot;areaNames&quot;: [
+    &quot;Firewall&quot;
+   ],
+   &quot;areas&quot;: [
+    &quot;firewall&quot;
+   ],
+   &quot;default&quot;: true,
+   &quot;id&quot;: &quot;nat&quot;,
+   &quot;label&quot;: &quot;NAT&quot;,
+   &quot;mayEdit&quot;: true
+  }
+ ],
+ &quot;settings&quot;: {
+  &quot;accept&quot;: true,
+  &quot;enabled&quot;: false,
+  &quot;port&quot;: 9443,
+  &quot;sections&quot;: [
+   &quot;rules&quot;,
+   &quot;nat&quot;
+  ]
+ },
+ &quot;side&quot;: &quot;&quot;,
+ &quot;status&quot;: {
+  &quot;broken&quot;: &quot;&quot;,
+  &quot;errorFields&quot;: [],
+  &quot;failingSince&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+  &quot;fingerprint&quot;: &quot;&quot;,
+  &quot;heartbeatError&quot;: &quot;&quot;,
+  &quot;inStep&quot;: false,
+  &quot;keyMade&quot;: false,
+  &quot;keyMadeAt&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+  &quot;keyMadeBy&quot;: &quot;&quot;,
+  &quot;lastAttempt&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+  &quot;lastError&quot;: &quot;&quot;,
+  &quot;lastSent&quot;: 0,
+  &quot;lastSuccess&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+  &quot;lastTaken&quot;: null,
+  &quot;leftOut&quot;: [],
+  &quot;listenError&quot;: &quot;&quot;,
+  &quot;listening&quot;: &quot;&quot;,
+  &quot;nextTry&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+  &quot;ownDigest&quot;: &quot;&quot;,
+  &quot;paired&quot;: false,
+  &quot;pairedAt&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+  &quot;pairing&quot;: false,
+  &quot;peerAccepting&quot;: false,
+  &quot;peerApplied&quot;: 0,
+  &quot;peerAuthority&quot;: false,
+  &quot;peerDigest&quot;: &quot;&quot;,
+  &quot;peerFingerprint&quot;: &quot;&quot;,
+  &quot;peerName&quot;: &quot;&quot;,
+  &quot;peerSections&quot;: [],
+  &quot;peerVersion&quot;: &quot;&quot;,
+  &quot;refusals&quot;: [],
+  &quot;side&quot;: &quot;&quot;
+ },
+ &quot;version&quot;: &quot;test&quot;
+}</pre></details><h2 id="events">Events</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>events</code><small>Its events. <i>High availability: view.</i></small></td></tr></tbody></table></div><h2 id="failover">Failover</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>failover</code><small>Read the settings. <i>High availability: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>failover</code><small>Change the settings. <i>High availability: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>failover/<wbr>return-to-service</code><small>Return to service. <i>High availability: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>failover/<wbr>step-down</code><small>Step down. <i>High availability: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/ha/failover answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;failover&quot;: {
+   &quot;advertMs&quot;: 1000,
+   &quot;maintenance&quot;: false,
+   &quot;mode&quot;: &quot;unicast&quot;,
+   &quot;peerAddresses&quot;: [],
+   &quot;preempt&quot;: true,
+   &quot;preemptDelay&quot;: 30,
+   &quot;priority&quot;: 0,
+   &quot;trackGateways&quot;: [],
+   &quot;trackWeight&quot;: 60,
+   &quot;vpnActiveOnly&quot;: true
+  },
+  &quot;node&quot;: {
+   &quot;configured&quot;: false,
+   &quot;enabled&quot;: false,
+   &quot;peerName&quot;: &quot;&quot;,
+   &quot;peerSyncAddress&quot;: &quot;&quot;,
+   &quot;role&quot;: &quot;primary&quot;,
+   &quot;syncInterface&quot;: &quot;&quot;
+  }
+ },
+ &quot;files&quot;: {
+  &quot;conf&quot;: &quot;&quot;,
+  &quot;dropIn&quot;: &quot;&quot;,
+  &quot;firewall&quot;: [],
+  &quot;maintenance&quot;: &quot;&quot;,
+  &quot;network&quot;: {},
+  &quot;running&quot;: false
+ },
+ &quot;gateways&quot;: [],
+ &quot;hostname&quot;: &quot;firewall&quot;,
+ &quot;instances&quot;: [],
+ &quot;interfaces&quot;: [],
+ &quot;limits&quot;: {
+  &quot;maxAddrs&quot;: 20,
+  &quot;maxAdvertMs&quot;: 10000,
+  &quot;maxDelay&quot;: 1000,
+  &quot;maxInstances&quot;: 16,
+  &quot;maxPeerName&quot;: 32,
+  &quot;maxWeight&quot;: 253,
+  &quot;minAdvertMs&quot;: 100
+ },
+ &quot;managed&quot;: false,
+ &quot;priority&quot;: 150,
+ &quot;problems&quot;: [],
+ &quot;running&quot;: {
+  &quot;failover&quot;: {
+   &quot;advertMs&quot;: 1000,
+   &quot;maintenance&quot;: false,
+   &quot;mode&quot;: &quot;unicast&quot;,
+   &quot;peerAddresses&quot;: [],
+   &quot;preempt&quot;: true,
+   &quot;preemptDelay&quot;: 30,
+   &quot;priority&quot;: 0,
+   &quot;trackGateways&quot;: [],
+   &quot;trackWeight&quot;: 60,
+   &quot;vpnActiveOnly&quot;: true
+  },
+  &quot;node&quot;: {
+   &quot;configured&quot;: false,
+   &quot;enabled&quot;: false,
+   &quot;peerName&quot;: &quot;&quot;,
+   &quot;peerSyncAddress&quot;: &quot;&quot;,
+   &quot;role&quot;: &quot;primary&quot;,
+   &quot;syncInterface&quot;: &quot;&quot;
+  }
+ },
+ &quot;status&quot;: {
+  &quot;fileKnown&quot;: false,
+  &quot;fileMatches&quot;: false,
+  &quot;local&quot;: {
+   &quot;held&quot;: null,
+   &quot;instances&quot;: null,
+   &quot;maintenance&quot;: false,
+   &quot;priority&quot;: 0,
+   &quot;since&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+   &quot;state&quot;: &quot;unknown&quot;,
+   &quot;version&quot;: &quot;&quot;
+  },
+  &quot;unit&quot;: &quot;&quot;
+ },
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="state-sync">State sync</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>state-sync</code><small>Read the settings. <i>High availability: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>state-sync</code><small>Change the settings. <i>High availability: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>state-sync/<wbr>resync</code><small>Resync. <i>High availability: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>state-sync/<wbr>status</code><small>Its state now. <i>High availability: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/ha/state-sync answers on a new firewall</summary><pre>{
+ &quot;conf&quot;: &quot;&quot;,
+ &quot;configured&quot;: false,
+ &quot;draft&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;expectations&quot;: true,
+  &quot;port&quot;: 3780
+ },
+ &quot;dropIn&quot;: &quot;&quot;,
+ &quot;dryRun&quot;: false,
+ &quot;files&quot;: {
+  &quot;conf&quot;: &quot;/etc/fw/ha/conntrackd.conf&quot;,
+  &quot;dropIn&quot;: &quot;/etc/systemd/system/conntrackd.service.d/fw.conf&quot;
+ },
+ &quot;haOn&quot;: false,
+ &quot;hashLimit&quot;: 262144,
+ &quot;helpers&quot;: [],
+ &quot;limits&quot;: {
+  &quot;defaultPort&quot;: 3780,
+  &quot;maxPort&quot;: 65535,
+  &quot;minPort&quot;: 1,
+  &quot;purgeTimeout&quot;: 60
+ },
+ &quot;lines&quot;: [],
+ &quot;link&quot;: null,
+ &quot;linkProblem&quot;: &quot;No sync link is chosen in High availability &gt; Failover.&quot;,
+ &quot;managed&quot;: false,
+ &quot;on&quot;: false,
+ &quot;peerName&quot;: &quot;&quot;,
+ &quot;role&quot;: &quot;primary&quot;,
+ &quot;running&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;expectations&quot;: true,
+  &quot;port&quot;: 3780
+ },
+ &quot;runningOn&quot;: false,
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="status">Status</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>ha/<wbr>status</code><small>Its state now. <i>High availability: view.</i></small></td></tr></tbody></table></div><a class="next" href="/api/every-endpoint/access/">Next: Accounts and roles</a></main></div>
+</body>
+</html>

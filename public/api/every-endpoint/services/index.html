@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services - API - HibraOS documentation</title>
+<meta name="description" content="DHCP, the reverse proxy, the web proxy, certificates, the guest portal and more. HibraOS API endpoints.">
+<link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/services/">
+<meta property="og:title" content="Services - API - HibraOS documentation"><meta property="og:description" content="DHCP, the reverse proxy, the web proxy, certificates, the guest portal and more. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/services/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/docs.css?7611f2137e">
+<script src="/docs.js?7611f2137e" defer></script>
+</head>
+<body class="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
+        <path fill="#2468f2" d="M100 96 C90 72 66 56 66 32 C69 14 90 10 100 21 Z M109.5 102.9 C129.2 86 137 58.2 159.9 50.8 C177.9 48.1 188.2 66.8 180.8 79.7 Z M105.9 114.1 C128.1 127.6 156.9 126.5 171 145.9 C179.2 162.2 164.5 177.8 150 174.8 Z M94.1 114.1 C88.1 139.4 98.1 166.4 84 185.9 C71 198.7 51.7 189.5 50 174.8 Z M90.5 102.9 C64.6 105 41.9 122.9 19.1 115.5 C2.9 107.1 5.6 85.8 19.2 79.7 Z"/>
+        <path fill="#8db4ff" d="M100 96 C110 72 134 56 134 32 C131 14 110 10 100 21 Z M109.5 102.9 C135.4 105 158.1 122.9 180.9 115.5 C197.1 107.1 194.4 85.8 180.8 79.7 Z M105.9 114.1 C111.9 139.4 101.9 166.4 116 185.9 C129 198.7 148.3 189.5 150 174.8 Z M94.1 114.1 C71.9 127.6 43.1 126.5 29 145.9 C20.8 162.2 35.5 177.8 50 174.8 Z M90.5 102.9 C70.8 86 63 58.2 40.1 50.8 C22.1 48.1 11.8 66.8 19.2 79.7 Z"/>
+    </symbol></svg>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/" class=on aria-current=page>Services</a><div class="in"><a href="#certificates">Certificates</a><a href="#dhcp">DHCP</a><a href="#igmp">IGMP</a><a href="#mail-filter">Mail filter</a><a href="#mdns">MDNS</a><a href="#netflow">NetFlow</a><a href="#ntp">NTP</a><a href="#portal">Portal</a><a href="#proxy">Web proxy</a><a href="#reverse-proxy">Reverse proxy</a><a href="#snmp">SNMP</a><a href="#syslog">Syslog</a><a href="#upnp">UPnP</a><a href="#waf">WAF</a><a href="#wol">Wake on LAN</a></div><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>Services</h1><p class="lead">DHCP, the reverse proxy, the web proxy, certificates, the guest portal and more.</p><h2 id="certificates">Certificates</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates</code><small>Change the settings. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>authorities</code><small>Authorities. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>authorities/<wbr>import</code><small>Bring one in. <i>Services: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>authorities/<wbr><u>{fingerprint}</<wbr>u></code><small>Remove one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>authorities/<wbr><u>{fingerprint}</<wbr>u>/<wbr>der</code><small>Read der. <i>Services: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>authorities/<wbr><u>{fingerprint}</<wbr>u>/<wbr>kit</code><small>Read kit. <i>Services: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>authorities/<wbr><u>{fingerprint}</<wbr>u>/<wbr>pem</code><small>Read pem. <i>Services: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>expiry</code><small>Read expiry. <i>Services: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>own/<wbr>import</code><small>Bring one in. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>own/<wbr>request</code><small>Request. <i>Services: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>own/<wbr><u>{id}</<wbr>u></code><small>Remove one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>own/<wbr><u>{id}</<wbr>u>/<wbr>complete</code><small>Complete, for one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>own/<wbr><u>{id}</<wbr>u>/<wbr>csr</code><small>Read certificate request. <i>Services: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>own/<wbr><u>{id}</<wbr>u>/<wbr>pem</code><small>Read pem. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>public</code><small>Save. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>public/<wbr><u>{id}</<wbr>u>/<wbr>order</code><small>Change the order, for one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>trusted</code><small>Trusted. <i>Services: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>trusted/<wbr><u>{fingerprint}</<wbr>u></code><small>Remove one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>trusted/<wbr><u>{fingerprint}</<wbr>u>/<wbr>crl</code><small>Revocation list, for one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>certificates/<wbr>trusted/<wbr><u>{fingerprint}</<wbr>u>/<wbr>pem</code><small>Read pem. <i>Services: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/certificates answers on a new firewall</summary><pre>{
+ &quot;accounts&quot;: [],
+ &quot;authorities&quot;: [],
+ &quot;available&quot;: false,
+ &quot;defaultName&quot;: &quot;firewall inspection CA&quot;,
+ &quot;draft&quot;: {
+  &quot;authority&quot;: {
+   &quot;fingerprint&quot;: &quot;&quot;,
+   &quot;notAfter&quot;: &quot;&quot;,
+   &quot;notBefore&quot;: &quot;&quot;,
+   &quot;subject&quot;: &quot;&quot;
+  },
+  &quot;public&quot;: {
+   &quot;agree&quot;: false,
+   &quot;email&quot;: &quot;&quot;,
+   &quot;list&quot;: [],
+   &quot;staging&quot;: false
+  },
+  &quot;quiet&quot;: false,
+  &quot;warnDays&quot;: 30,
+  &quot;web&quot;: &quot;&quot;
+ },
+ &quot;ending&quot;: [],
+ &quot;inspectionMode&quot;: &quot;off&quot;,
+ &quot;limits&quot;: {
+  &quot;defaultDays&quot;: 3650,
+  &quot;defaultKeyType&quot;: &quot;rsa-3072&quot;,
+  &quot;longDays&quot;: 825,
+  &quot;maxDays&quot;: 7300,
+  &quot;maxImportBytes&quot;: 65536,
+  &quot;maxKept&quot;: 5,
+  &quot;maxName&quot;: 64,
+  &quot;maxOrganization&quot;: 64,
+  &quot;minDays&quot;: 30
+ },
+ &quot;live&quot;: false,
+ &quot;missing&quot;: false,
+ &quot;own&quot;: [],
+ &quot;ownAvailable&quot;: false,
+ &quot;ownLimits&quot;: {
+  &quot;keyKinds&quot;: [
+   &quot;ecdsa-p256&quot;,
+   &quot;rsa-2048&quot;
+  ],
+  &quot;maxCRL&quot;: 524288,
+  &quot;maxImport&quot;: 65536,
+  &quot;maxName&quot;: 64,
+  &quot;maxNames&quot;: 50,
+  &quot;maxOwn&quot;: 50,
+  &quot;maxTrusted&quot;: 100,
+  &quot;maxWarnDays&quot;: 365,
+  &quot;minWarnDays&quot;: 1,
+  &quot;renewsDays&quot;: 14
+ },
+ &quot;publicCerts&quot;: {},
+ &quot;publicStates&quot;: {},
+ &quot;publicUsers&quot;: {},
+ &quot;removed&quot;: [],
+ &quot;running&quot;: {
+  &quot;authority&quot;: {
+   &quot;fingerprint&quot;: &quot;&quot;,
+   &quot;notAfter&quot;: &quot;&quot;,
+   &quot;notBefore&quot;: &quot;&quot;,
+   &quot;subject&quot;: &quot;&quot;
+  },
+  &quot;public&quot;: {
+   &quot;agree&quot;: false,
+   &quot;email&quot;: &quot;&quot;,
+   &quot;list&quot;: [],
+   &quot;staging&quot;: false
+  },
+  &quot;quiet&quot;: false,
+  &quot;warnDays&quot;: 30,
+  &quot;web&quot;: &quot;&quot;
+ },
+ &quot;trusted&quot;: [],
+ &quot;vpn&quot;: [],
+ &quot;web&quot;: {
+  &quot;builtIn&quot;: null,
+  &quot;problem&quot;: &quot;&quot;,
+  &quot;public&quot;: false,
+  &quot;served&quot;: []
+ }
+}</pre></details><h2 id="dhcp">DHCP</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp</code><small>Change the settings. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp/<wbr>leases</code><small>The addresses given out. <i>Services: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp/<wbr>leases/<wbr>remove</code><small>Remove. <i>Services: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/dhcp answers on a new firewall</summary><pre>{
+ &quot;domain&quot;: &quot;home.arpa&quot;,
+ &quot;draft&quot;: {
+  &quot;ra&quot;: [],
+  &quot;servers&quot;: []
+ },
+ &quot;interfaces&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;maxLeases&quot;: 512,
+ &quot;maxListed&quot;: 4,
+ &quot;maxOptions&quot;: 16,
+ &quot;optionTypes&quot;: [
+  &quot;string&quot;,
+  &quot;ipv4address&quot;
+ ],
+ &quot;running&quot;: {
+  &quot;ra&quot;: [],
+  &quot;servers&quot;: []
+ },
+ &quot;runningManaged&quot;: false,
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="igmp">IGMP</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>igmp</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>igmp</code><small>Change the settings. <i>Services: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/igmp answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;altnets&quot;: [],
+  &quot;downstream&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;upstream&quot;: &quot;&quot;
+ },
+ &quot;interfaces&quot;: [],
+ &quot;maxAltnets&quot;: 16,
+ &quot;running&quot;: {
+  &quot;altnets&quot;: [],
+  &quot;downstream&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;upstream&quot;: &quot;&quot;
+ },
+ &quot;runningDownstream&quot;: [],
+ &quot;runningUpstream&quot;: &quot;&quot;
+}</pre></details><h2 id="mail-filter">Mail filter</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>mail-filter</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>mail-filter</code><small>Change the settings. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>mail-filter/<wbr>headers</code><small>Read headers. <i>Services: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>mail-filter/<wbr>held</code><small>Held. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>mail-filter/<wbr>key</code><small>Key. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>mail-filter/<wbr>learn</code><small>Learn. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>mail-filter/<wbr>log</code><small>Its log. <i>Services: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>mail-filter/<wbr>status</code><small>Its state now. <i>Services: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/mail-filter answers on a new firewall</summary><pre>{
+ &quot;antivirus&quot;: false,
+ &quot;draft&quot;: {
+  &quot;allow&quot;: [],
+  &quot;antivirus&quot;: false,
+  &quot;block&quot;: [],
+  &quot;blockFiles&quot;: [
+   &quot;ace&quot;,
+   &quot;bat&quot;
+  ],
+  &quot;blockLists&quot;: [],
+  &quot;checkOut&quot;: true,
+  &quot;digest&quot;: {
+   &quot;address&quot;: &quot;&quot;,
+   &quot;enabled&quot;: false,
+   &quot;hour&quot;: 7,
+   &quot;release&quot;: false
+  },
+  &quot;dkim&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;greylist&quot;: true,
+  &quot;holdAt&quot;: 100,
+  &quot;hostname&quot;: &quot;&quot;,
+  &quot;interfaces&quot;: [],
+  &quot;keepDays&quot;: 30,
+  &quot;markAt&quot;: 60,
+  &quot;markTopic&quot;: false,
+  &quot;maxSizeMB&quot;: 30,
+  &quot;nextPort&quot;: 25,
+  &quot;nextServer&quot;: &quot;&quot;,
+  &quot;onFailure&quot;: &quot;wait&quot;,
+  &quot;onlyServers&quot;: true,
+  &quot;ratePerHour&quot;: 200,
+  &quot;refuseAt&quot;: 200,
+  &quot;servers&quot;: [],
+  &quot;verifyRecipients&quot;: true
+ },
+ &quot;fileMB&quot;: 25,
+ &quot;interfaces&quot;: [],
+ &quot;records&quot;: [],
+ &quot;running&quot;: {
+  &quot;allow&quot;: [],
+  &quot;antivirus&quot;: false,
+  &quot;block&quot;: [],
+  &quot;blockFiles&quot;: [
+   &quot;ace&quot;,
+   &quot;bat&quot;
+  ],
+  &quot;blockLists&quot;: [],
+  &quot;checkOut&quot;: true,
+  &quot;digest&quot;: {
+   &quot;address&quot;: &quot;&quot;,
+   &quot;enabled&quot;: false,
+   &quot;hour&quot;: 7,
+   &quot;release&quot;: false
+  },
+  &quot;dkim&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;greylist&quot;: true,
+  &quot;holdAt&quot;: 100,
+  &quot;hostname&quot;: &quot;&quot;,
+  &quot;interfaces&quot;: [],
+  &quot;keepDays&quot;: 30,
+  &quot;markAt&quot;: 60,
+  &quot;markTopic&quot;: false,
+  &quot;maxSizeMB&quot;: 30,
+  &quot;nextPort&quot;: 25,
+  &quot;nextServer&quot;: &quot;&quot;,
+  &quot;onFailure&quot;: &quot;wait&quot;,
+  &quot;onlyServers&quot;: true,
+  &quot;ratePerHour&quot;: 200,
+  &quot;refuseAt&quot;: 200,
+  &quot;servers&quot;: [],
+  &quot;verifyRecipients&quot;: true
+ }
+}</pre></details><h2 id="mdns">MDNS</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>mdns</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>mdns</code><small>Change the settings. <i>Services: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/mdns answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;interfaces&quot;: []
+ },
+ &quot;interfaces&quot;: [],
+ &quot;running&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;interfaces&quot;: []
+ },
+ &quot;runningInterfaces&quot;: [],
+ &quot;status&quot;: []
+}</pre></details><h2 id="netflow">NetFlow</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>netflow</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>netflow</code><small>Change the settings. <i>Services: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/netflow answers on a new firewall</summary><pre>{
+ &quot;defaultPort&quot;: 2055,
+ &quot;draft&quot;: {
+  &quot;collectors&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;format&quot;: &quot;v5&quot;,
+  &quot;interval&quot;: 60
+ },
+ &quot;maxCollectors&quot;: 4,
+ &quot;maxInterval&quot;: 600,
+ &quot;minInterval&quot;: 10,
+ &quot;running&quot;: {
+  &quot;collectors&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;format&quot;: &quot;v5&quot;,
+  &quot;interval&quot;: 60
+ },
+ &quot;runningTargets&quot;: [],
+ &quot;status&quot;: {
+  &quot;counted&quot;: false,
+  &quot;lastError&quot;: &quot;&quot;,
+  &quot;lastSent&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+  &quot;packets&quot;: 0,
+  &quot;records&quot;: 0,
+  &quot;tracked&quot;: 0
+ }
+}</pre></details><h2 id="ntp">NTP</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>ntp</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>ntp</code><small>Change the settings. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>ntp/<wbr>sources</code><small>Read sources. <i>Services: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/ntp answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;interfaces&quot;: [],
+  &quot;unsynced&quot;: false
+ },
+ &quot;lans&quot;: [],
+ &quot;offline&quot;: false,
+ &quot;running&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;interfaces&quot;: [],
+  &quot;unsynced&quot;: false
+ },
+ &quot;serving&quot;: [],
+ &quot;upstream&quot;: [
+  &quot;pool.ntp.org&quot;,
+  &quot;time.cloudflare.com&quot;
+ ]
+}</pre></details><h2 id="portal">Portal</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal</code><small>Change the settings. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>accounts</code><small>Read the list. <i>Services: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>accounts</code><small>Add one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>accounts/<wbr><u>{username}</<wbr>u></code><small>Change one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>accounts/<wbr><u>{username}</<wbr>u></code><small>Remove one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>groups/<wbr><u>{group}</<wbr>u></code><small>Remove one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>keys</code><small>Read the list. <i>Services: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>keys</code><small>Add one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>keys/<wbr><u>{id}</<wbr>u></code><small>Remove one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>preview</code><small>See what it would change, without changing it. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>sessions</code><small>Who is connected now. <i>Services: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>sessions/<wbr>sign-out</code><small>Sign out. <i>Services: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>sessions/<wbr><u>{id}</<wbr>u></code><small>Remove one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>test/<wbr>printer</code><small>Printer. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>test/<wbr>radius</code><small>Radius. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>test/<wbr>webhook</code><small>Webhook. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>vouchers</code><small>Read the list. <i>Services: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>vouchers</code><small>Add one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>vouchers/<wbr>deliver</code><small>Deliver. <i>Services: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>portal/<wbr>vouchers/<wbr><u>{code}</<wbr>u></code><small>Remove one. <i>Services: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/portal answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;accent&quot;: &quot;#2563eb&quot;,
+  &quot;allowMacs&quot;: [],
+  &quot;background&quot;: &quot;none&quot;,
+  &quot;backgroundData&quot;: &quot;&quot;,
+  &quot;blockMacs&quot;: [],
+  &quot;body&quot;: &quot;&quot;,
+  &quot;button&quot;: &quot;Connect&quot;,
+  &quot;defaultDevices&quot;: 2,
+  &quot;design&quot;: &quot;default&quot;,
+  &quot;directory&quot;: false,
+  &quot;enabled&quot;: false,
+  &quot;footer&quot;: &quot;&quot;,
+  &quot;free&quot;: [],
+  &quot;freeFrom&quot;: [],
+  &quot;freeNames&quot;: [],
+  &quot;guest&quot;: {
+   &quot;dataMb&quot;: 0,
+   &quot;downKbit&quot;: 0,
+   &quot;idleMinutes&quot;: 0,
+   &quot;upKbit&quot;: 0
+  },
+  &quot;httpsPort&quot;: 8445,
+  &quot;interfaces&quot;: [],
+  &quot;language&quot;: &quot;en&quot;,
+  &quot;languages&quot;: [
+   &quot;en&quot;
+  ],
+  &quot;logo&quot;: &quot;none&quot;,
+  &quot;logoData&quot;: &quot;&quot;,
+  &quot;mailSubject&quot;: &quot;Your Wi-Fi access&quot;,
+  &quot;method&quot;: &quot;accept&quot;,
+  &quot;more&quot;: [],
+  &quot;name&quot;: &quot;&quot;,
+  &quot;port&quot;: 8082,
+  &quot;printer&quot;: {
+   &quot;address&quot;: &quot;&quot;,
+   &quot;cut&quot;: true,
+   &quot;enabled&quot;: false,
+   &quot;footer&quot;: &quot;&quot;,
+   &quot;header&quot;: &quot;&quot;,
+   &quot;width&quot;: 42
+  },
+  &quot;radius&quot;: {
+   &quot;accounting&quot;: false,
+   &quot;acctPort&quot;: 1813,
+   &quot;enabled&quot;: false,
+   &quot;fallback&quot;: {
+    &quot;acctPort&quot;: 1813,
+    &quot;host&quot;: &quot;&quot;,
+    &quot;port&quot;: 1812,
+    &quot;secret&quot;: &quot;&quot;
+   },
+   &quot;host&quot;: &quot;&quot;,
+   &quot;interimMinutes&quot;: 5,
+   &quot;nasId&quot;: &quot;fw&quot;,
+   &quot;port&quot;: 1812,
+   &quot;secret&quot;: &quot;&quot;,
+   &quot;timeoutSec&quot;: 3
+  },
+  &quot;redirectUrl&quot;: &quot;&quot;,
+  &quot;rememberDevices&quot;: true,
+  &quot;sessionMinutes&quot;: 480,
+  &quot;style&quot;: &quot;&quot;,
+  &quot;terms&quot;: &quot;&quot;,
+  &quot;theme&quot;: &quot;light&quot;,
+  &quot;title&quot;: &quot;Welcome&quot;,
+  &quot;trial&quot;: {
+   &quot;againHours&quot;: 24,
+   &quot;enabled&quot;: false,
+   &quot;minutes&quot;: 15
+  },
+  &quot;webhookSecret&quot;: &quot;&quot;,
+  &quot;webhookUrl&quot;: &quot;&quot;,
+  &quot;welcome&quot;: &quot;&quot;
+ },
+ &quot;fallbackSecretSet&quot;: false,
+ &quot;interfaces&quot;: [],
+ &quot;languages&quot;: [
+  {
+   &quot;code&quot;: &quot;en&quot;,
+   &quot;name&quot;: &quot;English&quot;,
+   &quot;rtl&quot;: false
+  },
+  {
+   &quot;code&quot;: &quot;ms&quot;,
+   &quot;name&quot;: &quot;Bahasa Melayu&quot;,
+   &quot;rtl&quot;: false
+  }
+ ],
+ &quot;limits&quot;: {
+  &quot;maxBatch&quot;: 200,
+  &quot;maxDevices&quot;: 20,
+  &quot;maxFree&quot;: 32,
+  &quot;maxImage&quot;: 153600,
+  &quot;maxLogo&quot;: 49152,
+  &quot;maxMinutes&quot;: 43200,
+  &quot;maxTerms&quot;: 4000
+ },
+ &quot;mailReady&quot;: false,
+ &quot;managed&quot;: false,
+ &quot;names&quot;: [],
+ &quot;placeholders&quot;: [
+  {
+   &quot;description&quot;: &quot;The sign-in form: the fields, the terms with their box, and the button. Required, once. Empty after signing in.&quot;,
+   &quot;name&quot;: &quot;form&quot;
+  },
+  {
+   &quot;description&quot;: &quot;The title.&quot;,
+   &quot;name&quot;: &quot;title&quot;
+  }
+ ],
+ &quot;radiusSecretSet&quot;: false,
+ &quot;running&quot;: {
+  &quot;accent&quot;: &quot;#2563eb&quot;,
+  &quot;allowMacs&quot;: [],
+  &quot;background&quot;: &quot;none&quot;,
+  &quot;backgroundData&quot;: &quot;&quot;,
+  &quot;blockMacs&quot;: [],
+  &quot;body&quot;: &quot;&quot;,
+  &quot;button&quot;: &quot;Connect&quot;,
+  &quot;defaultDevices&quot;: 2,
+  &quot;design&quot;: &quot;default&quot;,
+  &quot;directory&quot;: false,
+  &quot;enabled&quot;: false,
+  &quot;footer&quot;: &quot;&quot;,
+  &quot;free&quot;: [],
+  &quot;freeFrom&quot;: [],
+  &quot;freeNames&quot;: [],
+  &quot;guest&quot;: {
+   &quot;dataMb&quot;: 0,
+   &quot;downKbit&quot;: 0,
+   &quot;idleMinutes&quot;: 0,
+   &quot;upKbit&quot;: 0
+  },
+  &quot;httpsPort&quot;: 8445,
+  &quot;interfaces&quot;: [],
+  &quot;language&quot;: &quot;en&quot;,
+  &quot;languages&quot;: [
+   &quot;en&quot;
+  ],
+  &quot;logo&quot;: &quot;none&quot;,
+  &quot;logoData&quot;: &quot;&quot;,
+  &quot;mailSubject&quot;: &quot;Your Wi-Fi access&quot;,
+  &quot;method&quot;: &quot;accept&quot;,
+  &quot;more&quot;: [],
+  &quot;name&quot;: &quot;&quot;,
+  &quot;port&quot;: 8082,
+  &quot;printer&quot;: {
+   &quot;address&quot;: &quot;&quot;,
+   &quot;cut&quot;: true,
+   &quot;enabled&quot;: false,
+   &quot;footer&quot;: &quot;&quot;,
+   &quot;header&quot;: &quot;&quot;,
+   &quot;width&quot;: 42
+  },
+  &quot;radius&quot;: {
+   &quot;accounting&quot;: false,
+   &quot;acctPort&quot;: 1813,
+   &quot;enabled&quot;: false,
+   &quot;fallback&quot;: {
+    &quot;acctPort&quot;: 1813,
+    &quot;host&quot;: &quot;&quot;,
+    &quot;port&quot;: 1812,
+    &quot;secret&quot;: &quot;&quot;
+   },
+   &quot;host&quot;: &quot;&quot;,
+   &quot;interimMinutes&quot;: 5,
+   &quot;nasId&quot;: &quot;fw&quot;,
+   &quot;port&quot;: 1812,
+   &quot;secret&quot;: &quot;&quot;,
+   &quot;timeoutSec&quot;: 3
+  },
+  &quot;redirectUrl&quot;: &quot;&quot;,
+  &quot;rememberDevices&quot;: true,
+  &quot;sessionMinutes&quot;: 480,
+  &quot;style&quot;: &quot;&quot;,
+  &quot;terms&quot;: &quot;&quot;,
+  &quot;theme&quot;: &quot;light&quot;,
+  &quot;title&quot;: &quot;Welcome&quot;,
+  &quot;trial&quot;: {
+   &quot;againHours&quot;: 24,
+   &quot;enabled&quot;: false,
+   &quot;minutes&quot;: 15
+  },
+  &quot;webhookSecret&quot;: &quot;&quot;,
+  &quot;webhookUrl&quot;: &quot;&quot;,
+  &quot;welcome&quot;: &quot;&quot;
+ },
+ &quot;speedSteps&quot;: [
+  64,
+  128
+ ],
+ &quot;status&quot;: {
+  &quot;listening&quot;: [],
+  &quot;problems&quot;: [],
+  &quot;sessions&quot;: 0
+ },
+ &quot;themes&quot;: [
+  &quot;light&quot;,
+  &quot;dark&quot;
+ ],
+ &quot;warnings&quot;: [],
+ &quot;webhookSecretSet&quot;: false
+}</pre></details><details><summary>What /api/v1/services/portal/accounts answers on a new firewall</summary><pre>{
+ &quot;accounts&quot;: []
+}</pre></details><details><summary>What /api/v1/services/portal/keys answers on a new firewall</summary><pre>{
+ &quot;keys&quot;: []
+}</pre></details><details><summary>What /api/v1/services/portal/vouchers answers on a new firewall</summary><pre>{
+ &quot;vouchers&quot;: []
+}</pre></details><h2 id="proxy">Web proxy</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>proxy</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>proxy</code><small>Change the settings. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>proxy/<wbr>clear-cache</code><small>Clear cache. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>proxy/<wbr>status</code><small>Its state now. <i>Services: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/proxy answers on a new firewall</summary><pre>{
+ &quot;autoClients&quot;: [],
+ &quot;canClear&quot;: false,
+ &quot;clients&quot;: [],
+ &quot;defaultSafePorts&quot;: [
+  &quot;80&quot;,
+  &quot;21&quot;
+ ],
+ &quot;defaultSslPorts&quot;: [
+  &quot;443&quot;
+ ],
+ &quot;draft&quot;: {
+  &quot;bypassDestinations&quot;: [],
+  &quot;bypassDomains&quot;: [],
+  &quot;bypassSources&quot;: [],
+  &quot;configured&quot;: true,
+  &quot;connectTimeoutSec&quot;: 60,
+  &quot;diskCache&quot;: false,
+  &quot;diskCacheMb&quot;: 1024,
+  &quot;enabled&quot;: false,
+  &quot;explicit&quot;: true,
+  &quot;explicitPort&quot;: 3128,
+  &quot;extraClients&quot;: [],
+  &quot;hideClients&quot;: true,
+  &quot;interfaces&quot;: [],
+  &quot;maxMemoryObjectKb&quot;: 512,
+  &quot;maxObjectMb&quot;: 4,
+  &quot;maxReplyBodyMb&quot;: 0,
+  &quot;maxRequestBodyMb&quot;: 0,
+  &quot;memoryCacheMb&quot;: 64,
+  &quot;readTimeoutSec&quot;: 900,
+  &quot;safePorts&quot;: [
+   &quot;80&quot;,
+   &quot;21&quot;
+  ],
+  &quot;sslPorts&quot;: [
+   &quot;443&quot;
+  ],
+  &quot;stripQueryTerms&quot;: true,
+  &quot;transparent&quot;: true,
+  &quot;upstream&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;host&quot;: &quot;&quot;,
+   &quot;neverDirect&quot;: false,
+   &quot;password&quot;: &quot;&quot;,
+   &quot;port&quot;: 0,
+   &quot;user&quot;: &quot;&quot;
+  },
+  &quot;use&quot;: &quot;lans&quot;,
+  &quot;via&quot;: false
+ },
+ &quot;files&quot;: {
+  &quot;config&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# The web proxy comes from Services &gt; Web proxy (SVC-15). Debian&#x27;s stock settings and\n# ...&quot;,
+  &quot;nft&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Which web traffic goes to the proxy by itself comes from Services &gt; Web proxy ...&quot;
+ },
+ &quot;httpsInterceptPort&quot;: 3130,
+ &quot;interceptPort&quot;: 3129,
+ &quot;interfaces&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;on&quot;: false,
+ &quot;passwordSet&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;ports&quot;: [],
+ &quot;ramMib&quot;: 0,
+ &quot;related&quot;: {
+  &quot;antivirus&quot;: false,
+  &quot;httpsIntercepted&quot;: false,
+  &quot;inspection&quot;: false,
+  &quot;webFilter&quot;: false,
+  &quot;webLog&quot;: false
+ },
+ &quot;running&quot;: {
+  &quot;bypassDestinations&quot;: [],
+  &quot;bypassDomains&quot;: [],
+  &quot;bypassSources&quot;: [],
+  &quot;configured&quot;: true,
+  &quot;connectTimeoutSec&quot;: 60,
+  &quot;diskCache&quot;: false,
+  &quot;diskCacheMb&quot;: 1024,
+  &quot;enabled&quot;: false,
+  &quot;explicit&quot;: true,
+  &quot;explicitPort&quot;: 3128,
+  &quot;extraClients&quot;: [],
+  &quot;hideClients&quot;: true,
+  &quot;interfaces&quot;: [],
+  &quot;maxMemoryObjectKb&quot;: 512,
+  &quot;maxObjectMb&quot;: 4,
+  &quot;maxReplyBodyMb&quot;: 0,
+  &quot;maxRequestBodyMb&quot;: 0,
+  &quot;memoryCacheMb&quot;: 64,
+  &quot;readTimeoutSec&quot;: 900,
+  &quot;safePorts&quot;: [
+   &quot;80&quot;,
+   &quot;21&quot;
+  ],
+  &quot;sslPorts&quot;: [
+   &quot;443&quot;
+  ],
+  &quot;stripQueryTerms&quot;: true,
+  &quot;transparent&quot;: true,
+  &quot;upstream&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;host&quot;: &quot;&quot;,
+   &quot;neverDirect&quot;: false,
+   &quot;password&quot;: &quot;&quot;,
+   &quot;port&quot;: 0,
+   &quot;user&quot;: &quot;&quot;
+  },
+  &quot;use&quot;: &quot;lans&quot;,
+  &quot;via&quot;: false
+ },
+ &quot;served&quot;: [],
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="reverse-proxy">Reverse proxy</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>reverse-proxy</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>reverse-proxy</code><small>Change the settings. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>reverse-proxy/<wbr>cache/<wbr>clear</code><small>Clear it. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>reverse-proxy/<wbr>log</code><small>Its log. <i>Services: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>reverse-proxy/<wbr>sign-out</code><small>Sign out. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>reverse-proxy/<wbr>sites/<wbr><u>{id}</<wbr>u>/<wbr>certificate</code><small>Certificate, for one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>reverse-proxy/<wbr>sites/<wbr><u>{id}</<wbr>u>/<wbr>certificate</code><small>Remove it. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>reverse-proxy/<wbr>sites/<wbr><u>{id}</<wbr>u>/<wbr>certificate.pem</code><small>Read certificate.pem. <i>Services: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>reverse-proxy/<wbr>sites/<wbr><u>{id}</<wbr>u>/<wbr>certificate/<wbr>letsencrypt</code><small>Letsencrypt, for one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>reverse-proxy/<wbr>sites/<wbr><u>{id}</<wbr>u>/<wbr>certificate/<wbr>renew</code><small>Renew, for one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>reverse-proxy/<wbr>status</code><small>Its state now. <i>Services: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>reverse-proxy/<wbr>test</code><small>Try it. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>reverse-proxy/<wbr>unban</code><small>Let an address in again. <i>Services: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/reverse-proxy answers on a new firewall</summary><pre>{
+ &quot;acme&quot;: {},
+ &quot;authority&quot;: &quot;&quot;,
+ &quot;certs&quot;: {},
+ &quot;draft&quot;: {
+  &quot;acme&quot;: {
+   &quot;agree&quot;: false,
+   &quot;email&quot;: &quot;&quot;,
+   &quot;staging&quot;: false
+  },
+  &quot;cacheMb&quot;: 64,
+  &quot;configured&quot;: false,
+  &quot;enabled&quot;: false,
+  &quot;errors&quot;: {
+   &quot;down&quot;: &quot;&quot;,
+   &quot;unknown&quot;: &quot;&quot;
+  },
+  &quot;hosts&quot;: [],
+  &quot;httpPort&quot;: 8090,
+  &quot;httpsPort&quot;: 8443,
+  &quot;interfaces&quot;: [],
+  &quot;limits&quot;: {
+   &quot;banAfter&quot;: 20,
+   &quot;banMinutes&quot;: 10,
+   &quot;burst&quot;: 100,
+   &quot;connections&quot;: 10000,
+   &quot;connectionsPerClient&quot;: 100,
+   &quot;enabled&quot;: false,
+   &quot;exempt&quot;: [],
+   &quot;requestsPerSecond&quot;: 50
+  },
+  &quot;minTls&quot;: &quot;1.2&quot;,
+  &quot;rules&quot;: []
+ },
+ &quot;interfaces&quot;: [],
+ &quot;limits&quot;: {
+  &quot;maxAllow&quot;: 64,
+  &quot;maxBackends&quot;: 16,
+  &quot;maxCertKb&quot;: 64,
+  &quot;maxDomains&quot;: 20,
+  &quot;maxHosts&quot;: 100,
+  &quot;maxRoutes&quot;: 20
+ },
+ &quot;running&quot;: {
+  &quot;acme&quot;: {
+   &quot;agree&quot;: false,
+   &quot;email&quot;: &quot;&quot;,
+   &quot;staging&quot;: false
+  },
+  &quot;cacheMb&quot;: 64,
+  &quot;configured&quot;: false,
+  &quot;enabled&quot;: false,
+  &quot;errors&quot;: {
+   &quot;down&quot;: &quot;&quot;,
+   &quot;unknown&quot;: &quot;&quot;
+  },
+  &quot;hosts&quot;: [],
+  &quot;httpPort&quot;: 8090,
+  &quot;httpsPort&quot;: 8443,
+  &quot;interfaces&quot;: [],
+  &quot;limits&quot;: {
+   &quot;banAfter&quot;: 20,
+   &quot;banMinutes&quot;: 10,
+   &quot;burst&quot;: 100,
+   &quot;connections&quot;: 10000,
+   &quot;connectionsPerClient&quot;: 100,
+   &quot;enabled&quot;: false,
+   &quot;exempt&quot;: [],
+   &quot;requestsPerSecond&quot;: 50
+  },
+  &quot;minTls&quot;: &quot;1.2&quot;,
+  &quot;rules&quot;: []
+ },
+ &quot;status&quot;: {
+  &quot;bans&quot;: [],
+  &quot;binding&quot;: false,
+  &quot;cache&quot;: {
+   &quot;bytes&quot;: 0,
+   &quot;entries&quot;: 0,
+   &quot;max&quot;: 0
+  },
+  &quot;limits&quot;: {
+   &quot;banDrops&quot;: 0,
+   &quot;clients&quot;: 0,
+   &quot;connDrops&quot;: 0,
+   &quot;connections&quot;: 0,
+   &quot;rateDrops&quot;: 0
+  },
+  &quot;listening&quot;: [],
+  &quot;problems&quot;: [],
+  &quot;requests&quot;: 0,
+  &quot;sites&quot;: [],
+  &quot;started&quot;: &quot;0001-01-01T00:00:00Z&quot;
+ },
+ &quot;warnings&quot;: [],
+ &quot;webPorts&quot;: [
+  443,
+  80
+ ]
+}</pre></details><h2 id="snmp">SNMP</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>snmp</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>snmp</code><small>Change the settings. <i>Services: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/snmp answers on a new firewall</summary><pre>{
+ &quot;diskFree&quot;: 10,
+ &quot;draft&quot;: {
+  &quot;authPass&quot;: &quot;&quot;,
+  &quot;authPassSet&quot;: false,
+  &quot;community&quot;: &quot;&quot;,
+  &quot;communitySet&quot;: false,
+  &quot;contact&quot;: &quot;&quot;,
+  &quot;enabled&quot;: false,
+  &quot;interfaces&quot;: [],
+  &quot;location&quot;: &quot;&quot;,
+  &quot;privPass&quot;: &quot;&quot;,
+  &quot;privPassSet&quot;: false,
+  &quot;sources&quot;: [],
+  &quot;trapCommunity&quot;: &quot;&quot;,
+  &quot;trapCommunitySet&quot;: false,
+  &quot;trapTargets&quot;: [],
+  &quot;trapVersion&quot;: &quot;v2c&quot;,
+  &quot;traps&quot;: false,
+  &quot;user&quot;: &quot;&quot;,
+  &quot;v2c&quot;: false,
+  &quot;v3&quot;: false
+ },
+ &quot;lans&quot;: [],
+ &quot;listening&quot;: [],
+ &quot;maxSources&quot;: 16,
+ &quot;maxTrapTargets&quot;: 4,
+ &quot;running&quot;: {
+  &quot;authPass&quot;: &quot;&quot;,
+  &quot;authPassSet&quot;: false,
+  &quot;community&quot;: &quot;&quot;,
+  &quot;communitySet&quot;: false,
+  &quot;contact&quot;: &quot;&quot;,
+  &quot;enabled&quot;: false,
+  &quot;interfaces&quot;: [],
+  &quot;location&quot;: &quot;&quot;,
+  &quot;privPass&quot;: &quot;&quot;,
+  &quot;privPassSet&quot;: false,
+  &quot;sources&quot;: [],
+  &quot;trapCommunity&quot;: &quot;&quot;,
+  &quot;trapCommunitySet&quot;: false,
+  &quot;trapTargets&quot;: [],
+  &quot;trapVersion&quot;: &quot;v2c&quot;,
+  &quot;traps&quot;: false,
+  &quot;user&quot;: &quot;&quot;,
+  &quot;v2c&quot;: false,
+  &quot;v3&quot;: false
+ },
+ &quot;sources&quot;: [],
+ &quot;trapPort&quot;: 162
+}</pre></details><h2 id="syslog">Syslog</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>syslog</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>syslog</code><small>Change the settings. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>syslog/<wbr>test</code><small>Try it. <i>Services: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/syslog answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;servers&quot;: []
+ },
+ &quot;facilities&quot;: [
+  &quot;local0&quot;,
+  &quot;local1&quot;
+ ],
+ &quot;hostname&quot;: &quot;firewall&quot;,
+ &quot;maxServers&quot;: 4,
+ &quot;running&quot;: {
+  &quot;enabled&quot;: false,
+  &quot;servers&quot;: []
+ },
+ &quot;sources&quot;: [
+  {
+   &quot;id&quot;: &quot;system&quot;,
+   &quot;label&quot;: &quot;System log: what the programs and the kernel write&quot;
+  },
+  {
+   &quot;id&quot;: &quot;packets&quot;,
+   &quot;label&quot;: &quot;Firewall log: packets the rules and protections logged&quot;
+  }
+ ],
+ &quot;status&quot;: []
+}</pre></details><h2 id="upnp">UPnP</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>upnp</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>upnp</code><small>Change the settings. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>upnp/<wbr>close</code><small>Close. <i>Services: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/upnp answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;allowed&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;igd&quot;: true,
+  &quot;interfaces&quot;: [],
+  &quot;minPort&quot;: 1024,
+  &quot;pcp&quot;: true,
+  &quot;wan&quot;: &quot;&quot;
+ },
+ &quot;httpPort&quot;: 5000,
+ &quot;lans&quot;: [],
+ &quot;maxAllowed&quot;: 16,
+ &quot;networks&quot;: [],
+ &quot;ports&quot;: [],
+ &quot;running&quot;: {
+  &quot;allowed&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;igd&quot;: true,
+  &quot;interfaces&quot;: [],
+  &quot;minPort&quot;: 1024,
+  &quot;pcp&quot;: true,
+  &quot;wan&quot;: &quot;&quot;
+ },
+ &quot;runningWan&quot;: &quot;&quot;,
+ &quot;serving&quot;: [],
+ &quot;wans&quot;: []
+}</pre></details><h2 id="waf">WAF</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>waf</code><small>Read WAF. <i>Services: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>waf/<wbr>events</code><small>Its events. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>waf/<wbr>rules</code><small>Save. <i>Services: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>waf/<wbr>sites/<wbr><u>{id}</<wbr>u></code><small>Change one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>waf/<wbr>test</code><small>Try it. <i>Services: change.</i></small></td></tr></tbody></table></div><h2 id="wol">Wake on LAN</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>wol</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>wol</code><small>Change the settings. <i>Services: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>wol/<wbr>wake</code><small>Wake. <i>Services: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/wol answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;machines&quot;: []
+ },
+ &quot;lans&quot;: [],
+ &quot;maxMachines&quot;: 128,
+ &quot;running&quot;: {
+  &quot;machines&quot;: []
+ }
+}</pre></details><a class="next" href="/api/every-endpoint/dns/">Next: DNS</a></main></div>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN - API - HibraOS documentation</title>
+<meta name="description" content="WireGuard, OpenVPN, IPsec and Tailscale. HibraOS API endpoints.">
+<link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/vpn/">
+<meta property="og:title" content="VPN - API - HibraOS documentation"><meta property="og:description" content="WireGuard, OpenVPN, IPsec and Tailscale. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/vpn/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/docs.css?7611f2137e">
+<script src="/docs.js?7611f2137e" defer></script>
+</head>
+<body class="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
+        <path fill="#2468f2" d="M100 96 C90 72 66 56 66 32 C69 14 90 10 100 21 Z M109.5 102.9 C129.2 86 137 58.2 159.9 50.8 C177.9 48.1 188.2 66.8 180.8 79.7 Z M105.9 114.1 C128.1 127.6 156.9 126.5 171 145.9 C179.2 162.2 164.5 177.8 150 174.8 Z M94.1 114.1 C88.1 139.4 98.1 166.4 84 185.9 C71 198.7 51.7 189.5 50 174.8 Z M90.5 102.9 C64.6 105 41.9 122.9 19.1 115.5 C2.9 107.1 5.6 85.8 19.2 79.7 Z"/>
+        <path fill="#8db4ff" d="M100 96 C110 72 134 56 134 32 C131 14 110 10 100 21 Z M109.5 102.9 C135.4 105 158.1 122.9 180.9 115.5 C197.1 107.1 194.4 85.8 180.8 79.7 Z M105.9 114.1 C111.9 139.4 101.9 166.4 116 185.9 C129 198.7 148.3 189.5 150 174.8 Z M94.1 114.1 C71.9 127.6 43.1 126.5 29 145.9 C20.8 162.2 35.5 177.8 50 174.8 Z M90.5 102.9 C70.8 86 63 58.2 40.1 50.8 C22.1 48.1 11.8 66.8 19.2 79.7 Z"/>
+    </symbol></svg>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/" class=on aria-current=page>VPN</a><div class="in"><a href="#connections">Connections</a><a href="#ipsec">IPsec</a><a href="#openvpn">OpenVPN</a><a href="#status">Status</a><a href="#tailscale">Tailscale</a><a href="#wireguard">WireGuard</a></div><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>VPN</h1><p class="lead">WireGuard, OpenVPN, IPsec and Tailscale.</p><h2 id="connections">Connections</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>connections</code><small>Read connections. <i>VPN: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>connections/<wbr><u>{kind}</<wbr>u>/<wbr><u>{id}</<wbr>u>/<wbr><u>{action}</<wbr>u></code><small>Act on one. <i>VPN: change.</i></small></td></tr></tbody></table></div><h2 id="ipsec">IPsec</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>ipsec</code><small>Read the settings. <i>VPN: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>ipsec</code><small>Change the settings. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>ipsec/<wbr>authority</code><small>Read authority. <i>VPN: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>ipsec/<wbr>key</code><small>Key. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>ipsec/<wbr>status</code><small>Its state now. <i>VPN: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>ipsec/<wbr>tunnels/<wbr><u>{tid}</<wbr>u>/<wbr>key</code><small>Key, for one. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>ipsec/<wbr>users/<wbr><u>{uid}</<wbr>u>/<wbr>file</code><small>File, for one. <i>VPN: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/vpn/ipsec answers on a new firewall</summary><pre>{
+ &quot;choices&quot;: {
+  &quot;ciphers&quot;: [
+   &quot;aes256gcm16&quot;,
+   &quot;aes128gcm16&quot;
+  ],
+  &quot;groups&quot;: [
+   &quot;curve25519&quot;,
+   &quot;ecp521&quot;
+  ],
+  &quot;hashes&quot;: [
+   &quot;sha512&quot;,
+   &quot;sha384&quot;
+  ]
+ },
+ &quot;draft&quot;: {
+  &quot;ipsec&quot;: {
+   &quot;clients&quot;: {
+    &quot;clientNetworks&quot;: [],
+    &quot;clientRoutes&quot;: &quot;all&quot;,
+    &quot;dns&quot;: &quot;firewall&quot;,
+    &quot;dnsServers&quot;: [],
+    &quot;enabled&quot;: false,
+    &quot;endpoint&quot;: &quot;&quot;,
+    &quot;network&quot;: &quot;10.11.0.0/24&quot;,
+    &quot;network6&quot;: &quot;&quot;,
+    &quot;radiusServers&quot;: [],
+    &quot;signIn&quot;: &quot;certificate&quot;
+   },
+   &quot;configured&quot;: false,
+   &quot;enabled&quot;: false,
+   &quot;openOn&quot;: &quot;wans&quot;,
+   &quot;openOnList&quot;: [],
+   &quot;tunnels&quot;: []
+  }
+ },
+ &quot;endpoint&quot;: &quot;&quot;,
+ &quot;interfaces&quot;: [],
+ &quot;keySet&quot;: {},
+ &quot;limits&quot;: {
+  &quot;maxChildLifetime&quot;: 1440,
+  &quot;maxIkeLifetime&quot;: 10080,
+  &quot;maxMss&quot;: 1460,
+  &quot;maxName&quot;: 32,
+  &quot;maxNetworks&quot;: 16,
+  &quot;maxNote&quot;: 120,
+  &quot;maxTranslations&quot;: 16,
+  &quot;maxTunnels&quot;: 16,
+  &quot;minChildLifetime&quot;: 5,
+  &quot;minIkeLifetime&quot;: 10,
+  &quot;minMss&quot;: 536,
+  &quot;mtu&quot;: 1400
+ },
+ &quot;managed&quot;: false,
+ &quot;peerCerts&quot;: {},
+ &quot;pkiReady&quot;: false,
+ &quot;radiusServers&quot;: [],
+ &quot;running&quot;: {
+  &quot;ipsec&quot;: {
+   &quot;clients&quot;: {
+    &quot;clientNetworks&quot;: [],
+    &quot;clientRoutes&quot;: &quot;all&quot;,
+    &quot;dns&quot;: &quot;firewall&quot;,
+    &quot;dnsServers&quot;: [],
+    &quot;enabled&quot;: false,
+    &quot;endpoint&quot;: &quot;&quot;,
+    &quot;network&quot;: &quot;10.11.0.0/24&quot;,
+    &quot;network6&quot;: &quot;&quot;,
+    &quot;radiusServers&quot;: [],
+    &quot;signIn&quot;: &quot;certificate&quot;
+   },
+   &quot;configured&quot;: false,
+   &quot;enabled&quot;: false,
+   &quot;openOn&quot;: &quot;wans&quot;,
+   &quot;openOnList&quot;: [],
+   &quot;tunnels&quot;: []
+  }
+ },
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="openvpn">OpenVPN</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>openvpn</code><small>Read the settings. <i>VPN: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>openvpn</code><small>Change the settings. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>openvpn/<wbr>clients/<wbr>status</code><small>Its state now. <i>VPN: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>openvpn/<wbr>sessions/<wbr><u>{id}</<wbr>u>/<wbr>disconnect</code><small>Disconnect, for one. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>openvpn/<wbr>shared-profile</code><small>Shared profile. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>openvpn/<wbr>status</code><small>Its state now. <i>VPN: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>openvpn/<wbr>users/<wbr><u>{uid}</<wbr>u>/<wbr>code</code><small>Code, for one. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>openvpn/<wbr>users/<wbr><u>{uid}</<wbr>u>/<wbr>disconnect</code><small>Disconnect, for one. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>openvpn/<wbr>users/<wbr><u>{uid}</<wbr>u>/<wbr>profile</code><small>Profile, for one. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>openvpn/<wbr>users/<wbr><u>{uid}</<wbr>u>/<wbr>renew</code><small>Renew, for one. <i>VPN: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/vpn/openvpn answers on a new firewall</summary><pre>{
+ &quot;certs&quot;: {},
+ &quot;clientInfo&quot;: {},
+ &quot;draft&quot;: {
+  &quot;clients&quot;: [],
+  &quot;openvpn&quot;: {
+   &quot;accounts&quot;: &quot;servers&quot;,
+   &quot;clientNetworks&quot;: [],
+   &quot;clientRoutes&quot;: &quot;all&quot;,
+   &quot;configured&quot;: false,
+   &quot;dns&quot;: &quot;firewall&quot;,
+   &quot;dnsServers&quot;: [],
+   &quot;enabled&quot;: false,
+   &quot;endpoint&quot;: &quot;&quot;,
+   &quot;groups&quot;: [],
+   &quot;id&quot;: &quot;ovpn0&quot;,
+   &quot;mss&quot;: 0,
+   &quot;name&quot;: &quot;OpenVPN&quot;,
+   &quot;network&quot;: &quot;10.9.0.0/24&quot;,
+   &quot;network6&quot;: &quot;&quot;,
+   &quot;openOn&quot;: &quot;wans&quot;,
+   &quot;openOnList&quot;: [],
+   &quot;port&quot;: 1194,
+   &quot;protocol&quot;: &quot;udp&quot;,
+   &quot;sessionHours&quot;: 12,
+   &quot;signIn&quot;: &quot;certificate&quot;
+  },
+  &quot;openvpnServers&quot;: [],
+  &quot;users&quot;: []
+ },
+ &quot;endpoint&quot;: &quot;&quot;,
+ &quot;endpoints&quot;: {
+  &quot;ovpn0&quot;: &quot;&quot;
+ },
+ &quot;groups&quot;: [],
+ &quot;interfaces&quot;: [],
+ &quot;limits&quot;: {
+  &quot;defaultMss&quot;: 1360,
+  &quot;defaultNetwork&quot;: &quot;10.9.0.0/24&quot;,
+  &quot;defaultPort&quot;: 1194,
+  &quot;defaultValid&quot;: 365,
+  &quot;maxAtOnce&quot;: 20,
+  &quot;maxDevices&quot;: 10,
+  &quot;maxMss&quot;: 1460,
+  &quot;maxRoutes&quot;: 32,
+  &quot;maxServers&quot;: 8,
+  &quot;maxUsers&quot;: 200,
+  &quot;maxValid&quot;: 3650,
+  &quot;minMss&quot;: 536
+ },
+ &quot;managed&quot;: false,
+ &quot;maxClients&quot;: 8,
+ &quot;pkiReady&quot;: false,
+ &quot;resolverOn&quot;: false,
+ &quot;running&quot;: {
+  &quot;clients&quot;: [],
+  &quot;openvpn&quot;: {
+   &quot;accounts&quot;: &quot;servers&quot;,
+   &quot;clientNetworks&quot;: [],
+   &quot;clientRoutes&quot;: &quot;all&quot;,
+   &quot;configured&quot;: false,
+   &quot;dns&quot;: &quot;firewall&quot;,
+   &quot;dnsServers&quot;: [],
+   &quot;enabled&quot;: false,
+   &quot;endpoint&quot;: &quot;&quot;,
+   &quot;groups&quot;: [],
+   &quot;id&quot;: &quot;ovpn0&quot;,
+   &quot;mss&quot;: 0,
+   &quot;name&quot;: &quot;OpenVPN&quot;,
+   &quot;network&quot;: &quot;10.9.0.0/24&quot;,
+   &quot;network6&quot;: &quot;&quot;,
+   &quot;openOn&quot;: &quot;wans&quot;,
+   &quot;openOnList&quot;: [],
+   &quot;port&quot;: 1194,
+   &quot;protocol&quot;: &quot;udp&quot;,
+   &quot;sessionHours&quot;: 12,
+   &quot;signIn&quot;: &quot;certificate&quot;
+  },
+  &quot;openvpnServers&quot;: [],
+  &quot;users&quot;: []
+ },
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="status">Status</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>status</code><small>Its state now. <i>VPN: view.</i></small></td></tr></tbody></table></div><h2 id="tailscale">Tailscale</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>tailscale</code><small>Read the settings. <i>VPN: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>tailscale</code><small>Change the settings. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>tailscale/<wbr>login</code><small>Login. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>tailscale/<wbr>login/<wbr>cancel</code><small>Cancel. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>tailscale/<wbr>logout</code><small>Logout. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>tailscale/<wbr>reauth</code><small>Reauth. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>tailscale/<wbr>status</code><small>Its state now. <i>VPN: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/vpn/tailscale answers on a new firewall</summary><pre>{
+ &quot;adopted&quot;: false,
+ &quot;bundled&quot;: {
+  &quot;deps&quot;: [],
+  &quot;match&quot;: false,
+  &quot;problem&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;
+ },
+ &quot;draft&quot;: {
+  &quot;acceptRoutes&quot;: false,
+  &quot;advertiseExitNode&quot;: false,
+  &quot;advertiseRoutes&quot;: [],
+  &quot;configured&quot;: false,
+  &quot;controlUrl&quot;: &quot;&quot;,
+  &quot;enabled&quot;: false,
+  &quot;hostname&quot;: &quot;&quot;,
+  &quot;logs&quot;: false,
+  &quot;masqueradeToLan&quot;: true,
+  &quot;openPort&quot;: true,
+  &quot;port&quot;: 41641,
+  &quot;tailnetV4&quot;: &quot;100.64.0.0/10&quot;,
+  &quot;tailnetV6&quot;: &quot;fd7a:115c:a1e0::/48&quot;
+ },
+ &quot;dropIn&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Tailscale is not set up on VPN &gt; Tailscale, so tailscaled starts as its package and\n# ...&quot;,
+ &quot;dryRun&quot;: false,
+ &quot;flags&quot;: &quot;&quot;,
+ &quot;hasRule&quot;: false,
+ &quot;installed&quot;: &quot;&quot;,
+ &quot;lans&quot;: [],
+ &quot;limits&quot;: {
+  &quot;maxControlUrl&quot;: 255,
+  &quot;maxKey&quot;: 512,
+  &quot;maxRoutes&quot;: 64
+ },
+ &quot;loginArgs&quot;: &quot;--login-server=https://controlplane.tailscale.com --timeout=10m --hostname= --advertise-routes= --advertise-exit-node=false --accept-routes=false ...&quot;,
+ &quot;managed&quot;: false,
+ &quot;multiWan&quot;: false,
+ &quot;on&quot;: false,
+ &quot;outboundMode&quot;: &quot;automatic&quot;,
+ &quot;partial&quot;: &quot;&quot;,
+ &quot;problems&quot;: [],
+ &quot;running&quot;: {
+  &quot;acceptRoutes&quot;: false,
+  &quot;advertiseExitNode&quot;: false,
+  &quot;advertiseRoutes&quot;: [],
+  &quot;configured&quot;: false,
+  &quot;controlUrl&quot;: &quot;&quot;,
+  &quot;enabled&quot;: false,
+  &quot;hostname&quot;: &quot;&quot;,
+  &quot;logs&quot;: false,
+  &quot;masqueradeToLan&quot;: true,
+  &quot;openPort&quot;: true,
+  &quot;port&quot;: 41641,
+  &quot;tailnetV4&quot;: &quot;100.64.0.0/10&quot;,
+  &quot;tailnetV6&quot;: &quot;fd7a:115c:a1e0::/48&quot;
+ },
+ &quot;setCommand&quot;: [
+  &quot;tailscale&quot;,
+  &quot;set&quot;
+ ],
+ &quot;shared&quot;: [],
+ &quot;usable&quot;: false,
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="wireguard">WireGuard</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>wireguard</code><small>Read the settings. <i>VPN: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>wireguard</code><small>Change the settings. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>wireguard/<wbr>keys</code><small>Keys. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>wireguard/<wbr>psk</code><small>Psk. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>wireguard/<wbr>status</code><small>Its state now. <i>VPN: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>wireguard/<wbr>tunnels/<wbr><u>{tid}</<wbr>u>/<wbr>peers/<wbr><u>{pid}</<wbr>u>/<wbr>config</code><small>Config, for one. <i>VPN: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>vpn/<wbr>wireguard/<wbr>tunnels/<wbr><u>{tid}</<wbr>u>/<wbr>peers/<wbr><u>{pid}</<wbr>u>/<wbr>forget-key</code><small>Forget key, for one. <i>VPN: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/vpn/wireguard answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;nextPeer&quot;: 0,
+  &quot;nextTunnel&quot;: 0,
+  &quot;tunnels&quot;: []
+ },
+ &quot;files&quot;: {},
+ &quot;fqdn&quot;: &quot;firewall.home.arpa&quot;,
+ &quot;interfaces&quot;: [],
+ &quot;keysReady&quot;: false,
+ &quot;limits&quot;: {
+  &quot;defaultKeepalive&quot;: 25,
+  &quot;defaultMTU&quot;: 1420,
+  &quot;maxClientNetworks&quot;: 32,
+  &quot;maxDNSServers&quot;: 3,
+  &quot;maxKeepalive&quot;: 65535,
+  &quot;maxMTU&quot;: 9000,
+  &quot;maxName&quot;: 32,
+  &quot;maxNote&quot;: 120,
+  &quot;maxPeers&quot;: 1000,
+  &quot;maxPeersPerTunnel&quot;: 500,
+  &quot;maxQR&quot;: 666,
+  &quot;maxSiteNetworks&quot;: 64,
+  &quot;maxTunnels&quot;: 8,
+  &quot;minMTU&quot;: 1280
+ },
+ &quot;managed&quot;: false,
+ &quot;peerKeys&quot;: {},
+ &quot;problems&quot;: [],
+ &quot;resolverOn&quot;: false,
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;nextPeer&quot;: 0,
+  &quot;nextTunnel&quot;: 0,
+  &quot;tunnels&quot;: []
+ },
+ &quot;suggest&quot;: {
+  &quot;address4&quot;: &quot;10.8.0.1/24&quot;,
+  &quot;address6&quot;: &quot;fd2b:3988:17b4:1::1/64&quot;,
+  &quot;port&quot;: 51820
+ },
+ &quot;tunnelKeys&quot;: {},
+ &quot;warnings&quot;: []
+}</pre></details><a class="next" href="/api/every-endpoint/services/">Next: Services</a></main></div>
+</body>
+</html>

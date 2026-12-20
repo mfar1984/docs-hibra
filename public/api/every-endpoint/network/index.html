@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network - API - HibraOS documentation</title>
+<meta name="description" content="Interfaces, VLANs, lines, routes, gateways and traffic shaping. HibraOS API endpoints.">
+<link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/network/">
+<meta property="og:title" content="Network - API - HibraOS documentation"><meta property="og:description" content="Interfaces, VLANs, lines, routes, gateways and traffic shaping. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/network/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/docs.css?7611f2137e">
+<script src="/docs.js?7611f2137e" defer></script>
+</head>
+<body class="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
+        <path fill="#2468f2" d="M100 96 C90 72 66 56 66 32 C69 14 90 10 100 21 Z M109.5 102.9 C129.2 86 137 58.2 159.9 50.8 C177.9 48.1 188.2 66.8 180.8 79.7 Z M105.9 114.1 C128.1 127.6 156.9 126.5 171 145.9 C179.2 162.2 164.5 177.8 150 174.8 Z M94.1 114.1 C88.1 139.4 98.1 166.4 84 185.9 C71 198.7 51.7 189.5 50 174.8 Z M90.5 102.9 C64.6 105 41.9 122.9 19.1 115.5 C2.9 107.1 5.6 85.8 19.2 79.7 Z"/>
+        <path fill="#8db4ff" d="M100 96 C110 72 134 56 134 32 C131 14 110 10 100 21 Z M109.5 102.9 C135.4 105 158.1 122.9 180.9 115.5 C197.1 107.1 194.4 85.8 180.8 79.7 Z M105.9 114.1 C111.9 139.4 101.9 166.4 116 185.9 C129 198.7 148.3 189.5 150 174.8 Z M94.1 114.1 C71.9 127.6 43.1 126.5 29 145.9 C20.8 162.2 35.5 177.8 50 174.8 Z M90.5 102.9 C70.8 86 63 58.2 40.1 50.8 C22.1 48.1 11.8 66.8 19.2 79.7 Z"/>
+    </symbol></svg>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/" class=on aria-current=page>Network</a><div class="in"><a href="#bridges">Bridges</a><a href="#cards">Cards</a><a href="#controller">Controller</a><a href="#gateways">Gateways</a><a href="#interfaces">Interfaces</a><a href="#ipv6">IPv6</a><a href="#lagg">Lagg</a><a href="#lldp">LLDP</a><a href="#mobile">Mobile</a><a href="#multi-wan">Multi-WAN</a><a href="#pppoe">PPPoE</a><a href="#pppoe-server">Pppoe server</a><a href="#routing">Routing</a><a href="#sdwan">SD-WAN</a><a href="#shaping">Shaping</a><a href="#softwire">Softwire</a><a href="#tunnels">Tunnels</a><a href="#vlans">VLANs</a><a href="#wireless">Wireless</a></div><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>Network</h1><p class="lead">Interfaces, VLANs, lines, routes, gateways and traffic shaping.</p><h2 id="bridges">Bridges</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>bridges</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>bridges</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>bridges/<wbr>ports</code><small>Read ports. <i>Network: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/bridges answers on a new firewall</summary><pre>{
+ &quot;cards&quot;: [],
+ &quot;devices&quot;: [],
+ &quot;draft&quot;: [],
+ &quot;dryRun&quot;: false,
+ &quot;files&quot;: [],
+ &quot;limits&quot;: {
+  &quot;max&quot;: 8,
+  &quot;members&quot;: 16
+ },
+ &quot;live&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;members&quot;: [],
+ &quot;radius&quot;: [],
+ &quot;running&quot;: [],
+ &quot;users&quot;: [],
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="cards">Cards</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>cards</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>cards</code><small>Change the settings. <i>Network: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/cards answers on a new firewall</summary><pre>{
+ &quot;cards&quot;: [],
+ &quot;draft&quot;: [],
+ &quot;files&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;offloads&quot;: [
+  {
+   &quot;name&quot;: &quot;TCP segmentation&quot;,
+   &quot;word&quot;: &quot;tso&quot;
+  },
+  {
+   &quot;name&quot;: &quot;Generic segmentation&quot;,
+   &quot;word&quot;: &quot;gso&quot;
+  }
+ ],
+ &quot;running&quot;: [],
+ &quot;speeds&quot;: [
+  10,
+  100
+ ],
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="controller">Controller</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>controller</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>controller</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>controller/<wbr>check</code><small>Check it now. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>controller/<wbr>send</code><small>Send it now. <i>Network: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/controller answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;networks&quot;: [],
+  &quot;points&quot;: []
+ },
+ &quot;passwordSet&quot;: {},
+ &quot;running&quot;: {
+  &quot;networks&quot;: [],
+  &quot;points&quot;: []
+ }
+}</pre></details><h2 id="gateways">Gateways</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>gateways</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>gateways</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>gateways/<wbr>lookup</code><small>Look one up. <i>Network: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>gateways/<wbr>status</code><small>Its state now. <i>Network: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>gateways/<wbr><u>{id}</<wbr>u>/<wbr>mend</code><small>Mend, for one. <i>Network: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/gateways answers on a new firewall</summary><pre>{
+ &quot;aliases&quot;: [],
+ &quot;bgp&quot;: false,
+ &quot;canLookup&quot;: false,
+ &quot;default4&quot;: &quot;&quot;,
+ &quot;default6&quot;: &quot;&quot;,
+ &quot;draft&quot;: {
+  &quot;bypassSameInterface&quot;: false,
+  &quot;configured&quot;: true,
+  &quot;defaultV4&quot;: &quot;&quot;,
+  &quot;defaultV6&quot;: &quot;&quot;,
+  &quot;gateways&quot;: [],
+  &quot;groups&quot;: [],
+  &quot;noRepair&quot;: false,
+  &quot;ownRepliesByWAN&quot;: true,
+  &quot;routes&quot;: []
+ },
+ &quot;files&quot;: {},
+ &quot;gateways&quot;: [],
+ &quot;interfaces&quot;: [],
+ &quot;limits&quot;: {
+  &quot;maxGateways&quot;: 64,
+  &quot;maxGroups&quot;: 32,
+  &quot;maxPrefixes&quot;: 2048,
+  &quot;maxProbeMs&quot;: 60000,
+  &quot;maxRoutes&quot;: 256,
+  &quot;maxTier&quot;: 5,
+  &quot;maxWeight&quot;: 30,
+  &quot;maxWindowSeconds&quot;: 3600,
+  &quot;minProbeMs&quot;: 250,
+  &quot;minWeight&quot;: 1,
+  &quot;minWindowSeconds&quot;: 5
+ },
+ &quot;live&quot;: false,
+ &quot;managed&quot;: false,
+ &quot;multiWan&quot;: false,
+ &quot;multiWan6&quot;: false,
+ &quot;problems&quot;: null,
+ &quot;running&quot;: {
+  &quot;bypassSameInterface&quot;: false,
+  &quot;configured&quot;: true,
+  &quot;defaultV4&quot;: &quot;&quot;,
+  &quot;defaultV6&quot;: &quot;&quot;,
+  &quot;gateways&quot;: [],
+  &quot;groups&quot;: [],
+  &quot;noRepair&quot;: false,
+  &quot;ownRepliesByWAN&quot;: true,
+  &quot;routes&quot;: []
+ },
+ &quot;tunnels&quot;: [],
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="interfaces">Interfaces</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces/<wbr><u>{id}</<wbr>u>/<wbr>ask</code><small>Ask, for one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces/<wbr><u>{id}</<wbr>u>/<wbr>release</code><small>Release, for one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces/<wbr><u>{id}</<wbr>u>/<wbr>renew</code><small>Renew, for one. <i>Network: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/interfaces answers on a new firewall</summary><pre>{
+ &quot;blocked&quot;: &quot;&quot;,
+ &quot;canRenew&quot;: false,
+ &quot;devices&quot;: [],
+ &quot;dns&quot;: [],
+ &quot;draft&quot;: {
+  &quot;list&quot;: [],
+  &quot;managed&quot;: false
+ },
+ &quot;ifupdown&quot;: false,
+ &quot;namesMode&quot;: &quot;system&quot;,
+ &quot;proposal&quot;: {
+  &quot;list&quot;: [],
+  &quot;managed&quot;: true
+ },
+ &quot;running&quot;: {
+  &quot;list&quot;: [],
+  &quot;managed&quot;: false
+ },
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="ipv6">IPv6</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>ipv6</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>ipv6</code><small>Change the settings. <i>Network: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/ipv6 answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;off&quot;: false,
+  &quot;pd&quot;: [],
+  &quot;ula&quot;: &quot;&quot;
+ },
+ &quot;dryRun&quot;: true,
+ &quot;limits&quot;: {
+  &quot;defaultLength&quot;: 64,
+  &quot;maxLength&quot;: 64,
+  &quot;maxPrefixId&quot;: 65535,
+  &quot;minLength&quot;: 48
+ },
+ &quot;managed&quot;: false,
+ &quot;running&quot;: {
+  &quot;off&quot;: false,
+  &quot;pd&quot;: [],
+  &quot;ula&quot;: &quot;&quot;
+ },
+ &quot;status&quot;: {
+  &quot;error&quot;: &quot;This server runs in a dry run: the IPv6 state is read on the firewall itself.&quot;,
+  &quot;links&quot;: []
+ },
+ &quot;trackers&quot;: [],
+ &quot;wans&quot;: [],
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="lagg">Lagg</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>lagg</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>lagg</code><small>Change the settings. <i>Network: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/lagg answers on a new firewall</summary><pre>{
+ &quot;cards&quot;: [],
+ &quot;devices&quot;: [],
+ &quot;draft&quot;: [],
+ &quot;dryRun&quot;: false,
+ &quot;files&quot;: [],
+ &quot;limits&quot;: {
+  &quot;max&quot;: 8,
+  &quot;members&quot;: 16
+ },
+ &quot;live&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;members&quot;: [],
+ &quot;running&quot;: [],
+ &quot;users&quot;: [],
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="lldp">LLDP</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>lldp</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>lldp</code><small>Change the settings. <i>Network: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/lldp answers on a new firewall</summary><pre>{
+ &quot;cards&quot;: [],
+ &quot;draft&quot;: {
+  &quot;cards&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;intervalSec&quot;: 30,
+  &quot;send&quot;: true
+ },
+ &quot;known&quot;: [],
+ &quot;limits&quot;: {
+  &quot;intervalMax&quot;: 3600,
+  &quot;intervalMin&quot;: 5
+ },
+ &quot;live&quot;: false,
+ &quot;managed&quot;: false,
+ &quot;neighbours&quot;: [],
+ &quot;running&quot;: {
+  &quot;cards&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;intervalSec&quot;: 30,
+  &quot;send&quot;: true
+ },
+ &quot;uses&quot;: []
+}</pre></details><h2 id="mobile">Mobile</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>mobile</code><small>Read the list. <i>Network: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>mobile</code><small>Add one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>mobile/<wbr><u>{id}</<wbr>u></code><small>Change one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>mobile/<wbr><u>{id}</<wbr>u>/<wbr>reconnect</code><small>Reconnect, for one. <i>Network: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/mobile answers on a new firewall</summary><pre>{
+ &quot;connections&quot;: [],
+ &quot;devices&quot;: [],
+ &quot;live&quot;: false,
+ &quot;managed&quot;: false,
+ &quot;max&quot;: 4,
+ &quot;modems&quot;: [],
+ &quot;problem&quot;: &quot;&quot;
+}</pre></details><h2 id="multi-wan">Multi-WAN</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>multi-wan</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>multi-wan</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>multi-wan/<wbr>events</code><small>Its events. <i>Network: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>multi-wan/<wbr>gateways/<wbr><u>{id}</<wbr>u>/<wbr>drop-connections</code><small>Drop connections, for one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>multi-wan/<wbr>history</code><small>What happened earlier. <i>Network: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>multi-wan/<wbr>status</code><small>Its state now. <i>Network: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/multi-wan answers on a new firewall</summary><pre>{
+ &quot;active&quot;: false,
+ &quot;active6&quot;: false,
+ &quot;defaultGroup&quot;: &quot;&quot;,
+ &quot;defaultGroup6&quot;: &quot;&quot;,
+ &quot;defaultV4&quot;: &quot;&quot;,
+ &quot;defaultV4Name&quot;: &quot;Automatic&quot;,
+ &quot;defaultV6&quot;: &quot;&quot;,
+ &quot;defaultV6Name&quot;: &quot;Automatic&quot;,
+ &quot;draft&quot;: {
+  &quot;balanceLan&quot;: true,
+  &quot;configured&quot;: true,
+  &quot;failbackKill&quot;: false,
+  &quot;killOnWarning&quot;: false,
+  &quot;stateKill&quot;: &quot;moved&quot;,
+  &quot;sticky&quot;: false
+ },
+ &quot;groups&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;nptMode&quot;: &quot;automatic&quot;,
+ &quot;raw&quot;: {
+  &quot;dropIns&quot;: [],
+  &quot;note&quot;: &quot;Rendered for the saved settings with every gateway up. Between applies the gateway controller rewrites pick_default and table 1000 for the gateways usable now.&quot;,
+  &quot;npt&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# NPt comes from Firewall &gt; NAT &gt; NPt (FW-02, wave 11c): the entries made by hand, and ...&quot;,
+  &quot;pick&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Multi-WAN comes from Network &gt; Multi-WAN (NET-09), over the default gateway group of\n# ...&quot;,
+  &quot;sysctl&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Multi-WAN (Network &gt; Multi-WAN, NET-09) and rules with a gateway (Firewall &gt; Rules): 1 ...&quot;,
+  &quot;table&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Multi-WAN comes from Network &gt; Multi-WAN (NET-09), over the default gateway group of\n# ...&quot;
+ },
+ &quot;running&quot;: {
+  &quot;balanceLan&quot;: true,
+  &quot;configured&quot;: true,
+  &quot;failbackKill&quot;: false,
+  &quot;killOnWarning&quot;: false,
+  &quot;stateKill&quot;: &quot;moved&quot;,
+  &quot;sticky&quot;: false
+ },
+ &quot;runningActive&quot;: false,
+ &quot;runningActive6&quot;: false,
+ &quot;runningDefaultGroup&quot;: &quot;&quot;,
+ &quot;runningDefaultGroup6&quot;: &quot;&quot;,
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="pppoe">PPPoE</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>pppoe</code><small>Read the list. <i>Network: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>pppoe</code><small>Add one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>pppoe/<wbr>profiles</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>pppoe/<wbr>profiles</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>pppoe/<wbr><u>{id}</<wbr>u></code><small>Change one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>pppoe/<wbr><u>{id}</<wbr>u>/<wbr>reconnect</code><small>Reconnect, for one. <i>Network: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/pppoe answers on a new firewall</summary><pre>{
+ &quot;connections&quot;: [],
+ &quot;devices&quot;: [],
+ &quot;dryRun&quot;: false,
+ &quot;ha&quot;: {
+  &quot;keepalived&quot;: false,
+  &quot;on&quot;: false,
+  &quot;role&quot;: &quot;primary&quot;,
+  &quot;standby&quot;: false,
+  &quot;state&quot;: &quot;&quot;
+ },
+ &quot;interfaces&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;presets&quot;: [
+  {
+   &quot;country&quot;: &quot;&quot;,
+   &quot;custom&quot;: false,
+   &quot;extras&quot;: [],
+   &quot;id&quot;: &quot;other&quot;,
+   &quot;label&quot;: &quot;Another provider&quot;,
+   &quot;mtu&quot;: 1492,
+   &quot;note&quot;: &quot;Use the user name, password and VLAN tag (if any) your provider gave you.&quot;,
+   &quot;tag&quot;: 0,
+   &quot;tagRequired&quot;: false
+  },
+  {
+   &quot;country&quot;: &quot;MY&quot;,
+   &quot;custom&quot;: false,
+   &quot;extras&quot;: [
+    {
+     &quot;label&quot;: &quot;IPTV&quot;,
+     &quot;tag&quot;: 600
+    },
+    {
+     &quot;label&quot;: &quot;Voice&quot;,
+     &quot;tag&quot;: 400
+    }
+   ],
+   &quot;id&quot;: &quot;unifi&quot;,
+   &quot;label&quot;: &quot;Unifi&quot;,
+   &quot;mtu&quot;: 1492,
+   &quot;note&quot;: &quot;PPPoE runs on VLAN 500. IPTV and voice use other VLANs: tick them to make those VLANs now, unassigned.&quot;,
+   &quot;tag&quot;: 500,
+   &quot;tagRequired&quot;: true
+  }
+ ],
+ &quot;vlans&quot;: [],
+ &quot;warnings&quot;: []
+}</pre></details><details><summary>What /api/v1/network/pppoe/profiles answers on a new firewall</summary><pre>{
+ &quot;builtin&quot;: [
+  {
+   &quot;country&quot;: &quot;&quot;,
+   &quot;extras&quot;: [],
+   &quot;id&quot;: &quot;other&quot;,
+   &quot;mtu&quot;: 1492,
+   &quot;name&quot;: &quot;Another provider&quot;,
+   &quot;note&quot;: &quot;Use the user name, password and VLAN tag (if any) your provider gave you.&quot;,
+   &quot;tag&quot;: 0,
+   &quot;tagRequired&quot;: false
+  },
+  {
+   &quot;country&quot;: &quot;MY&quot;,
+   &quot;extras&quot;: [
+    {
+     &quot;label&quot;: &quot;IPTV&quot;,
+     &quot;tag&quot;: 600
+    },
+    {
+     &quot;label&quot;: &quot;Voice&quot;,
+     &quot;tag&quot;: 400
+    }
+   ],
+   &quot;id&quot;: &quot;unifi&quot;,
+   &quot;mtu&quot;: 1492,
+   &quot;name&quot;: &quot;Unifi&quot;,
+   &quot;note&quot;: &quot;PPPoE runs on VLAN 500. IPTV and voice use other VLANs: tick them to make those VLANs now, unassigned.&quot;,
+   &quot;tag&quot;: 500,
+   &quot;tagRequired&quot;: true
+  }
+ ],
+ &quot;custom&quot;: [],
+ &quot;limits&quot;: {
+  &quot;extra&quot;: 24,
+  &quot;extras&quot;: 6,
+  &quot;name&quot;: 40,
+  &quot;note&quot;: 240,
+  &quot;profiles&quot;: 64
+ }
+}</pre></details><h2 id="pppoe-server">Pppoe server</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>pppoe-server</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>pppoe-server</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>pppoe-server/<wbr>end</code><small>End. <i>Network: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>pppoe-server/<wbr>status</code><small>Its state now. <i>Network: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/pppoe-server answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;acName&quot;: &quot;&quot;,
+  &quot;auth&quot;: &quot;local&quot;,
+  &quot;customers&quot;: [],
+  &quot;dns&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;interfaces&quot;: [],
+  &quot;mtu&quot;: 1492,
+  &quot;pap&quot;: false,
+  &quot;pool&quot;: &quot;10.90.0.0/22&quot;,
+  &quot;profile&quot;: &quot;&quot;,
+  &quot;profiles&quot;: [],
+  &quot;radius&quot;: {
+   &quot;acctPort&quot;: 1813,
+   &quot;authPort&quot;: 1812,
+   &quot;secret&quot;: &quot;&quot;,
+   &quot;server&quot;: &quot;&quot;
+  },
+  &quot;serviceName&quot;: &quot;&quot;
+ },
+ &quot;interfaces&quot;: [],
+ &quot;passwordSet&quot;: {},
+ &quot;rules&quot;: 0,
+ &quot;running&quot;: {
+  &quot;acName&quot;: &quot;&quot;,
+  &quot;auth&quot;: &quot;local&quot;,
+  &quot;customers&quot;: [],
+  &quot;dns&quot;: [],
+  &quot;enabled&quot;: false,
+  &quot;interfaces&quot;: [],
+  &quot;mtu&quot;: 1492,
+  &quot;pap&quot;: false,
+  &quot;pool&quot;: &quot;10.90.0.0/22&quot;,
+  &quot;profile&quot;: &quot;&quot;,
+  &quot;profiles&quot;: [],
+  &quot;radius&quot;: {
+   &quot;acctPort&quot;: 1813,
+   &quot;authPort&quot;: 1812,
+   &quot;secret&quot;: &quot;&quot;,
+   &quot;server&quot;: &quot;&quot;
+  },
+  &quot;serviceName&quot;: &quot;&quot;
+ },
+ &quot;secretSet&quot;: false
+}</pre></details><h2 id="routing">Routing</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>routing</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>routing</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>routing/<wbr>neighbours/<wbr><u>{id}</<wbr>u>/<wbr>refresh</code><small>Fetch it again now, for one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>routing/<wbr>neighbours/<wbr><u>{id}</<wbr>u>/<wbr>reset</code><small>Reset, for one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>routing/<wbr>status</code><small>Its state now. <i>Network: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/routing answers on a new firewall</summary><pre>{
+ &quot;autoRouterId&quot;: &quot;&quot;,
+ &quot;canAct&quot;: false,
+ &quot;draft&quot;: {
+  &quot;bfd&quot;: {
+   &quot;interval&quot;: 300,
+   &quot;multiplier&quot;: 3
+  },
+  &quot;bgp&quot;: {
+   &quot;blackhole&quot;: [],
+   &quot;blackholeCommunity&quot;: &quot;65535:666&quot;,
+   &quot;enabled&quot;: false,
+   &quot;localAs&quot;: 0,
+   &quot;neighbours&quot;: [],
+   &quot;networks&quot;: [],
+   &quot;routerId&quot;: &quot;&quot;
+  },
+  &quot;filters&quot;: [],
+  &quot;ospf&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;filterIn&quot;: &quot;&quot;,
+   &quot;filterOut&quot;: &quot;&quot;,
+   &quot;interfaces&quot;: [],
+   &quot;routerId&quot;: &quot;&quot;,
+   &quot;sendConnected&quot;: false,
+   &quot;sendDefault&quot;: false,
+   &quot;sendStatic&quot;: false,
+   &quot;takeDefault&quot;: false
+  }
+ },
+ &quot;interfaces&quot;: [],
+ &quot;limits&quot;: {
+  &quot;maxNeighbours&quot;: 16,
+  &quot;maxNetworks&quot;: 64,
+  &quot;maxPrefixesAll4&quot;: 1500000,
+  &quot;maxPrefixesAll6&quot;: 400000,
+  &quot;maxPrefixesDefault&quot;: 1000
+ },
+ &quot;live&quot;: false,
+ &quot;managed&quot;: false,
+ &quot;ownDefault4&quot;: [],
+ &quot;ownDefault6&quot;: [],
+ &quot;reserved4&quot;: [
+  &quot;0.0.0.0/8&quot;,
+  &quot;10.0.0.0/8&quot;
+ ],
+ &quot;reserved6&quot;: [
+  &quot;::/8&quot;,
+  &quot;100::/64&quot;
+ ],
+ &quot;running&quot;: {
+  &quot;bfd&quot;: {
+   &quot;interval&quot;: 300,
+   &quot;multiplier&quot;: 3
+  },
+  &quot;bgp&quot;: {
+   &quot;blackhole&quot;: [],
+   &quot;blackholeCommunity&quot;: &quot;65535:666&quot;,
+   &quot;enabled&quot;: false,
+   &quot;localAs&quot;: 0,
+   &quot;neighbours&quot;: [],
+   &quot;networks&quot;: [],
+   &quot;routerId&quot;: &quot;&quot;
+  },
+  &quot;filters&quot;: [],
+  &quot;ospf&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;filterIn&quot;: &quot;&quot;,
+   &quot;filterOut&quot;: &quot;&quot;,
+   &quot;interfaces&quot;: [],
+   &quot;routerId&quot;: &quot;&quot;,
+   &quot;sendConnected&quot;: false,
+   &quot;sendDefault&quot;: false,
+   &quot;sendStatic&quot;: false,
+   &quot;takeDefault&quot;: false
+  }
+ },
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="sdwan">SD-WAN</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>sdwan</code><small>Read SD-WAN. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>sdwan/<wbr><u>{id}</<wbr>u></code><small>Change one. <i>Network: change.</i></small></td></tr></tbody></table></div><h2 id="shaping">Shaping</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>shaping</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>shaping</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>shaping/<wbr>devices/<wbr><u>{mac}</<wbr>u></code><small>Change one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>shaping/<wbr>status</code><small>Its state now. <i>Network: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/shaping answers on a new firewall</summary><pre>{
+ &quot;aliases&quot;: [],
+ &quot;devices&quot;: [],
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;enabled&quot;: false,
+  &quot;limiters&quot;: [],
+  &quot;priority&quot;: {
+   &quot;mode&quot;: &quot;classes&quot;,
+   &quot;rules&quot;: [],
+   &quot;trustDevices&quot;: true,
+   &quot;trustInternet&quot;: false
+  },
+  &quot;queues&quot;: []
+ },
+ &quot;fastPath&quot;: &quot;auto&quot;,
+ &quot;hwOffload&quot;: false,
+ &quot;inspectionOn&quot;: false,
+ &quot;interfaces&quot;: [],
+ &quot;limiters&quot;: [],
+ &quot;limits&quot;: {
+  &quot;fastQueueKbit&quot;: 1000000,
+  &quot;maxBurstSeconds&quot;: 60,
+  &quot;maxInterfaceHosts&quot;: 4096,
+  &quot;maxKbit&quot;: 10000000,
+  &quot;maxLimiterHosts&quot;: 1024,
+  &quot;maxLimiters&quot;: 32,
+  &quot;maxMpu&quot;: 256,
+  &quot;maxOverhead&quot;: 256,
+  &quot;maxRules&quot;: 200,
+  &quot;minLimiterKbit&quot;: 64,
+  &quot;minOverhead&quot;: -64,
+  &quot;minPerDeviceBits&quot;: 22,
+  &quot;minQueueKbit&quot;: 256
+ },
+ &quot;live&quot;: false,
+ &quot;managed&quot;: false,
+ &quot;packs&quot;: [
+  {
+   &quot;description&quot;: &quot;Voice and video calls: STUN and TURN, Zoom, Microsoft Teams, WhatsApp and SIP.&quot;,
+   &quot;id&quot;: &quot;calls&quot;,
+   &quot;label&quot;: &quot;Calls and meetings&quot;,
+   &quot;rules&quot;: [
+    {
+     &quot;class&quot;: &quot;voice&quot;,
+     &quot;description&quot;: &quot;Calls: STUN and TURN&quot;,
+     &quot;destination&quot;: &quot;any&quot;,
+     &quot;destinationNot&quot;: false,
+     &quot;destinationPorts&quot;: &quot;3478-3481&quot;,
+     &quot;downloadClass&quot;: &quot;&quot;,
+     &quot;dscp&quot;: &quot;&quot;,
+     &quot;enabled&quot;: true,
+     &quot;family&quot;: &quot;both&quot;,
+     &quot;id&quot;: &quot;&quot;,
+     &quot;protocol&quot;: &quot;udp&quot;,
+     &quot;source&quot;: &quot;any&quot;,
+     &quot;sourceNot&quot;: false,
+     &quot;sourcePorts&quot;: &quot;&quot;,
+     &quot;wans&quot;: []
+    },
+    {
+     &quot;class&quot;: &quot;voice&quot;,
+     &quot;description&quot;: &quot;Calls: Zoom&quot;,
+     &quot;destination&quot;: &quot;any&quot;,
+     &quot;destinationNot&quot;: false,
+     &quot;destinationPorts&quot;: &quot;8801-8810&quot;,
+     &quot;downloadClass&quot;: &quot;&quot;,
+     &quot;dscp&quot;: &quot;&quot;,
+     &quot;enabled&quot;: true,
+     &quot;family&quot;: &quot;both&quot;,
+     &quot;id&quot;: &quot;&quot;,
+     &quot;protocol&quot;: &quot;udp&quot;,
+     &quot;source&quot;: &quot;any&quot;,
+     &quot;sourceNot&quot;: false,
+     &quot;sourcePorts&quot;: &quot;&quot;,
+     &quot;wans&quot;: []
+    }
+   ]
+  },
+  {
+   &quot;description&quot;: &quot;Name lookups and the clock: small packets that everything else waits for.&quot;,
+   &quot;id&quot;: &quot;dns&quot;,
+   &quot;label&quot;: &quot;DNS and time&quot;,
+   &quot;rules&quot;: [
+    {
+     &quot;class&quot;: &quot;voice&quot;,
+     &quot;description&quot;: &quot;DNS&quot;,
+     &quot;destination&quot;: &quot;any&quot;,
+     &quot;destinationNot&quot;: false,
+     &quot;destinationPorts&quot;: &quot;53,853&quot;,
+     &quot;downloadClass&quot;: &quot;&quot;,
+     &quot;dscp&quot;: &quot;&quot;,
+     &quot;enabled&quot;: true,
+     &quot;family&quot;: &quot;both&quot;,
+     &quot;id&quot;: &quot;&quot;,
+     &quot;protocol&quot;: &quot;tcpudp&quot;,
+     &quot;source&quot;: &quot;any&quot;,
+     &quot;sourceNot&quot;: false,
+     &quot;sourcePorts&quot;: &quot;&quot;,
+     &quot;wans&quot;: []
+    },
+    {
+     &quot;class&quot;: &quot;voice&quot;,
+     &quot;description&quot;: &quot;Time (NTP)&quot;,
+     &quot;destination&quot;: &quot;any&quot;,
+     &quot;destinationNot&quot;: false,
+     &quot;destinationPorts&quot;: &quot;123&quot;,
+     &quot;downloadClass&quot;: &quot;&quot;,
+     &quot;dscp&quot;: &quot;&quot;,
+     &quot;enabled&quot;: true,
+     &quot;family&quot;: &quot;both&quot;,
+     &quot;id&quot;: &quot;&quot;,
+     &quot;protocol&quot;: &quot;udp&quot;,
+     &quot;source&quot;: &quot;any&quot;,
+     &quot;sourceNot&quot;: false,
+     &quot;sourcePorts&quot;: &quot;&quot;,
+     &quot;wans&quot;: []
+    }
+   ]
+  }
+ ],
+ &quot;presets&quot;: [
+  {
+   &quot;framing&quot;: &quot;none&quot;,
+   &quot;id&quot;: &quot;ethernet&quot;,
+   &quot;label&quot;: &quot;Ethernet, fibre or a cable modem&#x27;s Ethernet port&quot;,
+   &quot;mpu&quot;: 84,
+   &quot;overhead&quot;: 38
+  },
+  {
+   &quot;framing&quot;: &quot;none&quot;,
+   &quot;id&quot;: &quot;ethernet-vlan&quot;,
+   &quot;label&quot;: &quot;Ethernet with a VLAN tag&quot;,
+   &quot;mpu&quot;: 84,
+   &quot;overhead&quot;: 42
+  }
+ ],
+ &quot;preview&quot;: [
+  {
+   &quot;content&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Classes for the queues, from Network &gt; Traffic shaping (NET-11). Each rule writes ...&quot;,
+   &quot;interface&quot;: &quot;&quot;,
+   &quot;path&quot;: &quot;/etc/fw/nftables/shaping.nft&quot;
+  }
+ ],
+ &quot;proxyOn&quot;: false,
+ &quot;ruleNotes&quot;: {},
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;enabled&quot;: false,
+  &quot;limiters&quot;: [],
+  &quot;priority&quot;: {
+   &quot;mode&quot;: &quot;classes&quot;,
+   &quot;rules&quot;: [],
+   &quot;trustDevices&quot;: true,
+   &quot;trustInternet&quot;: false
+  },
+  &quot;queues&quot;: []
+ },
+ &quot;schedules&quot;: [],
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="softwire">Softwire</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>softwire</code><small>Read softwire. <i>Network: view.</i></small></td></tr></tbody></table></div><h2 id="tunnels">Tunnels</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>tunnels</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>tunnels</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>tunnels/<wbr>status</code><small>Its state now. <i>Network: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/tunnels answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;tunnels&quot;: []
+ },
+ &quot;limits&quot;: {
+  &quot;defaultTtl&quot;: 64,
+  &quot;maxName&quot;: 32,
+  &quot;maxNetworks&quot;: 16,
+  &quot;maxNote&quot;: 120,
+  &quot;maxTunnels&quot;: 16,
+  &quot;mtuGre&quot;: 1476,
+  &quot;mtuIpip&quot;: 1480,
+  &quot;mtuSit&quot;: 1480,
+  &quot;mtuVxlan&quot;: 1450,
+  &quot;vxlanPort&quot;: 4789
+ },
+ &quot;locals&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;running&quot;: {
+  &quot;tunnels&quot;: []
+ },
+ &quot;updateUrlSet&quot;: {},
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="vlans">VLANs</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>vlans</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>vlans</code><small>Change the settings. <i>Network: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/vlans answers on a new firewall</summary><pre>{
+ &quot;devices&quot;: [],
+ &quot;draft&quot;: [],
+ &quot;dryRun&quot;: false,
+ &quot;files&quot;: [],
+ &quot;foreign&quot;: [],
+ &quot;laggs&quot;: [],
+ &quot;limits&quot;: {
+  &quot;max&quot;: 64,
+  &quot;tagMax&quot;: 4094,
+  &quot;tagMin&quot;: 1
+ },
+ &quot;live&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;running&quot;: [],
+ &quot;users&quot;: [],
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="wireless">Wireless</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>wireless</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>wireless</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>wireless/<wbr>authority</code><small>Read authority. <i>Network: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>wireless/<wbr>kick</code><small>Kick. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>wireless/<wbr>scan</code><small>Scan. <i>Network: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>wireless/<wbr>status</code><small>Its state now. <i>Network: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/wireless answers on a new firewall</summary><pre>{
+ &quot;bridges&quot;: [],
+ &quot;cards&quot;: [],
+ &quot;channels24&quot;: [
+  1,
+  2
+ ],
+ &quot;channels5&quot;: [
+  36,
+  40
+ ],
+ &quot;countries&quot;: [
+  {
+   &quot;code&quot;: &quot;AF&quot;,
+   &quot;name&quot;: &quot;Afghanistan&quot;
+  },
+  {
+   &quot;code&quot;: &quot;AL&quot;,
+   &quot;name&quot;: &quot;Albania&quot;
+  }
+ ],
+ &quot;draft&quot;: {
+  &quot;country&quot;: &quot;&quot;,
+  &quot;radios&quot;: []
+ },
+ &quot;live&quot;: false,
+ &quot;passwordSet&quot;: {},
+ &quot;radiusServers&quot;: [],
+ &quot;running&quot;: {
+  &quot;country&quot;: &quot;&quot;,
+  &quot;radios&quot;: []
+ },
+ &quot;usedBy&quot;: {},
+ &quot;userPasswordSet&quot;: {}
+}</pre></details><a class="next" href="/api/every-endpoint/firewall/">Next: Firewall</a></main></div>
+</body>
+</html>
