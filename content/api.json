@@ -329,7 +329,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-20T19:12:54.0607685Z",
+     "created": "2026-12-20T21:18:25.3867669Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +338,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-20T19:12:54.0607685Z",
+     "passwordChanged": "2026-12-20T21:18:25.3867669Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -1674,7 +1674,28 @@
     "allowNames": [],
     "maxNames": 200000,
     "page": false,
-    "sources": [],
+    "sources": [
+     {
+      "category": "ads",
+      "description": "Servers that deliver adverts to web pages and apps. A large list; a site may need an exception now and then.",
+      "enabled": false,
+      "format": "domains",
+      "id": "hibra-ads",
+      "name": "Hibra advertising",
+      "own": "hibra-ads",
+      "url": ""
+     },
+     {
+      "category": "trackers",
+      "description": "Servers that follow what people do across sites and apps.",
+      "enabled": false,
+      "format": "domains",
+      "id": "hibra-trackers",
+      "name": "Hibra trackers",
+      "own": "hibra-trackers",
+      "url": ""
+     }
+    ],
     "updateHours": 24
    },
    "dryRun": false,
@@ -1692,27 +1713,20 @@
     "minMaxNames": 1000,
     "minUpdateHours": 6
    },
+   "listsVersion": "",
    "offline": false,
-   "presets": [
+   "own": [
     {
-     "category": "ads",
-     "description": "Adverts and malware, merged from several well-kept lists. A good first list.",
-     "format": "hosts",
-     "home": "https://github.com/StevenBlack/hosts",
-     "id": "stevenblack",
-     "name": "StevenBlack unified hosts",
-     "publisher": "Steven Black",
-     "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"
+     "changed": "",
+     "count": 0,
+     "here": false,
+     "id": "hibra-ads"
     },
     {
-     "category": "ads",
-     "description": "Adverts and trackers, the list AdGuard's own DNS service uses.",
-     "format": "adblock",
-     "home": "https://github.com/AdguardTeam/AdGuardSDNSFilter",
-     "id": "adguard-dns",
-     "name": "AdGuard DNS filter",
-     "publisher": "AdGuard",
-     "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt"
+     "changed": "",
+     "count": 0,
+     "here": false,
+     "id": "hibra-trackers"
     }
    ],
    "resolver": {
@@ -1723,7 +1737,28 @@
     "allowNames": [],
     "maxNames": 200000,
     "page": false,
-    "sources": [],
+    "sources": [
+     {
+      "category": "ads",
+      "description": "Servers that deliver adverts to web pages and apps. A large list; a site may need an exception now and then.",
+      "enabled": false,
+      "format": "domains",
+      "id": "hibra-ads",
+      "name": "Hibra advertising",
+      "own": "hibra-ads",
+      "url": ""
+     },
+     {
+      "category": "trackers",
+      "description": "Servers that follow what people do across sites and apps.",
+      "enabled": false,
+      "format": "domains",
+      "id": "hibra-trackers",
+      "name": "Hibra trackers",
+      "own": "hibra-trackers",
+      "url": ""
+     }
+    ],
     "updateHours": 24
    },
    "state": {
@@ -1750,6 +1785,15 @@
   "area": "dns",
   "areaLabel": "DNS",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/dns/blocklists/names",
+  "area": "dns",
+  "areaLabel": "DNS",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -2948,7 +2992,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-20T19:12:54Z",
+   "now": "2026-12-20T21:18:25Z",
    "running": {
     "list": []
    },
@@ -5307,7 +5351,15 @@
      "id": "ads",
      "own": 203,
      "ownUsed": true,
-     "sources": [],
+     "sources": [
+      {
+       "enabled": false,
+       "id": "hibra-ads",
+       "name": "Hibra advertising",
+       "names": 0,
+       "status": ""
+      }
+     ],
      "state": {
       "allowed": 0,
       "covered": 0,
@@ -5329,7 +5381,15 @@
      "id": "trackers",
      "own": 128,
      "ownUsed": true,
-     "sources": [],
+     "sources": [
+      {
+       "enabled": false,
+       "id": "hibra-trackers",
+       "name": "Hibra trackers",
+       "names": 0,
+       "status": ""
+      }
+     ],
      "state": {
       "allowed": 0,
       "covered": 0,
@@ -5521,7 +5581,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-20T19:12:54Z",
+   "now": "2026-12-20T21:18:25Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -9560,7 +9620,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-20T19:12:54.0607685Z",
+   "passwordChanged": "2026-12-20T21:18:25.3867669Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -9772,6 +9832,15 @@
   "area": "system",
   "areaLabel": "System settings",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/system/legal",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -10234,6 +10303,8 @@
     "maxFileMb": 25,
     "mirror": "",
     "onFailure": "pass",
+    "ownPatterns": "on",
+    "patternsOff": [],
     "phishing": true,
     "pua": false,
     "reloads": "auto",
@@ -10276,6 +10347,16 @@
    "needMib": 1400,
    "offline": false,
    "on": false,
+   "patterns": {
+    "changedAt": "0001-01-01T00:00:00Z",
+    "count": 0,
+    "error": "",
+    "here": false,
+    "inUse": false,
+    "list": [],
+    "listsVersion": "",
+    "off": 0
+   },
    "proxyOn": false,
    "proxyUsed": false,
    "ramMib": 0,
@@ -10294,6 +10375,8 @@
     "maxFileMb": 25,
     "mirror": "",
     "onFailure": "pass",
+    "ownPatterns": "on",
+    "patternsOff": [],
     "phishing": true,
     "pua": false,
     "reloads": "auto",
@@ -11599,7 +11682,20 @@
     "allow": [],
     "allowPrivate": false,
     "enabled": true,
-    "feeds": [],
+    "feeds": [
+     {
+      "action": "drop",
+      "description": "Networks hijacked or run by criminals. Nothing legitimate lives there: safe to block in both directions.",
+      "direction": "both",
+      "enabled": false,
+      "id": "hibra-criminal-networks",
+      "log": true,
+      "name": "Hibra criminal networks",
+      "own": "hibra-criminal-networks",
+      "preset": "",
+      "url": ""
+     }
+    ],
     "maxPerFeed": 200000,
     "maxTotal": 400000,
     "updateHours": 12
@@ -11624,39 +11720,61 @@
     "minTotal": 100,
     "minUpdateHours": 1
    },
+   "listsVersion": "",
    "logging": false,
    "offline": false,
+   "own": [
+    {
+     "changed": "",
+     "count": 0,
+     "here": false,
+     "id": "hibra-criminal-networks"
+    }
+   ],
    "presets": [
     {
      "family": "ipv4",
-     "home": "https://www.spamhaus.org/blocklists/do-not-route-or-peer/",
-     "id": "spamhaus-drop",
-     "lists": "Networks hijacked or run by criminals (Don't Route Or Peer). Nothing legitimate lives there: a safe first feed.",
-     "name": "Spamhaus DROP (IPv4)",
-     "publisher": "Spamhaus",
-     "size": "about 1,500 networks",
-     "terms": "Free to use; Spamhaus asks that it be fetched no more than once an hour.",
-     "updates": "Changes a few times a day. Every 12 hours or so is plenty.",
-     "url": "https://www.spamhaus.org/drop/drop.txt"
+     "home": "https://feodotracker.abuse.ch/blocklist/",
+     "id": "feodo",
+     "lists": "Command servers of botnets such as Dridex, Emotet and QakBot, the recommended list (servers seen active). Best blocked outbound: an infected device then cannot ...",
+     "name": "Feodo Tracker botnet servers",
+     "publisher": "abuse.ch",
+     "size": "a few hundred addresses or fewer",
+     "terms": "Free, for commercial use too (abuse.ch's terms of use).",
+     "updates": "Made again every few minutes. Every hour or more is fine.",
+     "url": "https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.txt"
     },
     {
-     "family": "ipv6",
-     "home": "https://www.spamhaus.org/blocklists/do-not-route-or-peer/",
-     "id": "spamhaus-dropv6",
-     "lists": "The IPv6 part of the DROP list: hijacked or criminal IPv6 networks.",
-     "name": "Spamhaus DROP (IPv6)",
-     "publisher": "Spamhaus",
-     "size": "about 100 networks",
-     "terms": "Free to use; Spamhaus asks that it be fetched no more than once an hour.",
-     "updates": "Changes rarely. Every 12 hours or so is plenty.",
-     "url": "https://www.spamhaus.org/drop/dropv6.txt"
+     "family": "ipv4",
+     "home": "https://rules.emergingthreats.net/",
+     "id": "et-compromised",
+     "lists": "Addresses of machines known to be compromised and used to attack others.",
+     "name": "Emerging Threats compromised hosts",
+     "publisher": "Proofpoint (Emerging Threats)",
+     "size": "a few hundred addresses",
+     "terms": "Free, published with the ET Open rules; read Proofpoint's terms on the page.",
+     "updates": "Changes about once a day.",
+     "url": "https://rules.emergingthreats.net/blockrules/compromised-ips.txt"
     }
    ],
    "running": {
     "allow": [],
     "allowPrivate": false,
     "enabled": true,
-    "feeds": [],
+    "feeds": [
+     {
+      "action": "drop",
+      "description": "Networks hijacked or run by criminals. Nothing legitimate lives there: safe to block in both directions.",
+      "direction": "both",
+      "enabled": false,
+      "id": "hibra-criminal-networks",
+      "log": true,
+      "name": "Hibra criminal networks",
+      "own": "hibra-criminal-networks",
+      "preset": "",
+      "url": ""
+     }
+    ],
     "maxPerFeed": 200000,
     "maxTotal": 400000,
     "updateHours": 12
@@ -11684,6 +11802,15 @@
  {
   "method": "GET",
   "path": "/api/v1/threats/intel/blocks",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/intel/entries",
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "view",
@@ -12036,7 +12163,19 @@
    "draft": {
     "custom": [],
     "overrides": [],
-    "sets": [],
+    "sets": [
+     {
+      "categories": [],
+      "description": "",
+      "enabled": false,
+      "id": "hibra-threats",
+      "name": "Hibra threat rules",
+      "own": "hibra-threats",
+      "policy": "balanced",
+      "preset": "hibra-threats",
+      "url": ""
+     }
+    ],
     "updateHours": 24
    },
    "dryRun": false,
@@ -12051,7 +12190,40 @@
     }
    },
    "here": false,
-   "info": [],
+   "info": [
+    {
+     "categories": [
+      {
+       "description": "Known hacked hosts, as a list of addresses.",
+       "enabled": 0,
+       "found": false,
+       "id": "compromised",
+       "on": 0,
+       "rules": 0,
+       "tiers": {
+        "balanced": "block",
+        "connectivity": "block",
+        "security": "block"
+       }
+      },
+      {
+       "description": "Networks run by criminals, as a list of addresses.",
+       "enabled": 0,
+       "found": false,
+       "id": "drop",
+       "on": 0,
+       "rules": 0,
+       "tiers": {
+        "balanced": "block",
+        "connectivity": "block",
+        "security": "block"
+       }
+      }
+     ],
+     "fetched": false,
+     "id": "hibra-threats"
+    }
+   ],
    "limits": {
     "appSidMax": 9199999,
     "appSidMin": 9100000,
@@ -12069,6 +12241,7 @@
     "memoryPerRule": 10240,
     "minUpdateHours": 6
    },
+   "listsVersion": "",
    "memory": {
     "estimate": 73400320,
     "level": "",
@@ -12076,18 +12249,17 @@
    },
    "nextSid": 1000000,
    "offline": false,
-   "presets": [
+   "own": [
+    {
+     "changed": "",
+     "count": 0,
+     "here": false,
+     "id": "hibra-threats"
+    }
+   ],
+   "ownSets": [
     {
      "categories": [
-      {
-       "description": "Known botnet control servers, as a list of addresses.",
-       "id": "botcc",
-       "tiers": {
-        "balanced": "block",
-        "connectivity": "block",
-        "security": "block"
-       }
-      },
       {
        "description": "Known hacked hosts, as a list of addresses.",
        "id": "compromised",
@@ -12096,22 +12268,33 @@
         "connectivity": "block",
         "security": "block"
        }
+      },
+      {
+       "description": "Networks run by criminals, as a list of addresses.",
+       "id": "drop",
+       "tiers": {
+        "balanced": "block",
+        "connectivity": "block",
+        "security": "block"
+       }
       }
      ],
-     "covers": "The widest free set: malware, exploits, botnet control servers, scans, phishing and more, in about 50 categories.",
-     "home": "https://rules.emergingthreats.net/",
-     "id": "et-open",
-     "name": "ET Open",
+     "covers": "Malware, exploits, control servers, scans, phishing and more, in about 50 categories.",
+     "home": "",
+     "id": "hibra-threats",
+     "name": "Hibra threat rules",
      "others": {
       "balanced": "off",
       "connectivity": "off",
       "security": "alert"
      },
-     "publisher": "Proofpoint Emerging Threats",
+     "publisher": "",
      "size": "Tens of thousands of rules in all. The Balanced policy turns on part of them; all of them need far more memory than a small box has.",
-     "terms": "Free to use; a BSD-style licence is written in each rule file.",
-     "url": "https://rules.emergingthreats.net/open/suricata-7.0.10/emerging.rules.tar.gz"
-    },
+     "terms": "",
+     "url": ""
+    }
+   ],
+   "presets": [
     {
      "categories": [
       {
@@ -12137,12 +12320,50 @@
      "size": "A small set: little memory.",
      "terms": "Free to use under abuse.ch's terms of use, on its home page.",
      "url": "https://sslbl.abuse.ch/blacklist/sslblacklist_tls_cert.rules"
+    },
+    {
+     "categories": [
+      {
+       "description": "Control servers of botnets that are online now.",
+       "id": "feodotracker",
+       "tiers": {
+        "balanced": "block",
+        "connectivity": "block",
+        "security": "block"
+       }
+      }
+     ],
+     "covers": "Addresses of the control servers of banking malware and botnets such as Dridex, Emotet, TrickBot and QakBot.",
+     "home": "https://feodotracker.abuse.ch/",
+     "id": "abuse-feodo",
+     "name": "abuse.ch Feodo Tracker",
+     "others": {
+      "balanced": "block",
+      "connectivity": "block",
+      "security": "block"
+     },
+     "publisher": "abuse.ch",
+     "size": "A small set: little memory.",
+     "terms": "Free to use under abuse.ch's terms of use, on its home page.",
+     "url": "https://feodotracker.abuse.ch/downloads/feodotracker.rules"
     }
    ],
    "running": {
     "custom": [],
     "overrides": [],
-    "sets": [],
+    "sets": [
+     {
+      "categories": [],
+      "description": "",
+      "enabled": false,
+      "id": "hibra-threats",
+      "name": "Hibra threat rules",
+      "own": "hibra-threats",
+      "policy": "balanced",
+      "preset": "hibra-threats",
+      "url": ""
+     }
+    ],
     "updateHours": 24
    },
    "state": {
@@ -13128,7 +13349,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd44:bf1a:5052:1::1/64",
+    "address6": "fd34:6a3c:3efb:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

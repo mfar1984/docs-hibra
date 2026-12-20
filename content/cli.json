@@ -896,6 +896,51 @@
   "Examples": []
  },
  {
+  "Path": "show blocklist-names",
+  "Help": "The names one blocklist holds, with a text to find among them",
+  "Usage": "<blocklist> [<text to find>] [from <number>]",
+  "More": "What a list holds, 200 at a time. A name counts with everything below it. A name that is there by mistake: add it to the names never blocked (change dns-blocklists).",
+  "Level": "view",
+  "Examples": [
+   "show blocklist-names Hibra-advertising",
+   "show blocklist-names Hibra-advertising doubleclick  # only the names that hold this",
+   "show blocklist-names Hibra-gambling from 201  # the next 200"
+  ]
+ },
+ {
+  "Path": "show feed-entries",
+  "Help": "The addresses and networks one threat feed holds, with a text to find among them",
+  "Usage": "<threat-feed> [<text to find>] [from <number>]",
+  "More": "The addresses and networks a feed blocks, 200 at a time.",
+  "Level": "view",
+  "Examples": [
+   "show feed-entries Hibra-criminal-networks",
+   "show feed-entries Hibra-criminal-networks 203.0.113"
+  ]
+ },
+ {
+  "Path": "show antivirus-patterns",
+  "Help": "The firewall's own antivirus patterns: each with its number, whether it is on and what it catches",
+  "Usage": "[<text to find>]",
+  "More": "The firewall's own patterns, which the scanner uses beside ClamAV's signatures: web shells, scripts that fetch and run a program, macros that run commands. They come with the firewall's lists (run update lists) and need no signature updates. A detection names its pattern, such as Hibra.WebShell.PHP.RunsRequest-1001.",
+  "Level": "view",
+  "Examples": [
+   "show antivirus-patterns",
+   "show antivirus-patterns shell"
+  ]
+ },
+ {
+  "Path": "show legal",
+  "Help": "Legal notices: whose work the firewall's own lists were made from, and the licences",
+  "Usage": "[<licence>]",
+  "More": "The makers of the lists the firewall's own lists were built from, and the licence of each. With a licence's name, its whole text.",
+  "Level": "view",
+  "Examples": [
+   "show legal",
+   "show legal GPL-3.0"
+  ]
+ },
+ {
   "Path": "show suppressions",
   "Help": "Intrusion rules that raise no alert",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -2774,6 +2819,16 @@
   "Examples": []
  },
  {
+  "Path": "run update lists",
+  "Help": "Look for newer lists of the firewall's own and install them",
+  "Usage": "",
+  "More": "The firewall's own lists of names and addresses. They are text only: nothing restarts, and a list that is on uses the newer one by itself.",
+  "Level": "admin",
+  "Examples": [
+   "run update lists"
+  ]
+ },
+ {
   "Path": "run update check",
   "Help": "Ask the update source what is available",
   "Usage": "",
@@ -4064,7 +4119,7 @@
  {
   "Path": "change blocklist",
   "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
-  "Usage": "<ready-made list | name> [url <address>] [category <category>] [format auto | hosts | domains | adblock] [name <new name>] [note \"<text>\"]",
+  "Usage": "<name> [url <address>] [category <category>] [format auto | hosts | domains | adblock] [name <new name>] [note \"<text>\"]",
   "More": "",
   "Level": "edit",
   "Examples": [
@@ -4785,8 +4840,8 @@
  {
   "Path": "add blocklist",
   "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
-  "Usage": "<ready-made list | name> [url <address>] [category <category>] [format auto | hosts | domains | adblock] [note \"<text>\"]",
-  "More": "A ready-made list needs only its name; show blocklists has the names. The firewall fetches it after apply.",
+  "Usage": "<name> [url <address>] [category <category>] [format auto | hosts | domains | adblock] [note \"<text>\"]",
+  "More": "For a list of your own, by its address. The firewall's own lists are there already and only need turning on; show blocklists has them. A list of your own is fetched after apply.",
   "Level": "edit",
   "Examples": [
    "add blocklist my-list url https://lists.example.com/ads.txt category ads  # your own"
@@ -4796,7 +4851,7 @@
   "Path": "add threat-feed",
   "Help": "Lists of known bad addresses (Security > Threat intelligence)",
   "Usage": "<ready-made feed | name> [url <address>] [direction inbound | outbound | both] [action drop | reject] [log yes | no] [note \"<text>\"]",
-  "More": "A ready-made feed needs only its name; show threat-feeds has the names. turn on threat-intel makes them count.",
+  "More": "The firewall's own list is there already: turn on threat-feed Hibra-criminal-networks. A feed of another publisher needs only its name and is fetched from that publisher; show threat-feeds has the names. turn on threat-intel makes them count.",
   "Level": "edit",
   "Examples": [
    "add threat-feed my-feed url https://lists.example.com/bad.txt direction both"
@@ -5522,7 +5577,7 @@
  {
   "Path": "remove blocklist",
   "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
-  "Usage": "<ready-made list | name>",
+  "Usage": "<name>",
   "More": "",
   "Level": "edit",
   "Examples": [
@@ -6201,10 +6256,11 @@
  {
   "Path": "turn on blocklist",
   "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
-  "Usage": "<ready-made list | name>",
-  "More": "",
+  "Usage": "<name>",
+  "More": "The firewall's own lists come with System > Updates and are fetched from nobody. A category must also be blocked in a filtering profile to count.",
   "Level": "edit",
   "Examples": [
+   "turn on blocklist Hibra-advertising",
    "turn on blocklist my-list"
   ]
  },
@@ -6215,6 +6271,7 @@
   "More": "",
   "Level": "edit",
   "Examples": [
+   "turn on threat-feed Hibra-criminal-networks",
    "turn on threat-feed my-feed"
   ]
  },
@@ -6452,10 +6509,21 @@
   "Path": "turn on ruleset",
   "Help": "An intrusion rule set",
   "Usage": "<name>",
-  "More": "show rulesets lists them. The intrusion engine knows attacks only with one on.",
+  "More": "show rulesets lists them. The firewall's own set, Hibra-threat-rules, is always there and fetched from nowhere; a set of another publisher is added by its name and fetched from that publisher after apply. The intrusion engine knows attacks only with a set on.",
   "Level": "edit",
   "Examples": [
-   "turn on ruleset et-open"
+   "turn on ruleset Hibra-threat-rules",
+   "turn on ruleset abuse.ch-SSL-Blacklist"
+  ]
+ },
+ {
+  "Path": "turn on antivirus-pattern",
+  "Help": "One of the firewall's own antivirus patterns",
+  "Usage": "<number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on antivirus-pattern 1203"
   ]
  },
  {
@@ -6817,7 +6885,7 @@
  {
   "Path": "turn off blocklist",
   "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
-  "Usage": "<ready-made list | name>",
+  "Usage": "<name>",
   "More": "",
   "Level": "edit",
   "Examples": [
@@ -7069,7 +7137,17 @@
   "More": "",
   "Level": "edit",
   "Examples": [
-   "turn off ruleset et-open"
+   "turn off ruleset Hibra-threat-rules"
+  ]
+ },
+ {
+  "Path": "turn off antivirus-pattern",
+  "Help": "One of the firewall's own antivirus patterns",
+  "Usage": "<number>",
+  "More": "For a pattern that stops a file you trust. show antivirus-patterns gives the numbers. All of them at once: change antivirus ownPatterns off.",
+  "Level": "edit",
+  "Examples": [
+   "turn off antivirus-pattern 1203"
   ]
  },
  {

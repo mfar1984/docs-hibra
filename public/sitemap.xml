@@ -260,6 +260,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-malware/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-geoip/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-feed-entries/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-antivirus-patterns/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-suppressions/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-web-flood/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-site-flood/</loc></url>
@@ -330,6 +332,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-waf-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-file-blocking/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-ruleset/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-antivirus-pattern/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-intrusion/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-threat-intel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-web-filter/</loc></url>
@@ -340,6 +343,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-waf-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-file-blocking/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-ruleset/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-antivirus-pattern/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/attacks-and-ddos/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-rate-limits/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-syn-flood/</loc></url>
@@ -396,6 +400,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-dns-log/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-blocklists/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-mdns/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-blocklist-names/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-forwarders/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-dynamic-dns/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-domain-servers/</loc></url>
@@ -614,6 +619,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-sign-in-servers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-connections/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-sign-in-services/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-legal/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-certificates/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-certificate-request/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ssh-keys/</loc></url>
@@ -629,6 +635,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-update-rulesets/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-update-threat-intel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-update-antivirus/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-update-lists/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-update-check/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-update-online-services/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-update-blocklists/</loc></url>

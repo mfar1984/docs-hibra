@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/threats/">
 <meta property="og:title" content="Security - API - HibraOS documentation"><meta property="og:description" content="Intrusion prevention, web filter, antivirus, attacks and floods, and every security event. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/threats/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?bfa4ffe924">
-<script src="/docs.js?bfa4ffe924" defer></script>
+<link rel="stylesheet" href="/docs.css?217817c9e7">
+<script src="/docs.js?217817c9e7" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -36,6 +36,8 @@
   &quot;maxFileMb&quot;: 25,
   &quot;mirror&quot;: &quot;&quot;,
   &quot;onFailure&quot;: &quot;pass&quot;,
+  &quot;ownPatterns&quot;: &quot;on&quot;,
+  &quot;patternsOff&quot;: [],
   &quot;phishing&quot;: true,
   &quot;pua&quot;: false,
   &quot;reloads&quot;: &quot;auto&quot;,
@@ -78,6 +80,16 @@
  &quot;needMib&quot;: 1400,
  &quot;offline&quot;: false,
  &quot;on&quot;: false,
+ &quot;patterns&quot;: {
+  &quot;changedAt&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+  &quot;count&quot;: 0,
+  &quot;error&quot;: &quot;&quot;,
+  &quot;here&quot;: false,
+  &quot;inUse&quot;: false,
+  &quot;list&quot;: [],
+  &quot;listsVersion&quot;: &quot;&quot;,
+  &quot;off&quot;: 0
+ },
  &quot;proxyOn&quot;: false,
  &quot;proxyUsed&quot;: false,
  &quot;ramMib&quot;: 0,
@@ -96,6 +108,8 @@
   &quot;maxFileMb&quot;: 25,
   &quot;mirror&quot;: &quot;&quot;,
   &quot;onFailure&quot;: &quot;pass&quot;,
+  &quot;ownPatterns&quot;: &quot;on&quot;,
+  &quot;patternsOff&quot;: [],
   &quot;phishing&quot;: true,
   &quot;pua&quot;: false,
   &quot;reloads&quot;: &quot;auto&quot;,
@@ -850,13 +864,26 @@
  },
  &quot;warnings&quot;: [],
  &quot;why&quot;: &quot;inspection is off&quot;
-}</pre></details><h2 id="intel">Threat feeds</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>blocks</code><small>Read blocks. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>lookup</code><small>Look one up. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>try</code><small>Try. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>update</code><small>Update it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/intel answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="intel">Threat feeds</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>blocks</code><small>Read blocks. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>entries</code><small>Read entries. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>lookup</code><small>Look one up. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>try</code><small>Try. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>update</code><small>Update it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/intel answers on a new firewall</summary><pre>{
  &quot;blocksProblem&quot;: &quot;&quot;,
  &quot;draft&quot;: {
   &quot;allow&quot;: [],
   &quot;allowPrivate&quot;: false,
   &quot;enabled&quot;: true,
-  &quot;feeds&quot;: [],
+  &quot;feeds&quot;: [
+   {
+    &quot;action&quot;: &quot;drop&quot;,
+    &quot;description&quot;: &quot;Networks hijacked or run by criminals. Nothing legitimate lives there: safe to block in both directions.&quot;,
+    &quot;direction&quot;: &quot;both&quot;,
+    &quot;enabled&quot;: false,
+    &quot;id&quot;: &quot;hibra-criminal-networks&quot;,
+    &quot;log&quot;: true,
+    &quot;name&quot;: &quot;Hibra criminal networks&quot;,
+    &quot;own&quot;: &quot;hibra-criminal-networks&quot;,
+    &quot;preset&quot;: &quot;&quot;,
+    &quot;url&quot;: &quot;&quot;
+   }
+  ],
   &quot;maxPerFeed&quot;: 200000,
   &quot;maxTotal&quot;: 400000,
   &quot;updateHours&quot;: 12
@@ -881,39 +908,61 @@
   &quot;minTotal&quot;: 100,
   &quot;minUpdateHours&quot;: 1
  },
+ &quot;listsVersion&quot;: &quot;&quot;,
  &quot;logging&quot;: false,
  &quot;offline&quot;: false,
+ &quot;own&quot;: [
+  {
+   &quot;changed&quot;: &quot;&quot;,
+   &quot;count&quot;: 0,
+   &quot;here&quot;: false,
+   &quot;id&quot;: &quot;hibra-criminal-networks&quot;
+  }
+ ],
  &quot;presets&quot;: [
   {
    &quot;family&quot;: &quot;ipv4&quot;,
-   &quot;home&quot;: &quot;https://www.spamhaus.org/blocklists/do-not-route-or-peer/&quot;,
-   &quot;id&quot;: &quot;spamhaus-drop&quot;,
-   &quot;lists&quot;: &quot;Networks hijacked or run by criminals (Don&#x27;t Route Or Peer). Nothing legitimate lives there: a safe first feed.&quot;,
-   &quot;name&quot;: &quot;Spamhaus DROP (IPv4)&quot;,
-   &quot;publisher&quot;: &quot;Spamhaus&quot;,
-   &quot;size&quot;: &quot;about 1,500 networks&quot;,
-   &quot;terms&quot;: &quot;Free to use; Spamhaus asks that it be fetched no more than once an hour.&quot;,
-   &quot;updates&quot;: &quot;Changes a few times a day. Every 12 hours or so is plenty.&quot;,
-   &quot;url&quot;: &quot;https://www.spamhaus.org/drop/drop.txt&quot;
+   &quot;home&quot;: &quot;https://feodotracker.abuse.ch/blocklist/&quot;,
+   &quot;id&quot;: &quot;feodo&quot;,
+   &quot;lists&quot;: &quot;Command servers of botnets such as Dridex, Emotet and QakBot, the recommended list (servers seen active). Best blocked outbound: an infected device then cannot ...&quot;,
+   &quot;name&quot;: &quot;Feodo Tracker botnet servers&quot;,
+   &quot;publisher&quot;: &quot;abuse.ch&quot;,
+   &quot;size&quot;: &quot;a few hundred addresses or fewer&quot;,
+   &quot;terms&quot;: &quot;Free, for commercial use too (abuse.ch&#x27;s terms of use).&quot;,
+   &quot;updates&quot;: &quot;Made again every few minutes. Every hour or more is fine.&quot;,
+   &quot;url&quot;: &quot;https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.txt&quot;
   },
   {
-   &quot;family&quot;: &quot;ipv6&quot;,
-   &quot;home&quot;: &quot;https://www.spamhaus.org/blocklists/do-not-route-or-peer/&quot;,
-   &quot;id&quot;: &quot;spamhaus-dropv6&quot;,
-   &quot;lists&quot;: &quot;The IPv6 part of the DROP list: hijacked or criminal IPv6 networks.&quot;,
-   &quot;name&quot;: &quot;Spamhaus DROP (IPv6)&quot;,
-   &quot;publisher&quot;: &quot;Spamhaus&quot;,
-   &quot;size&quot;: &quot;about 100 networks&quot;,
-   &quot;terms&quot;: &quot;Free to use; Spamhaus asks that it be fetched no more than once an hour.&quot;,
-   &quot;updates&quot;: &quot;Changes rarely. Every 12 hours or so is plenty.&quot;,
-   &quot;url&quot;: &quot;https://www.spamhaus.org/drop/dropv6.txt&quot;
+   &quot;family&quot;: &quot;ipv4&quot;,
+   &quot;home&quot;: &quot;https://rules.emergingthreats.net/&quot;,
+   &quot;id&quot;: &quot;et-compromised&quot;,
+   &quot;lists&quot;: &quot;Addresses of machines known to be compromised and used to attack others.&quot;,
+   &quot;name&quot;: &quot;Emerging Threats compromised hosts&quot;,
+   &quot;publisher&quot;: &quot;Proofpoint (Emerging Threats)&quot;,
+   &quot;size&quot;: &quot;a few hundred addresses&quot;,
+   &quot;terms&quot;: &quot;Free, published with the ET Open rules; read Proofpoint&#x27;s terms on the page.&quot;,
+   &quot;updates&quot;: &quot;Changes about once a day.&quot;,
+   &quot;url&quot;: &quot;https://rules.emergingthreats.net/blockrules/compromised-ips.txt&quot;
   }
  ],
  &quot;running&quot;: {
   &quot;allow&quot;: [],
   &quot;allowPrivate&quot;: false,
   &quot;enabled&quot;: true,
-  &quot;feeds&quot;: [],
+  &quot;feeds&quot;: [
+   {
+    &quot;action&quot;: &quot;drop&quot;,
+    &quot;description&quot;: &quot;Networks hijacked or run by criminals. Nothing legitimate lives there: safe to block in both directions.&quot;,
+    &quot;direction&quot;: &quot;both&quot;,
+    &quot;enabled&quot;: false,
+    &quot;id&quot;: &quot;hibra-criminal-networks&quot;,
+    &quot;log&quot;: true,
+    &quot;name&quot;: &quot;Hibra criminal networks&quot;,
+    &quot;own&quot;: &quot;hibra-criminal-networks&quot;,
+    &quot;preset&quot;: &quot;&quot;,
+    &quot;url&quot;: &quot;&quot;
+   }
+  ],
   &quot;maxPerFeed&quot;: 200000,
   &quot;maxTotal&quot;: 400000,
   &quot;updateHours&quot;: 12
@@ -1118,7 +1167,19 @@
  &quot;draft&quot;: {
   &quot;custom&quot;: [],
   &quot;overrides&quot;: [],
-  &quot;sets&quot;: [],
+  &quot;sets&quot;: [
+   {
+    &quot;categories&quot;: [],
+    &quot;description&quot;: &quot;&quot;,
+    &quot;enabled&quot;: false,
+    &quot;id&quot;: &quot;hibra-threats&quot;,
+    &quot;name&quot;: &quot;Hibra threat rules&quot;,
+    &quot;own&quot;: &quot;hibra-threats&quot;,
+    &quot;policy&quot;: &quot;balanced&quot;,
+    &quot;preset&quot;: &quot;hibra-threats&quot;,
+    &quot;url&quot;: &quot;&quot;
+   }
+  ],
   &quot;updateHours&quot;: 24
  },
  &quot;dryRun&quot;: false,
@@ -1133,7 +1194,40 @@
   }
  },
  &quot;here&quot;: false,
- &quot;info&quot;: [],
+ &quot;info&quot;: [
+  {
+   &quot;categories&quot;: [
+    {
+     &quot;description&quot;: &quot;Known hacked hosts, as a list of addresses.&quot;,
+     &quot;enabled&quot;: 0,
+     &quot;found&quot;: false,
+     &quot;id&quot;: &quot;compromised&quot;,
+     &quot;on&quot;: 0,
+     &quot;rules&quot;: 0,
+     &quot;tiers&quot;: {
+      &quot;balanced&quot;: &quot;block&quot;,
+      &quot;connectivity&quot;: &quot;block&quot;,
+      &quot;security&quot;: &quot;block&quot;
+     }
+    },
+    {
+     &quot;description&quot;: &quot;Networks run by criminals, as a list of addresses.&quot;,
+     &quot;enabled&quot;: 0,
+     &quot;found&quot;: false,
+     &quot;id&quot;: &quot;drop&quot;,
+     &quot;on&quot;: 0,
+     &quot;rules&quot;: 0,
+     &quot;tiers&quot;: {
+      &quot;balanced&quot;: &quot;block&quot;,
+      &quot;connectivity&quot;: &quot;block&quot;,
+      &quot;security&quot;: &quot;block&quot;
+     }
+    }
+   ],
+   &quot;fetched&quot;: false,
+   &quot;id&quot;: &quot;hibra-threats&quot;
+  }
+ ],
  &quot;limits&quot;: {
   &quot;appSidMax&quot;: 9199999,
   &quot;appSidMin&quot;: 9100000,
@@ -1151,6 +1245,7 @@
   &quot;memoryPerRule&quot;: 10240,
   &quot;minUpdateHours&quot;: 6
  },
+ &quot;listsVersion&quot;: &quot;&quot;,
  &quot;memory&quot;: {
   &quot;estimate&quot;: 73400320,
   &quot;level&quot;: &quot;&quot;,
@@ -1158,18 +1253,17 @@
  },
  &quot;nextSid&quot;: 1000000,
  &quot;offline&quot;: false,
- &quot;presets&quot;: [
+ &quot;own&quot;: [
+  {
+   &quot;changed&quot;: &quot;&quot;,
+   &quot;count&quot;: 0,
+   &quot;here&quot;: false,
+   &quot;id&quot;: &quot;hibra-threats&quot;
+  }
+ ],
+ &quot;ownSets&quot;: [
   {
    &quot;categories&quot;: [
-    {
-     &quot;description&quot;: &quot;Known botnet control servers, as a list of addresses.&quot;,
-     &quot;id&quot;: &quot;botcc&quot;,
-     &quot;tiers&quot;: {
-      &quot;balanced&quot;: &quot;block&quot;,
-      &quot;connectivity&quot;: &quot;block&quot;,
-      &quot;security&quot;: &quot;block&quot;
-     }
-    },
     {
      &quot;description&quot;: &quot;Known hacked hosts, as a list of addresses.&quot;,
      &quot;id&quot;: &quot;compromised&quot;,
@@ -1178,22 +1272,33 @@
       &quot;connectivity&quot;: &quot;block&quot;,
       &quot;security&quot;: &quot;block&quot;
      }
+    },
+    {
+     &quot;description&quot;: &quot;Networks run by criminals, as a list of addresses.&quot;,
+     &quot;id&quot;: &quot;drop&quot;,
+     &quot;tiers&quot;: {
+      &quot;balanced&quot;: &quot;block&quot;,
+      &quot;connectivity&quot;: &quot;block&quot;,
+      &quot;security&quot;: &quot;block&quot;
+     }
     }
    ],
-   &quot;covers&quot;: &quot;The widest free set: malware, exploits, botnet control servers, scans, phishing and more, in about 50 categories.&quot;,
-   &quot;home&quot;: &quot;https://rules.emergingthreats.net/&quot;,
-   &quot;id&quot;: &quot;et-open&quot;,
-   &quot;name&quot;: &quot;ET Open&quot;,
+   &quot;covers&quot;: &quot;Malware, exploits, control servers, scans, phishing and more, in about 50 categories.&quot;,
+   &quot;home&quot;: &quot;&quot;,
+   &quot;id&quot;: &quot;hibra-threats&quot;,
+   &quot;name&quot;: &quot;Hibra threat rules&quot;,
    &quot;others&quot;: {
     &quot;balanced&quot;: &quot;off&quot;,
     &quot;connectivity&quot;: &quot;off&quot;,
     &quot;security&quot;: &quot;alert&quot;
    },
-   &quot;publisher&quot;: &quot;Proofpoint Emerging Threats&quot;,
+   &quot;publisher&quot;: &quot;&quot;,
    &quot;size&quot;: &quot;Tens of thousands of rules in all. The Balanced policy turns on part of them; all of them need far more memory than a small box has.&quot;,
-   &quot;terms&quot;: &quot;Free to use; a BSD-style licence is written in each rule file.&quot;,
-   &quot;url&quot;: &quot;https://rules.emergingthreats.net/open/suricata-7.0.10/emerging.rules.tar.gz&quot;
-  },
+   &quot;terms&quot;: &quot;&quot;,
+   &quot;url&quot;: &quot;&quot;
+  }
+ ],
+ &quot;presets&quot;: [
   {
    &quot;categories&quot;: [
     {
@@ -1219,12 +1324,50 @@
    &quot;size&quot;: &quot;A small set: little memory.&quot;,
    &quot;terms&quot;: &quot;Free to use under abuse.ch&#x27;s terms of use, on its home page.&quot;,
    &quot;url&quot;: &quot;https://sslbl.abuse.ch/blacklist/sslblacklist_tls_cert.rules&quot;
+  },
+  {
+   &quot;categories&quot;: [
+    {
+     &quot;description&quot;: &quot;Control servers of botnets that are online now.&quot;,
+     &quot;id&quot;: &quot;feodotracker&quot;,
+     &quot;tiers&quot;: {
+      &quot;balanced&quot;: &quot;block&quot;,
+      &quot;connectivity&quot;: &quot;block&quot;,
+      &quot;security&quot;: &quot;block&quot;
+     }
+    }
+   ],
+   &quot;covers&quot;: &quot;Addresses of the control servers of banking malware and botnets such as Dridex, Emotet, TrickBot and QakBot.&quot;,
+   &quot;home&quot;: &quot;https://feodotracker.abuse.ch/&quot;,
+   &quot;id&quot;: &quot;abuse-feodo&quot;,
+   &quot;name&quot;: &quot;abuse.ch Feodo Tracker&quot;,
+   &quot;others&quot;: {
+    &quot;balanced&quot;: &quot;block&quot;,
+    &quot;connectivity&quot;: &quot;block&quot;,
+    &quot;security&quot;: &quot;block&quot;
+   },
+   &quot;publisher&quot;: &quot;abuse.ch&quot;,
+   &quot;size&quot;: &quot;A small set: little memory.&quot;,
+   &quot;terms&quot;: &quot;Free to use under abuse.ch&#x27;s terms of use, on its home page.&quot;,
+   &quot;url&quot;: &quot;https://feodotracker.abuse.ch/downloads/feodotracker.rules&quot;
   }
  ],
  &quot;running&quot;: {
   &quot;custom&quot;: [],
   &quot;overrides&quot;: [],
-  &quot;sets&quot;: [],
+  &quot;sets&quot;: [
+   {
+    &quot;categories&quot;: [],
+    &quot;description&quot;: &quot;&quot;,
+    &quot;enabled&quot;: false,
+    &quot;id&quot;: &quot;hibra-threats&quot;,
+    &quot;name&quot;: &quot;Hibra threat rules&quot;,
+    &quot;own&quot;: &quot;hibra-threats&quot;,
+    &quot;policy&quot;: &quot;balanced&quot;,
+    &quot;preset&quot;: &quot;hibra-threats&quot;,
+    &quot;url&quot;: &quot;&quot;
+   }
+  ],
   &quot;updateHours&quot;: 24
  },
  &quot;state&quot;: {

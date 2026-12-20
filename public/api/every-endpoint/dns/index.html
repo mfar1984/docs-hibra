@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/dns/">
 <meta property="og:title" content="DNS - API - HibraOS documentation"><meta property="og:description" content="The resolver, records, blocklists and dynamic names. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/dns/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?bfa4ffe924">
-<script src="/docs.js?bfa4ffe924" defer></script>
+<link rel="stylesheet" href="/docs.css?217817c9e7">
+<script src="/docs.js?217817c9e7" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -18,7 +18,7 @@
     </symbol></svg>
 <a class="skip" href="#main">Skip to the text</a>
 <header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
-<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/" class=on aria-current=page>DNS</a><div class="in"><a href="#blocklists">Blocklists</a><a href="#ddns">Dynamic DNS</a><a href="#endpoints">Endpoints</a><a href="#log">Log</a><a href="#protection">Protection</a><a href="#queries">Queries</a><a href="#records">Records</a><a href="#resolver">Resolver</a><a href="#stats">Figures</a><a href="#timeline">Timeline</a></div><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>DNS</h1><p class="lead">The resolver, records, blocklists and dynamic names.</p><h2 id="blocklists">Blocklists</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists</code><small>Read the settings. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists</code><small>Change the settings. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists/<wbr>lookup</code><small>Look one up. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists/<wbr>try</code><small>Try. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists/<wbr>update</code><small>Update it. <i>DNS: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/dns/blocklists answers on a new firewall</summary><pre>{
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/" class=on aria-current=page>DNS</a><div class="in"><a href="#blocklists">Blocklists</a><a href="#ddns">Dynamic DNS</a><a href="#endpoints">Endpoints</a><a href="#log">Log</a><a href="#protection">Protection</a><a href="#queries">Queries</a><a href="#records">Records</a><a href="#resolver">Resolver</a><a href="#stats">Figures</a><a href="#timeline">Timeline</a></div><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>DNS</h1><p class="lead">The resolver, records, blocklists and dynamic names.</p><h2 id="blocklists">Blocklists</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists</code><small>Read the settings. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists</code><small>Change the settings. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists/<wbr>lookup</code><small>Look one up. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists/<wbr>names</code><small>Read names. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists/<wbr>try</code><small>Try. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>blocklists/<wbr>update</code><small>Update it. <i>DNS: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/dns/blocklists answers on a new firewall</summary><pre>{
  &quot;categories&quot;: [
   {
    &quot;builtin&quot;: true,
@@ -35,7 +35,28 @@
   &quot;allowNames&quot;: [],
   &quot;maxNames&quot;: 200000,
   &quot;page&quot;: false,
-  &quot;sources&quot;: [],
+  &quot;sources&quot;: [
+   {
+    &quot;category&quot;: &quot;ads&quot;,
+    &quot;description&quot;: &quot;Servers that deliver adverts to web pages and apps. A large list; a site may need an exception now and then.&quot;,
+    &quot;enabled&quot;: false,
+    &quot;format&quot;: &quot;domains&quot;,
+    &quot;id&quot;: &quot;hibra-ads&quot;,
+    &quot;name&quot;: &quot;Hibra advertising&quot;,
+    &quot;own&quot;: &quot;hibra-ads&quot;,
+    &quot;url&quot;: &quot;&quot;
+   },
+   {
+    &quot;category&quot;: &quot;trackers&quot;,
+    &quot;description&quot;: &quot;Servers that follow what people do across sites and apps.&quot;,
+    &quot;enabled&quot;: false,
+    &quot;format&quot;: &quot;domains&quot;,
+    &quot;id&quot;: &quot;hibra-trackers&quot;,
+    &quot;name&quot;: &quot;Hibra trackers&quot;,
+    &quot;own&quot;: &quot;hibra-trackers&quot;,
+    &quot;url&quot;: &quot;&quot;
+   }
+  ],
   &quot;updateHours&quot;: 24
  },
  &quot;dryRun&quot;: false,
@@ -53,27 +74,20 @@
   &quot;minMaxNames&quot;: 1000,
   &quot;minUpdateHours&quot;: 6
  },
+ &quot;listsVersion&quot;: &quot;&quot;,
  &quot;offline&quot;: false,
- &quot;presets&quot;: [
+ &quot;own&quot;: [
   {
-   &quot;category&quot;: &quot;ads&quot;,
-   &quot;description&quot;: &quot;Adverts and malware, merged from several well-kept lists. A good first list.&quot;,
-   &quot;format&quot;: &quot;hosts&quot;,
-   &quot;home&quot;: &quot;https://github.com/StevenBlack/hosts&quot;,
-   &quot;id&quot;: &quot;stevenblack&quot;,
-   &quot;name&quot;: &quot;StevenBlack unified hosts&quot;,
-   &quot;publisher&quot;: &quot;Steven Black&quot;,
-   &quot;url&quot;: &quot;https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts&quot;
+   &quot;changed&quot;: &quot;&quot;,
+   &quot;count&quot;: 0,
+   &quot;here&quot;: false,
+   &quot;id&quot;: &quot;hibra-ads&quot;
   },
   {
-   &quot;category&quot;: &quot;ads&quot;,
-   &quot;description&quot;: &quot;Adverts and trackers, the list AdGuard&#x27;s own DNS service uses.&quot;,
-   &quot;format&quot;: &quot;adblock&quot;,
-   &quot;home&quot;: &quot;https://github.com/AdguardTeam/AdGuardSDNSFilter&quot;,
-   &quot;id&quot;: &quot;adguard-dns&quot;,
-   &quot;name&quot;: &quot;AdGuard DNS filter&quot;,
-   &quot;publisher&quot;: &quot;AdGuard&quot;,
-   &quot;url&quot;: &quot;https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt&quot;
+   &quot;changed&quot;: &quot;&quot;,
+   &quot;count&quot;: 0,
+   &quot;here&quot;: false,
+   &quot;id&quot;: &quot;hibra-trackers&quot;
   }
  ],
  &quot;resolver&quot;: {
@@ -84,7 +98,28 @@
   &quot;allowNames&quot;: [],
   &quot;maxNames&quot;: 200000,
   &quot;page&quot;: false,
-  &quot;sources&quot;: [],
+  &quot;sources&quot;: [
+   {
+    &quot;category&quot;: &quot;ads&quot;,
+    &quot;description&quot;: &quot;Servers that deliver adverts to web pages and apps. A large list; a site may need an exception now and then.&quot;,
+    &quot;enabled&quot;: false,
+    &quot;format&quot;: &quot;domains&quot;,
+    &quot;id&quot;: &quot;hibra-ads&quot;,
+    &quot;name&quot;: &quot;Hibra advertising&quot;,
+    &quot;own&quot;: &quot;hibra-ads&quot;,
+    &quot;url&quot;: &quot;&quot;
+   },
+   {
+    &quot;category&quot;: &quot;trackers&quot;,
+    &quot;description&quot;: &quot;Servers that follow what people do across sites and apps.&quot;,
+    &quot;enabled&quot;: false,
+    &quot;format&quot;: &quot;domains&quot;,
+    &quot;id&quot;: &quot;hibra-trackers&quot;,
+    &quot;name&quot;: &quot;Hibra trackers&quot;,
+    &quot;own&quot;: &quot;hibra-trackers&quot;,
+    &quot;url&quot;: &quot;&quot;
+   }
+  ],
   &quot;updateHours&quot;: 24
  },
  &quot;state&quot;: {
