@@ -1842,10 +1842,11 @@
   "Path": "show waf-pack",
   "Help": "The WAF's own rules: number, kind and what each catches",
   "Usage": "[<kind> | <number>] [find <text>] [count] [as json]",
-  "More": "Rules 1010 to 1014 are about a request that is more than the WAF checks: a form, JSON or XML body longer than 128 KB, an upload of more than 2,000 parts, one field longer than 128 KB, a request written to keep the firewall busy, an encoding that hides its letters. An upload itself can be of any size: it is checked as it passes. For a site that takes long posts, switch 1010 off for that site (change site <name> waf-off 1010): what is past 128 KB then goes through unread.",
+  "More": "The kinds are protocol, scanners, traversal, rce (commands and code), sqli, xss, injection and probes; \"Used by\" says whether the balanced profile uses a rule or only strict. Balanced refuses what is clearly an attack, also when it is written to get past a filter; strict refuses as well what an honest visitor may send, such as a short command word that ends a list (name;id). Rules 1010 to 1014 are about a request that is more than the WAF checks: a form, JSON or XML body longer than 128 KB, an upload of more than 2,000 parts, one field longer than 128 KB, a request written to keep the firewall busy, an encoding that hides its letters. An upload itself can be of any size: it is checked as it passes. For a site that takes long posts, switch 1010 off for that site (change site <name> waf-off 1010): what is past 128 KB then goes through unread.",
   "Level": "view",
   "Examples": [
    "show waf-pack sqli",
+   "show waf-pack rce  # commands and code",
    "show waf-pack protocol  # the rules about size and form",
    "show waf-pack 5001  # one rule, with an example it catches"
   ]
