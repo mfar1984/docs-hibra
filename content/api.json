@@ -329,7 +329,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-20T12:54:05.0559249Z",
+     "created": "2026-12-20T14:18:01.9215241Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +338,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-20T12:54:05.0559249Z",
+     "passwordChanged": "2026-12-20T14:18:01.9215241Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -2948,7 +2948,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-20T12:54:05Z",
+   "now": "2026-12-20T14:18:01Z",
    "running": {
     "list": []
    },
@@ -5521,7 +5521,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-20T12:54:05Z",
+   "now": "2026-12-20T14:18:01Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -9560,7 +9560,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-20T12:54:05.0559249Z",
+   "passwordChanged": "2026-12-20T14:18:01.9215241Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -13128,7 +13128,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fdd3:4794:c43b:1::1/64",
+    "address6": "fd51:7da2:d451:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
