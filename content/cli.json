@@ -3630,10 +3630,11 @@
   "Path": "change web-flood",
   "Help": "Floods of requests on the firewall's own web interface: stop, only watch or off, how many make a flood, how long an address is cut",
   "Usage": "<setting> <value>     (\"show settings web-flood draft\" lists the settings)",
-  "More": "protect stops a flood and is what a firewall starts with; watch only writes it down. Admins who are signed in, access tokens, SSH and this command line are never stopped.",
+  "More": "protect stops a flood and is what a firewall starts with; watch only writes it down. Admins who are signed in, access tokens, SSH and this command line are never stopped. A flood is recognised the moment three seconds hold three times perSecond requests. perAddress is what one address that has not signed in may send in a minute at any time, flood or not: over it its browser is checked, and an address that goes on is cut for banMinutes.",
   "Level": "edit",
   "Examples": [
    "change web-flood perSecond 200  # more visitors than usual are normal here",
+   "change web-flood perAddress 1000  # many people behind one address open the sign-in page",
    "change web-flood mode watch  # count and write down, stop nothing",
    "change web-flood banMinutes 30"
   ]

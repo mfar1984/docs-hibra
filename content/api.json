@@ -329,7 +329,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-21T14:21:11.0103358Z",
+     "created": "2026-12-21T18:33:12.3810417Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +338,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-21T14:21:11.0103358Z",
+     "passwordChanged": "2026-12-21T18:33:12.3810417Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -2992,7 +2992,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-21T14:21:11Z",
+   "now": "2026-12-21T18:33:12Z",
    "running": {
     "list": []
    },
@@ -5728,7 +5728,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-21T14:21:11Z",
+   "now": "2026-12-21T18:33:12Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -8613,7 +8613,7 @@
     "inventory": [
      {
       "connections": 0,
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -8621,7 +8621,7 @@
      },
      {
       "connections": 0,
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -9767,7 +9767,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-21T14:21:11.0103358Z",
+   "passwordChanged": "2026-12-21T18:33:12.3810417Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -11238,18 +11238,22 @@
     "banMinutes": 10,
     "countries": [],
     "mode": "protect",
+    "perAddress": 0,
     "perSecond": 300
    },
    "geoip": false,
    "last": null,
    "max": 100000,
+   "maxAddress": 100000,
    "maxBan": 1440,
    "min": 30,
+   "minAddress": 200,
    "points": [],
    "running": {
     "banMinutes": 10,
     "countries": [],
     "mode": "protect",
+    "perAddress": 0,
     "perSecond": 300
    },
    "sites": 0,
@@ -11385,18 +11389,22 @@
     "banMinutes": 10,
     "countries": [],
     "mode": "protect",
+    "perAddress": 600,
     "perSecond": 100
    },
    "geoip": false,
    "last": null,
    "max": 100000,
+   "maxAddress": 100000,
    "maxBan": 1440,
    "min": 30,
+   "minAddress": 200,
    "points": [],
    "running": {
     "banMinutes": 10,
     "countries": [],
     "mode": "protect",
+    "perAddress": 600,
     "perSecond": 100
    },
    "sites": 0,
@@ -13528,7 +13536,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fdab:96b2:ce6c:1::1/64",
+    "address6": "fd8d:7975:c043:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
