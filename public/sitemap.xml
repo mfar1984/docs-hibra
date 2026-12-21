@@ -265,6 +265,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-suppressions/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-web-flood/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-site-flood/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-shared-rules/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attack-sources/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-infected/</loc></url>
@@ -359,13 +360,20 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-siege/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attacks/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attack/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-flood-answer/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-flowspec/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-port-knocks/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-flow-peers/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-flow-rules/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-challenges/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-adaptive-defense/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attackers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-ban/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-attacks/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-block-address/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-give-up/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-divert/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-take-back/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-hold/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-siege/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-tighten-defense/</loc></url>
@@ -377,20 +385,32 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-siege/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-attack-history/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-attacks/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-flood-answer/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-flowspec/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-port-knock/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-flow-peer/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-flow-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-service-limit/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-port-knock/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-flow-peer/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-flow-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-service-limit/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-port-knock/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-flow-peer/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-flow-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-rate-limits/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-syn-limit/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-service-limit/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-port-knock/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-flow-peer/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-flow-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-auto-block/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-rate-limits/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-syn-limit/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-service-limit/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-port-knock/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-flow-peer/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-flow-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-auto-block/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/dns-and-profiles/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-dns/</loc></url>
@@ -638,6 +658,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-licence-check/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-licence-daily/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-licence-public-name/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-licence-share-rules/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-licence-send-rules/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-update-rulesets/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-update-threat-intel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-update-antivirus/</loc></url>

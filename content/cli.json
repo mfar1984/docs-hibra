@@ -1039,6 +1039,38 @@
   ]
  },
  {
+  "Path": "show shared-rules",
+  "Help": "The rules of your own that were sent to HibraOS and those that wait, each as it leaves",
+  "Usage": "",
+  "More": "What leaves for HibraOS, in the words of add waf-rule, with what each rule met in the flood that had most of it. To keep one rule here, mark it private.",
+  "Level": "view",
+  "Examples": [
+   "show shared-rules",
+   "change waf-rule \"Payroll stays inside\" private yes"
+  ]
+ },
+ {
+  "Path": "show flood-answer",
+  "Help": "A flood larger than the line: what is given up or diverted over BGP, by itself and now",
+  "Usage": "[draft]",
+  "More": "What the firewall does over BGP when a flood to one address is larger than the line, what is given up or diverted now, and the addresses that receive most from outside.",
+  "Level": "view",
+  "Examples": [
+   "show flood-answer",
+   "show flood-answer draft"
+  ]
+ },
+ {
+  "Path": "show flowspec",
+  "Help": "Filter rules over BGP (FlowSpec): the sessions, and every rule held with what it met",
+  "Usage": "",
+  "More": "The sessions that carry filter rules, and every rule held: yours and the ones the peers told, with what each met here or why it is not enforced.",
+  "Level": "view",
+  "Examples": [
+   "show flowspec"
+  ]
+ },
+ {
   "Path": "show attack-sources",
   "Help": "Every address an attack came from: country, web requests, whether it was blocked",
   "Usage": "[<number>] [find <text>] [count] [as json]",
@@ -1779,6 +1811,28 @@
   "Examples": []
  },
  {
+  "Path": "show flow-peers",
+  "Help": "Routers that filter rules are exchanged with over BGP (FlowSpec)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show flow-peers",
+   "show flow-peers draft"
+  ]
+ },
+ {
+  "Path": "show flow-rules",
+  "Help": "Filter rules of your own for a flood: enforced here, told to the peers, or both (FlowSpec)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show flow-rules",
+   "show flow-rules draft"
+  ]
+ },
+ {
   "Path": "show security-profiles",
   "Help": "Which checks the traffic of a rule goes through (Firewall > Security profiles)",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -2433,6 +2487,39 @@
   ]
  },
  {
+  "Path": "run give-up",
+  "Help": "Give one address up now: the neighbours throw away everything for it (BGP blackhole)",
+  "Usage": "<address> [minutes <n>]",
+  "More": "At once, with no draft and no apply: a flood does not wait. It ends by itself after the minutes, or sooner with run take-back. To keep an address given up until you say otherwise, use add given-up.",
+  "Level": "admin",
+  "Examples": [
+   "run give-up 203.0.113.10",
+   "run give-up 203.0.113.10 minutes 120"
+  ]
+ },
+ {
+  "Path": "run divert",
+  "Help": "Divert the network of an address through the clean-up provider now",
+  "Usage": "<address> [minutes <n>]",
+  "More": "The announced network that holds the address is told to the clean-up provider at once. Diverting must be on (change flood-answer divert on) and applied.",
+  "Level": "admin",
+  "Examples": [
+   "run divert 203.0.113.10",
+   "run divert 203.0.113.10 minutes 90"
+  ]
+ },
+ {
+  "Path": "run take-back",
+  "Help": "End what is given up or diverted before its time",
+  "Usage": "<address | network>",
+  "More": "Ends what is given up or diverted before its time. An address the firewall gave up by itself is given up again if the flood is still there.",
+  "Level": "admin",
+  "Examples": [
+   "run take-back 203.0.113.10",
+   "run take-back 203.0.113.0/24"
+  ]
+ },
+ {
   "Path": "run release-lease",
   "Help": "Give a DHCP lease back: the interface stays cut until ask-lease",
   "Usage": "<interface>",
@@ -2816,6 +2903,27 @@
   "Examples": [
    "run licence public-name on",
    "run licence public-name off"
+  ]
+ },
+ {
+  "Path": "run licence share-rules",
+  "Help": "Send the rules you make for the WAF to HibraOS, or stop sending them",
+  "Usage": "on | off",
+  "More": "Off until you turn it on. Of each rule you made for the WAF that is on, refuses or notes, and is not marked private, HibraOS gets what the rule looks for and how many requests of a flood it would have met: never its name, your sites or an address. HibraOS studies them and puts the good ones into the rules every firewall gets. show shared-rules has each one as it leaves.",
+  "Level": "admin",
+  "Examples": [
+   "run licence share-rules on",
+   "run licence share-rules off"
+  ]
+ },
+ {
+  "Path": "run licence send-rules",
+  "Help": "Send the rules that wait to HibraOS now",
+  "Usage": "",
+  "More": "Rules are sent by themselves within ten minutes of an apply while sharing is on; this sends what waits now.",
+  "Level": "admin",
+  "Examples": [
+   "run licence send-rules"
   ]
  },
  {
@@ -4058,14 +4166,42 @@
  },
  {
   "Path": "change bgp-neighbour",
-  "Help": "BFD and the route filters of a BGP neighbour",
-  "Usage": "<name | address> [bfd on | off] [filter-in <filter> | none] [filter-out <filter> | none]",
-  "More": "BFD drops the neighbour's routes in under a second when it dies, instead of after the hold time. The neighbours themselves are added in the web interface, Network > Dynamic routing.",
+  "Help": "BFD, the route filters and the part of a BGP neighbour",
+  "Usage": "<name | address> [bfd on | off] [filter-in <filter> | none] [filter-out <filter> | none] [part internet | clean-up] [given-up-mark <community> | common]",
+  "More": "BFD drops the neighbour's routes in under a second when it dies, instead of after the hold time. part clean-up makes it the provider that cleans your traffic of a flood: it hears a network only while that network is diverted. given-up-mark is the community this neighbour wants on an address you give up; common takes the one all get. The neighbours themselves are added in the web interface, Network > Dynamic routing.",
   "Level": "edit",
   "Examples": [
    "change bgp-neighbour 192.0.2.1 bfd on",
    "change bgp-neighbour Telco filter-in no-private filter-out customers",
-   "change bgp-neighbour Telco filter-in none"
+   "change bgp-neighbour Telco filter-in none",
+   "change bgp-neighbour Scrub part clean-up  # told a network only while it is diverted",
+   "change bgp-neighbour Telco given-up-mark 64500:666"
+  ]
+ },
+ {
+  "Path": "change flood-answer",
+  "Help": "From what size a flooded address is given up or its network diverted over BGP",
+  "Usage": "give-up | divert [on | off] [mbps <n>] [kpps <n>] [lasting <seconds>] [minutes <n>] [at-most <n>] [others as-before | longer-path | nothing]\n       change flood-answer spare <address or network>,... | none",
+  "More": "give-up asks the neighbours to throw away everything for the flooded address: it is off the internet, and the rest of your network is reached again. divert sends the address's network through a clean-up provider instead, so the address stays reachable; it needs a neighbour whose part is clean-up. Set the sizes near what your line carries: under that, the firewall's own flood protection deals with it. The firewall cannot tell a flood from a very busy hour, so name what must never be given up with spare.",
+  "Level": "edit",
+  "Examples": [
+   "change flood-answer give-up on mbps 900 lasting 10 minutes 30 at-most 5",
+   "change flood-answer divert on mbps 400 kpps 300 minutes 60 others longer-path",
+   "change flood-answer spare 203.0.113.53,203.0.113.0/28",
+   "change flood-answer give-up off"
+  ]
+ },
+ {
+  "Path": "change flowspec",
+  "Help": "Filter rules over BGP (FlowSpec): on or off, and its limits",
+  "Usage": "[on | off] [most <rules>] [port <n> | none] [also <network>,... | none]",
+  "More": "Filter rules over BGP name the traffic of a flood exactly, such as UDP from port 53 to one address, so only that is dropped and the address stays reachable. The firewall speaks them in sessions of its own, beside the routing daemon. A rule from a peer is enforced only for your own networks: the announced ones, and those you add with also.",
+  "Level": "edit",
+  "Examples": [
+   "change flowspec on",
+   "change flowspec most 1000 also 198.51.100.0/24",
+   "change flowspec port 1179  # a peer may open the session, on this port",
+   "change flowspec off"
   ]
  },
  {
@@ -4316,12 +4452,13 @@
  {
   "Path": "change waf-rule",
   "Help": "Your own rules for what a request to a published site may hold (Services > WAF)",
-  "Usage": "<name> [action refuse | note | allow] [look-at fields | field-names | path | address | cookies | browser | headers | body | files | method] [named <field | header>] [that contains | is | starts-with | ends-with | matches] [text \"<text>\"] [path <path>] [method <method>] [sites <site>[,...] | all] [name <new name>]",
-  "More": "",
+  "Usage": "<name> [action refuse | note | allow] [look-at fields | field-names | path | address | cookies | browser | headers | body | files | method] [named <field | header>] [that contains | is | starts-with | ends-with | matches] [text \"<text>\"] [path <path>] [method <method>] [private yes | no] [sites <site>[,...] | all] [name <new name>]",
+  "More": "Private yes keeps what a rule looks for on this firewall: it is never sent to HibraOS, whatever run licence share-rules says.",
   "Level": "edit",
   "Examples": [
    "change waf-rule Monitor action note",
-   "change waf-rule \"No export\" sites all"
+   "change waf-rule \"No export\" sites all",
+   "change waf-rule \"No export\" private yes"
   ]
  },
  {
@@ -4332,6 +4469,28 @@
   "Level": "edit",
   "Examples": [
    "change given-up 203.0.113.10 note \"Asked the provider too\""
+  ]
+ },
+ {
+  "Path": "change flow-peer",
+  "Help": "Routers that filter rules are exchanged with over BGP (FlowSpec)",
+  "Usage": "<name> [address <IPv4 address>] [as <AS number>] [port <port>] [for take | tell | both] [name <new name>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change flow-peer provider for take",
+   "change flow-peer provider name upstream"
+  ]
+ },
+ {
+  "Path": "change flow-rule",
+  "Help": "Filter rules of your own for a flood: enforced here, told to the peers, or both (FlowSpec)",
+  "Usage": "<short name> [to <address or network of yours>] [from <address or network> | any] [protocol tcp | udp | icmp | <number> | any] [to-port <ports> | any] [from-port <ports> | any] [length <bytes or ranges> | any] [pieces yes | no] [action throw-away | limit] [kbps <kilobits a second>] [holds here | at-peers | both] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change flow-rule dns1 action limit kbps 500",
+   "change flow-rule dns1 from 198.51.100.0/24 holds here"
   ]
  },
  {
@@ -5039,7 +5198,7 @@
  {
   "Path": "add waf-rule",
   "Help": "Your own rules for what a request to a published site may hold (Services > WAF)",
-  "Usage": "<name> action refuse | note | allow [look-at fields | field-names | path | address | cookies | browser | headers | body | files | method] [named <field | header>] [that contains | is | starts-with | ends-with | matches] [text \"<text>\"] [path <path>] [method <method>] [sites <site>[,...] | all]",
+  "Usage": "<name> action refuse | note | allow [look-at fields | field-names | path | address | cookies | browser | headers | body | files | method] [named <field | header>] [that contains | is | starts-with | ends-with | matches] [text \"<text>\"] [path <path>] [method <method>] [private yes | no] [sites <site>[,...] | all]",
   "More": "Your own rules are asked before the firewall's, in their order. refuse stops the request whatever else it holds, note writes it down, allow lets it through without asking the other rules. Without a text, the path and the method alone decide. Text is compared without regard to capitals; matches takes a pattern.",
   "Level": "edit",
   "Examples": [
@@ -5056,6 +5215,29 @@
   "Level": "edit",
   "Examples": [
    "add given-up 203.0.113.10 note \"Flood since noon\""
+  ]
+ },
+ {
+  "Path": "add flow-peer",
+  "Help": "Routers that filter rules are exchanged with over BGP (FlowSpec)",
+  "Usage": "<name> address <IPv4 address> as <AS number> [port <port>] [for take | tell | both]",
+  "More": "A peer is a router that takes or tells filter rules: your provider's, or one of your own before this firewall. for take enforces its rules here, for tell tells it yours, both does both. A router that is already a BGP neighbour needs another address or port here.",
+  "Level": "edit",
+  "Examples": [
+   "add flow-peer provider address 192.0.2.1 as 64500 for both",
+   "add flow-peer edge address 10.0.0.2 as 65010 port 1179 for tell"
+  ]
+ },
+ {
+  "Path": "add flow-rule",
+  "Help": "Filter rules of your own for a flood: enforced here, told to the peers, or both (FlowSpec)",
+  "Usage": "<short name> to <address or network of yours> [from <address or network> | any] [protocol tcp | udp | icmp | <number> | any] [to-port <ports> | any] [from-port <ports> | any] [length <bytes or ranges> | any] [pieces yes | no] [action throw-away | limit] [kbps <kilobits a second>] [holds here | at-peers | both] [note \"<text>\"]",
+  "More": "A reflected flood is known by the port it comes from: 53 DNS, 123 NTP, 1900 SSDP, 11211 memcached. holds here drops it on this firewall, which saves the firewall's work but not the line; holds at-peers has the routers before your line drop it; both does both.",
+  "Level": "edit",
+  "Examples": [
+   "add flow-rule dns1 to 203.0.113.10 protocol udp from-port 53 holds both",
+   "add flow-rule ntp1 to 203.0.113.0/28 protocol udp from-port 123 length 400-1500 action limit kbps 2000 holds at-peers",
+   "add flow-rule frag1 to 203.0.113.10 protocol udp pieces yes note \"large UDP in pieces\""
   ]
  },
  {
@@ -5795,6 +5977,26 @@
   ]
  },
  {
+  "Path": "remove flow-peer",
+  "Help": "Routers that filter rules are exchanged with over BGP (FlowSpec)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove flow-peer provider"
+  ]
+ },
+ {
+  "Path": "remove flow-rule",
+  "Help": "Filter rules of your own for a flood: enforced here, told to the peers, or both (FlowSpec)",
+  "Usage": "<short name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove flow-rule dns1"
+  ]
+ },
+ {
   "Path": "remove security-profile",
   "Help": "Which checks the traffic of a rule goes through (Firewall > Security profiles)",
   "Usage": "<name>",
@@ -6486,6 +6688,26 @@
   ]
  },
  {
+  "Path": "turn on flow-peer",
+  "Help": "Routers that filter rules are exchanged with over BGP (FlowSpec)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on flow-peer provider"
+  ]
+ },
+ {
+  "Path": "turn on flow-rule",
+  "Help": "Filter rules of your own for a flood: enforced here, told to the peers, or both (FlowSpec)",
+  "Usage": "<short name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on flow-rule dns1"
+  ]
+ },
+ {
   "Path": "turn on dns-device",
   "Help": "Phones and laptops outside that use this firewall's DNS (DNS > Encrypted endpoints)",
   "Usage": "<name>",
@@ -7110,6 +7332,26 @@
   "Level": "edit",
   "Examples": [
    "turn off given-up 203.0.113.10"
+  ]
+ },
+ {
+  "Path": "turn off flow-peer",
+  "Help": "Routers that filter rules are exchanged with over BGP (FlowSpec)",
+  "Usage": "<name>",
+  "More": "Its session ends when you apply; its rules are dropped a few minutes later.",
+  "Level": "edit",
+  "Examples": [
+   "turn off flow-peer provider"
+  ]
+ },
+ {
+  "Path": "turn off flow-rule",
+  "Help": "Filter rules of your own for a flood: enforced here, told to the peers, or both (FlowSpec)",
+  "Usage": "<short name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off flow-rule dns1"
   ]
  },
  {

@@ -329,7 +329,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-21T02:58:23.1185427Z",
+     "created": "2026-12-21T04:28:47.6168174Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +338,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-21T02:58:23.1185427Z",
+     "passwordChanged": "2026-12-21T04:28:47.6168174Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -2992,7 +2992,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-21T02:58:23Z",
+   "now": "2026-12-21T04:28:47Z",
    "running": {
     "list": []
    },
@@ -3854,6 +3854,54 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/network/flowspec",
+  "area": "network",
+  "areaLabel": "Network",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "draft": {
+    "enabled": false,
+    "listen": 0,
+    "max": 500,
+    "peers": [],
+    "rules": [],
+    "within": []
+   },
+   "live": false,
+   "localAs": 0,
+   "own": [],
+   "running": {
+    "enabled": false,
+    "listen": 0,
+    "max": 500,
+    "peers": [],
+    "rules": [],
+    "within": []
+   }
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/network/flowspec",
+  "area": "network",
+  "areaLabel": "Network",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/network/flowspec/status",
+  "area": "network",
+  "areaLabel": "Network",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/network/gateways",
   "area": "network",
   "areaLabel": "Network",
@@ -4524,12 +4572,39 @@
      "blackhole": [],
      "blackholeCommunity": "65535:666",
      "enabled": false,
+     "guard": {
+      "blackhole": {
+       "enabled": false,
+       "kpps": 0,
+       "max": 5,
+       "mbps": 0,
+       "minutes": 30,
+       "seconds": 10
+      },
+      "divert": {
+       "enabled": false,
+       "kpps": 0,
+       "mbps": 0,
+       "minutes": 60,
+       "others": "keep",
+       "seconds": 10
+      },
+      "spare": []
+     },
      "localAs": 0,
      "neighbours": [],
      "networks": [],
      "routerId": ""
     },
     "filters": [],
+    "flowSpec": {
+     "enabled": false,
+     "listen": 0,
+     "max": 500,
+     "peers": [],
+     "rules": [],
+     "within": []
+    },
     "ospf": {
      "enabled": false,
      "filterIn": "",
@@ -4571,12 +4646,39 @@
      "blackhole": [],
      "blackholeCommunity": "65535:666",
      "enabled": false,
+     "guard": {
+      "blackhole": {
+       "enabled": false,
+       "kpps": 0,
+       "max": 5,
+       "mbps": 0,
+       "minutes": 30,
+       "seconds": 10
+      },
+      "divert": {
+       "enabled": false,
+       "kpps": 0,
+       "mbps": 0,
+       "minutes": 60,
+       "others": "keep",
+       "seconds": 10
+      },
+      "spare": []
+     },
      "localAs": 0,
      "neighbours": [],
      "networks": [],
      "routerId": ""
     },
     "filters": [],
+    "flowSpec": {
+     "enabled": false,
+     "listen": 0,
+     "max": 500,
+     "peers": [],
+     "rules": [],
+     "within": []
+    },
     "ospf": {
      "enabled": false,
      "filterIn": "",
@@ -4595,6 +4697,42 @@
  {
   "method": "PUT",
   "path": "/api/v1/network/routing",
+  "area": "network",
+  "areaLabel": "Network",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/network/routing/guard",
+  "area": "network",
+  "areaLabel": "Network",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/network/routing/guard/blackhole",
+  "area": "network",
+  "areaLabel": "Network",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/network/routing/guard/divert",
+  "area": "network",
+  "areaLabel": "Network",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/network/routing/guard/end",
   "area": "network",
   "areaLabel": "Network",
   "level": "edit",
@@ -5590,7 +5728,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-21T02:58:23Z",
+   "now": "2026-12-21T04:28:47Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -9629,7 +9767,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-21T02:58:23.1185427Z",
+   "passwordChanged": "2026-12-21T04:28:47.6168174Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -9874,6 +10012,24 @@
  {
   "method": "POST",
   "path": "/api/v1/system/licence/check",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/system/licence/patterns",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/licence/patterns/send",
   "area": "system",
   "areaLabel": "System settings",
   "level": "edit",
@@ -13367,7 +13523,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fdcf:3bd6:fc6c:1::1/64",
+    "address6": "fd20:5b24:11d9:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
