@@ -3769,11 +3769,14 @@
  {
   "Path": "change route",
   "Help": "A static route",
-  "Usage": "<network> [to <network>] [via <gateway>] [note \"<text>\"]",
-  "More": "",
+  "Usage": "<network> [to <network>] [via <gateway> | nowhere | refused] [metric <0-65535>] [when-down leave|stay] [note \"<text>\"]",
+  "More": "The route is named by its network, or by its number in show routes when two routes go to the same network. Metric 0 gives it the system's own again.",
   "Level": "edit",
   "Examples": [
-   "change route 10.20.0.0/16 via OFFICE_GW"
+   "change route 10.20.0.0/16 via OFFICE_GW",
+   "change route 2 metric 200",
+   "change route 10.20.0.0/16 when-down stay",
+   "change route 203.0.113.0/24 via nowhere"
   ]
  },
  {
@@ -4527,11 +4530,14 @@
  {
   "Path": "add route",
   "Help": "A static route",
-  "Usage": "<network> via <gateway> [note \"<text>\"]",
-  "More": "For a network behind another router. Add that router as a gateway first.",
+  "Usage": "<network> via <gateway> | nowhere | refused [metric <1-65535>] [when-down leave|stay] [note \"<text>\"]",
+  "More": "For a network behind another router. Add that router as a gateway first. While a monitored gateway does not answer, its routes are out of use; for a second way to the same network add another route through another gateway with a higher metric (the lowest metric in place is used), or type when-down stay to keep the route whatever happens. Via nowhere throws away what is sent to the network, and via refused also tells the sender.",
   "Level": "edit",
   "Examples": [
-   "add route 10.20.0.0/16 via OFFICE_GW note \"Second office\""
+   "add route 10.20.0.0/16 via OFFICE_GW note \"Second office\"",
+   "add route 10.20.0.0/16 via BACKUP_GW metric 200 note \"Second office, by the backup line\"",
+   "add route 203.0.113.0/24 via nowhere note \"Never send this out\"",
+   "add route 198.51.100.7 via refused"
   ]
  },
  {
