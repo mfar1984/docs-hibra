@@ -329,7 +329,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-21T04:28:47.6168174Z",
+     "created": "2026-12-21T14:21:11.0103358Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +338,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-21T04:28:47.6168174Z",
+     "passwordChanged": "2026-12-21T14:21:11.0103358Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -2992,7 +2992,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-21T04:28:47Z",
+   "now": "2026-12-21T14:21:11Z",
    "running": {
     "list": []
    },
@@ -5728,7 +5728,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-21T04:28:47Z",
+   "now": "2026-12-21T14:21:11Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -9767,7 +9767,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-21T04:28:47.6168174Z",
+   "passwordChanged": "2026-12-21T14:21:11.0103358Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -12717,6 +12717,7 @@
      "logo": "firewall",
      "logoData": "",
      "message": "",
+     "name": "",
      "style": ""
     },
     "categories": [],
@@ -12780,6 +12781,9 @@
     "minNames": 1000
    },
    "on": false,
+   "pageAddress": "192.0.2.80",
+   "pageNames": [],
+   "pagePort": 8447,
    "pages": [
     {
      "name": "ERR_FW_WEBFILTER_RULE",
@@ -12838,6 +12842,7 @@
      "logo": "firewall",
      "logoData": "",
      "message": "",
+     "name": "",
      "style": ""
     },
     "categories": [],
@@ -13523,7 +13528,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd20:5b24:11d9:1::1/64",
+    "address6": "fdab:96b2:ce6c:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

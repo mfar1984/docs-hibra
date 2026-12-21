@@ -3490,9 +3490,13 @@
   "Path": "change web-filter",
   "Help": "The web filter: who it applies to, safe search, the block page",
   "Usage": "<setting> <value>     (\"show settings web-filter draft\" lists the settings)",
-  "More": "",
+  "More": "The web filter's settings by their names; show settings web-filter draft lists them. blockPage.name is the name the block page is shown under over HTTPS: a name of the firewall's that a certificate in Services > Certificates covers. With \"\" the page is shown at its own address, without encryption. A site refused inside HTTPS still shows the browser's own error, whatever is chosen here: only a device that asks over plain HTTP can be sent to the page.",
   "Level": "edit",
-  "Examples": []
+  "Examples": [
+   "change web-filter blockPage.name firewall.example.com",
+   "change web-filter blockPage.name \"\"",
+   "change web-filter blockPage.contact \"the IT office\""
+  ]
  },
  {
   "Path": "change antivirus",
@@ -3953,8 +3957,8 @@
  {
   "Path": "change interface",
   "Help": "A network interface: role, addresses, MTU",
-  "Usage": "<name> [name <new name>] [card <card>] [role wan | lan] [note \"<text>\"]\n        [address dhcp | none | <address/length>] [gateway <address> | none]\n        [address6 dhcp | auto | none | <address/length> | follow <wan>] [gateway6 <address> | none]\n        [mtu <bytes> | mtu default] [mac <address> | mac default]\n        [dhcp-ask <option numbers, such as 121,249> | dhcp-ask none]\n        [dhcp-send <code>:<type>:<value>[,...] | dhcp-send none] [user-class <text> | user-class none]\n        [redial <HH:MM> | redial off] [pppoe-mtu <bytes> | pppoe-mtu default]\n        [address dslite | mape] [from-dhcpv6 on | off] [aftr <name or IPv6 address>]\n        [rule6 <IPv6 prefix>] [rule4 <IPv4 prefix>] [ea-bits <n>] [psid-offset <n>]\n        [border-relay <IPv6 address>] [tunnel-mtu <bytes> | tunnel-mtu default]",
-  "More": "A wrong address can cut you off: apply puts it on trial, and it goes back unless you type keep. On a line with only IPv6, IPv4 goes in a tunnel: address dslite or mape, with IPv6 automatic. With only its name, it asks for the addresses one by one, as at the console.",
+  "Usage": "<name> [name <new name>] [card <card>] [role wan | lan] [note \"<text>\"]\n        [address dhcp | none | <address/length>] [gateway <address> | none]\n        [address6 dhcp | auto | none | <address/length> | follow <wan>] [gateway6 <address> | none]\n        [mtu <bytes> | mtu default] [mac <address> | mac default]\n        [dhcp-ask <option numbers, such as 121,249> | dhcp-ask none]\n        [dhcp-send <code>:<type>:<value>[,...] | dhcp-send none] [user-class <text> | user-class none]\n        [redial <HH:MM> | redial off] [pppoe-mtu <bytes> | pppoe-mtu default]\n        [provider-dns on | off] [line-dns <addresses with commas> | line-dns none]\n        [address dslite | mape] [from-dhcpv6 on | off] [aftr <name or IPv6 address>]\n        [rule6 <IPv6 prefix>] [rule4 <IPv4 prefix>] [ea-bits <n>] [psid-offset <n>]\n        [border-relay <IPv6 address>] [tunnel-mtu <bytes> | tunnel-mtu default]",
+  "More": "A wrong address can cut you off: apply puts it on trial, and it goes back unless you type keep. On a line with only IPv6, IPv4 goes in a tunnel: address dslite or mape, with IPv6 automatic. With only its name, it asks for the addresses one by one, as at the console. On a PPPoE line, provider-dns off stops asking the provider for DNS servers, and line-dns names up to three of your own in their place: the firewall's own lookups go to them while the line is up, when System > General > Name resolution leaves the servers to the network. What the devices behind the firewall ask is the resolver's business (change dns).",
   "Level": "edit",
   "Examples": [
    "change interface lan address 192.168.5.1/24",
@@ -3965,7 +3969,8 @@
    "change interface lan card enp3s0  # move it to another port",
    "change interface wan dhcp-ask 121,249 user-class acme",
    "change interface wan dhcp-send 125:string:abc",
-   "change interface wan redial 04:30 pppoe-mtu 1500"
+   "change interface wan redial 04:30 pppoe-mtu 1500",
+   "change interface wan provider-dns off line-dns 1.1.1.1,9.9.9.9"
   ]
  },
  {
