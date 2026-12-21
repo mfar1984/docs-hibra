@@ -329,7 +329,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-20T21:18:25.3867669Z",
+     "created": "2026-12-21T01:13:44.4743764Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +338,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-20T21:18:25.3867669Z",
+     "passwordChanged": "2026-12-21T01:13:44.4743764Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -2992,7 +2992,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-20T21:18:25Z",
+   "now": "2026-12-21T01:13:44Z",
    "running": {
     "list": []
    },
@@ -5456,6 +5456,15 @@
   "token": true
  },
  {
+  "method": "GET",
+  "path": "/api/v1/profiles/categories/names",
+  "area": "profiles",
+  "areaLabel": "Profiles",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
   "method": "POST",
   "path": "/api/v1/profiles/check",
   "area": "profiles",
@@ -5581,7 +5590,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-20T21:18:25Z",
+   "now": "2026-12-21T01:13:44Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -9620,7 +9629,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-20T21:18:25.3867669Z",
+   "passwordChanged": "2026-12-21T01:13:44.4743764Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -10848,6 +10857,15 @@
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/ddos/history/{id}/detail",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -13349,7 +13367,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd34:6a3c:3efb:1::1/64",
+    "address6": "fd58:a0be:6a91:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

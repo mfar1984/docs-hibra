@@ -1027,6 +1027,18 @@
   "Examples": []
  },
  {
+  "Path": "show attack",
+  "Help": "One attack in full: what was let through and why, what was asked for, the programs that asked",
+  "Usage": "[<number>] [find <text>] [count] [as json]",
+  "More": "Without a number it is the newest attack; 2 is the one before it, as show attacks lists them. Read the reasons first: requests that came before the flood was recognised are how every flood begins, and nothing the WAF missed. When most requests ask for the same odd address or name the same program, a rule of your own in Services > WAF refuses them.",
+  "Level": "view",
+  "Examples": [
+   "show attack",
+   "show attack 2",
+   "show attack as json"
+  ]
+ },
+ {
   "Path": "show attack-sources",
   "Help": "Every address an attack came from: country, web requests, whether it was blocked",
   "Usage": "[<number>] [find <text>] [count] [as json]",
@@ -2133,6 +2145,18 @@
   "More": "",
   "Level": "view",
   "Examples": []
+ },
+ {
+  "Path": "show category-names",
+  "Help": "Every name a category blocks, with a text to find among them",
+  "Usage": "<category> [<text to find>] [from <number>]",
+  "More": "Every name a category blocks: your own names and the names taken out first, then the names of its lists, 200 at a time, each with its list. A name counts with everything below it.",
+  "Level": "view",
+  "Examples": [
+   "show category-names Advertising",
+   "show category-names Advertising doubleclick  # only the names that hold this",
+   "show category-names Gambling from 201  # the next 200"
+  ]
  },
  {
   "Path": "show openvpn-sessions",
@@ -5198,6 +5222,26 @@
   ]
  },
  {
+  "Path": "add category-name",
+  "Help": "A name of your own that a category blocks as well",
+  "Usage": "<category> <name> [<name>...]",
+  "More": "A name of your own that the category blocks as well, with everything below it. It counts after apply.",
+  "Level": "edit",
+  "Examples": [
+   "add category-name Social-networks chat.example.net"
+  ]
+ },
+ {
+  "Path": "add category-exception",
+  "Help": "A name a category lets through though its lists have it",
+  "Usage": "<category> <name> [<name>...]",
+  "More": "For a name a list has that your people need: this category lets it through, with everything below it. Another category that has the name still blocks it. It stays when the lists are updated.",
+  "Level": "edit",
+  "Examples": [
+   "add category-exception Advertising shop.example.com"
+  ]
+ },
+ {
   "Path": "add wifi-user",
   "Help": "A person who joins a Wi-Fi network with their own name and password",
   "Usage": "<network> <name> password <password> [note \"<text>\"]",
@@ -5892,6 +5936,26 @@
   "Level": "edit",
   "Examples": [
    "remove vpn-peer phone"
+  ]
+ },
+ {
+  "Path": "remove category-name",
+  "Help": "Take one of your own names off a category",
+  "Usage": "<category> <name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove category-name Social-networks chat.example.net"
+  ]
+ },
+ {
+  "Path": "remove category-exception",
+  "Help": "Let a category block a name again",
+  "Usage": "<category> <name>",
+  "More": "The category blocks the name again.",
+  "Level": "edit",
+  "Examples": [
+   "remove category-exception Advertising shop.example.com"
   ]
  },
  {

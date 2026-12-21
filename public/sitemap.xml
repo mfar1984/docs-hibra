@@ -358,6 +358,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-ddos/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-siege/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attacks/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-attack/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-port-knocks/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-challenges/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-adaptive-defense/</loc></url>
@@ -412,6 +413,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-blocklists/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-dns-devices/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-bypass-codes/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-category-names/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-dns-cache/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-dynamic-dns/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-dns-address/</loc></url>
@@ -440,6 +442,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/add-domain-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-blocklist/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-dns-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-category-name/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-category-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-forwarder/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-domain-server/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-dynamic-dns-name/</loc></url>
@@ -449,6 +453,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/remove-domain-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-blocklist/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-dns-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-category-name/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-category-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-domain-server/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-dynamic-dns-name/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-resolver/</loc></url>
