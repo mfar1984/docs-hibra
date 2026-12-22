@@ -329,7 +329,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-22T01:31:16.0839885Z",
+     "created": "2026-12-22T03:53:30.9957396Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +338,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-22T01:31:16.0839885Z",
+     "passwordChanged": "2026-12-22T03:53:30.9957396Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -2992,7 +2992,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-22T01:31:16Z",
+   "now": "2026-12-22T03:53:31Z",
    "running": {
     "list": []
    },
@@ -5728,7 +5728,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-22T01:31:16Z",
+   "now": "2026-12-22T03:53:31Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -9767,7 +9767,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-22T01:31:16.0839885Z",
+   "passwordChanged": "2026-12-22T03:53:30.9957396Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -10039,6 +10039,33 @@
  {
   "method": "PUT",
   "path": "/api/v1/system/licence/privacy",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/licence/register",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/system/licence/register",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/licence/register/confirm",
   "area": "system",
   "areaLabel": "System settings",
   "level": "edit",
@@ -13554,7 +13581,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fdd8:fedf:92d4:1::1/64",
+    "address6": "fdad:a597:0661:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

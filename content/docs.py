@@ -5,6 +5,7 @@ SEC = json.load(open(os.path.join(os.path.dirname(__file__), 'menu.json'), encod
 def S(*ids): return [x for i in ids for x in SEC[i]]
 def ch(n, lead, *s): return dict(n=n, l=lead, s=list(s))
 def doc(n, note, url, *c): return dict(n=n, t=note, u=url, c=list(c))
+from activation import ACTIVATION
 DOCS = [
  ['Start here', [
   doc('Getting started', 'From the box to the first device online', 'getting-started',
@@ -14,11 +15,7 @@ DOCS = [
    ch('First setup', 'A few questions at the screen, then the web interface opens.', 'Choose the internet and network ports', 'DHCP, fixed address or PPPoE', 'Make the administrator', 'Or do it in a browser, with the setup code'),
    ch('Sign in for the first time', 'Open the web interface from a computer on your network.', 'Open the address', 'The certificate warning, and why it shows', 'The setup wizard'),
    ch('Check that it works', 'Five minutes before you leave it running.', 'Devices get an address', 'The internet works', 'Make the first backup', 'Turn on two-step sign-in')),
-  doc('Activation', 'Online, or offline by QR code or file', 'activation',
-   ch('Your licence key', 'Where to find it, and what it covers.', 'Where the key is', 'Trial, and what happens when it ends'),
-   ch('Activate online', 'The unit needs the internet once.', 'Enter the key', 'Check the result'),
-   ch('Activate offline', 'For a unit with no internet.', 'By QR code', 'By file'),
-   ch('Your fw.hibraos.com name', 'A name for your firewall, with a certificate.', 'Turn it on', 'Open the firewall by name'))]],
+  doc('Activation', 'Register, get the key, add a licence', 'activation', *ACTIVATION)]],
  ['Guides', [
   doc('Administrator guide', 'Every page of the web interface', 'admin',
    ch('Dashboard', 'What is happening now.', *S('DASH')), ch('Devices', 'Who and what is on your network.', *S('DEV')),
@@ -60,5 +57,5 @@ DOCS = [
   doc('Brochures', 'HibraOS in a few pages, PDF', 'brochures', ch('Brochures', 'To hand to someone who decides.', 'HibraOS at a glance', 'For schools', 'For business')),
   doc('Whitepapers', 'How HibraOS works, in depth', 'whitepapers', ch('Whitepapers', 'For those who want to know how.', 'How a packet is judged', 'Why a change cannot lock you out', 'Filtering by DNS', 'Two firewalls as one'))]],
 ]
-PATH = [['Getting started', 'Install it', 'Make the USB stick, install, and answer a few questions.'], ['Activation', 'Activate it', 'Enter your licence key, with or without internet.'],
+PATH = [['Getting started', 'Install it', 'Make the USB stick, install, and answer a few questions.'], ['Activation', 'Activate it', 'Register the firewall with your e-mail address. It gets its key at once.'],
         ['How-to guides', 'Set it up', 'Your line, VPN, filtering and backups, one job at a time.'], ['Administrator guide', 'Run it', 'Every page of the web interface, explained.']]

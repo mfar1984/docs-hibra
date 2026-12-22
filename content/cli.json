@@ -2864,10 +2864,31 @@
   ]
  },
  {
+  "Path": "run licence register",
+  "Help": "Register this firewall and get its key: a code goes to your e-mail address",
+  "Usage": "<e-mail> name <name> organisation <name> [phone <number>]",
+  "More": "The first step on a new firewall. No approval is needed: HibraOS sends a code to the e-mail address, run licence code finishes, and the firewall has its own key at once. The key is kept in your account at the portal, and the 30-day trial starts. An address that has an account already gets this firewall added to it. Put quotes around a name of more than one word.",
+  "Level": "admin",
+  "Examples": [
+   "run licence register aminah@example.com name \"Aminah Yusof\" organisation \"Sekolah Contoh\"",
+   "run licence code 123456"
+  ]
+ },
+ {
+  "Path": "run licence code",
+  "Help": "Finish registering with the code from the e-mail",
+  "Usage": "<code>",
+  "More": "The six digits from the e-mail that run licence register asked for. A code works for 15 minutes and five tries; register again for a new one.",
+  "Level": "admin",
+  "Examples": [
+   "run licence code 123456"
+  ]
+ },
+ {
   "Path": "run licence activate",
-  "Help": "Activate a licence key from your partner",
+  "Help": "Enter a key from the portal, or a licence from your partner",
   "Usage": "<key>",
-  "More": "The key is checked online once, then held on the firewall. A key works on one firewall at a time. show licence has the result.",
+  "More": "The key is checked online once, then held on the firewall. A key works on one firewall at a time. On a registered firewall, a licence you bought is added to the key it has, and that key stays. show licence has the result.",
   "Level": "admin",
   "Examples": [
    "run licence activate HBR-AB12-CD34-EF56-GH78"
@@ -2875,7 +2896,7 @@
  },
  {
   "Path": "run licence trial",
-  "Help": "Start the 30-day trial (once for each firewall)",
+  "Help": "Start the 30-day trial without registering (once for each firewall)",
   "Usage": "",
   "More": "Once for each firewall. When it ends, the firewall keeps working; only show licence says so.",
   "Level": "admin",

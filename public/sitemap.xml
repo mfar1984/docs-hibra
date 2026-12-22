@@ -655,6 +655,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-sign-in-services/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-security-check/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-certificate-request/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-licence-register/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-licence-code/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-licence-activate/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-licence-trial/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-licence-check/</loc></url>
@@ -821,6 +823,11 @@
   <url><loc>https://docs.hibra.org/cli/commands/remove-board/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-report-mail/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-report-mail/</loc></url>
+  <url><loc>https://docs.hibra.org/activation/</loc></url>
+  <url><loc>https://docs.hibra.org/activation/register-in-the-portal-first/</loc></url>
+  <url><loc>https://docs.hibra.org/activation/trial-and-licence/</loc></url>
+  <url><loc>https://docs.hibra.org/activation/your-fw-hibraos-com-name/</loc></url>
+  <url><loc>https://docs.hibra.org/activation/if-something-goes-wrong/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>
   <url><loc>https://docs.hibra.org/api/how-it-answers/</loc></url>
   <url><loc>https://docs.hibra.org/api/every-endpoint/</loc></url>
