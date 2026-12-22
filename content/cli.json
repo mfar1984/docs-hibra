@@ -930,6 +930,16 @@
   ]
  },
  {
+  "Path": "show shared-attacks",
+  "Help": "The attack reports that go to HibraOS next, each exactly as it leaves, and how the last sending went",
+  "Usage": "",
+  "More": "Whether sharing is on, how many reports went so far, how the last sending went, and the reports that go next, each exactly as it leaves the firewall.",
+  "Level": "view",
+  "Examples": [
+   "show shared-attacks"
+  ]
+ },
+ {
   "Path": "show site-links",
   "Help": "Site links: the sites joined to this firewall by one code, and the codes that wait",
   "Usage": "",
@@ -3081,6 +3091,18 @@
   "Examples": [
    "run licence share-rules on",
    "run licence share-rules off"
+  ]
+ },
+ {
+  "Path": "run licence share-attacks",
+  "Help": "Send reports of attacks from the internet to HibraOS for the threat map, or stop",
+  "Usage": "on [agree] | off",
+  "More": "Off until you agree. On, the firewall reports each attack that comes from the internet to HibraOS about every 15 minutes: the attacker's address and country, the kind of attack, the port it went for, how often and when. Nothing of your own networks is sent: no device, no address of yours, no name, no rule, no content. \"on\" alone shows what is sent and asks; \"on agree\" says yes. Who agreed and when is kept and written in the audit log. Off tells HibraOS that this firewall stopped; what was sent before stays there.",
+  "Level": "admin",
+  "Examples": [
+   "run licence share-attacks on",
+   "run licence share-attacks on agree",
+   "run licence share-attacks off"
   ]
  },
  {

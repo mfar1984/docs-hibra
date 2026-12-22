@@ -329,7 +329,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-22T14:59:50.3293191Z",
+     "created": "2026-12-22T15:42:22.6493184Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +338,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-22T14:59:50.3293191Z",
+     "passwordChanged": "2026-12-22T15:42:22.6493184Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3001,7 +3001,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-22T14:59:50Z",
+   "now": "2026-12-22T15:42:22Z",
    "running": {
     "list": []
    },
@@ -5737,7 +5737,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-22T14:59:50Z",
+   "now": "2026-12-22T15:42:22Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -9776,7 +9776,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-22T14:59:50.3293191Z",
+   "passwordChanged": "2026-12-22T15:42:22.6493184Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -10015,6 +10015,15 @@
   "area": "system",
   "areaLabel": "System settings",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/system/licence/attacks",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -13292,7 +13301,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-22T14:59:50Z",
+   "at": "2026-12-22T15:42:22Z",
    "maxSites": 16,
    "mesh": null,
    "networks": [],
@@ -13730,7 +13739,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd99:82ae:2a27:1::1/64",
+    "address6": "fd3b:6451:1d16:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
