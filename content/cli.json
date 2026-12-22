@@ -4730,7 +4730,7 @@
  {
   "Path": "change board",
   "Help": "Monitor boards: whole pages for a screen on the wall",
-  "Usage": "<name> [design grid | night-map | wall | radar | flow] [widgets <widget>[,...] | none] [name <new name>]",
+  "Usage": "<name> [design grid | night-map | wall | radar | flow | mesh] [widgets <widget>[,...] | none] [name <new name>]",
   "More": "widgets replaces the whole layout.",
   "Level": "edit",
   "Examples": [
@@ -5501,7 +5501,7 @@
  {
   "Path": "add board",
   "Help": "Monitor boards: whole pages for a screen on the wall",
-  "Usage": "<name> design grid | night-map | wall | radar | flow [widgets <widget>[,...] | none]",
+  "Usage": "<name> design grid | night-map | wall | radar | flow | mesh [widgets <widget>[,...] | none]",
   "More": "grid is made of widgets; the others are whole screens around a map. The widgets are laid out three in a row; move them in the web interface.",
   "Level": "edit",
   "Examples": [

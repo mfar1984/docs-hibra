@@ -329,7 +329,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-22T14:26:32.5524081Z",
+     "created": "2026-12-22T14:59:50.3293191Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +338,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-22T14:26:32.5524081Z",
+     "passwordChanged": "2026-12-22T14:59:50.3293191Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -1223,6 +1223,15 @@
  {
   "method": "GET",
   "path": "/api/v1/diagnostics/monitor/interfaces",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/mesh",
   "area": "diagnostics",
   "areaLabel": "Diagnostics",
   "level": "view",
@@ -2992,7 +3001,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-22T14:26:32Z",
+   "now": "2026-12-22T14:59:50Z",
    "running": {
     "list": []
    },
@@ -5728,7 +5737,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-22T14:26:32Z",
+   "now": "2026-12-22T14:59:50Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -9767,7 +9776,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-22T14:26:32.5524081Z",
+   "passwordChanged": "2026-12-22T14:59:50.3293191Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -13283,7 +13292,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-22T14:26:32Z",
+   "at": "2026-12-22T14:59:50Z",
    "maxSites": 16,
    "mesh": null,
    "networks": [],
@@ -13721,7 +13730,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd63:eb31:85e4:1::1/64",
+    "address6": "fd99:82ae:2a27:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
