@@ -1660,7 +1660,7 @@
  },
  {
   "Path": "show profile-uses",
-  "Help": "Who gets which filtering profile: an interface, a device, a network or a group of devices",
+  "Help": "Who gets which filtering profile: an interface, a device, a network, a group of devices, or a person or group of people who sign in",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -4277,8 +4277,8 @@
  },
  {
   "Path": "change profile-use",
-  "Help": "Who gets which filtering profile: an interface, a device, a network or a group of devices",
-  "Usage": "<interface | hardware address | address | network | group:<device group>> [profile <profile> | none] [note \"<text>\"]",
+  "Help": "Who gets which filtering profile: an interface, a device, a network, a group of devices, or a person or group of people who sign in",
+  "Usage": "<interface | hardware address | address | network | group:<device group> | person:<sign-in name> | people:<group of people>> [profile <profile> | none] [note \"<text>\"]",
   "More": "",
   "Level": "edit",
   "Examples": [
@@ -4406,7 +4406,7 @@
  {
   "Path": "change data-limit",
   "Help": "How much data a device or a group may use (Devices > Data limits)",
-  "Usage": "<name> [for <hardware address | device-group:<name> | all>] [amount <50G | 500M | 1T>] [per <day | month | week>] [from-day <1-28>] [counts <both | down>] [then <slow | stop | tell>] [slow-to <rate> | off] [shared yes | no] [warn <percent>] [name <new name>]",
+  "Usage": "<name> [for <hardware address | device-group:<name> | person:<sign-in name> | people:<group of people> | all>] [amount <50G | 500M | 1T>] [per <day | month | week>] [from-day <1-28>] [counts <both | down>] [then <slow | stop | tell>] [slow-to <rate> | off] [shared yes | no] [warn <percent>] [name <new name>]",
   "More": "",
   "Level": "edit",
   "Examples": [
@@ -5037,14 +5037,16 @@
  },
  {
   "Path": "add profile-use",
-  "Help": "Who gets which filtering profile: an interface, a device, a network or a group of devices",
-  "Usage": "<interface | hardware address | address | network | group:<device group>> profile <profile> | none [note \"<text>\"]",
-  "More": "The most exact one counts: a device before its network. A hardware address needs a reservation.",
+  "Help": "Who gets which filtering profile: an interface, a device, a network, a group of devices, or a person or group of people who sign in",
+  "Usage": "<interface | hardware address | address | network | group:<device group> | person:<sign-in name> | people:<group of people>> profile <profile> | none [note \"<text>\"]",
+  "More": "The most exact one counts: a device before its network. A hardware address needs a reservation. person: and people: name who signs in to a VPN, the captive portal or the PPPoE server: the profile follows them to the address they have, and wins over every other entry.",
   "Level": "edit",
   "Examples": [
    "add profile-use lan profile kids  # everyone on lan",
    "add profile-use 192.168.2.50 profile none  # this one is not filtered",
-   "add profile-use group:kids profile kids  # a device group"
+   "add profile-use group:kids profile kids  # a device group",
+   "add profile-use people:guests profile kids  # a group of people on the VPN",
+   "add profile-use person:ali profile none  # ali is not filtered, wherever he signs in"
   ]
  },
  {
@@ -5172,12 +5174,14 @@
  {
   "Path": "add data-limit",
   "Help": "How much data a device or a group may use (Devices > Data limits)",
-  "Usage": "<name> for <hardware address | device-group:<name> | all> amount <50G | 500M | 1T> [per <day | month | week>] [from-day <1-28>] [counts <both | down>] [then <slow | stop | tell>] [slow-to <rate> | off] [shared yes | no] [warn <percent>]",
+  "Usage": "<name> for <hardware address | device-group:<name> | person:<sign-in name> | people:<group of people> | all> amount <50G | 500M | 1T> [per <day | month | week>] [from-day <1-28>] [counts <both | down>] [then <slow | stop | tell>] [slow-to <rate> | off] [shared yes | no] [warn <percent>]",
   "More": "G is a gigabyte, M a megabyte. Without per, it is a month; without then, the device is slowed to 1 Mbit/s.",
   "Level": "edit",
   "Examples": [
    "add data-limit kids for device-group:kids amount 50G per month then slow slow-to 1M",
-   "add data-limit camera for 52:54:00:12:34:56 amount 2G per day then stop"
+   "add data-limit camera for 52:54:00:12:34:56 amount 2G per day then stop",
+   "add data-limit ali-vpn for person:ali amount 20G per month then slow slow-to 2M  # whoever signs in to a VPN as ali",
+   "add data-limit guests-vpn for people:guests amount 5G per day then stop  # each of the group"
   ]
  },
  {
@@ -5821,8 +5825,8 @@
  },
  {
   "Path": "remove profile-use",
-  "Help": "Who gets which filtering profile: an interface, a device, a network or a group of devices",
-  "Usage": "<interface | hardware address | address | network | group:<device group>>",
+  "Help": "Who gets which filtering profile: an interface, a device, a network, a group of devices, or a person or group of people who sign in",
+  "Usage": "<interface | hardware address | address | network | group:<device group> | person:<sign-in name> | people:<group of people>>",
   "More": "",
   "Level": "edit",
   "Examples": [
