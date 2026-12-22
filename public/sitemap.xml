@@ -556,6 +556,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-connections/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ipsec-key/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-split-tunnel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-vpn-protection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-peers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-openvpn-sessions/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vpn-file/</loc></url>
@@ -567,6 +568,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-vpn-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-openvpn-server/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-ipsec-tunnel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-vpn-protection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-vpn-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-vpn-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-openvpn-server/</loc></url>
