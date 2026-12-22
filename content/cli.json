@@ -2147,7 +2147,7 @@
   "Path": "show vpn-protection",
   "Help": "What protects each VPN's devices: pass rules, the web filter, the DNS filtering profile",
   "Usage": "[find <text>] [count] [as json]",
-  "More": "One line for each VPN that people dial in to: a WireGuard tunnel, an OpenVPN server, the IKEv2 clients. Pass rules says whether the firewall lets anything through from it at all. The web filter and a filtering profile are chosen for each VPN; the last column says whether clients send everything through the tunnel, because only that traffic can be filtered.",
+  "More": "One line for each VPN that people dial in to: a WireGuard tunnel, an OpenVPN server, the IKEv2 clients, Tailscale. The last column names what else is chosen: apps, intrusion, web-proxy, people not filtered, a speed. Pass rules says whether the firewall lets anything through from it at all. The web filter and a filtering profile are chosen for each VPN; the last column says whether clients send everything through the tunnel, because only that traffic can be filtered.",
   "Level": "view",
   "Examples": [
    "show vpn-protection"
@@ -4661,11 +4661,15 @@
  {
   "Path": "change vpn-protection",
   "Help": "Choose the web filter and the DNS filtering profile for a VPN's devices",
-  "Usage": "<vpn> [web-filter on | off] [dns-profile <profile> | default | none]",
-  "More": "The firewall rules always meet a VPN's devices. web-filter on has the web filter read the sites they open, as on the LANs, adverts and the block page included. dns-profile gives the VPN a filtering profile of its own; it reaches clients that ask the firewall for names. Name the VPN by its interface (wg0, ovpn0, ike0) or its name.",
+  "Usage": "<vpn> [web-filter on | off] [dns-profile <profile> | default | none] [apps on | off] [intrusion on | off]\n        [web-proxy on | off] [not-filtered <name>[,group:<group>...] | not-filtered none] [download <Mbit/s> | none] [upload <Mbit/s> | none]",
+  "More": "The firewall rules always meet a VPN's devices. web-filter on has the web filter read the sites they open, as on the LANs, adverts and the block page included. dns-profile gives the VPN a filtering profile of its own; it reaches clients that ask the firewall for names. apps on reads the application of every connection, those to the local networks too; intrusion on sends the VPN's traffic through the intrusion engine while it prevents; web-proxy on has the web proxy serve the VPN, with the antivirus. not-filtered names people (the name they sign in to the VPN with) and groups the web filter and application control leave alone. download and upload cap each client's speed in Mbit/s. Name the VPN by its interface (wg0, ovpn0, ike0, tailscale) or its name.",
   "Level": "admin",
   "Examples": [
    "change vpn-protection ovpn0 web-filter on",
+   "change vpn-protection ovpn0 apps on intrusion on",
+   "change vpn-protection ovpn0 not-filtered ali,group:staff  # everybody else is filtered",
+   "change vpn-protection wg0 download 20 upload 5  # Mbit/s for each client",
+   "change vpn-protection ovpn0 web-proxy on  # antivirus for its web traffic",
    "change vpn-protection wg0 web-filter on dns-profile kids",
    "change vpn-protection ike0 dns-profile default  # as for everybody",
    "change vpn-protection \"Road warriors\" dns-profile none  # no filtering of names"
