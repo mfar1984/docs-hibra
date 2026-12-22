@@ -329,7 +329,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-22T03:53:30.9957396Z",
+     "created": "2026-12-22T07:51:33.6731216Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +338,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-22T03:53:30.9957396Z",
+     "passwordChanged": "2026-12-22T07:51:33.6731216Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -2992,7 +2992,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-22T03:53:31Z",
+   "now": "2026-12-22T07:51:33Z",
    "running": {
     "list": []
    },
@@ -5728,7 +5728,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-22T03:53:31Z",
+   "now": "2026-12-22T07:51:33Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -9767,7 +9767,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-22T03:53:30.9957396Z",
+   "passwordChanged": "2026-12-22T07:51:33.6731216Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -13209,6 +13209,72 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/vpn/links",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "address": "",
+   "limits": {
+    "hours": 24,
+    "maxHours": 72
+   },
+   "links": [],
+   "networks": [],
+   "ready": false,
+   "servers": null,
+   "why": "Site links are not available on this firewall."
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/links",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/links/check",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/links/join",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/vpn/links/{id}",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/links/{id}/code",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/vpn/openvpn",
   "area": "vpn",
   "areaLabel": "VPN",
@@ -13581,7 +13647,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fdad:a597:0661:1::1/64",
+    "address6": "fd45:52c9:6d83:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

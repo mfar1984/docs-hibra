@@ -930,6 +930,16 @@
   ]
  },
  {
+  "Path": "show site-links",
+  "Help": "Site links: the sites joined to this firewall by one code, and the codes that wait",
+  "Usage": "",
+  "More": "One line for each site joined with a code, and for each code that waits: who made it, the kind of VPN, how it stands and the other site's networks. A line below names what is in the way of a link that is not complete.",
+  "Level": "view",
+  "Examples": [
+   "show site-links"
+  ]
+ },
+ {
   "Path": "show legal",
   "Help": "Legal notices: whose work the firewall's own lists were made from, and the licences",
   "Usage": "[<licence>]",
@@ -2861,6 +2871,59 @@
   "Level": "admin",
   "Examples": [
    "run restart tunnel branch"
+  ]
+ },
+ {
+  "Path": "run link make",
+  "Help": "Set this firewall's side up and make a code for another site",
+  "Usage": "<site> kind openvpn | ipsec [networks <network,...>] [address <host>] [server <server>] [hours <number>]",
+  "More": "At the first site. The firewall turns its side on in the draft (for OpenVPN the server and a user that is the other site; for IPsec the tunnel is made when the other site answers), makes the certificate or key itself, and gives one code. The code works once, for one firewall of the same account, for a day unless hours says otherwise. Without networks every LAN is shared. Both firewalls must be registered (run licence register) and the two sites need different networks.",
+  "Level": "admin",
+  "Examples": [
+   "run link make \"Branch Ipoh\" kind openvpn",
+   "run link make Warehouse kind ipsec networks 192.168.10.0/24",
+   "run link make Branch kind openvpn address vpn.example.com hours 48"
+  ]
+ },
+ {
+  "Path": "run link join",
+  "Help": "Join the site whose firewall made this code",
+  "Usage": "<code>",
+  "More": "At the other site, with the code from run link make. This firewall fetches what the first one left, sets up its connection, the other site's networks and the rules on the tunnel's tab in the draft, and tells the first one its own networks. Apply afterwards. Typing it twice makes nothing twice.",
+  "Level": "admin",
+  "Examples": [
+   "run link join HL-ABCD-EFGH-IJKL-MNOP-QRST-UVWX-YZ23-4567"
+  ]
+ },
+ {
+  "Path": "run link code",
+  "Help": "Show the code of a link that still waits",
+  "Usage": "<link>",
+  "More": "The code again, for a link this firewall made that nobody has joined yet. Looking at it is written in the audit log.",
+  "Level": "admin",
+  "Examples": [
+   "run link code link1"
+  ]
+ },
+ {
+  "Path": "run link check",
+  "Help": "Ask now whether the other sites have joined",
+  "Usage": "",
+  "More": "The firewall asks by itself every minute while a code waits; this asks now and finishes this firewall's side of every link whose other site has answered.",
+  "Level": "admin",
+  "Examples": [
+   "run link check"
+  ]
+ },
+ {
+  "Path": "run link forget",
+  "Help": "Remove a link's waiting data from HibraOS and the link from the list",
+  "Usage": "<link>",
+  "More": "Removes what waits at HibraOS for the link, so its code stops working, and takes the link off the list. A tunnel that is up stays up: remove that in VPN > OpenVPN or VPN > IPsec.",
+  "Level": "admin",
+  "Examples": [
+   "run link forget link1",
+   "run link forget \"Branch Ipoh\""
   ]
  },
  {

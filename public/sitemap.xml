@@ -549,6 +549,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-tailscale/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-openvpn/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-ipsec/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-site-links/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-tunnels/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-users/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-openvpn-servers/</loc></url>
@@ -559,6 +560,11 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-protection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-peers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-openvpn-sessions/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-link-make/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-link-join/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-link-code/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-link-check/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-link-forget/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vpn-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-openvpn-disconnect/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-openvpn-file/</loc></url>
