@@ -940,6 +940,16 @@
   ]
  },
  {
+  "Path": "show mesh",
+  "Help": "Site mesh: the sites of the mesh, the tunnel to each and the way traffic takes now",
+  "Usage": "",
+  "More": "One line for each site of the mesh: its tunnel from here, whether it is up, and the way traffic for it takes now. \"through Johor Bahru\" means the tunnel to that site is down and the traffic goes through another site of the mesh until it is back. A line below names what is in the way of a tunnel.",
+  "Level": "view",
+  "Examples": [
+   "show mesh"
+  ]
+ },
+ {
   "Path": "show legal",
   "Help": "Legal notices: whose work the firewall's own lists were made from, and the licences",
   "Usage": "[<licence>]",
@@ -2924,6 +2934,69 @@
   "Examples": [
    "run link forget link1",
    "run link forget \"Branch Ipoh\""
+  ]
+ },
+ {
+  "Path": "run mesh make",
+  "Help": "Make a mesh with this firewall as its first site, and get its code",
+  "Usage": "<name> [site <this site's name>] [networks <interface,...>] [address <host>]",
+  "More": "At the first site. The firewall makes the mesh, tells the other routers its LANs by OSPF, and gives one code for all sites. Every site that joins makes a tunnel to every other by itself, and the routes go through another site when a tunnel stops. Without networks every LAN is shared; name interfaces, not addresses. Each site must be registered under the same account (run licence register) and have networks of its own. A firewall is in one mesh.",
+  "Level": "admin",
+  "Examples": [
+   "run mesh make Offices",
+   "run mesh make Offices site \"Kuala Lumpur HQ\"",
+   "run mesh make Offices networks lan,servers address vpn.example.com"
+  ]
+ },
+ {
+  "Path": "run mesh join",
+  "Help": "Join the mesh this code is for",
+  "Usage": "<code> [site <this site's name>] [networks <interface,...>] [address <host>]",
+  "More": "At every other site, with the mesh's code. The firewall reads who is in the mesh, makes an IPsec tunnel to each site, the rules on the tunnels and the routing, and applies them: nothing is left to apply. The other sites make their tunnel to this one within about a minute. A site that is not reached from the internet at a known address still joins: it calls the sites that are, and traffic to a site it cannot call goes through one it can.",
+  "Level": "admin",
+  "Examples": [
+   "run mesh join HM-ABCD-EFGH-IJKL-MNOP-QRST-UVWX-YZ23-4567",
+   "run mesh join HM-ABCD-EFGH-IJKL-MNOP-QRST-UVWX-YZ23-4567 site Penang"
+  ]
+ },
+ {
+  "Path": "run mesh code",
+  "Help": "Show the mesh's code, to bring another site in",
+  "Usage": "",
+  "More": "The mesh's code again, to bring another site in. The same code is for every site, so keep it as you keep a password. Looking at it is written in the audit log.",
+  "Level": "admin",
+  "Examples": [
+   "run mesh code"
+  ]
+ },
+ {
+  "Path": "run mesh sync",
+  "Help": "Read the sites of the mesh now, and make or take out tunnels",
+  "Usage": "",
+  "More": "The firewall reads the sites of the mesh by itself every minute; this reads them now, makes a tunnel to a site that joined and takes out the tunnel to one that left.",
+  "Level": "admin",
+  "Examples": [
+   "run mesh sync"
+  ]
+ },
+ {
+  "Path": "run mesh remove",
+  "Help": "Take another site out of the mesh",
+  "Usage": "<site>",
+  "More": "Takes another site out of the mesh, for a firewall that is gone or was replaced. Every site takes out its tunnel to it by itself. That firewall, if it still runs, takes the mesh out of its own settings when it next reads the sites.",
+  "Level": "admin",
+  "Examples": [
+   "run mesh remove \"Kota Kinabalu\""
+  ]
+ },
+ {
+  "Path": "run mesh leave",
+  "Help": "Take this firewall out of the mesh",
+  "Usage": "",
+  "More": "Takes this firewall out of the mesh: its tunnels to the other sites, their rules and what joining switched on in the routing are taken out and applied, and the other sites take out their tunnel to it by themselves.",
+  "Level": "admin",
+  "Examples": [
+   "run mesh leave"
   ]
  },
  {
