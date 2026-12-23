@@ -94,10 +94,11 @@
   "Path": "show plugins",
   "Help": "Programs of others on this firewall, and how they do",
   "Usage": "[find <text>] [count] [as json]",
-  "More": "Install one in System > Plugins.",
+  "More": "The plugins on this firewall and how each does, and those that can be installed. run plugin install puts one on.",
   "Level": "view",
   "Examples": [
-   "show plugins"
+   "show plugins",
+   "run plugin install attack-diary"
   ]
  },
  {
@@ -3010,6 +3011,49 @@
   ]
  },
  {
+  "Path": "run plugin install",
+  "Help": "Install a plugin and start it; without agree it says what the plugin may do",
+  "Usage": "<name> [agree]",
+  "More": "The name alone shows who made the plugin and what it may do; with agree it is installed and starts at once. A plugin runs as a user with no rights, closed in, with at most 256 MB of memory. The firewall refuses when too little memory is free. Its settings are on its own page in the web interface.",
+  "Level": "admin",
+  "Examples": [
+   "run plugin install attack-diary",
+   "run plugin install attack-diary agree"
+  ]
+ },
+ {
+  "Path": "run plugin remove",
+  "Help": "Stop a plugin and delete it with all it kept",
+  "Usage": "<name>",
+  "More": "Stops the plugin at once and deletes its settings and everything it kept. This cannot be undone; installing it again starts from nothing.",
+  "Level": "admin",
+  "Examples": [
+   "run plugin remove attack-diary"
+  ]
+ },
+ {
+  "Path": "run licence email",
+  "Help": "Register this firewall with an e-mail address; a letter asks to confirm it",
+  "Usage": "<e-mail> organisation <name>",
+  "More": "The short way to register a new firewall that is on the internet. It runs its 30-day trial at once; a letter goes to the address, and the link in it puts the firewall and its key in your account at the portal. After opening the link, run licence check shows the key.",
+  "Level": "admin",
+  "Examples": [
+   "run licence email aminah@example.com organisation \"Sekolah Contoh\"",
+   "run licence check"
+  ]
+ },
+ {
+  "Path": "run licence phone",
+  "Help": "Register this firewall with a phone: shows a QR code, or takes the phone's code",
+  "Usage": "[<code>]",
+  "More": "Registers without internet on this firewall. Alone it draws a QR code: scan it with a phone, register on the page that opens, and type the eight letters and digits the phone shows. The code only says that the firewall is registered; a licence you buy still comes from HibraOS, signed.",
+  "Level": "admin",
+  "Examples": [
+   "run licence phone",
+   "run licence phone K7PD 3XWM"
+  ]
+ },
+ {
   "Path": "run licence register",
   "Help": "Register this firewall and get its key: a code goes to your e-mail address",
   "Usage": "<e-mail> name <name> organisation <name> [phone <number>]",
@@ -3097,7 +3141,7 @@
   "Path": "run licence share-attacks",
   "Help": "Send reports of attacks from the internet to HibraOS for the threat map, or stop",
   "Usage": "on [agree] | off",
-  "More": "Off until you agree. On, the firewall reports each attack that comes from the internet to HibraOS about every 15 minutes: the attacker's address and country, the kind of attack, the port it went for, how often and when. Nothing of your own networks is sent: no device, no address of yours, no name, no rule, no content. \"on\" alone shows what is sent and asks; \"on agree\" says yes. Who agreed and when is kept and written in the audit log. Off tells HibraOS that this firewall stopped; what was sent before stays there.",
+  "More": "Off until you agree. On, the firewall reports each attack that comes from the internet to HibraOS about every 15 minutes: the attacker's address and country, the kind of attack, the port it went for, how often and when. The threat map on hibra.org shows the country this firewall is in, nothing finer. Nothing of your own networks is sent: no device, no address of yours, no name, no rule, no content. \"on\" alone shows what is sent and asks; \"on agree\" says yes. Who agreed and when is kept and written in the audit log. Off tells HibraOS that this firewall stopped; what was sent before stays there.",
   "Level": "admin",
   "Examples": [
    "run licence share-attacks on",

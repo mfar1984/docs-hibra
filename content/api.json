@@ -329,7 +329,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-22T15:42:46.5306841Z",
+     "created": "2026-12-23T06:06:48.3507246Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +338,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-22T15:42:46.5306841Z",
+     "passwordChanged": "2026-12-23T06:06:48.3507246Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -813,6 +813,15 @@
   "area": "",
   "areaLabel": "",
   "level": "",
+  "signIn": false,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/console/phone",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
   "signIn": false,
   "token": true
  },
@@ -3001,7 +3010,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-22T15:42:46Z",
+   "now": "2026-12-23T06:06:48Z",
    "running": {
     "list": []
    },
@@ -5737,7 +5746,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-22T15:42:46Z",
+   "now": "2026-12-23T06:06:48Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -8622,7 +8631,7 @@
     "inventory": [
      {
       "connections": 0,
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -8630,7 +8639,7 @@
      },
      {
       "connections": 0,
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -9776,7 +9785,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-22T15:42:46.5306841Z",
+   "passwordChanged": "2026-12-23T06:06:48.3507246Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -10055,6 +10064,24 @@
   "token": true
  },
  {
+  "method": "GET",
+  "path": "/api/v1/system/licence/phone",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/licence/phone",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
   "method": "PUT",
   "path": "/api/v1/system/licence/privacy",
   "area": "system",
@@ -10084,6 +10111,15 @@
  {
   "method": "POST",
   "path": "/api/v1/system/licence/register/confirm",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/licence/register/now",
   "area": "system",
   "areaLabel": "System settings",
   "level": "edit",
@@ -10145,6 +10181,15 @@
   "token": true
  },
  {
+  "method": "GET",
+  "path": "/api/v1/system/plugins/menu",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
   "method": "POST",
   "path": "/api/v1/system/plugins/offer",
   "area": "access",
@@ -10177,6 +10222,45 @@
   "area": "restore",
   "areaLabel": "Backup and restore",
   "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/system/start",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "blocked": "",
+   "cards": [],
+   "lan": {
+    "address": "",
+    "device": "",
+    "dhcp": true
+   },
+   "managed": false,
+   "set": false,
+   "show": true,
+   "wan": {
+    "address": "",
+    "device": "",
+    "gateway": "",
+    "mode": "dhcp",
+    "password": "",
+    "tag": 0,
+    "username": ""
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/start",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
   "signIn": true,
   "token": true
  },
@@ -13301,7 +13385,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-22T15:42:46Z",
+   "at": "2026-12-23T06:06:48Z",
    "maxSites": 16,
    "mesh": null,
    "networks": [],
@@ -13739,7 +13823,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd35:c844:af1b:1::1/64",
+    "address6": "fd27:2f3d:0819:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

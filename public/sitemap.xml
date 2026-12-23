@@ -669,6 +669,10 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-sign-in-services/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-security-check/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-certificate-request/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-plugin-install/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-plugin-remove/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-licence-email/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-licence-phone/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-licence-register/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-licence-code/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-licence-activate/</loc></url>

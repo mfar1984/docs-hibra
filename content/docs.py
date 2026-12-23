@@ -12,8 +12,8 @@ DOCS = [
    ch('Before you begin', 'What to have ready on the table.', 'What a unit needs', 'Ports and cables', 'What to ask your internet provider'),
    ch('Make the USB installer', 'Download HibraOS and put it on a USB stick.', 'Download the installer', 'Check the download (SHA-256)', 'Write it to a USB stick'),
    ch('Install HibraOS', 'Start the unit from the stick. The chosen disk is erased.', 'Start from the USB stick', 'Choose the disk', 'Remove the stick and restart'),
-   ch('First setup', 'A few questions at the screen, then the web interface opens.', 'Choose the internet and network ports', 'DHCP, fixed address or PPPoE', 'Make the administrator', 'Or do it in a browser, with the setup code'),
-   ch('Sign in for the first time', 'Open the web interface from a computer on your network.', 'Open the address', 'The certificate warning, and why it shows', 'The setup wizard'),
+   ch('First start', 'The firewall sets its ports by itself. You answer five short questions.', 'Put the cables in', 'Open 192.168.100.254', 'Make your account, with the setup code on the screen', 'Internet, network and kind of place', 'Register it'),
+   ch('Sign in for the first time', 'Open the web interface from a computer on your network.', 'Open the address', 'The certificate warning, and why it shows'),
    ch('Check that it works', 'Five minutes before you leave it running.', 'Devices get an address', 'The internet works', 'Make the first backup', 'Turn on two-step sign-in')),
   doc('Activation', 'Register, get the key, add a licence', 'activation', *ACTIVATION)]],
  ['Guides', [
@@ -57,5 +57,5 @@ DOCS = [
   doc('Brochures', 'HibraOS in a few pages, PDF', 'brochures', ch('Brochures', 'To hand to someone who decides.', 'HibraOS at a glance', 'For schools', 'For business')),
   doc('Whitepapers', 'How HibraOS works, in depth', 'whitepapers', ch('Whitepapers', 'For those who want to know how.', 'How a packet is judged', 'Why a change cannot lock you out', 'Filtering by DNS', 'Two firewalls as one'))]],
 ]
-PATH = [['Getting started', 'Install it', 'Make the USB stick, install, and answer a few questions.'], ['Activation', 'Activate it', 'Register the firewall with your e-mail address. It gets its key at once.'],
+PATH = [['Getting started', 'Install it', 'Make the USB stick, install, and answer a few questions.'], ['Activation', 'Activate it', 'Register the firewall with your e-mail address or your phone.'],
         ['How-to guides', 'Set it up', 'Your line, VPN, filtering and backups, one job at a time.'], ['Administrator guide', 'Run it', 'Every page of the web interface, explained.']]
