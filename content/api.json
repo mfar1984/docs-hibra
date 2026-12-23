@@ -329,7 +329,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-23T06:06:48.3507246Z",
+     "created": "2026-12-23T15:38:58.5982435Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +338,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-23T06:06:48.3507246Z",
+     "passwordChanged": "2026-12-23T15:38:58.5982435Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -819,9 +819,9 @@
  {
   "method": "POST",
   "path": "/api/v1/console/phone",
-  "area": "access",
-  "areaLabel": "Users and access",
-  "level": "edit",
+  "area": "",
+  "areaLabel": "",
+  "level": "",
   "signIn": false,
   "token": true
  },
@@ -3010,7 +3010,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-23T06:06:48Z",
+   "now": "2026-12-23T15:38:58Z",
    "running": {
     "list": []
    },
@@ -5746,7 +5746,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-23T06:06:48Z",
+   "now": "2026-12-23T15:38:58Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7604,6 +7604,87 @@
   "area": "",
   "areaLabel": "",
   "level": "",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/system/archive",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/system/archive",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/archive/away",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/archive/back",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/archive/check",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/system/archive/download",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/system/archive/lines",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/archive/passphrase",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/archive/send",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
   "signIn": true,
   "token": true
  },
@@ -9785,7 +9866,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-23T06:06:48.3507246Z",
+   "passwordChanged": "2026-12-23T15:38:58.5982435Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -10154,6 +10235,15 @@
   "token": true
  },
  {
+  "method": "GET",
+  "path": "/api/v1/system/plugins/example",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
   "method": "POST",
   "path": "/api/v1/system/plugins/file",
   "area": "access",
@@ -10200,6 +10290,15 @@
  },
  {
   "method": "POST",
+  "path": "/api/v1/system/plugins/own",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
   "path": "/api/v1/system/plugins/remove",
   "area": "access",
   "areaLabel": "Users and access",
@@ -10228,9 +10327,9 @@
  {
   "method": "GET",
   "path": "/api/v1/system/start",
-  "area": "access",
-  "areaLabel": "Users and access",
-  "level": "edit",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
   "signIn": true,
   "token": true,
   "answer": {
@@ -10258,8 +10357,8 @@
  {
   "method": "POST",
   "path": "/api/v1/system/start",
-  "area": "access",
-  "areaLabel": "Users and access",
+  "area": "system",
+  "areaLabel": "System settings",
   "level": "edit",
   "signIn": true,
   "token": true
@@ -10270,6 +10369,33 @@
   "area": "",
   "areaLabel": "",
   "level": "",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/system/storage",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/system/storage",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/storage/try",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
   "signIn": true,
   "token": true
  },
@@ -13385,7 +13511,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-23T06:06:48Z",
+   "at": "2026-12-23T15:38:58Z",
    "maxSites": 16,
    "mesh": null,
    "networks": [],
@@ -13823,7 +13949,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd27:2f3d:0819:1::1/64",
+    "address6": "fd64:02d3:262c:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

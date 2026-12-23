@@ -1177,6 +1177,38 @@
   ]
  },
  {
+  "Path": "show storage",
+  "Help": "The outside storage: where it is, and this firewall's key for it",
+  "Usage": "",
+  "More": "The outside storage takes what grows, such as the log archive, so the firewall itself stays light. This also shows the public key the firewall signs in with to an SFTP server.",
+  "Level": "view",
+  "Examples": [
+   "show storage"
+  ]
+ },
+ {
+  "Path": "show archive",
+  "Help": "The log archive: each day that was sent, or one day's logs",
+  "Usage": "[<day>]",
+  "More": "One line for each day: on the storage, waiting to be sent, or missing or changed there. With a day it lists that day's logs. Install the archive with run plugin install log-archive.",
+  "Level": "view",
+  "Examples": [
+   "show archive",
+   "show archive 2026-12-14"
+  ]
+ },
+ {
+  "Path": "show archive-lines",
+  "Help": "The lines of a day that is on the firewall: today, or one that was brought back",
+  "Usage": "<day> [log <log>] [from <hh:mm>] [to <hh:mm>] [text <words>]",
+  "More": "Reads the logs of today, or of a day that run archive back fetched. The logs are firewall, dns, web, security, vpn, system and audit. The lines say which sites people opened, so it takes an administrator.",
+  "Level": "admin",
+  "Examples": [
+   "show archive-lines 2026-12-14 log dns text example.com",
+   "show archive-lines 2026-12-14 from 09:00 to 17:30"
+  ]
+ },
+ {
   "Path": "show version",
   "Help": "An earlier version of the settings: what it changed, and what going back would change",
   "Usage": "<number>",
@@ -3008,6 +3040,98 @@
   "Level": "admin",
   "Examples": [
    "run mesh leave"
+  ]
+ },
+ {
+  "Path": "run storage sftp",
+  "Help": "Connect a server over SFTP: tries it, and asks you about its key",
+  "Usage": "<server> user <account> folder <folder> [port <number>] [password]",
+  "More": "Any server with SSH: Linux, a NAS, or Windows with OpenSSH. The firewall signs in with its own key: the first try shows the line to add to the account on the server. With the word password at the end it asks for the account's password instead. It shows the server's key once for you to compare; from then on no other server is taken for it. A test file is written, read back and deleted before anything is saved.",
+  "Level": "admin",
+  "Examples": [
+   "run storage sftp backup.example.com user hibra folder /volume1/logs",
+   "run storage sftp 192.168.1.20 user hibra folder logs port 2222 password"
+  ]
+ },
+ {
+  "Path": "run storage s3",
+  "Help": "Connect S3-style cloud storage",
+  "Usage": "<https address> bucket <bucket> user <access key ID> [region <region>] [folder <folder>]",
+  "More": "Amazon S3 and the clouds and programs that speak its language: Alibaba Cloud, Oracle, Google with an HMAC key, MinIO. The secret key is asked for and never shown again. Give the key rights to this one bucket only.",
+  "Level": "admin",
+  "Examples": [
+   "run storage s3 https://s3.eu-central-1.amazonaws.com bucket office-logs user AKIAEXAMPLE region eu-central-1 folder hibra"
+  ]
+ },
+ {
+  "Path": "run storage webdav",
+  "Help": "Connect a WebDAV folder",
+  "Usage": "<https address> user <account> [folder <folder>]",
+  "More": "A folder of Nextcloud, ownCloud or a NAS. The account's password is asked for; use an app password where the server has them.",
+  "Level": "admin",
+  "Examples": [
+   "run storage webdav https://cloud.example.com/remote.php/dav/files/hibra user hibra folder logs"
+  ]
+ },
+ {
+  "Path": "run storage off",
+  "Help": "Take the storage off; what is on it stays",
+  "Usage": "",
+  "More": "Nothing is sent any more once this is applied. Plugins that need the storage stop until there is one again. What is on it is not touched.",
+  "Level": "admin",
+  "Examples": [
+   "run storage off"
+  ]
+ },
+ {
+  "Path": "run archive passphrase",
+  "Help": "Set the passphrase the archives are locked with",
+  "Usage": "",
+  "More": "Every archive is locked with a key made of this passphrase before it leaves the firewall. The firewall keeps the key, not the passphrase. A new passphrase is for archives made from now on; the firewall still opens the older ones. Make a backup afterwards: it holds the key.",
+  "Level": "admin",
+  "Examples": [
+   "run archive passphrase"
+  ]
+ },
+ {
+  "Path": "run archive send",
+  "Help": "Seal and send the days that wait, now",
+  "Usage": "",
+  "More": "A day is sealed and sent by itself after it is over, at the hour you chose. This does it now for the days that are over and not sent yet.",
+  "Level": "admin",
+  "Examples": [
+   "run archive send"
+  ]
+ },
+ {
+  "Path": "run archive check",
+  "Help": "Look now whether the storage still has every day",
+  "Usage": "",
+  "More": "The firewall looks through the storage once a day by itself: a file that was deleted or changed there shows in show archive. This looks now.",
+  "Level": "admin",
+  "Examples": [
+   "run archive check"
+  ]
+ },
+ {
+  "Path": "run archive back",
+  "Help": "Bring a day back to the firewall, all its logs or some",
+  "Usage": "<day> [<log> ...]",
+  "More": "Fetches a day from the storage, checks its signature and opens it. It stays on the firewall for some days, 7 unless you chose another number, and is then deleted here.",
+  "Level": "admin",
+  "Examples": [
+   "run archive back 2026-12-14",
+   "run archive back 2026-12-14 dns web"
+  ]
+ },
+ {
+  "Path": "run archive away",
+  "Help": "Delete a day that was brought back from the firewall; the storage keeps it",
+  "Usage": "<day>",
+  "More": "For a day you are done with before its time here is over.",
+  "Level": "admin",
+  "Examples": [
+   "run archive away 2026-12-14"
   ]
  },
  {

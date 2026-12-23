@@ -724,6 +724,9 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-health-messages/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-services/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-backups/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-storage/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-archive/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-archive-lines/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-disks/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-support-files/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-system-copies/</loc></url>
@@ -752,6 +755,15 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-restart-tailscale/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-restart-ups/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-restart-tunnel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-storage-sftp/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-storage-s3/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-storage-webdav/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-storage-off/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-archive-passphrase/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-archive-send/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-archive-check/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-archive-back/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-archive-away/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-support-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-system-copy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-back-to-copy/</loc></url>
@@ -847,6 +859,7 @@
   <url><loc>https://docs.hibra.org/activation/trial-and-licence/</loc></url>
   <url><loc>https://docs.hibra.org/activation/your-fw-hibraos-com-name/</loc></url>
   <url><loc>https://docs.hibra.org/activation/if-something-goes-wrong/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>
   <url><loc>https://docs.hibra.org/api/how-it-answers/</loc></url>
   <url><loc>https://docs.hibra.org/api/every-endpoint/</loc></url>

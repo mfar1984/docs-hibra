@@ -6,6 +6,7 @@ def S(*ids): return [x for i in ids for x in SEC[i]]
 def ch(n, lead, *s): return dict(n=n, l=lead, s=list(s))
 def doc(n, note, url, *c): return dict(n=n, t=note, u=url, c=list(c))
 from activation import ACTIVATION
+from archive import ARCHIVE
 DOCS = [
  ['Start here', [
   doc('Getting started', 'From the box to the first device online', 'getting-started',
@@ -30,7 +31,7 @@ DOCS = [
    ch('Work from elsewhere', 'Reach your network safely.', 'Connect a phone with WireGuard', 'Connect staff with OpenVPN', 'Join two sites with IPsec'),
    ch('Open something to the internet', 'Let others in to one place only.', 'Open a port to a server', 'Publish a website with its own certificate'),
    ch('Control use', 'Who may open what, and how fast.', 'A safe profile for children or students', 'Block an application', 'Limit a device’s speed', 'A sign-in page for guests'),
-   ch('Keep it running', 'For the day something breaks.', 'Backups by themselves', 'Set up a pair (HA)', 'Update the firewall')),
+   ch('Keep it running', 'For the day something breaks.', 'Backups by themselves', 'Set up a pair (HA)', 'Update the firewall'), ARCHIVE),
   doc('Troubleshooting and FAQ', 'What you see, and what to do', 'help',
    ch('Cannot get in', 'The web interface or the command line does not open.', 'The page does not open', 'Lost password', 'Too many failed sign-ins', 'The certificate warning'),
    ch('No internet, or slow', 'Find which part is at fault.', 'No internet for everyone', 'No internet for one device', 'It is slow'),
