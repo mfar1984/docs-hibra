@@ -7413,7 +7413,7 @@
   "Path": "add ipsec-group-network",
   "Help": "Addresses of their own for groups of the people who dial in with IPsec",
   "Usage": "<group> network <network> [dns <address> | usual]",
-  "More": "People of the group get an address from here, so a rule can be for them alone. Everybody else gets one from the network of ipsec-clients.",
+  "More": "People of the group get an address from here, so a rule can be for them alone. Everybody else gets one from the network of ipsec-clients. It works with certificates and with RADIUS; with passwords kept on the firewall everybody gets one from ipsec-clients.",
   "Level": "edit",
   "Examples": [
    "add ipsec-group-network partners network 10.31.0.0/24 dns 10.31.0.1"

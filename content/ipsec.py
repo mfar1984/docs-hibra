@@ -32,10 +32,10 @@ IPSEC = ch('Join sites and devices with IPsec', 'Works with nearly every firewal
     ['h', 'Let phones and computers in'],
     ['steps', [
         ['Open the tab Phones and computers', 'Press Set up step by step.'],
-        ['Say what a device shows', 'A certificate needs nothing typed and works everywhere. With RADIUS people use the name and password your sign-in server knows.'],
+        ['Say what a device shows', 'A certificate needs nothing typed and works everywhere. With RADIUS people use the name and password your sign-in server knows. Name and password keeps them on the firewall, for the VPN alone.'],
         ['Give the address they dial', 'A name that follows your address survives a change of it.'],
         ['Finish, then add the people', 'With a device’s name when they have several.'],
         ['Press Get the file, choose the device, then Save the file or Make a link', 'The link works once.'],
         ['Apply', 'Files made before that work from then on.']]],
-    ['p', 'A lost device is taken back with the bin at the end of its row. It is cut off at once, and the person’s other devices go on. Under Addresses by group a group gets a range of its own, so a rule can be for that group.'],
+    ['p', 'A lost device is taken back with the bin at the end of its row. It is cut off at once, and the person’s other devices go on. Under Addresses by group a group gets a range of its own, so a rule can be for that group. That works with certificates and with RADIUS; with passwords kept on the firewall everybody gets an address from the same network.'],
     ['term', '> change ipsec-clients on yes dial vpn.example.com network 10.30.0.0/24\n> add vpn-user aina devices phone\n> run ipsec-link aina device phone for apple\n> run ipsec-take-back aina device phone'])
