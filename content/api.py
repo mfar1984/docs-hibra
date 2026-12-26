@@ -18,6 +18,7 @@ PARTS = [
  ('ha', 'High availability', 'The pair, its state and what it keeps the same.'),
  ('access', 'Accounts and roles', 'Who may sign in, with which rights, and every access token.'),
  ('diagnostics', 'Diagnostics', 'Tests, captures, logs and tables.'),
+ ('modules', 'Plugins', 'Cloud applications, Vulnerabilities, Attack simulation, Cloud posture and Microsoft Sentinel, once installed.'),
  ('overview', 'Overview', 'The figures of the dashboard.'),
  ('reports', 'Reports', 'Reports and what is sent by itself.'),
  ('weblog', 'Web log', 'Sites visited.'),

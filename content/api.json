@@ -37,7 +37,8 @@
     "recheckMinutes": 15,
     "servers": []
    },
-   "saved": {}
+   "saved": {},
+   "usedBy": {}
   }
  },
  {
@@ -118,7 +119,7 @@
   "answer": {
    "areas": [
     {
-     "edit": "Change those settings and run their checks. Changes wait as pending until someone applies them.",
+     "edit": "Change those settings and run their checks. Which keys sign in over SSH, the support session, where updates come from and updates from a file also take Users ...",
      "id": "system",
      "label": "System settings",
      "view": "See System \u003e General and the firewall's status."
@@ -329,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-23T15:38:58.5982435Z",
+     "created": "2026-12-26T02:54:21.7855554Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -338,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-23T15:38:58.5982435Z",
+     "passwordChanged": "2026-12-26T02:54:21.7855554Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -885,6 +886,7 @@
     "known": [],
     "limits": []
    },
+   "groupHeld": {},
    "groupUse": {},
    "kinds": [
     "phone",
@@ -1974,6 +1976,7 @@
        "required": true
       }
      ],
+     "fillsIn": "A",
      "home": "https://www.duckdns.org/spec.jsp",
      "hosts": [
       "www.duckdns.org"
@@ -2399,6 +2402,30 @@
      "https": false,
      "id": "cloudflare-2",
      "name": "Cloudflare (second)",
+     "path": "",
+     "port": 853,
+     "tls": true,
+     "tlsName": "cloudflare-dns.com"
+    }
+   ],
+   "presets6": [
+    {
+     "address": "2606:4700:4700::1111",
+     "gateway": "",
+     "https": false,
+     "id": "cloudflare-v6",
+     "name": "Cloudflare, IPv6",
+     "path": "",
+     "port": 853,
+     "tls": true,
+     "tlsName": "cloudflare-dns.com"
+    },
+    {
+     "address": "2606:4700:4700::1001",
+     "gateway": "",
+     "https": false,
+     "id": "cloudflare-v6-2",
+     "name": "Cloudflare, IPv6 (second)",
      "path": "",
      "port": 853,
      "tls": true,
@@ -3010,7 +3037,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-23T15:38:58Z",
+   "now": "2026-12-26T02:54:21Z",
    "running": {
     "list": []
    },
@@ -3359,6 +3386,15 @@
   "token": true,
   "answer": {
    "applied": {
+    "accept": true,
+    "enabled": false,
+    "port": 9443,
+    "sections": [
+     "rules",
+     "nat"
+    ]
+   },
+   "draft": {
     "accept": true,
     "enabled": false,
     "port": 9443,
@@ -3740,6 +3776,943 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/modules/attack-sim",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/modules/attack-sim",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/attack-sim/fix",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/attack-sim/run",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/modules/attack-sim/runs/{id}",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/modules/cloud-apps",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "acted": {},
+   "acts": [],
+   "catalogue": [
+    {
+     "category": "social",
+     "description": "Facebook's website and app.",
+     "domains": [
+      "facebook.com",
+      "facebook.net"
+     ],
+     "facts": {
+      "adminRecord": "n",
+      "certificate": "",
+      "country": "United States",
+      "deletes": "y",
+      "encrypted": "y",
+      "files": "y",
+      "madeFor": "private",
+      "noAccount": "n",
+      "providerReads": "y",
+      "twoStep": "y"
+     },
+     "id": "facebook",
+     "name": "Facebook",
+     "note": "Pictures and videos come from fbcdn.net, which Instagram and Messenger share, so that name is left out.",
+     "own": false,
+     "points": [
+      {
+       "got": 0,
+       "of": 2,
+       "what": "Made for companies"
+      },
+      {
+       "got": 1,
+       "of": 1,
+       "what": "An account is needed"
+      }
+     ],
+     "rated": true,
+     "score": 4
+    },
+    {
+     "category": "social",
+     "description": "Instagram's website and app.",
+     "domains": [
+      "instagram.com",
+      "cdninstagram.com"
+     ],
+     "facts": {
+      "adminRecord": "n",
+      "certificate": "",
+      "country": "United States",
+      "deletes": "y",
+      "encrypted": "y",
+      "files": "y",
+      "madeFor": "private",
+      "noAccount": "n",
+      "providerReads": "y",
+      "twoStep": "y"
+     },
+     "id": "instagram",
+     "name": "Instagram",
+     "note": "Some pictures come from fbcdn.net, shared with Facebook, which is left out.",
+     "own": false,
+     "points": [
+      {
+       "got": 0,
+       "of": 2,
+       "what": "Made for companies"
+      },
+      {
+       "got": 1,
+       "of": 1,
+       "what": "An account is needed"
+      }
+     ],
+     "rated": true,
+     "score": 4
+    }
+   ],
+   "categories": [
+    {
+     "description": "Feeds, posts and short videos.",
+     "id": "social",
+     "name": "Social media"
+    },
+    {
+     "description": "Streaming services. They use the most bandwidth.",
+     "id": "video",
+     "name": "Video and music"
+    }
+   ],
+   "choices": {
+    "draft": {
+     "action": {
+      "4shared": "allow",
+      "acronis": "allow",
+      "airtable": "allow",
+      "aliexpress": "allow",
+      "amazon": "allow",
+      "anydesk": "allow",
+      "atlassian": "allow",
+      "aws-s3": "allow",
+      "azure-blob": "allow",
+      "backblaze": "allow",
+      "baidu-pan": "allow",
+      "battle-net": "allow",
+      "bilibili": "allow",
+      "bitbucket": "allow",
+      "bittorrent": "allow",
+      "box": "allow",
+      "canva": "allow",
+      "carbonite": "allow",
+      "character-ai": "allow",
+      "chatgpt": "allow",
+      "chrome-remote-desktop": "allow",
+      "claude": "allow",
+      "cloudflare-warp": "allow",
+      "codeberg": "allow",
+      "copilot": "allow",
+      "crashplan": "allow",
+      "dailymotion": "allow",
+      "deepseek": "allow",
+      "discord": "allow",
+      "disney-plus": "allow",
+      "docker-hub": "allow",
+      "dropbox": "allow",
+      "ea": "allow",
+      "ebay": "allow",
+      "epic-games": "allow",
+      "evernote": "allow",
+      "expressvpn": "allow",
+      "facebook": "allow",
+      "fastmail": "allow",
+      "file-io": "allow",
+      "filemail": "allow",
+      "ftp": "allow",
+      "garena": "allow",
+      "gemini": "allow",
+      "github": "allow",
+      "gitlab": "allow",
+      "gmail": "allow",
+      "gmx": "allow",
+      "gofile": "allow",
+      "google-chat": "allow",
+      "google-cloud-storage": "allow",
+      "google-docs": "allow",
+      "google-drive": "allow",
+      "google-meet": "allow",
+      "gotomeeting": "allow",
+      "grok": "allow",
+      "hightail": "allow",
+      "hola": "allow",
+      "hoyoverse": "allow",
+      "huggingface": "allow",
+      "icloud": "allow",
+      "idrive": "allow",
+      "instagram": "allow",
+      "ipsec": "allow",
+      "iqiyi": "allow",
+      "jitsi": "allow",
+      "lazada": "allow",
+      "line": "allow",
+      "linkedin": "allow",
+      "logmein": "allow",
+      "mail-ru": "allow",
+      "mattermost": "allow",
+      "max": "allow",
+      "mediafire": "allow",
+      "mega": "allow",
+      "messenger": "allow",
+      "microsoft-365": "allow",
+      "microsoft-365-mail": "allow",
+      "minecraft": "allow",
+      "miro": "allow",
+      "mistral": "allow",
+      "mobile-legends": "allow",
+      "ms-teams": "allow",
+      "netflix": "allow",
+      "nextcloud": "allow",
+      "ngrok": "allow",
+      "nintendo": "allow",
+      "nordvpn": "allow",
+      "notion": "allow",
+      "npm": "allow",
+      "onedrive": "allow",
+      "outlook-com": "allow",
+      "parsec": "allow",
+      "pastebin": "allow",
+      "pcloud": "allow",
+      "perplexity": "allow",
+      "pinterest": "allow",
+      "playstation": "allow",
+      "poe": "allow",
+      "prime-video": "allow",
+      "proton-drive": "allow",
+      "proton-mail": "allow",
+      "protonvpn": "allow",
+      "psiphon": "allow",
+      "pubg": "allow",
+      "rdp": "allow",
+      "reddit": "allow",
+      "riot-games": "allow",
+      "roblox": "allow",
+      "rustdesk": "allow",
+      "sendanywhere": "allow",
+      "sharepoint": "allow",
+      "shein": "allow",
+      "shopee": "allow",
+      "signal": "allow",
+      "skype": "allow",
+      "slack": "allow",
+      "smash": "allow",
+      "smb-internet": "allow",
+      "snapchat": "allow",
+      "soundcloud": "allow",
+      "sourceforge": "allow",
+      "splashtop": "allow",
+      "spotify": "allow",
+      "ssh": "allow",
+      "steam": "allow",
+      "surfshark": "allow",
+      "swisstransfer": "allow",
+      "sync-com": "allow",
+      "tailscale-app": "allow",
+      "teamviewer": "allow",
+      "telegram": "allow",
+      "telnet": "allow",
+      "temu": "allow",
+      "terabox": "allow",
+      "threads": "allow",
+      "tiktok": "allow",
+      "tor": "allow",
+      "transfer-sh": "allow",
+      "transfernow": "allow",
+      "trello": "allow",
+      "tumblr": "allow",
+      "tuta": "allow",
+      "twitch": "allow",
+      "viber": "allow",
+      "vimeo": "allow",
+      "viu": "allow",
+      "vnc": "allow",
+      "wasabi": "allow",
+      "webex": "allow",
+      "wechat": "allow",
+      "wetransfer": "allow",
+      "whatsapp": "allow",
+      "whereby": "allow",
+      "windscribe": "allow",
+      "x-twitter": "allow",
+      "xbox": "allow",
+      "yahoo-mail": "allow",
+      "yandex-disk": "allow",
+      "youtube": "allow",
+      "zerotier": "allow",
+      "zoho": "allow",
+      "zoho-mail": "allow",
+      "zoom": "allow"
+     },
+     "chosen": []
+    },
+    "running": {
+     "action": {
+      "4shared": "allow",
+      "acronis": "allow",
+      "airtable": "allow",
+      "aliexpress": "allow",
+      "amazon": "allow",
+      "anydesk": "allow",
+      "atlassian": "allow",
+      "aws-s3": "allow",
+      "azure-blob": "allow",
+      "backblaze": "allow",
+      "baidu-pan": "allow",
+      "battle-net": "allow",
+      "bilibili": "allow",
+      "bitbucket": "allow",
+      "bittorrent": "allow",
+      "box": "allow",
+      "canva": "allow",
+      "carbonite": "allow",
+      "character-ai": "allow",
+      "chatgpt": "allow",
+      "chrome-remote-desktop": "allow",
+      "claude": "allow",
+      "cloudflare-warp": "allow",
+      "codeberg": "allow",
+      "copilot": "allow",
+      "crashplan": "allow",
+      "dailymotion": "allow",
+      "deepseek": "allow",
+      "discord": "allow",
+      "disney-plus": "allow",
+      "docker-hub": "allow",
+      "dropbox": "allow",
+      "ea": "allow",
+      "ebay": "allow",
+      "epic-games": "allow",
+      "evernote": "allow",
+      "expressvpn": "allow",
+      "facebook": "allow",
+      "fastmail": "allow",
+      "file-io": "allow",
+      "filemail": "allow",
+      "ftp": "allow",
+      "garena": "allow",
+      "gemini": "allow",
+      "github": "allow",
+      "gitlab": "allow",
+      "gmail": "allow",
+      "gmx": "allow",
+      "gofile": "allow",
+      "google-chat": "allow",
+      "google-cloud-storage": "allow",
+      "google-docs": "allow",
+      "google-drive": "allow",
+      "google-meet": "allow",
+      "gotomeeting": "allow",
+      "grok": "allow",
+      "hightail": "allow",
+      "hola": "allow",
+      "hoyoverse": "allow",
+      "huggingface": "allow",
+      "icloud": "allow",
+      "idrive": "allow",
+      "instagram": "allow",
+      "ipsec": "allow",
+      "iqiyi": "allow",
+      "jitsi": "allow",
+      "lazada": "allow",
+      "line": "allow",
+      "linkedin": "allow",
+      "logmein": "allow",
+      "mail-ru": "allow",
+      "mattermost": "allow",
+      "max": "allow",
+      "mediafire": "allow",
+      "mega": "allow",
+      "messenger": "allow",
+      "microsoft-365": "allow",
+      "microsoft-365-mail": "allow",
+      "minecraft": "allow",
+      "miro": "allow",
+      "mistral": "allow",
+      "mobile-legends": "allow",
+      "ms-teams": "allow",
+      "netflix": "allow",
+      "nextcloud": "allow",
+      "ngrok": "allow",
+      "nintendo": "allow",
+      "nordvpn": "allow",
+      "notion": "allow",
+      "npm": "allow",
+      "onedrive": "allow",
+      "outlook-com": "allow",
+      "parsec": "allow",
+      "pastebin": "allow",
+      "pcloud": "allow",
+      "perplexity": "allow",
+      "pinterest": "allow",
+      "playstation": "allow",
+      "poe": "allow",
+      "prime-video": "allow",
+      "proton-drive": "allow",
+      "proton-mail": "allow",
+      "protonvpn": "allow",
+      "psiphon": "allow",
+      "pubg": "allow",
+      "rdp": "allow",
+      "reddit": "allow",
+      "riot-games": "allow",
+      "roblox": "allow",
+      "rustdesk": "allow",
+      "sendanywhere": "allow",
+      "sharepoint": "allow",
+      "shein": "allow",
+      "shopee": "allow",
+      "signal": "allow",
+      "skype": "allow",
+      "slack": "allow",
+      "smash": "allow",
+      "smb-internet": "allow",
+      "snapchat": "allow",
+      "soundcloud": "allow",
+      "sourceforge": "allow",
+      "splashtop": "allow",
+      "spotify": "allow",
+      "ssh": "allow",
+      "steam": "allow",
+      "surfshark": "allow",
+      "swisstransfer": "allow",
+      "sync-com": "allow",
+      "tailscale-app": "allow",
+      "teamviewer": "allow",
+      "telegram": "allow",
+      "telnet": "allow",
+      "temu": "allow",
+      "terabox": "allow",
+      "threads": "allow",
+      "tiktok": "allow",
+      "tor": "allow",
+      "transfer-sh": "allow",
+      "transfernow": "allow",
+      "trello": "allow",
+      "tumblr": "allow",
+      "tuta": "allow",
+      "twitch": "allow",
+      "viber": "allow",
+      "vimeo": "allow",
+      "viu": "allow",
+      "vnc": "allow",
+      "wasabi": "allow",
+      "webex": "allow",
+      "wechat": "allow",
+      "wetransfer": "allow",
+      "whatsapp": "allow",
+      "whereby": "allow",
+      "windscribe": "allow",
+      "x-twitter": "allow",
+      "xbox": "allow",
+      "yahoo-mail": "allow",
+      "yandex-disk": "allow",
+      "youtube": "allow",
+      "zerotier": "allow",
+      "zoho": "allow",
+      "zoho-mail": "allow",
+      "zoom": "allow"
+     },
+     "chosen": []
+    }
+   },
+   "columns": [
+    {
+     "name": "time",
+     "what": "When the connection ended or was stopped, in UTC, as 2026-12-24T09:30:00Z"
+    },
+    {
+     "name": "device_address",
+     "what": "The address of the device that opened it"
+    }
+   ],
+   "counted": true,
+   "devices": [],
+   "draft": {
+    "apps": {},
+    "enabled": true,
+    "keepDays": 90,
+    "logDays": 7,
+    "policies": [],
+    "ready": {
+     "aiMB": 0,
+     "lowBelow": 0,
+     "newBelow": 0,
+     "nightFrom": "",
+     "nightRest": false,
+     "nightTo": "",
+     "remote": false,
+     "transferFor": "nobody",
+     "transferWho": []
+    },
+    "restDays": [
+     "sat",
+     "sun"
+    ],
+    "takeMB": 5,
+    "unusualMB": 200,
+    "unusualTimes": 3
+   },
+   "groups": [],
+   "installed": false,
+   "limits": {
+    "maxKeepDays": 365,
+    "maxLogDays": 30,
+    "minKeepDays": 7,
+    "nightMB": 5,
+    "policies": 30,
+    "policyMB": 1000000,
+    "policyName": 60,
+    "takeMB": 10000,
+    "times": 100,
+    "who": 50
+   },
+   "logDays": [],
+   "logHeader": "time,device_address,user,destination_name,destination_address,destination_port,bytes_sent,bytes_received,action",
+   "people": [],
+   "peopleGroups": [],
+   "plugin": {
+    "daysLeft": 0,
+    "ended": false,
+    "known": false,
+    "trial": false
+   },
+   "policies": [],
+   "problem": "",
+   "reading": false,
+   "running": {
+    "apps": {},
+    "enabled": true,
+    "keepDays": 90,
+    "logDays": 7,
+    "policies": [],
+    "ready": {
+     "aiMB": 0,
+     "lowBelow": 0,
+     "newBelow": 0,
+     "nightFrom": "",
+     "nightRest": false,
+     "nightTo": "",
+     "remote": false,
+     "transferFor": "nobody",
+     "transferWho": []
+    },
+    "restDays": [
+     "sat",
+     "sun"
+    ],
+    "takeMB": 5,
+    "unusualMB": 200,
+    "unusualTimes": 3
+   },
+   "some": false,
+   "stopped": "",
+   "timezone": "Etc/UTC"
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/modules/cloud-apps",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/cloud-apps/decide",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/modules/cloud-apps/log",
+  "area": "web",
+  "areaLabel": "Web log",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/modules/cloud-apps/report",
+  "area": "web",
+  "areaLabel": "Web log",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/modules/cloud-posture",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/modules/cloud-posture",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/cloud-posture/accounts",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/cloud-posture/accounts/remove",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/cloud-posture/accounts/try",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/cloud-posture/aside",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/cloud-posture/read",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/modules/sentinel",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "backlogBytes": 0,
+   "backlogLines": 0,
+   "backlogMax": 0,
+   "columns": [
+    {
+     "name": "TimeGenerated",
+     "type": "datetime"
+    },
+    {
+     "name": "Computer",
+     "type": "string"
+    }
+   ],
+   "connected": false,
+   "cutOffPath": "...",
+   "draft": {
+    "caCert": "",
+    "clientId": "",
+    "clientSecret": "",
+    "enabled": false,
+    "endpoint": "",
+    "host": "",
+    "logs": [
+     "audit",
+     "security"
+    ],
+    "mode": "collector",
+    "port": 514,
+    "respond": false,
+    "ruleId": "",
+    "stream": "Custom-HibraOS_CL",
+    "tenantId": "",
+    "transport": "tcp"
+   },
+   "dropped": 0,
+   "installed": false,
+   "lastError": "",
+   "letBackPath": "...",
+   "logs": [
+    "system",
+    "packets"
+   ],
+   "maxMinutes": 10080,
+   "mode": "",
+   "plugin": {
+    "daysLeft": 0,
+    "ended": false,
+    "known": false,
+    "trial": false
+   },
+   "running": {
+    "caCert": "",
+    "clientId": "",
+    "clientSecret": "",
+    "enabled": false,
+    "endpoint": "",
+    "host": "",
+    "logs": [
+     "audit",
+     "security"
+    ],
+    "mode": "collector",
+    "port": 514,
+    "respond": false,
+    "ruleId": "",
+    "stream": "Custom-HibraOS_CL",
+    "tenantId": "",
+    "transport": "tcp"
+   },
+   "secretSet": false,
+   "stopped": "",
+   "text": "",
+   "timezone": "Etc/UTC",
+   "today": {}
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/modules/sentinel",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/sentinel/cut-off",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/sentinel/let-back",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/sentinel/test",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/modules/vulnerabilities",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "apart": [],
+   "apartDays": 7,
+   "attacked": 0,
+   "draft": {
+    "enabled": false,
+    "hour": 3,
+    "kevUrl": "",
+    "listUrl": "",
+    "networks": [],
+    "scan": false,
+    "scanHour": 1
+   },
+   "findings": [],
+   "installed": false,
+   "list": {
+    "attackedNow": 0,
+    "day": "",
+    "problem": "",
+    "records": 0,
+    "running": false
+   },
+   "maxFileMb": 64,
+   "nessus": {
+    "file": "",
+    "findings": 0,
+    "skipped": 0
+   },
+   "networks": [],
+   "plugin": {
+    "daysLeft": 0,
+    "ended": false,
+    "known": false,
+    "trial": false
+   },
+   "products": 0,
+   "running": {
+    "enabled": false,
+    "hour": 3,
+    "kevUrl": "",
+    "listUrl": "",
+    "networks": [],
+    "scan": false,
+    "scanHour": 1
+   },
+   "scan": {
+    "devices": 0,
+    "looked": 0,
+    "problem": "",
+    "running": false,
+    "services": 0
+   },
+   "stopped": "",
+   "timezone": "Etc/UTC",
+   "total": 0
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/modules/vulnerabilities",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/vulnerabilities/apart",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/vulnerabilities/back",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/vulnerabilities/nessus",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/vulnerabilities/nessus/forget",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/vulnerabilities/renew",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/vulnerabilities/scan",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/modules/vulnerabilities/shield",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/network/bridges",
   "area": "network",
   "areaLabel": "Network",
@@ -3976,6 +4949,7 @@
     "routes": []
    },
    "tunnels": [],
+   "usedElsewhere": {},
    "warnings": []
   }
  },
@@ -4025,6 +4999,7 @@
   "token": true,
   "answer": {
    "blocked": "",
+   "brokerNets": [],
    "canRenew": false,
    "devices": [],
    "dns": [],
@@ -4032,6 +5007,7 @@
     "list": [],
     "managed": false
    },
+   "goesWith": {},
    "ifupdown": false,
    "namesMode": "system",
    "proposal": {
@@ -4123,6 +5099,15 @@
   "area": "network",
   "areaLabel": "Network",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/network/ipv6/base",
+  "area": "network",
+  "areaLabel": "Network",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -5068,6 +6053,7 @@
   "signIn": true,
   "token": true,
   "answer": {
+   "bridges": [],
    "devices": [],
    "draft": [],
    "dryRun": false,
@@ -5687,7 +6673,7 @@
       "to": "forcesafesearch.google.com"
      },
      {
-      "name": "www.google.ae",
+      "name": "www.google.ad",
       "to": "forcesafesearch.google.com"
      }
     ],
@@ -5746,7 +6732,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-23T15:38:58Z",
+   "now": "2026-12-26T02:54:21Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -6084,6 +7070,7 @@
     "servers": []
    },
    "interfaces": [],
+   "ipv6Off": false,
    "managed": false,
    "maxLeases": 512,
    "maxListed": 4,
@@ -6666,7 +7653,9 @@
   "signIn": true,
   "token": true,
   "answer": {
-   "accounts": []
+   "accounts": [],
+   "groups": [],
+   "total": 0
   }
  },
  {
@@ -6807,6 +7796,8 @@
   "signIn": true,
   "token": true,
   "answer": {
+   "groups": [],
+   "total": 0,
    "vouchers": []
   }
  },
@@ -7667,6 +8658,15 @@
   "area": "access",
   "areaLabel": "Users and access",
   "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/archive/open",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
   "signIn": true,
   "token": true
  },
@@ -8712,7 +9712,7 @@
     "inventory": [
      {
       "connections": 0,
-      "date": "2026-12-17",
+      "date": "2026-12-20",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -8720,7 +9720,7 @@
      },
      {
       "connections": 0,
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -9296,6 +10296,7 @@
    "draft": {
     "appTokenSet": false,
     "botTokenSet": false,
+    "clear": [],
     "email": {
      "enabled": false,
      "from": "",
@@ -9335,6 +10336,7 @@
    "running": {
     "appTokenSet": false,
     "botTokenSet": false,
+    "clear": [],
     "email": {
      "enabled": false,
      "from": "",
@@ -9866,7 +10868,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-23T15:38:58.5982435Z",
+   "passwordChanged": "2026-12-26T02:54:21.7855554Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -10392,6 +11394,15 @@
  },
  {
   "method": "POST",
+  "path": "/api/v1/system/storage/copy",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
   "path": "/api/v1/system/storage/try",
   "area": "system",
   "areaLabel": "System settings",
@@ -10452,6 +11463,7 @@
     "version": "2026.12.20"
    },
    "offline": false,
+   "other": false,
    "releases": {},
    "running": {
     "autoCheck": false,
@@ -10471,7 +11483,8 @@
     "suite": "",
     "unsigned": false
    },
-   "unit": "fw-update"
+   "unit": "fw-update",
+   "wentBack": false
   }
  },
  {
@@ -10560,8 +11573,8 @@
  {
   "method": "POST",
   "path": "/api/v1/system/updates/file",
-  "area": "system",
-  "areaLabel": "System settings",
+  "area": "access",
+  "areaLabel": "Users and access",
   "level": "edit",
   "signIn": true,
   "token": true
@@ -10569,8 +11582,8 @@
  {
   "method": "DELETE",
   "path": "/api/v1/system/updates/file",
-  "area": "system",
-  "areaLabel": "System settings",
+  "area": "access",
+  "areaLabel": "Users and access",
   "level": "edit",
   "signIn": true,
   "token": true
@@ -10578,8 +11591,8 @@
  {
   "method": "POST",
   "path": "/api/v1/system/updates/file/install",
-  "area": "system",
-  "areaLabel": "System settings",
+  "area": "access",
+  "areaLabel": "Users and access",
   "level": "edit",
   "signIn": true,
   "token": true
@@ -11348,7 +12361,17 @@
     "drops": {},
     "error": "",
     "here": false,
-    "loaded": false
+    "kernel": {
+     "cookiesFailed": 0,
+     "cookiesPassed": 0,
+     "cookiesSent": 0,
+     "queueDrops": 0
+    },
+    "loaded": false,
+    "synSeen": {
+     "bytes": 0,
+     "packets": 0
+    }
    },
    "sysctl": "# Managed by fw. Edits here are overwritten when settings are applied.\n# SYN flood protection (Security \u003e DDoS protection).\nnet.ipv4.tcp_syncookies = ...",
    "table": "# Managed by fw. Edits here are overwritten when settings are applied.\n# DDoS protection: rate limits and SYN flood protection (Security \u003e DDoS ...",
@@ -11426,7 +12449,17 @@
     "drops": {},
     "error": "",
     "here": false,
-    "loaded": false
+    "kernel": {
+     "cookiesFailed": 0,
+     "cookiesPassed": 0,
+     "cookiesSent": 0,
+     "queueDrops": 0
+    },
+    "loaded": false,
+    "synSeen": {
+     "bytes": 0,
+     "packets": 0
+    }
    },
    "table": "# Managed by fw. Edits here are overwritten when settings are applied.\n# DDoS protection: siege mode (Security \u003e DDoS protection \u003e Siege mode).\n\ntable inet ...",
    "usual": {
@@ -11489,6 +12522,7 @@
   "signIn": true,
   "token": true,
   "answer": {
+   "cut": 0,
    "draft": {
     "banMinutes": 10,
     "countries": [],
@@ -11498,11 +12532,13 @@
    },
    "geoip": false,
    "last": null,
+   "limits": false,
    "max": 100000,
    "maxAddress": 100000,
    "maxBan": 1440,
    "min": 30,
    "minAddress": 200,
+   "ongoing": null,
    "points": [],
    "running": {
     "banMinutes": 10,
@@ -11599,7 +12635,17 @@
     "drops": {},
     "error": "",
     "here": false,
-    "loaded": false
+    "kernel": {
+     "cookiesFailed": 0,
+     "cookiesPassed": 0,
+     "cookiesSent": 0,
+     "queueDrops": 0
+    },
+    "loaded": false,
+    "synSeen": {
+     "bytes": 0,
+     "packets": 0
+    }
    },
    "synProxy": {
     "forwards": [],
@@ -11640,6 +12686,7 @@
   "signIn": true,
   "token": true,
   "answer": {
+   "cut": 0,
    "draft": {
     "banMinutes": 10,
     "countries": [],
@@ -11649,11 +12696,13 @@
    },
    "geoip": false,
    "last": null,
+   "limits": false,
    "max": 100000,
    "maxAddress": 100000,
    "maxBan": 1440,
    "min": 30,
    "minAddress": 200,
+   "ongoing": null,
    "points": [],
    "running": {
     "banMinutes": 10,
@@ -11946,7 +12995,8 @@
     "udp": []
    },
    "scanners": [],
-   "table": "# Managed by fw. Edits here are overwritten when settings are applied.\n# Decoy ports that reveal a device that scans (Security \u003e Honeypot).\n\ntable inet ..."
+   "table": "# Managed by fw. Edits here are overwritten when settings are applied.\n# Decoy ports that reveal a device that scans (Security \u003e Honeypot).\n\ntable inet ...",
+   "warnings": []
   }
  },
  {
@@ -13147,7 +14197,8 @@
     "problem": ""
    },
    "timezone": "Etc/UTC",
-   "warnings": []
+   "warnings": [],
+   "why": ""
   }
  },
  {
@@ -13511,7 +14562,8 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-23T15:38:58Z",
+   "at": "2026-12-26T02:54:22Z",
+   "leftover": false,
    "maxSites": 16,
    "mesh": null,
    "networks": [],
@@ -13584,32 +14636,83 @@
   "signIn": true,
   "token": true,
   "answer": {
+   "addresses": [],
    "certs": {},
    "clientInfo": {},
+   "directories": [],
    "draft": {
     "clients": [],
     "openvpn": {
      "accounts": "servers",
+     "anyName": false,
+     "anyUse": false,
+     "authority": "",
+     "between": false,
+     "buffer": 0,
+     "bye": "",
+     "ciphers": [],
      "clientNetworks": [],
      "clientRoutes": "all",
      "configured": false,
+     "curve": "",
+     "dead": 0,
+     "dh": "",
+     "digest": "",
      "dns": "firewall",
      "dnsServers": [],
+     "domain": "",
      "enabled": false,
      "endpoint": "",
+     "fallback": "",
+     "family": "",
+     "fastIo": false,
+     "files": {
+      "anyServer": false,
+      "dial": "",
+      "localPort": "",
+      "old": false,
+      "onlyVpnDns": false,
+      "other": "",
+      "own": [],
+      "proxy": "",
+      "proxyPort": 0,
+      "proxySignIn": false
+     },
+     "flushDns": false,
      "groups": [],
      "id": "ovpn0",
+     "idle": 0,
+     "layer": "",
+     "logLevel": "",
+     "maxClients": 0,
      "mss": 0,
      "name": "OpenVPN",
+     "netbios": false,
      "network": "10.9.0.0/24",
      "network6": "",
+     "noPort": false,
+     "note": "",
+     "oldCompression": false,
      "openOn": "wans",
      "openOnList": [],
+     "otherDns": false,
+     "own": [],
+     "ping": 0,
      "port": 1194,
      "protocol": "udp",
+     "samePerson": 0,
+     "serverCert": "",
      "sessionHours": 12,
-     "signIn": "certificate"
+     "signIn": "certificate",
+     "timeServers": [],
+     "tlsDir": "",
+     "tlsKey": "",
+     "tlsUse": "",
+     "topology": "",
+     "tos": false,
+     "wins": ""
     },
+    "openvpnAuthorities": [],
     "openvpnServers": [],
     "users": []
    },
@@ -13635,34 +14738,93 @@
    },
    "managed": false,
    "maxClients": 8,
+   "mayDirectories": true,
+   "mayRules": true,
+   "otherAuthorities": [],
+   "ownCerts": [],
    "pkiReady": false,
    "resolverOn": false,
    "running": {
     "clients": [],
     "openvpn": {
      "accounts": "servers",
+     "anyName": false,
+     "anyUse": false,
+     "authority": "",
+     "between": false,
+     "buffer": 0,
+     "bye": "",
+     "ciphers": [],
      "clientNetworks": [],
      "clientRoutes": "all",
      "configured": false,
+     "curve": "",
+     "dead": 0,
+     "dh": "",
+     "digest": "",
      "dns": "firewall",
      "dnsServers": [],
+     "domain": "",
      "enabled": false,
      "endpoint": "",
+     "fallback": "",
+     "family": "",
+     "fastIo": false,
+     "files": {
+      "anyServer": false,
+      "dial": "",
+      "localPort": "",
+      "old": false,
+      "onlyVpnDns": false,
+      "other": "",
+      "own": [],
+      "proxy": "",
+      "proxyPort": 0,
+      "proxySignIn": false
+     },
+     "flushDns": false,
      "groups": [],
      "id": "ovpn0",
+     "idle": 0,
+     "layer": "",
+     "logLevel": "",
+     "maxClients": 0,
      "mss": 0,
      "name": "OpenVPN",
+     "netbios": false,
      "network": "10.9.0.0/24",
      "network6": "",
+     "noPort": false,
+     "note": "",
+     "oldCompression": false,
      "openOn": "wans",
      "openOnList": [],
+     "otherDns": false,
+     "own": [],
+     "ping": 0,
      "port": 1194,
      "protocol": "udp",
+     "samePerson": 0,
+     "serverCert": "",
      "sessionHours": 12,
-     "signIn": "certificate"
+     "signIn": "certificate",
+     "timeServers": [],
+     "tlsDir": "",
+     "tlsKey": "",
+     "tlsUse": "",
+     "topology": "",
+     "tos": false,
+     "wins": ""
     },
+    "openvpnAuthorities": [],
     "openvpnServers": [],
     "users": []
+   },
+   "serverInfo": {
+    "ovpn0": {
+     "dials": [],
+     "ownTlsKey": false
+    }
    },
    "warnings": []
   }
@@ -13677,11 +14839,92 @@
   "token": true
  },
  {
+  "method": "POST",
+  "path": "/api/v1/vpn/openvpn/clients/read",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
   "method": "GET",
   "path": "/api/v1/vpn/openvpn/clients/status",
   "area": "vpn",
   "areaLabel": "VPN",
   "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/openvpn/clients/{id}/restart",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/openvpn/link/{token}",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": false,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/openvpn/link/{token}/file",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": false,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/openvpn/links",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/openvpn/servers",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/vpn/openvpn/servers/{id}",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/openvpn/servers/{id}/files",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/openvpn/servers/{id}/restart",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
   "signIn": true,
   "token": true
  },
@@ -13709,6 +14952,15 @@
   "area": "vpn",
   "areaLabel": "VPN",
   "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/openvpn/users/{uid}/certificate",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
   "signIn": true,
   "token": true
  },
@@ -13742,6 +14994,15 @@
  {
   "method": "POST",
   "path": "/api/v1/vpn/openvpn/users/{uid}/renew",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/openvpn/users/{uid}/revoke",
   "area": "vpn",
   "areaLabel": "VPN",
   "level": "edit",
@@ -13920,6 +15181,13 @@
    "files": {},
    "fqdn": "firewall.home.arpa",
    "interfaces": [],
+   "ipv6": {
+    "on": true,
+    "place": "",
+    "switch": false,
+    "where": "",
+    "why": ""
+   },
    "keysReady": false,
    "limits": {
     "defaultKeepalive": 25,
@@ -13949,7 +15217,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd64:02d3:262c:1::1/64",
+    "address6": "fdf5:2462:5951:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

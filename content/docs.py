@@ -7,6 +7,7 @@ def ch(n, lead, *s): return dict(n=n, l=lead, s=list(s))
 def doc(n, note, url, *c): return dict(n=n, t=note, u=url, c=list(c))
 from activation import ACTIVATION
 from archive import ARCHIVE
+from openvpn import OPENVPN
 DOCS = [
  ['Start here', [
   doc('Getting started', 'From the box to the first device online', 'getting-started',
@@ -28,7 +29,8 @@ DOCS = [
    ch('Diagnostics', 'Finding out what is wrong.', *S('DIAG')), ch('System', 'The firewall itself.', *S('SYS'))),
   doc('How-to guides', 'One job at a time, step by step', 'how-to',
    ch('Connect the internet', 'Get a line working.', 'PPPoE, with or without a VLAN tag', 'Two lines, with one standing by', '4G or 5G as a backup'),
-   ch('Work from elsewhere', 'Reach your network safely.', 'Connect a phone with WireGuard', 'Connect staff with OpenVPN', 'Join two sites with IPsec'),
+   ch('Work from elsewhere', 'Reach your network safely.', 'Connect a phone with WireGuard', 'Join two sites with IPsec'),
+   OPENVPN,
    ch('Open something to the internet', 'Let others in to one place only.', 'Open a port to a server', 'Publish a website with its own certificate'),
    ch('Control use', 'Who may open what, and how fast.', 'A safe profile for children or students', 'Block an application', 'Limit a device’s speed', 'A sign-in page for guests'),
    ch('Keep it running', 'For the day something breaks.', 'Backups by themselves', 'Set up a pair (HA)', 'Update the firewall'), ARCHIVE),

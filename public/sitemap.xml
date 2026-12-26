@@ -16,11 +16,18 @@
   <url><loc>https://docs.hibra.org/cli/commands/ai/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/clear/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-history/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-changes/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-ai/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-restore-defaults/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-version/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-changes/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-overview/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/unlock/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/lock/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/edit/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-restore-defaults/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-changes/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-ai/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/review/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/apply/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/keep/</loc></url>
@@ -32,6 +39,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-rules/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-online-services/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-schedules/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-rule-counters/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-apps/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-rule-counters/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-rule/</loc></url>
@@ -104,6 +112,9 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-mobile/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ipv6/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-lldp/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-pppoe-server/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-wireless/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-ipv6/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-lldp-neighbours/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-advertisements/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ipv6-leases/</loc></url>
@@ -111,6 +122,10 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-softwire/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-managed-networks/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-access-points/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-tunnels/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-customer-accounts/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-customer-plans/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-wifi-networks/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-wifi-users/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ipv6-brokers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-dial/</loc></url>
@@ -123,7 +138,11 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-disconnect/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-check-access-points/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-send-wifi/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-end-customer/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-lldp/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-pppoe-server/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-wireless/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-ipv6/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-advertisements/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-interface/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-card/</loc></url>
@@ -131,12 +150,27 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-bridge/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-managed-wifi/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-access-point/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-tunnel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-customer/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-customer-plan/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-link-aggregation/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-wifi-card/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-wifi-network/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-mobile-line/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-dial/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-prefix-request/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-interface/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-vlan/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-bridge/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-link-aggregation/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-managed-wifi/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-access-point/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-tunnel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-customer/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-customer-plan/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-wifi-network/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-mobile-line/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-dial/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-wifi-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-ipv6-broker/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-interface/</loc></url>
@@ -145,15 +179,29 @@
   <url><loc>https://docs.hibra.org/cli/commands/remove-link-aggregation/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-managed-wifi/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-access-point/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-tunnel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-customer/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-customer-plan/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-wifi-network/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-wifi-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-ipv6-broker/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-interface/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-advertisements/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-tunnel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-customer/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-pppoe-server/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-wifi-card/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-wifi-network/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-wifi-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-ipv6-broker/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-ipv6/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-interface/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-advertisements/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-tunnel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-customer/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-pppoe-server/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-wifi-card/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-wifi-network/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-wifi-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-ipv6-broker/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-ipv6/</loc></url>
@@ -164,42 +212,59 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-routing/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-multi-wan/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-bgp/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-failover/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-gateways/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-gateway-groups/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-default-gateway/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-routes/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-route-filters/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-given-up-addresses/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-bgp-neighbours/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-bgp-networks/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-ospf-interfaces/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-uptime/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-routing-table/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-routing/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-multi-wan/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-bgp/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-failover/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-route/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-gateway/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-gateway-group/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-default-gateway/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-route-filter/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-bfd/</loc></url>
-  <url><loc>https://docs.hibra.org/cli/commands/change-bgp-neighbour/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-ospf/</loc></url>
-  <url><loc>https://docs.hibra.org/cli/commands/change-ospf-interface/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-given-up/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-bgp-neighbour/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-bgp-network/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-ospf-interface/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-route/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-route-filter/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-gateway/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-gateway-group/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-given-up/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-bgp-neighbour/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-bgp-network/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-ospf-interface/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-route/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-gateway/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-gateway-group/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-route-filter/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-given-up/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-bgp-neighbour/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-bgp-network/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-ospf-interface/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-route/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-gateway/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-given-up/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-bgp-neighbour/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-bgp-network/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-route/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-gateway/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-given-up/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-bgp-neighbour/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-bgp-network/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/traffic-shaping/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-shaping/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-shaping/</loc></url>
@@ -260,6 +325,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-malware/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-geoip/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-web-proxy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-vulnerabilities/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-feed-entries/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-antivirus-patterns/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-shared-attacks/</loc></url>
@@ -278,8 +345,14 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-waf-pack/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-web-requests/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-web-use/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-country-of/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-service-of/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-security-events/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-protection-levels/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-ruleset/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-intrusion-debug/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-vulnerabilities/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-attack-sim/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-blocked-threats/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-web-flood/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-site-flood/</loc></url>
@@ -289,6 +362,12 @@
   <url><loc>https://docs.hibra.org/cli/commands/reset-refused-certificate/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-web-log/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-set-protection/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-renew/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-scan/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-shield/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-apart/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-back/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-attack-sim-now/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-web-guard/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-intrusion/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-app-control/</loc></url>
@@ -305,9 +384,13 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-malware/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-geoip/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-web-proxy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-vulnerabilities/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-threat-feed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-waf-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-security-profile/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-web-category/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-own-app/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-inspected-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-threat-feed/</loc></url>
@@ -316,6 +399,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/add-waf-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-refused-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-allowed-file/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-web-rule/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-own-app/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-inspected-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-threat-feed/</loc></url>
@@ -324,6 +409,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/remove-waf-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-refused-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-allowed-file/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-web-rule/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-own-app/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-intrusion/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-threat-intel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-web-filter/</loc></url>
@@ -332,6 +419,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-threat-feed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-waf-rule/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-web-proxy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-file-blocking/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-ruleset/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-antivirus-pattern/</loc></url>
@@ -343,9 +431,39 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-threat-feed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-waf-rule/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-web-proxy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-file-blocking/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-ruleset/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-antivirus-pattern/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/topics/cloud-applications/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-cloud-apps/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-cloud-apps/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-cloud-catalogue/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-cloud-report/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-cloud-policies/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-cloud-posture/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-cloud-finding/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-apps-allow/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-apps-watch/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-apps-block/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-apps-limit/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-apps-score/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-policy-ready/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-policy-set/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-policy-rename/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-policy-remove/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-policy-days-off/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-posture-add-aws/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-posture-add-azure/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-posture-add-gcp/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-posture-add-oci/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-posture-add-alibaba/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-posture-remove/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-posture-read/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-posture-aside/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-posture-hour/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-cloud-posture-back/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-cloud-apps/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/attacks-and-ddos/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-rate-limits/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-syn-flood/</loc></url>
@@ -371,6 +489,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-attackers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-ban/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-attacks/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/reset-attackers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-block-address/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-give-up/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-divert/</loc></url>
@@ -422,6 +541,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-dns-log/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-blocklists/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-mdns/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-name-resolution/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-blocklist-names/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-forwarders/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-dynamic-dns/</loc></url>
@@ -434,8 +554,12 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-blocklists/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-dns-devices/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-bypass-codes/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-dns-queries/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-dns-stats/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-blocklist-lookup/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-category-names/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-dns-cache/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/reset-dns-log/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-dynamic-dns/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-dns-address/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-make-bypass-code/</loc></url>
@@ -447,6 +571,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-dns-log/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-blocklists/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-mdns/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-name-resolution/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-domain-server/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-profile/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-profile-use/</loc></url>
@@ -522,6 +647,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-unknown-devices/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-usage/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-vouchers/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-portal-accounts/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-sign-out/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-wake/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-discover-devices/</loc></url>
@@ -536,25 +663,34 @@
   <url><loc>https://docs.hibra.org/cli/commands/add-user-group/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-wake-machine/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-known-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-vouchers/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-portal-account/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-guest-portal/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-device-group/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-device-group-member/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-user-group/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-wake-machine/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-known-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-voucher/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-portal-account/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-guest-portal/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-portal-account/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-guest-portal/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-portal-account/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/vpn/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-wireguard/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-tailscale/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-openvpn/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-ipsec/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-tailscale/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-site-links/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-mesh/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-tunnels/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-users/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-openvpn-servers/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-openvpn-authorities/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-openvpn-connections/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ipsec-tunnels/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-connections/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ipsec-key/</loc></url>
@@ -562,6 +698,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-protection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-peers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-openvpn-sessions/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-openvpn-files/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-link-make/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-link-join/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-link-code/</loc></url>
@@ -576,27 +713,38 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-vpn-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-openvpn-disconnect/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-openvpn-file/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-openvpn-certificate/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-openvpn-take-back/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-openvpn-restart/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-openvpn/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-ipsec/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-tailscale/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-vpn-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-vpn-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-openvpn-server/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-openvpn-authority/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-openvpn-connection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-ipsec-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-vpn-protection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-vpn-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-vpn-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-openvpn-server/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-openvpn-authority/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-openvpn-connection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-ipsec-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-vpn-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-vpn-site/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-vpn-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-vpn-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-openvpn-server/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-openvpn-authority/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-openvpn-connection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-ipsec-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-vpn-peer/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-vpn-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-vpn-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-openvpn-server/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-openvpn-connection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-ipsec-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-vpn-peer/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-openvpn/</loc></url>
@@ -604,6 +752,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-vpn-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-vpn-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-openvpn-server/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-openvpn-connection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-ipsec-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-vpn-peer/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-openvpn/</loc></url>
@@ -611,17 +760,28 @@
   <url><loc>https://docs.hibra.org/cli/topics/published-sites/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-reverse-proxy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-reverse-proxy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-mail-filter/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-sites/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-site/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-held-mail/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-site-cache/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/reset-proxy-cache/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-held-mail/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-mail-key/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-public-certificate/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-reverse-proxy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-mail-filter/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-site/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-site/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-public-certificate/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-site/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-public-certificate/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-site/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-reverse-proxy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-mail-filter/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-site/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-reverse-proxy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-mail-filter/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/other-firewalls/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-shared-policy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-other-firewalls/</loc></url>
@@ -640,11 +800,29 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-other-firewall/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/high-availability/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-pair/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-state-sync/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-pair-key/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-pair-join/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-pair-forget/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-pair-send/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-pair-connections/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-state-sync/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-pair/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-pair-address/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-settings-sync/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-connection-sync/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-sync-section/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-sync-section/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-pair/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-step-down/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-settings-sync/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-connection-sync/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-pair/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-step-down/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-settings-sync/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-connection-sync/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/system-and-access/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-system/</loc></url>
-  <url><loc>https://docs.hibra.org/cli/commands/show-plugins/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-accounts/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-roles/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-sessions/</loc></url>
@@ -661,13 +839,22 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-sign-in-servers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-connections/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-sign-in-services/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-admin-access/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-hardware/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-performance/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-kernel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-encryption/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-privacy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-debian-updates/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-legal/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-certificates/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-certificate-request/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ssh-keys/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-plugins/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-kernel-settings/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-sign-in-services/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-security-check/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-debian-updates/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-certificate-request/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-plugin-install/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-plugin-remove/</loc></url>
@@ -688,7 +875,10 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-update-antivirus/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-update-lists/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-update-check/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-update-debian-check/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-update-debian-install/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-update-online-services/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-update-countries/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-update-blocklists/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-update-install/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-sign-everyone-out/</loc></url>
@@ -703,6 +893,13 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-sign-in-servers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-connections/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-sign-in-services/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-admin-access/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-hardware/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-performance/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-kernel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-encryption/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-privacy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-debian-updates/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-web-certificate/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-unlock-password/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-kernel-setting/</loc></url>
@@ -719,6 +916,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-sign-in-service/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/backup-care-and-power/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-self-restart/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-log-archive/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-logs/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-backup/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-self-restart/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-health-messages/</loc></url>
@@ -758,8 +957,17 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-storage-sftp/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-storage-s3/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-storage-webdav/</loc></url>
-  <url><loc>https://docs.hibra.org/cli/commands/run-storage-off/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-storage-limit/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-storage-size/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-storage-name/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-storage-part/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-storage-move/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-storage-remove/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-storage-when-full/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-storage-when-silent/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-storage-copy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-archive-passphrase/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-archive-open/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-archive-send/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-archive-check/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-archive-back/</loc></url>
@@ -771,6 +979,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-stop-service/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-disk-test/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-backup-parts/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-log-archive/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-logs/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-backup/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-self-restart/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-health-messages/</loc></url>
@@ -791,10 +1001,20 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-upnp/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-speed-page/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-notifications/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-sentinel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-upnp-ports/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-automations/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-speed-page/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-notifications/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-automation-runs/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-sentinel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-test-packet/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-close-port/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-speed-page/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-notification-test/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-automation/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-automation-clear/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-sentinel-test/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-syslog/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-snmp/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-time-server/</loc></url>
@@ -803,9 +1023,12 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-upnp/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-speed-page/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-notifications/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-sentinel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-automation/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-automation/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-alert-limit/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-automation/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-alert-limit/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-automation/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-automation/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/tests-and-monitoring/</loc></url>
@@ -824,10 +1047,12 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-log-system/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-log-dhcp/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-log-vpn/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-log-portal/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-log-firewall/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-report-mails/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-monitor-boards/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-report/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-traffic/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-graph/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-port-scan/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-speed-tests/</loc></url>
@@ -859,6 +1084,7 @@
   <url><loc>https://docs.hibra.org/activation/trial-and-licence/</loc></url>
   <url><loc>https://docs.hibra.org/activation/your-fw-hibraos-com-name/</loc></url>
   <url><loc>https://docs.hibra.org/activation/if-something-goes-wrong/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/connect-people-with-openvpn/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>
   <url><loc>https://docs.hibra.org/api/how-it-answers/</loc></url>
@@ -877,6 +1103,7 @@
   <url><loc>https://docs.hibra.org/api/every-endpoint/ha/</loc></url>
   <url><loc>https://docs.hibra.org/api/every-endpoint/access/</loc></url>
   <url><loc>https://docs.hibra.org/api/every-endpoint/diagnostics/</loc></url>
+  <url><loc>https://docs.hibra.org/api/every-endpoint/modules/</loc></url>
   <url><loc>https://docs.hibra.org/api/every-endpoint/overview/</loc></url>
   <url><loc>https://docs.hibra.org/api/every-endpoint/reports/</loc></url>
   <url><loc>https://docs.hibra.org/api/every-endpoint/weblog/</loc></url>

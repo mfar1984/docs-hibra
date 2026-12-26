@@ -14,13 +14,13 @@
   "Path": "ai",
   "Help": "Ask the AI assistant, or tell it what you want",
   "Usage": "<your question, in plain words> | new | accept",
-  "More": "Write as you would to a colleague, in your own language. It reads the settings and what the firewall sees, answers, and can prepare changes. It shows them and asks; after a yes they are in the draft, and apply makes them take effect. An administrator turns it on in the web interface, System > AI assistant. Every question costs a little at the AI service.",
+  "More": "Write as you would to a colleague, in your own language. It reads the settings and what the firewall sees, answers, and can prepare changes. It shows them and asks; after a yes they are in the draft, and apply makes them take effect. What it proposes for a site mesh applies at once, and it says so before it asks. An administrator turns it on in the web interface, System > AI assistant. Every question costs a little at the AI service.",
   "Level": "view",
   "Examples": [
    "ai block everything from outside, and let inside use the internet  # it looks first, and says what is missing",
    "ai why is the internet slow",
    "ai how do I open port 8443 to 192.168.2.10  # it gives the commands",
-   "ai accept  # put what it proposed in the draft",
+   "ai accept  # say yes to what it proposed last",
    "ai new  # begin again"
   ]
  },
@@ -88,17 +88,6 @@
   "Level": "view",
   "Examples": [
    "show sdwan  # which line meets what a group asks"
-  ]
- },
- {
-  "Path": "show plugins",
-  "Help": "Programs of others on this firewall, and how they do",
-  "Usage": "[find <text>] [count] [as json]",
-  "More": "The plugins on this firewall and how each does, and those that can be installed. run plugin install puts one on.",
-  "Level": "view",
-  "Examples": [
-   "show plugins",
-   "run plugin install attack-diary"
   ]
  },
  {
@@ -641,6 +630,22 @@
   "Examples": []
  },
  {
+  "Path": "show settings log-archive",
+  "Help": "Log archive: which logs, the hour, how long days are kept there and here",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings logs",
+  "Help": "Log settings: how much of the system's journal and of the audit log is kept",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show settings boards",
   "Help": "Monitor boards: where the firewall is on the map",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -729,6 +734,30 @@
   "Examples": []
  },
  {
+  "Path": "show settings pppoe-server",
+  "Help": "The PPPoE server for customers: where it is open, its addresses, DNS, name, default plan, sign-in",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings wireless",
+  "Help": "Wi-Fi: the country the cards follow",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings ipv6",
+  "Help": "IPv6: the local prefix (ula)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show settings dns-enforcement",
   "Help": "DNS enforcement: devices must use this firewall's DNS",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -754,7 +783,7 @@
  },
  {
   "Path": "show settings openvpn",
-  "Help": "The OpenVPN server: port, network, what clients reach",
+  "Help": "The first OpenVPN server by the names of its settings (change openvpn-server does every server)",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -771,6 +800,22 @@
  {
   "Path": "show settings geoip",
   "Help": "Countries (GeoIP)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings web-proxy",
+  "Help": "The web proxy: how devices reach it, whom it serves, kept pages, what goes around it",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings mail-filter",
+  "Help": "The mail filter: names, scores, what is held, block lists",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -889,8 +934,136 @@
   "Examples": []
  },
  {
+  "Path": "show settings admin-access",
+  "Help": "Admin access: from where the web interface, SSH and ping reach the firewall. A mistake here can shut you out: it is applied on trial",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings changes",
+  "Help": "How changes are applied: the trial and how long it waits, notes, versions kept",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings name-resolution",
+  "Help": "The DNS servers the firewall itself asks",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings hardware",
+  "Help": "Hardware and power: the watchdog, what a crash does, heat limits, the power button, the UPS",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings performance",
+  "Help": "Performance: the fast path, offload, the processor's speed",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings kernel",
+  "Help": "The kernel's network settings: redirects, reverse path filter, neighbour tables, ports",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings encryption",
+  "Help": "Which ciphers and protocols the web interface and SSH take",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings privacy",
+  "Help": "Privacy: working offline, and what the firewall asks the internet",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings failover",
+  "Help": "High availability: this firewall's role, the other one, and when it takes over",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings state-sync",
+  "Help": "High availability: whether open connections are told to the other firewall",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings tailscale",
+  "Help": "Tailscale: on or off, the networks it announces, exit node",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings ai",
+  "Help": "The AI assistant: on or off, the service, the model, the monthly limit, what is hidden",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show settings health-messages",
   "Help": "Messages about the firewall's health: quiet time, and whether back to normal is sent",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings cloud-apps",
+  "Help": "Cloud applications: watching (enabled), megabytes a connection may send where only taking is allowed (takeMB), the warning for unusual uploads (unusualTimes, unusualMB; the ready-made policy Far more than usual), days the use is kept (keepDays) and days the log of every connection is kept (logDays). The other policies are set with run cloud-policy",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings sentinel",
+  "Help": "Microsoft Sentinel: where the logs go, which logs, and whether Sentinel may block an address",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings vulnerabilities",
+  "Help": "Vulnerabilities: the daily list (enabled, hour), the night scan (scan, scanHour, networks) and where the list comes from",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings debian-updates",
+  "Help": "Fixes for the system under the firewall, from Debian: on or off, what to take, the daily check",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -1167,6 +1340,16 @@
   "Examples": []
  },
  {
+  "Path": "show restore-defaults",
+  "Help": "What Restore defaults would put back and what it would keep; nothing is changed",
+  "Usage": "",
+  "More": "Nothing is changed by looking. The parts at a new firewall's settings already are left out.",
+  "Level": "view",
+  "Examples": [
+   "show restore-defaults  # what goes back, what stays"
+  ]
+ },
+ {
   "Path": "show backups",
   "Help": "The backups on this firewall, and when the next is made",
   "Usage": "",
@@ -1178,9 +1361,9 @@
  },
  {
   "Path": "show storage",
-  "Help": "The outside storage: where it is, and this firewall's key for it",
+  "Help": "The outside storages: the row that is filled, the backups, how each stands, and this firewall's key for them",
   "Usage": "",
-  "More": "The outside storage takes what grows, such as the log archive, so the firewall itself stays light. This also shows the public key the firewall signs in with to an SFTP server.",
+  "More": "The outside storages take what grows, such as the log archive, so the firewall itself stays light. Each has a letter, which it keeps for good. Those of the row are filled one after the other: the first is written until it is at its limit, then the second takes the new records, and nothing is sent twice. A backup gets a copy of every record as it is written. The list says of each how full it is and how it stands: written now, full, waiting its turn, not answering, or how many records still wait for a copy. Below it stand the two rules of the row, how much is kept, what a day brings and how much room is left. Last comes the public key the firewall signs in with to an SFTP server.",
   "Level": "view",
   "Examples": [
    "show storage"
@@ -1201,7 +1384,7 @@
   "Path": "show archive-lines",
   "Help": "The lines of a day that is on the firewall: today, or one that was brought back",
   "Usage": "<day> [log <log>] [from <hh:mm>] [to <hh:mm>] [text <words>]",
-  "More": "Reads the logs of today, or of a day that run archive back fetched. The logs are firewall, dns, web, security, vpn, system and audit. The lines say which sites people opened, so it takes an administrator.",
+  "More": "Reads the logs of today, or of a day that run archive back fetched. The logs are firewall, dns, web, security, vpn, system, audit and cloud (what devices sent to cloud applications, while that plugin runs). The lines say which sites people opened, so it takes an administrator.",
   "Level": "admin",
   "Examples": [
    "show archive-lines 2026-12-14 log dns text example.com",
@@ -1604,6 +1787,17 @@
   ]
  },
  {
+  "Path": "show plugins",
+  "Help": "The plugins: what is installed, how each does, and when a trial ends",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "The plugins on this firewall and how each does, and those that can be installed. run plugin install puts one on.",
+  "Level": "view",
+  "Examples": [
+   "show plugins",
+   "run plugin install attack-diary"
+  ]
+ },
+ {
   "Path": "show changes",
   "Help": "The draft against what is running",
   "Usage": "",
@@ -1614,11 +1808,13 @@
  {
   "Path": "show log audit",
   "Help": "Who did what",
-  "Usage": "[last <n>] [find <text>] [count] [as json]",
-  "More": "",
+  "Usage": "[last <n>] [user <name>] [kind changes | edits | signin | failed | users | diagnostics] [holding <text>] [since <day>] [until <day>] [find <text>] [count] [as json]",
+  "More": "A day is written as 2026-01-31, by the firewall's clock.",
   "Level": "view",
   "Examples": [
-   "show log audit last 20  # who changed what"
+   "show log audit last 50",
+   "show log audit user aisyah kind changes since 2026-01-01",
+   "show log audit holding \"dhcp\""
   ]
  },
  {
@@ -1653,14 +1849,25 @@
   ]
  },
  {
+  "Path": "show log portal",
+  "Help": "Guests who signed in, and what the captive portal wrote",
+  "Usage": "[last <n>] [level <name>] [holding <text>]",
+  "More": "Who signed in as a guest, and what the portal wrote.",
+  "Level": "view",
+  "Examples": [
+   "show log portal last 50"
+  ]
+ },
+ {
   "Path": "show log firewall",
   "Help": "The packets that logging rules and protections wrote down, and why each was blocked",
-  "Usage": "[blocked | passed] [last <n>] [address <a>] [port <n>]",
+  "Usage": "[blocked | passed] [last <n>] [address <address or network>] [source <a>] [destination <a>] [port <n>] [protocol <name>] [interface <name>] [rule <rule>] [kind <kind>] [hours <n>]",
   "More": "Rules with log on write here. What no rule passes, and what the protections stop, is written once it is turned on: change connections. Every line says why, and where it is decided.",
   "Level": "view",
   "Examples": [
    "show log firewall blocked last 30",
-   "show log firewall address 192.168.2.10"
+   "show log firewall address 192.168.2.10",
+   "show log firewall blocked interface wan protocol tcp hours 1"
   ]
  },
  {
@@ -1803,11 +2010,34 @@
  },
  {
   "Path": "show openvpn-servers",
-  "Help": "More OpenVPN servers, each with its own port, network and sign-in (server 1 is change openvpn)",
+  "Help": "The OpenVPN servers, each with its own port, network and sign-in",
   "Usage": "[draft] [find <text>] [count] [as json]",
-  "More": "",
+  "More": "Every server with its state: runs, off, or waits for apply.",
   "Level": "view",
-  "Examples": []
+  "Examples": [
+   "show openvpn-servers",
+   "show openvpn-servers draft"
+  ]
+ },
+ {
+  "Path": "show openvpn-authorities",
+  "Help": "Certificate authorities of your own for the OpenVPN servers",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "Besides the firewall's own, which needs nothing.",
+  "Level": "view",
+  "Examples": [
+   "show openvpn-authorities"
+  ]
+ },
+ {
+  "Path": "show openvpn-connections",
+  "Help": "Connections this firewall makes to the OpenVPN servers of other sites",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "show vpn-status says which are connected.",
+  "Level": "view",
+  "Examples": [
+   "show openvpn-connections"
+  ]
  },
  {
   "Path": "show user-groups",
@@ -1976,6 +2206,54 @@
   "Examples": []
  },
  {
+  "Path": "show bgp-neighbours",
+  "Help": "Routers the firewall speaks BGP with (Network > Dynamic routing)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show bgp-networks",
+  "Help": "Your own blocks of addresses that BGP tells the neighbours",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show ospf-interfaces",
+  "Help": "Interfaces that take part in OSPF",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show tunnels",
+  "Help": "GRE, IP-in-IP and VXLAN tunnels (Network > Tunnels); they are not encrypted",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show customer-accounts",
+  "Help": "Customers who dial in over PPPoE (Network > PPPoE server)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show customer-plans",
+  "Help": "Speeds for the PPPoE server's customers",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show vpn-connections",
   "Help": "The VPN connections that can be connected, disconnected or restarted",
   "Usage": "[find <text>] [count] [as json]",
@@ -2109,12 +2387,99 @@
  {
   "Path": "show report",
   "Help": "A report of the last day, week or month",
-  "Usage": "<summary | devices | security | bandwidth | compliance> [day | week | month]",
-  "More": "",
+  "Usage": "<summary | devices | security | bandwidth | compliance> [day | week | month] [csv]",
+  "More": "With csv it prints the report as a table for a spreadsheet: over SSH it can go straight into a file on your computer.",
   "Level": "view",
   "Examples": [
    "show report summary",
-   "show report bandwidth month"
+   "show report bandwidth month",
+   "show report devices week csv"
+  ]
+ },
+ {
+  "Path": "show overview",
+  "Help": "Dashboard > Overview: what protects the firewall, what is left to set up, the internet lines",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show overview"
+  ]
+ },
+ {
+  "Path": "show traffic",
+  "Help": "Who and what uses the line now, and today's totals (Dashboard > Traffic monitor)",
+  "Usage": "[devices | applications | destinations | interfaces]",
+  "More": "The rates are an average of half a minute.",
+  "Level": "view",
+  "Examples": [
+   "show traffic",
+   "show traffic applications",
+   "show traffic destinations"
+  ]
+ },
+ {
+  "Path": "show dns-queries",
+  "Help": "What devices looked up, newest first (DNS > Query log)",
+  "Usage": "[last <n>] [action allowed | cached | blocked | redirected | passed] [device <address or name>] [type <type>] [holding <text>]",
+  "More": "What happened is allowed, cached, blocked, redirected or passed; By is the list or rule that decided. More than one word can be given.",
+  "Level": "view",
+  "Examples": [
+   "show dns-queries",
+   "show dns-queries action blocked last 50",
+   "show dns-queries device 192.168.1.23 holding video"
+  ]
+ },
+ {
+  "Path": "show dns-stats",
+  "Help": "DNS figures: most asked and most blocked names, busiest devices (DNS > Analytics)",
+  "Usage": "[24h | 7d | 30d]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show dns-stats",
+   "show dns-stats 7d"
+  ]
+ },
+ {
+  "Path": "show blocklist-lookup",
+  "Help": "Which lists hold a name, and whether a category blocks it",
+  "Usage": "<name>",
+  "More": "It looks in the lists as they were last fetched. Whether one device is blocked also depends on its profile.",
+  "Level": "view",
+  "Examples": [
+   "show blocklist-lookup ads.example.com"
+  ]
+ },
+ {
+  "Path": "show country-of",
+  "Help": "Which country an address is in",
+  "Usage": "<address>",
+  "More": "By the firewall's own country database: nobody is asked.",
+  "Level": "view",
+  "Examples": [
+   "show country-of 93.184.216.34"
+  ]
+ },
+ {
+  "Path": "show service-of",
+  "Help": "Which online services an address belongs to",
+  "Usage": "<address>",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show service-of 93.184.216.34"
+  ]
+ },
+ {
+  "Path": "show rule-counters",
+  "Help": "How often each firewall rule matched, and when last",
+  "Usage": "[never]",
+  "More": "never lists the rules that matched nothing since the counters began: they may be of no use.",
+  "Level": "view",
+  "Examples": [
+   "show rule-counters",
+   "show rule-counters never"
   ]
  },
  {
@@ -2286,6 +2651,119 @@
   ]
  },
  {
+  "Path": "show held-mail",
+  "Help": "Mail the mail filter holds, or that waits",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "What the mail filter held for you to decide, and mail that waits because its next server does not answer.",
+  "Level": "view",
+  "Examples": [
+   "show held-mail"
+  ]
+ },
+ {
+  "Path": "show vouchers",
+  "Help": "The captive portal's vouchers",
+  "Usage": "[<text to find>]",
+  "More": "The newest first, at most 200. A word after it finds codes, notes and groups.",
+  "Level": "view",
+  "Examples": [
+   "show vouchers",
+   "show vouchers conference"
+  ]
+ },
+ {
+  "Path": "show portal-accounts",
+  "Help": "The captive portal's accounts",
+  "Usage": "[<text to find>]",
+  "More": "At most 200. A word after it finds user names, names, rooms and groups.",
+  "Level": "view",
+  "Examples": [
+   "show portal-accounts",
+   "show portal-accounts 214"
+  ]
+ },
+ {
+  "Path": "show wifi-networks",
+  "Help": "The firewall's own Wi-Fi networks",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show routing-table",
+  "Help": "The routes the kernel follows now, in every table (show routes has the static routes of the settings)",
+  "Usage": "[ipv4 | ipv6] [all] [find <text>] [count] [as json]",
+  "More": "The table main is the usual one; a WAN of Multi-WAN has a table of its own.",
+  "Level": "view",
+  "Examples": [
+   "show routing-table ipv4",
+   "show routing-table find default"
+  ]
+ },
+ {
+  "Path": "show ruleset",
+  "Help": "The filter tables the kernel has loaded; one table with its rules",
+  "Usage": "[<family> <table>]",
+  "More": "For support: what the kernel holds, after every setting is made into rules.",
+  "Level": "view",
+  "Examples": [
+   "show ruleset",
+   "show ruleset inet fw"
+  ]
+ },
+ {
+  "Path": "show intrusion-debug",
+  "Help": "The intrusion engine's own counters and the end of its log",
+  "Usage": "[<text to find>]",
+  "More": "Without a word, the counters that are not 0.",
+  "Level": "view",
+  "Examples": [
+   "show intrusion-debug",
+   "show intrusion-debug drop"
+  ]
+ },
+ {
+  "Path": "show speed-page",
+  "Help": "The speed test page: whether it runs, its address and its results",
+  "Usage": "",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show speed-page"
+  ]
+ },
+ {
+  "Path": "show debian-updates",
+  "Help": "Debian's fixes for the system under the firewall: what waits, the last install, whether a restart is needed",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Security fixes and other new versions of the programs under the firewall. The firewall's own versions are in show updates.",
+  "Level": "view",
+  "Examples": [
+   "show debian-updates"
+  ]
+ },
+ {
+  "Path": "show notifications",
+  "Help": "How the last message went on each channel",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "How the last message went, for each way a message leaves.",
+  "Level": "view",
+  "Examples": [
+   "show notifications"
+  ]
+ },
+ {
+  "Path": "show automation-runs",
+  "Help": "What the automation did, the newest first",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "The newest is first, with what each action did.",
+  "Level": "view",
+  "Examples": [
+   "show automation-runs"
+  ]
+ },
+ {
   "Path": "show openvpn-sessions",
   "Help": "Who is connected to the OpenVPN servers",
   "Usage": "[find <text>] [count] [as json]",
@@ -2293,6 +2771,119 @@
   "Level": "view",
   "Examples": [
    "show openvpn-sessions"
+  ]
+ },
+ {
+  "Path": "show openvpn-files",
+  "Help": "Who may use each OpenVPN server, their certificates, and what is missing",
+  "Usage": "[<server>]",
+  "More": "Who may use each server, until when their certificate lasts, and what is still missing before they can connect.",
+  "Level": "view",
+  "Examples": [
+   "show openvpn-files",
+   "show openvpn-files staff"
+  ]
+ },
+ {
+  "Path": "show sentinel",
+  "Help": "Microsoft Sentinel: whether the logs arrive, the lines sent today, and what waits",
+  "Usage": "",
+  "More": "One sentence says whether the logs arrive. Under it: the lines sent today for each log, when the last one went, the last problem, and what still waits. Install it with run plugin install sentinel.",
+  "Level": "view",
+  "Examples": [
+   "show sentinel"
+  ]
+ },
+ {
+  "Path": "show cloud-apps",
+  "Help": "Cloud applications in use: safety, devices, sent and received, your choice; or all about one of them",
+  "Usage": "[<application>] [days <1-365>] [for <who>] [kind <category>]",
+  "More": "The applications in use, the one that was sent the most first: its safety from 0 to 10 (10 is the safest), how many devices used it, what they sent and received, how many connections were stopped, and your choice. What is out of the ordinary stands on top. Name one application to see what is known of it, what may be done with it and each device and person that used it. Without days it is today. \"for\" keeps one person (user:NAME), group of people (usergroup:NAME), device (device:MAC) or group of devices (group:ID); \"kind\" keeps one category. Sent and received come from the kernel's connection counters and are close, not exact. Only what passes this firewall is seen.",
+  "Level": "view",
+  "Examples": [
+   "show cloud-apps",
+   "show cloud-apps days 7  # the last seven days",
+   "show cloud-apps dropbox days 30  # Dropbox this month, and who used it",
+   "show cloud-apps days 30 for user:kamal  # what one person used",
+   "show cloud-apps days 7 kind filesharing"
+  ]
+ },
+ {
+  "Path": "show cloud-catalogue",
+  "Help": "Every cloud application the firewall knows: its safety and your choice",
+  "Usage": "[<category>]",
+  "More": "Every cloud application the firewall knows, with its safety and your choice in the draft. Name a category to see only that one; show cloud-catalogue without one lists the categories at its end.",
+  "Level": "view",
+  "Examples": [
+   "show cloud-catalogue",
+   "show cloud-catalogue filesharing"
+  ]
+ },
+ {
+  "Path": "show cloud-report",
+  "Help": "The report on cloud applications: who sent most, the largest sends, what was out of the ordinary",
+  "Usage": "[days <1-365> | from <time> to <time>] [for <who>] [kind <category>]",
+  "More": "The report for management, as the web page prints it: how many applications and people, how much was sent and how much of it to places of low safety, who sent most, the largest sends and what was out of the ordinary. Give days, or from and to as 2026-12-24T09:30 in the firewall's time. \"for\" and \"kind\" work as in show cloud-apps.",
+  "Level": "view",
+  "Examples": [
+   "show cloud-report days 30",
+   "show cloud-report from 2026-12-01T00:00 to 2026-12-24T18:00",
+   "show cloud-report days 30 for usergroup:sales kind filesharing"
+  ]
+ },
+ {
+  "Path": "show cloud-policies",
+  "Help": "What the firewall does by itself about cloud applications, and how often each policy acted",
+  "Usage": "",
+  "More": "What the firewall does by itself about cloud applications: the ready-made policies with the value each is set to, then your own, each as one sentence: who, sends how much, to what, when, and what is done then. Beside each stands how often it acted in the last seven days. An application you chose Allow for is never stopped by a policy.",
+  "Level": "view",
+  "Examples": [
+   "show cloud-policies"
+  ]
+ },
+ {
+  "Path": "show vulnerabilities",
+  "Help": "Known weaknesses of your devices, the one to repair first on top",
+  "Usage": "[attacked | <address, name or CVE number>]",
+  "More": "The weaknesses found on your devices, the one to repair first on top: those that attackers use now, then those the internet can reach, then by score. \"sure\" means the device told its version and the version is affected; \"possible\" means the product was seen but not its version. Each line ends with what can be done from here. All of it is seen from the network only: a system that was repaired without a new version number can look weak when it is not. With a word, only the lines that have it: an address, a name, a CVE number, or \"attacked\". Install the plugin with run plugin install vulnerabilities.",
+  "Level": "view",
+  "Examples": [
+   "show vulnerabilities",
+   "show vulnerabilities attacked",
+   "show vulnerabilities 192.168.1.10"
+  ]
+ },
+ {
+  "Path": "show attack-sim",
+  "Help": "The attack simulation: the last self-test's score, what got past, and the runs of your own tool",
+  "Usage": "[<run>]",
+  "More": "The last self-test in one sentence, then by tactic, then what got past and what is switched off, then the runs of your own tool. With the name of a run it lists every case of that run. Runs are kept for 90 days. The hour of the night test and the machines of your own tool are set in the web interface, under Plugins > Attack simulation. Install it with run plugin install attack-sim.",
+  "Level": "view",
+  "Examples": [
+   "show attack-sim",
+   "show attack-sim 20261224-030000  # every case of one run"
+  ]
+ },
+ {
+  "Path": "show cloud-posture",
+  "Help": "Cloud posture: each cloud account's score, and what is open that should not be",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Each cloud account with its score (100 is nothing found) and when it was last read, then what is found, the worst first. The first column is the finding's ID, for show cloud-finding and run cloud-posture aside. A finding marked \"not read\" could not be looked at the last time; the account's line says why.",
+  "Level": "view",
+  "Examples": [
+   "show cloud-posture",
+   "show cloud-posture find critical  # only the worst",
+   "show cloud-posture count"
+  ]
+ },
+ {
+  "Path": "show cloud-finding",
+  "Help": "One finding of Cloud posture: what is wrong and how to repair it",
+  "Usage": "<id>",
+  "More": "One finding in full: what is wrong, the thing it is about, since when, and how to repair it, step by step, in the cloud's own console.",
+  "Level": "view",
+  "Examples": [
+   "show cloud-finding 3f9a1c0b7d2e4a61"
   ]
  },
  {
@@ -2319,12 +2910,14 @@
  {
   "Path": "ping",
   "Help": "Send test packets to an address",
-  "Usage": "<address> [count <n>]",
+  "Usage": "<address> [count <n>] [version 4 | 6] [from <interface>] [size <bytes>] [no-fragment]",
   "More": "Ctrl-C stops it.",
   "Level": "view",
   "Examples": [
    "ping 1.1.1.1  # is the internet there",
-   "ping 192.168.2.10 count 10  # ten times"
+   "ping 192.168.2.10 count 10  # ten times",
+   "ping 2001:db8::1 version 6 from wan",
+   "ping 192.0.2.1 size 1472 no-fragment  # does a full packet fit"
   ]
  },
  {
@@ -2350,21 +2943,23 @@
  {
   "Path": "traceroute",
   "Help": "The routers on the way to an address",
-  "Usage": "<address>",
+  "Usage": "<address> [version 4 | 6] [from <interface>]",
   "More": "Ctrl-C stops it.",
   "Level": "view",
   "Examples": [
-   "traceroute 1.1.1.1  # every router on the way"
+   "traceroute 1.1.1.1  # every router on the way",
+   "traceroute example.com version 6 from wan"
   ]
  },
  {
   "Path": "lookup",
   "Help": "Resolve a name",
-  "Usage": "<name>",
-  "More": "The firewall's own resolver answers, as it would for a device behind the firewall.",
+  "Usage": "<name> [type A | AAAA | CNAME | MX | NS | TXT | PTR] [server firewall | system | <address>]",
+  "More": "The firewall's own resolver answers, as it would for a device behind the firewall. With type or server, one record of one server.",
   "Level": "view",
   "Examples": [
-   "lookup example.com  # its addresses"
+   "lookup example.com  # its addresses",
+   "lookup example.com type MX server 9.9.9.9"
   ]
  },
  {
@@ -2520,6 +3115,36 @@
   "Examples": []
  },
  {
+  "Path": "reset dns-log",
+  "Help": "Empty the log of DNS questions and its figures",
+  "Usage": "",
+  "More": "This cannot be undone.",
+  "Level": "admin",
+  "Examples": [
+   "reset dns-log"
+  ]
+ },
+ {
+  "Path": "reset attackers",
+  "Help": "Empty the list of attacks (blocks stay)",
+  "Usage": "",
+  "More": "What is blocked now stays blocked: reset block-address lets an address through again.",
+  "Level": "admin",
+  "Examples": [
+   "reset attackers"
+  ]
+ },
+ {
+  "Path": "reset proxy-cache",
+  "Help": "Throw away the pages the web proxy keeps",
+  "Usage": "",
+  "More": "Pages are fetched again from their sites. With a cache on the disk the proxy stops for some seconds.",
+  "Level": "admin",
+  "Examples": [
+   "reset proxy-cache"
+  ]
+ },
+ {
   "Path": "reset block-address",
   "Help": "Let an address through again that was blocked",
   "Usage": "<address | hardware address>",
@@ -2659,6 +3284,17 @@
   ]
  },
  {
+  "Path": "run restore-defaults",
+  "Help": "Put what blocks, passes or changes traffic back to a new firewall's settings, in the draft",
+  "Usage": "<this firewall's name> [note <text>]",
+  "More": "Rules, NAT, protections, profiles, the web proxy and traffic shaping go back; interfaces, DHCP, VPN, accounts and high availability stay. It only fills the draft. Make a backup first: run backup.",
+  "Level": "edit",
+  "Examples": [
+   "run restore-defaults hibra  # hibra is this firewall's name",
+   "run restore-defaults hibra note \"Starting the rules again\""
+  ]
+ },
+ {
   "Path": "run factory-reset",
   "Help": "Set the firewall back to new",
   "Usage": "<this firewall's name>",
@@ -2757,12 +3393,13 @@
  {
   "Path": "run speed-test",
   "Help": "Measure the rate to an iperf3 server",
-  "Usage": "<server> [upload] [seconds <n>] [port <n>] [from <interface>]",
+  "Usage": "<server> [upload] [seconds <n>] [port <n>] [streams <n>] [version 4 | 6] [from <interface>]",
   "More": "Needs iperf3 -s on the other side. For the internet line use run internet-speed.",
   "Level": "view",
   "Examples": [
    "run speed-test 192.168.2.10  # from there to the firewall",
-   "run speed-test 192.168.2.10 upload seconds 5"
+   "run speed-test 192.168.2.10 upload seconds 5",
+   "run speed-test 192.168.2.10 streams 4"
   ]
  },
  {
@@ -2782,11 +3419,12 @@
  {
   "Path": "run port-test",
   "Help": "Try to open a TCP connection from the firewall",
-  "Usage": "<address> <port>",
+  "Usage": "<address> <port> [version 4 | 6]",
   "More": "",
   "Level": "view",
   "Examples": [
-   "run port-test 192.168.2.10 443  # does a service answer there"
+   "run port-test 192.168.2.10 443  # does a service answer there",
+   "run port-test example.com 443 version 6"
   ]
  },
  {
@@ -2930,7 +3568,7 @@
   "Path": "run link make",
   "Help": "Set this firewall's side up and make a code for another site",
   "Usage": "<site> kind openvpn | ipsec [networks <network,...>] [address <host>] [server <server>] [hours <number>]",
-  "More": "At the first site. The firewall turns its side on in the draft (for OpenVPN the server and a user that is the other site; for IPsec the tunnel is made when the other site answers), makes the certificate or key itself, and gives one code. The code works once, for one firewall of the same account, for a day unless hours says otherwise. Without networks every LAN is shared. Both firewalls must be registered (run licence register) and the two sites need different networks.",
+  "More": "At the first site. The firewall turns its side on in the draft (for OpenVPN the server and a user that is the other site; for IPsec the tunnel is made when the other site answers), makes the certificate or key itself, and gives one code. The code works once, for one firewall of the same account, for a day unless hours says otherwise. Without networks every LAN is shared. Both firewalls must be registered (run licence register) and the two sites need different networks. address none is for a site that cannot be reached from outside: then the other side is called.",
   "Level": "admin",
   "Examples": [
    "run link make \"Branch Ipoh\" kind openvpn",
@@ -2995,7 +3633,7 @@
   "Path": "run mesh join",
   "Help": "Join the mesh this code is for",
   "Usage": "<code> [site <this site's name>] [networks <interface,...>] [address <host>]",
-  "More": "At every other site, with the mesh's code. The firewall reads who is in the mesh, makes an IPsec tunnel to each site, the rules on the tunnels and the routing, and applies them: nothing is left to apply. The other sites make their tunnel to this one within about a minute. A site that is not reached from the internet at a known address still joins: it calls the sites that are, and traffic to a site it cannot call goes through one it can.",
+  "More": "At every other site, with the mesh's code. The firewall reads who is in the mesh, makes an IPsec tunnel to each site, the rules on the tunnels and the routing, and applies them: nothing is left to apply. The other sites make their tunnel to this one within about a minute. A site that is not reached from the internet at a known address still joins: it calls the sites that are, and traffic to a site it cannot call goes through one it can. address none says so from the start.",
   "Level": "admin",
   "Examples": [
    "run mesh join HM-ABCD-EFGH-IJKL-MNOP-QRST-UVWX-YZ23-4567",
@@ -3044,53 +3682,153 @@
  },
  {
   "Path": "run storage sftp",
-  "Help": "Connect a server over SFTP: tries it, and asks you about its key",
-  "Usage": "<server> user <account> folder <folder> [port <number>] [password]",
-  "More": "Any server with SSH: Linux, a NAS, or Windows with OpenSSH. The firewall signs in with its own key: the first try shows the line to add to the account on the server. With the word password at the end it asks for the account's password instead. It shows the server's key once for you to compare; from then on no other server is taken for it. A test file is written, read back and deleted before anything is saved.",
+  "Help": "Add a server over SFTP: tries it, and asks you about its key",
+  "Usage": "<server> user <account> folder <folder> [port <number>] [name <name>] [size <GB>] [limit <percent>] [part row|backup] [password]",
+  "More": "Any server with SSH: Linux, a NAS, or Windows with OpenSSH. The firewall signs in with its own key: the first try shows the line to add to the account on the server. With the word password at the end it asks for the account's password instead. It shows the server's key once for you to compare; from then on no other server is taken for it. A test file is written, read back and deleted before anything is saved. The storage is added at the end of the row and gets the next free letter; part backup makes it a backup, which gets a copy of every record. name gives it a name of your own. limit says how full it may get, 90 percent unless you say. size is how many GB of it the firewall may use; without it the firewall asks the server how large it is. The word password comes last.",
   "Level": "admin",
   "Examples": [
    "run storage sftp backup.example.com user hibra folder /volume1/logs",
-   "run storage sftp 192.168.1.20 user hibra folder logs port 2222 password"
+   "run storage sftp nas1.example.com user hibra folder /logs name \"NAS in the server room\" limit 80  # the next of the row takes over at 80 percent",
+   "run storage sftp 192.168.1.20 user hibra folder logs port 2222 size 500 part backup password  # a backup of 500 GB, with a password"
   ]
  },
  {
   "Path": "run storage s3",
-  "Help": "Connect S3-style cloud storage",
-  "Usage": "<https address> bucket <bucket> user <access key ID> [region <region>] [folder <folder>]",
-  "More": "Amazon S3 and the clouds and programs that speak its language: Alibaba Cloud, Oracle, Google with an HMAC key, MinIO. The secret key is asked for and never shown again. Give the key rights to this one bucket only.",
+  "Help": "Add S3-style cloud storage",
+  "Usage": "<https address> bucket <bucket> user <access key ID> size <GB> [region <region>] [folder <folder>] [name <name>] [limit <percent>] [part row|backup]",
+  "More": "Amazon S3 and the clouds and programs that speak its language: Alibaba Cloud, Oracle, Google with an HMAC key, MinIO. The secret key is asked for and never shown again. Give the key rights to this one bucket only. size is how many GB of the bucket the firewall may use: this kind of storage does not tell its size, so it has to be said. The storage is added at the end of the row and gets the next free letter; part backup makes it a backup. name and limit are as for run storage sftp.",
   "Level": "admin",
   "Examples": [
-   "run storage s3 https://s3.eu-central-1.amazonaws.com bucket office-logs user AKIAEXAMPLE region eu-central-1 folder hibra"
+   "run storage s3 https://s3.eu-central-1.amazonaws.com bucket office-logs user AKIAEXAMPLE size 500 region eu-central-1 folder hibra",
+   "run storage s3 https://s3.eu-central-1.amazonaws.com bucket office-copies user AKIAEXAMPLE size 2000 part backup name \"Cloud copy\"  # a backup of everything"
   ]
  },
  {
   "Path": "run storage webdav",
-  "Help": "Connect a WebDAV folder",
-  "Usage": "<https address> user <account> [folder <folder>]",
-  "More": "A folder of Nextcloud, ownCloud or a NAS. The account's password is asked for; use an app password where the server has them.",
+  "Help": "Add a WebDAV folder",
+  "Usage": "<https address> user <account> size <GB> [folder <folder>] [name <name>] [limit <percent>] [part row|backup]",
+  "More": "A folder of Nextcloud, ownCloud or a NAS. The account's password is asked for; use an app password where the server has them. size is how many GB of the folder the firewall may use: this kind of storage does not tell its size, so it has to be said. The storage is added at the end of the row and gets the next free letter; part backup makes it a backup. name and limit are as for run storage sftp.",
   "Level": "admin",
   "Examples": [
-   "run storage webdav https://cloud.example.com/remote.php/dav/files/hibra user hibra folder logs"
+   "run storage webdav https://cloud.example.com/remote.php/dav/files/hibra user hibra size 200 folder logs",
+   "run storage webdav https://cloud.example.com/remote.php/dav/files/hibra user hibra size 200 folder copies part backup limit 95"
   ]
  },
  {
-  "Path": "run storage off",
-  "Help": "Take the storage off; what is on it stays",
-  "Usage": "",
-  "More": "Nothing is sent any more once this is applied. Plugins that need the storage stop until there is one again. What is on it is not touched.",
+  "Path": "run storage limit",
+  "Help": "How full a storage may get before the next takes the records",
+  "Usage": "<letter> <percent>",
+  "More": "How full a storage may get, in percent of its size, from 10 to 100. When a storage of the row reaches it, the next of the row takes the new records; what is on the full one stays there and can still be read. Leave some room where other things are kept on the same server. show storage names each storage's letter.",
   "Level": "admin",
   "Examples": [
-   "run storage off"
+   "run storage limit a 80  # B takes over when A is 80 percent full",
+   "run storage limit c 100  # use all of it"
+  ]
+ },
+ {
+  "Path": "run storage size",
+  "Help": "How much of a storage the firewall may use",
+  "Usage": "<letter> <GB>",
+  "More": "How many GB of a storage the firewall may use; the limit is a percent of this. 0 lets the firewall ask an SFTP server how large it is. An S3 or WebDAV storage cannot be asked, and one without a size is never counted as full.",
+  "Level": "admin",
+  "Examples": [
+   "run storage size b 500",
+   "run storage size a 0  # ask the server"
+  ]
+ },
+ {
+  "Path": "run storage name",
+  "Help": "Give a storage a name",
+  "Usage": "<letter> <name>",
+  "More": "A name of your own for a storage, at most 40 characters, such as where it stands. Its letter stays: the commands name a storage by it.",
+  "Level": "admin",
+  "Examples": [
+   "run storage name a \"NAS in the server room\"",
+   "run storage name c Cloud"
+  ]
+ },
+ {
+  "Path": "run storage part",
+  "Help": "Make a storage one of the row, or a backup",
+  "Usage": "<letter> row|backup",
+  "More": "A storage is one of the row, which is filled in its turn, or a backup, which gets a copy of every record the row takes. A backup needs a storage of the row to copy. One that becomes part of the row keeps its place in the list; run storage move gives it another.",
+  "Level": "admin",
+  "Examples": [
+   "run storage part b backup  # B gets a copy of every record",
+   "run storage part b row  # B is filled in its turn"
+  ]
+ },
+ {
+  "Path": "run storage move",
+  "Help": "Give a storage another place in the row",
+  "Usage": "<letter> <place number in the row>",
+  "More": "The row is filled from its first storage on. This gives a storage of the row another place, and the others move up or down. A backup has no place in the row. Records that are on a storage already stay where they are.",
+  "Level": "admin",
+  "Examples": [
+   "run storage move c 1  # C is filled first",
+   "run storage move a 3"
+  ]
+ },
+ {
+  "Path": "run storage remove",
+  "Help": "Take a storage off; what is on it stays",
+  "Usage": "<letter>",
+  "More": "Takes a storage off once this is applied. Nothing on it is deleted, but the firewall no longer reads what is there. A backup cannot stay without a storage of the row, and plugins that need outside storage stop while the row is empty.",
+  "Level": "admin",
+  "Examples": [
+   "run storage remove b"
+  ]
+ },
+ {
+  "Path": "run storage when-full",
+  "Help": "What happens when the last storage of the row is full too",
+  "Usage": "delete|stop",
+  "More": "What the firewall does once every storage of the row is at its limit. delete takes the oldest records away and uses their room again, so the newest are always kept. stop keeps no more records and tells you, so nothing old is lost: choose it where records must be kept for a set time. A storage that only does not answer is never a reason to delete.",
+  "Level": "admin",
+  "Examples": [
+   "run storage when-full delete",
+   "run storage when-full stop"
+  ]
+ },
+ {
+  "Path": "run storage when-silent",
+  "Help": "What happens when the storage that is written does not answer",
+  "Usage": "next|wait",
+  "More": "What happens while the storage that is written does not answer. next lets the next of the row take over after an hour; once the silent one answers again, it is written again. wait leaves the records on the firewall until it answers.",
+  "Level": "admin",
+  "Examples": [
+   "run storage when-silent next",
+   "run storage when-silent wait"
+  ]
+ },
+ {
+  "Path": "run storage copy",
+  "Help": "Make the copies the backups miss now, and look again at storages that were silent",
+  "Usage": "",
+  "More": "Every hour the firewall looks at its storages by itself: it tries those that did not answer, asks SFTP servers how large they are and gives the backups the copies they miss. This does it now, and goes on after the command has answered. show storage says how many records still wait for a copy.",
+  "Level": "admin",
+  "Examples": [
+   "run storage copy"
   ]
  },
  {
   "Path": "run archive passphrase",
   "Help": "Set the passphrase the archives are locked with",
   "Usage": "",
-  "More": "Every archive is locked with a key made of this passphrase before it leaves the firewall. The firewall keeps the key, not the passphrase. A new passphrase is for archives made from now on; the firewall still opens the older ones. Make a backup afterwards: it holds the key.",
+  "More": "Every archive is locked with a key made of this passphrase before it leaves the firewall. The firewall keeps the key, not the passphrase. A new passphrase is for archives made from now on; the firewall still opens the older ones. Keep every passphrase somewhere else too: run archive open needs them if this firewall is lost. A backup made afterwards holds the key as well.",
   "Level": "admin",
   "Examples": [
    "run archive passphrase"
+  ]
+ },
+ {
+  "Path": "run archive open",
+  "Help": "Open archives of another firewall, or of this one before it was set up again",
+  "Usage": "",
+  "More": "For a firewall that was lost without a backup: a new one, connected to the same storage and with a passphrase of its own, asks for the passphrase the old archives were locked with and reads them. If it was changed over time, run this once for each. The days of another firewall are only read here, never deleted.",
+  "Level": "admin",
+  "Examples": [
+   "run archive open"
   ]
  },
  {
@@ -3326,6 +4064,28 @@
   "Examples": []
  },
  {
+  "Path": "run update debian-check",
+  "Help": "Ask Debian's mirrors for fixes of the system under the firewall",
+  "Usage": "",
+  "More": "Debian updates must be on in the applied settings.",
+  "Level": "admin",
+  "Examples": [
+   "change debian-updates enabled yes",
+   "apply",
+   "run update debian-check"
+  ]
+ },
+ {
+  "Path": "run update debian-install",
+  "Help": "Install what the last Debian check found",
+  "Usage": "",
+  "More": "Installs what the last check found. The firewall never restarts by itself: show debian-updates says when a restart is needed.",
+  "Level": "admin",
+  "Examples": [
+   "run update debian-install"
+  ]
+ },
+ {
   "Path": "run update online-services",
   "Help": "Fetch the address list of every online service that is on",
   "Usage": "",
@@ -3333,6 +4093,16 @@
   "Level": "admin",
   "Examples": [
    "run update online-services"
+  ]
+ },
+ {
+  "Path": "run update countries",
+  "Help": "Fetch the country database of GeoIP now",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run update countries"
   ]
  },
  {
@@ -3613,6 +4383,139 @@
   ]
  },
  {
+  "Path": "run held-mail",
+  "Help": "Pass held mail on, delete it, or teach the filter with it",
+  "Usage": "release | delete | good | spam <ID>[,<ID>]",
+  "More": "release passes a mail on, delete throws it away. good and spam do the same and teach the filter. Several IDs stand with commas.",
+  "Level": "edit",
+  "Examples": [
+   "run held-mail release 4bXyZ1",
+   "run held-mail spam 4bXyZ1,4bXyZ2"
+  ]
+ },
+ {
+  "Path": "run mail-key",
+  "Help": "Make a key that signs a domain's mail (DKIM)",
+  "Usage": "<domain>",
+  "More": "Makes the key and shows the record for the domain's DNS. Other mail servers then see that a mail really is from you.",
+  "Level": "edit",
+  "Examples": [
+   "run mail-key example.com"
+  ]
+ },
+ {
+  "Path": "run public-certificate",
+  "Help": "Ask Let's Encrypt for a certificate now",
+  "Usage": "<name | ID>",
+  "More": "Otherwise it is asked for by itself, soon after you apply and before it runs out.",
+  "Level": "admin",
+  "Examples": [
+   "run public-certificate fw.example.com"
+  ]
+ },
+ {
+  "Path": "run end-customer",
+  "Help": "End a PPPoE customer's session",
+  "Usage": "<user name>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run end-customer house12"
+  ]
+ },
+ {
+  "Path": "run pair-key",
+  "Help": "On the backup: make the key the primary pairs with",
+  "Usage": "",
+  "More": "The key is shown once. It ends an earlier pairing.",
+  "Level": "admin",
+  "Examples": [
+   "run pair-key"
+  ]
+ },
+ {
+  "Path": "run pair-join",
+  "Help": "On the primary: pair with the backup's key",
+  "Usage": "",
+  "More": "It asks for the key, shows the other firewall's fingerprint, and pairs once you say that it is the one the backup showed.",
+  "Level": "admin",
+  "Examples": [
+   "run pair-join"
+  ]
+ },
+ {
+  "Path": "run pair-forget",
+  "Help": "Forget the pairing on this firewall",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run pair-forget"
+  ]
+ },
+ {
+  "Path": "run pair-send",
+  "Help": "Send the settings to the other firewall now",
+  "Usage": "",
+  "More": "Settings are sent by themselves after each apply; this is for when the other firewall was away.",
+  "Level": "admin",
+  "Examples": [
+   "run pair-send"
+  ]
+ },
+ {
+  "Path": "run pair-connections",
+  "Help": "Bring the connection tables of both firewalls in step now",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run pair-connections"
+  ]
+ },
+ {
+  "Path": "run speed-page",
+  "Help": "Start or stop the speed test page devices can open",
+  "Usage": "start [minutes <n>] | stop",
+  "More": "The page must be on in the applied settings: change speed-page enabled yes, then apply. It answers only while it is started.",
+  "Level": "admin",
+  "Examples": [
+   "run speed-page start minutes 30",
+   "run speed-page stop"
+  ]
+ },
+ {
+  "Path": "run notification-test",
+  "Help": "Send a test message through one channel",
+  "Usage": "email | telegram | webhook | slack | pushover",
+  "More": "Uses the settings in the draft, so a channel can be tried before apply.",
+  "Level": "admin",
+  "Examples": [
+   "run notification-test email",
+   "run notification-test telegram"
+  ]
+ },
+ {
+  "Path": "run automation",
+  "Help": "Carry out the actions of one automation now, as a test",
+  "Usage": "<name>",
+  "More": "Carries out the rule's actions once, whatever it waits for. The run is marked as a test: nothing is cut off.",
+  "Level": "admin",
+  "Examples": [
+   "run automation \"Tell me when the line is down\""
+  ]
+ },
+ {
+  "Path": "run automation-clear",
+  "Help": "Empty the list of what the automation did",
+  "Usage": "",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run automation-clear"
+  ]
+ },
+ {
   "Path": "run set-protection",
   "Help": "Put the settings of a protection level into the draft",
   "Usage": "<home | school | office | government>",
@@ -3638,7 +4541,7 @@
   "Path": "run block-address",
   "Help": "Block an attacker at once, for a while (not part of the draft)",
   "Usage": "<address | hardware address> [<minutes>]",
-  "More": "Nothing from that address gets through, and its open connections end. It comes back by itself. For good, add a rule.",
+  "More": "Nothing from or to that address gets through, and its open connections end. It comes back by itself. For good, add a rule. A block the firewall makes by itself for a port scan or a decoy stops only what the address opens, as its sender can be made up.",
   "Level": "admin",
   "Examples": [
    "run block-address 198.51.100.7  # for an hour",
@@ -3648,8 +4551,8 @@
  {
   "Path": "run port-scan",
   "Help": "See which ports devices have open",
-  "Usage": "<address | network>[,...] [ports <common | all | list>] [speed gentle | normal | fast] | stop",
-  "More": "Only your own networks. all tries every port and takes long.",
+  "Usage": "<address | network>[,...] [ports <common | all | list>] [speed gentle | normal | fast] [only-ports] [silent-too] [outside] | stop",
+  "More": "Only your own networks, unless you add outside: then it must be a machine you may scan. all tries every port and takes long. only-ports does not ask what each port is; silent-too scans addresses that showed no sign of a device.",
   "Level": "admin",
   "Examples": [
    "run port-scan 192.168.2.10",
@@ -3659,11 +4562,13 @@
  {
   "Path": "run internet-speed",
   "Help": "Measure the internet line against Speedtest.net",
-  "Usage": "",
+  "Usage": "[server <number>] | servers",
   "More": "Contacts Speedtest.net, which learns the firewall's public address. Everyone's internet is slow meanwhile.",
   "Level": "admin",
   "Examples": [
-   "run internet-speed"
+   "run internet-speed",
+   "run internet-speed servers  # which are near",
+   "run internet-speed server 12345"
   ]
  },
  {
@@ -3691,12 +4596,334 @@
  {
   "Path": "run openvpn-file",
   "Help": "The OpenVPN file of a user for one server or one device (it holds a secret key)",
-  "Usage": "<user> [device <device>] [server <server>]",
-  "More": "The file for one server or one device. Anyone who has the file can connect.",
+  "Usage": "<user> | everybody [device <device>] [server <server>] [password] [link]",
+  "More": "Anyone who has the file can connect. With password the key inside is locked: it asks for one, which is not kept, so tell it to the person yourself. With link it prints a link and its square code for a phone instead: it works once, for 15 minutes. everybody is for a server where people show the password of an account alone.",
   "Level": "admin",
   "Examples": [
-   "run openvpn-file aina device phone",
-   "run openvpn-file aina server partners"
+   "run openvpn-file aina device phone link  # scan it with the phone",
+   "run openvpn-file aina server partners password",
+   "run openvpn-file everybody server guests"
+  ]
+ },
+ {
+  "Path": "run openvpn-certificate",
+  "Help": "Make the certificate of an OpenVPN user or device now",
+  "Usage": "<user> [device <device>] [server <server>]",
+  "More": "Makes the certificate now, without printing the file.",
+  "Level": "admin",
+  "Examples": [
+   "run openvpn-certificate aina device phone"
+  ]
+ },
+ {
+  "Path": "run openvpn-take-back",
+  "Help": "Take an OpenVPN certificate back: a copy of the file lets nobody in either",
+  "Usage": "<user> [device <device>] [server <server>]",
+  "More": "The certificate is no longer accepted, also in a copy of the file, and whoever uses it is cut off. Other devices of the person go on. run openvpn-file makes a new one.",
+  "Level": "admin",
+  "Examples": [
+   "run openvpn-take-back aina device phone  # a phone that was lost"
+  ]
+ },
+ {
+  "Path": "run openvpn-restart",
+  "Help": "Start one OpenVPN server or connection again",
+  "Usage": "<server> | <connection>",
+  "More": "A server starts again and its clients connect by themselves; a connection dials again.",
+  "Level": "edit",
+  "Examples": [
+   "run openvpn-restart staff",
+   "run openvpn-restart branch"
+  ]
+ },
+ {
+  "Path": "run sentinel test",
+  "Help": "Send one test line now and say whether it was accepted",
+  "Usage": "",
+  "More": "Sends one line with the settings that run now and says whether it was accepted. Sending must be on and applied first: before that the firewall contacts nobody.",
+  "Level": "admin",
+  "Examples": [
+   "run sentinel test"
+  ]
+ },
+ {
+  "Path": "run cloud-apps allow",
+  "Help": "Allow applications, or a whole category",
+  "Usage": "<application | category> [...]",
+  "More": "Allows applications. A category allows all of its applications. It goes in the draft: type apply.",
+  "Level": "edit",
+  "Examples": [
+   "run cloud-apps allow wetransfer",
+   "run cloud-apps allow filesharing"
+  ]
+ },
+ {
+  "Path": "run cloud-apps watch",
+  "Help": "Let applications pass and write each use into the security log",
+  "Usage": "<application | category> [...]",
+  "More": "Lets applications pass and writes each use into the security log. It goes in the draft: type apply.",
+  "Level": "edit",
+  "Examples": [
+   "run cloud-apps watch google-drive"
+  ]
+ },
+ {
+  "Path": "run cloud-apps block",
+  "Help": "Block applications, or a whole category",
+  "Usage": "<application | category> [...]",
+  "More": "Blocks applications: their connections are ended as they open. This is Application control's choice, so Security > Application control shows the same. Name applications by their ID from show cloud-catalogue, or a category for all of its applications. It goes in the draft: type apply.",
+  "Level": "edit",
+  "Examples": [
+   "run cloud-apps block wetransfer mega",
+   "run cloud-apps block filesharing  # every application of that category"
+  ]
+ },
+ {
+  "Path": "run cloud-apps limit",
+  "Help": "Say what may be done with an application, and for whom",
+  "Usage": "<application> <everything | take | nothing> [only <who> [...] | except <who> [...]]",
+  "More": "Says what may be done with an application that is not blocked. \"everything\" lifts the limit. \"take\" lets pages and downloads work and ends a connection that sends more than takeMB megabytes (change cloud-apps takeMB), so a little may leave before that. \"nothing\" ends every connection. Without more it holds for everyone; \"only\" names those it holds for, \"except\" those it does not hold for: user:NAME, usergroup:NAME, device:MAC or group:ID. It goes in the draft: type apply.",
+  "Level": "edit",
+  "Examples": [
+   "run cloud-apps limit dropbox take  # everyone may take files from Dropbox, nobody may send",
+   "run cloud-apps limit dropbox take except usergroup:finance  # Finance may send as well",
+   "run cloud-apps limit chatgpt nothing only group:guests",
+   "run cloud-apps limit dropbox everything  # no limit any more"
+  ]
+ },
+ {
+  "Path": "run cloud-apps score",
+  "Help": "Give an application your own safety score",
+  "Usage": "<application> <1-10 | none>",
+  "More": "Gives an application your own safety score from 1 to 10, which then stands in place of the firewall's; \"none\" takes it back. It goes in the draft: type apply.",
+  "Level": "edit",
+  "Examples": [
+   "run cloud-apps score wetransfer 3",
+   "run cloud-apps score wetransfer none"
+  ]
+ },
+ {
+  "Path": "run cloud-policy ready",
+  "Help": "Set a ready-made policy",
+  "Usage": "<new | transfer | ai | night | remote | low> <value | off>",
+  "More": "Sets a ready-made policy. \"new\" blocks an application of a safety below the number the moment it is first seen. \"transfer\" ends connections to file transfer services for nobody, everyone, or only those you name. \"ai\" ends a device's connections to an AI assistant once it has sent it that many megabytes in a day. \"night\" tells you of sending to file storage and file transfer between two hours; add days-off to count the whole of the days off too. \"remote\" ends connections to remote control applications until you allow the one you use. \"low\" ends connections to every application of a safety below the number. It goes in the draft: type apply.",
+  "Level": "edit",
+  "Examples": [
+   "run cloud-policy ready new 4  # block new applications with a safety below 4",
+   "run cloud-policy ready transfer only usergroup:finance group:guests",
+   "run cloud-policy ready ai 20",
+   "run cloud-policy ready night 20:00 06:00 days-off",
+   "run cloud-policy ready remote on",
+   "run cloud-policy ready low off"
+  ]
+ },
+ {
+  "Path": "run cloud-policy set",
+  "Help": "Make a policy of your own, or write one anew",
+  "Usage": "<name> [disabled] [who <who> [...]] [to <any | new | kind:CATEGORY | app:ID>] [safety-below <2-10>] [over <number> <mb | times>] [between <HH:MM> <HH:MM>] [days <day> [...]] then <tell | end | block> [quiet]",
+  "More": "Makes a policy of your own, or writes one of that name anew. After the name come, in any order and all but the last optional: disabled; who and those it holds for (user:NAME, usergroup:NAME, device:MAC, group:ID; without it, everyone); to and any, new (an application never seen before), kind:CATEGORY or app:ID; safety-below and a number; over and megabytes in a day (mb) or times an ordinary day (times); between and two hours; days and the days it holds on; then and tell, end (the connection) or block (the application, for everyone); quiet to stop without a message. It goes in the draft: type apply.",
+  "Level": "edit",
+  "Examples": [
+   "run cloud-policy set \"Sales and file storage\" who usergroup:sales to kind:cloud over 500 mb then tell",
+   "run cloud-policy set \"AI at night\" to kind:ai between 22:00 05:00 then end",
+   "run cloud-policy set \"No MEGA for guests\" who group:guests to app:mega then end quiet",
+   "run cloud-policy set \"Risky and new\" to new safety-below 5 then block"
+  ]
+ },
+ {
+  "Path": "run cloud-policy rename",
+  "Help": "Give a policy of your own another name",
+  "Usage": "<name> <new name>",
+  "More": "Gives a policy of your own another name. It goes in the draft: type apply.",
+  "Level": "edit",
+  "Examples": [
+   "run cloud-policy rename \"AI at night\" \"AI after hours\""
+  ]
+ },
+ {
+  "Path": "run cloud-policy remove",
+  "Help": "Take a policy of your own away",
+  "Usage": "<name>",
+  "More": "Takes a policy of your own away. What it blocked stays blocked until you choose otherwise: run cloud-apps allow. It goes in the draft: type apply.",
+  "Level": "edit",
+  "Examples": [
+   "run cloud-policy remove \"AI at night\""
+  ]
+ },
+ {
+  "Path": "run cloud-policy days-off",
+  "Help": "Say which days of the week nobody works",
+  "Usage": "<day> [...] | none",
+  "More": "Says which days of the week nobody works, for the ready-made policy night with days-off. \"none\" names no day. It goes in the draft: type apply.",
+  "Level": "edit",
+  "Examples": [
+   "run cloud-policy days-off sat sun",
+   "run cloud-policy days-off fri sat"
+  ]
+ },
+ {
+  "Path": "run vulnerabilities renew",
+  "Help": "Fetch the list of known weaknesses now",
+  "Usage": "",
+  "More": "Fetches the list of known weaknesses now: what is new since the last time, or all of it the first time, which is large. The daily list must be on: change vulnerabilities enabled yes, then apply.",
+  "Level": "admin",
+  "Examples": [
+   "run vulnerabilities renew"
+  ]
+ },
+ {
+  "Path": "run vulnerabilities scan",
+  "Help": "Look at the devices of the local networks now",
+  "Usage": "",
+  "More": "Looks at the devices of the local networks now, at the port scanner's gentle pace, and matches what answers with the list. Addresses outside the firewall's own local networks are never scanned.",
+  "Level": "admin",
+  "Examples": [
+   "run vulnerabilities scan"
+  ]
+ },
+ {
+  "Path": "run vulnerabilities shield",
+  "Help": "Turn on the WAF rules that stop attacks on a weakness of a published device",
+  "Usage": "<CVE number> <device address>",
+  "More": "Turns on the WAF rules that stop attacks on this weakness, on the published sites the device is behind. It is applied at once and is a version of its own in show changes. Not every weakness has a shield: show vulnerabilities says which.",
+  "Level": "admin",
+  "Examples": [
+   "run vulnerabilities shield CVE-2021-44228 192.168.1.10"
+  ]
+ },
+ {
+  "Path": "run vulnerabilities apart",
+  "Help": "Cut a device with a weakness off from the network for seven days",
+  "Usage": "<device address>",
+  "More": "Cuts the device off from the network for seven days, by its hardware address, so that nothing reaches its weakness until it is repaired. run vulnerabilities back lets it in again.",
+  "Level": "admin",
+  "Examples": [
+   "run vulnerabilities apart 192.168.1.10"
+  ]
+ },
+ {
+  "Path": "run vulnerabilities back",
+  "Help": "Let a device that was set apart into the network again",
+  "Usage": "<device address or hardware address>",
+  "More": "Lets a device that was set apart into the network again. Name it by its address or its hardware address.",
+  "Level": "admin",
+  "Examples": [
+   "run vulnerabilities back 192.168.1.10",
+   "run vulnerabilities back 52:54:00:12:34:56"
+  ]
+ },
+ {
+  "Path": "run attack-sim now",
+  "Help": "Try the pretend attacks on the firewall itself, now",
+  "Usage": "",
+  "More": "The firewall tries its pretend attacks on itself now. Nothing leaves the firewall, nobody is cut off and no popup is raised. It takes some seconds: it waits for the protections to write down what they saw.",
+  "Level": "admin",
+  "Examples": [
+   "run attack-sim now"
+  ]
+ },
+ {
+  "Path": "run cloud-posture add aws",
+  "Help": "Add an account at AWS; its secret is asked for",
+  "Usage": "<name> key <access key ID> [role <role ARN>] [regions <region>[,<region>]]",
+  "More": "In AWS, make a user for the firewall with the managed policy SecurityAudit and an access key. role is a role to assume in another account; regions limits the read, without it every enabled region is read. The secret key is asked for.",
+  "Level": "admin",
+  "Examples": [
+   "run cloud-posture add aws Production key AKIAIOSFODNN7EXAMPLE",
+   "run cloud-posture add aws Shop key AKIAIOSFODNN7EXAMPLE role arn:aws:iam::123456789012:role/Audit regions eu-west-1,eu-central-1"
+  ]
+ },
+ {
+  "Path": "run cloud-posture add azure",
+  "Help": "Add an account at Azure; its secret is asked for",
+  "Usage": "<name> tenant <tenant ID> app <application ID> [subscriptions <ID>[,<ID>]]",
+  "More": "In Azure, register an application, give it the role Reader on each subscription and make a client secret. Without subscriptions, all that the application sees are read. The client secret is asked for.",
+  "Level": "admin",
+  "Examples": [
+   "run cloud-posture add azure Office tenant 11111111-2222-3333-4444-555555555555 app 99999999-2222-3333-4444-555555555555"
+  ]
+ },
+ {
+  "Path": "run cloud-posture add gcp",
+  "Help": "Add an account at Google Cloud; its secret is asked for",
+  "Usage": "<name> [projects <project ID>[,<project ID>]]",
+  "More": "In Google Cloud, make a service account with the roles Viewer and Security Reviewer and a JSON key. The whole key file is pasted when asked, ending with its last line, the closing brace. Without projects, all that the service account sees are read.",
+  "Level": "admin",
+  "Examples": [
+   "run cloud-posture add gcp Analytics",
+   "run cloud-posture add gcp Analytics projects my-project-123456"
+  ]
+ },
+ {
+  "Path": "run cloud-posture add oci",
+  "Help": "Add an account at Oracle Cloud; its secret is asked for",
+  "Usage": "<name> tenancy <OCID> user <OCID> fingerprint <fingerprint> regions <region>[,<region>]",
+  "More": "In Oracle Cloud, make a user in a group whose policy lets it inspect and read all resources in the tenancy, and add an API key. The private key in PEM is pasted when asked. At least one region must be named; the first is where users are read.",
+  "Level": "admin",
+  "Examples": [
+   "run cloud-posture add oci Oracle tenancy ocid1.tenancy.oc1..aaaaexample user ocid1.user.oc1..aaaaexample fingerprint 12:34:56:78:9a:bc:de:f0:12:34:56:78:9a:bc:de:f0 regions eu-frankfurt-1"
+  ]
+ },
+ {
+  "Path": "run cloud-posture add alibaba",
+  "Help": "Add an account at Alibaba Cloud; its secret is asked for",
+  "Usage": "<name> key <AccessKey ID> [regions <region>[,<region>]]",
+  "More": "In Alibaba Cloud, make a RAM user with the policy ReadOnlyAccess and an AccessKey. Without regions, every region is read. The AccessKey secret is asked for.",
+  "Level": "admin",
+  "Examples": [
+   "run cloud-posture add alibaba Shop key LTAI4ExampleKeyId",
+   "run cloud-posture add alibaba Shop key LTAI4ExampleKeyId regions eu-central-1"
+  ]
+ },
+ {
+  "Path": "run cloud-posture remove",
+  "Help": "Take a cloud account out; what was found in it goes with it",
+  "Usage": "<name>",
+  "More": "Takes the account out of the draft. Once applied, what was found in it is deleted from the firewall. Nothing changes in the cloud; delete the key there yourself.",
+  "Level": "admin",
+  "Examples": [
+   "run cloud-posture remove Production"
+  ]
+ },
+ {
+  "Path": "run cloud-posture read",
+  "Help": "Read one account now, or all",
+  "Usage": "[<name>]",
+  "More": "Reads one account now, or all of them, one after the other. It takes from a minute to much longer for a large account; show cloud-posture says when it is done.",
+  "Level": "admin",
+  "Examples": [
+   "run cloud-posture read",
+   "run cloud-posture read Production"
+  ]
+ },
+ {
+  "Path": "run cloud-posture aside",
+  "Help": "Accept a finding until a day, with your reason",
+  "Usage": "<id> until <day> <reason>",
+  "More": "Accepts a finding until a day, with your reason: it no longer counts against the score. The day after, it counts again. The day is at most a year away.",
+  "Level": "admin",
+  "Examples": [
+   "run cloud-posture aside 3f9a1c0b7d2e4a61 until 2027-03-31 Public bucket of the web site, on purpose"
+  ]
+ },
+ {
+  "Path": "run cloud-posture hour",
+  "Help": "Set the hour of the daily read",
+  "Usage": "<0-23>",
+  "More": "The hour of the daily read, 0 to 23, in the firewall's time. It waits in the draft until you apply.",
+  "Level": "admin",
+  "Examples": [
+   "run cloud-posture hour 3"
+  ]
+ },
+ {
+  "Path": "run cloud-posture back",
+  "Help": "Take back that a finding was set aside",
+  "Usage": "<id>",
+  "More": "Takes back that a finding was set aside: it counts again at once.",
+  "Level": "admin",
+  "Examples": [
+   "run cloud-posture back 3f9a1c0b7d2e4a61"
   ]
  },
  {
@@ -3762,7 +4989,7 @@
   "Path": "change sign-in",
   "Help": "Sign-in rules: password length, lockout, addresses never locked out, sessions",
   "Usage": "<setting> <value>     (\"show settings sign-in draft\" lists the settings)",
-  "More": "neverLockOut lists addresses, networks and alias:<ID> that too many failed sign-ins never block, in the web interface, this command line and SSH. They still need the right password: only the waiting is left out. Keep it to the networks you manage from.",
+  "More": "neverLockOut lists addresses, networks and alias:<ID> that too many failed sign-ins never block, in the web interface, this command line and SSH. They still need the right password: only the waiting is left out. Keep it to the networks you manage from. maxFailures counts for each IPv4 address, or for each IPv6 network (/64), since a device can change its IPv6 address at will.",
   "Level": "edit",
   "Examples": [
    "change sign-in neverLockOut 192.168.1.0/24,alias:admins",
@@ -3960,6 +5187,22 @@
   "Examples": []
  },
  {
+  "Path": "change log-archive",
+  "Help": "Log archive: which logs, the hour, how long days are kept there and here",
+  "Usage": "<setting> <value>     (\"show settings log-archive draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change logs",
+  "Help": "Log settings: how much of the system's journal and of the audit log is kept",
+  "Usage": "<setting> <value>     (\"show settings logs draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
   "Path": "change boards",
   "Help": "Monitor boards: where the firewall is on the map",
   "Usage": "<setting> <value>     (\"show settings boards draft\" lists the settings)",
@@ -3987,20 +5230,21 @@
   "Path": "change web-flood",
   "Help": "Floods of requests on the firewall's own web interface: stop, only watch or off, how many make a flood, how long an address is cut",
   "Usage": "<setting> <value>     (\"show settings web-flood draft\" lists the settings)",
-  "More": "protect stops a flood and is what a firewall starts with; watch only writes it down. Admins who are signed in, access tokens, SSH and this command line are never stopped. A flood is recognised the moment three seconds hold three times perSecond requests. perAddress is what one address that has not signed in may send in a minute at any time, flood or not: over it its browser is checked, and an address that goes on is cut for banMinutes.",
+  "More": "protect stops a flood and is what a firewall starts with; watch only writes it down. Admins who are signed in, access tokens, SSH and this command line are never stopped. A flood is recognised the moment three seconds hold three times perSecond requests. perAddress is what one address that has not signed in may send in a minute at any time, flood or not: over it its browser is checked, and an address that goes on is cut for banMinutes. countries are shut out while a flood lasts, so name only those you have no visitors from; it needs GeoIP on.",
   "Level": "edit",
   "Examples": [
    "change web-flood perSecond 200  # more visitors than usual are normal here",
    "change web-flood perAddress 1000  # many people behind one address open the sign-in page",
    "change web-flood mode watch  # count and write down, stop nothing",
-   "change web-flood banMinutes 30"
+   "change web-flood banMinutes 30",
+   "change web-flood countries CN,RU  # nobody there is answered during a flood; none empties the list"
   ]
  },
  {
   "Path": "change site-flood",
   "Help": "Floods of requests on the sites the reverse proxy publishes: stop, only watch or off, how many make a flood, how long an address is cut",
   "Usage": "<setting> <value>     (\"show settings site-flood draft\" lists the settings)",
-  "More": "protect stops a flood and is what a firewall starts with; watch only writes it down. Set perSecond well above your busiest hour. Programs that cannot pass the check, such as an app's servers, belong on the list of addresses that are never limited (change rate-limits).",
+  "More": "protect stops a flood and is what a firewall starts with; watch only writes it down. Set perSecond well above your busiest hour. Programs that cannot pass the check, such as an app's servers, belong on the list of addresses that are never limited (change rate-limits). countries are shut out while a flood lasts, so name only those you have no visitors from; it needs GeoIP on.",
   "Level": "edit",
   "Examples": [
    "change site-flood perSecond 1000  # busy sites",
@@ -4057,6 +5301,30 @@
   "Examples": []
  },
  {
+  "Path": "change pppoe-server",
+  "Help": "The PPPoE server for customers: where it is open, its addresses, DNS, name, default plan, sign-in",
+  "Usage": "<setting> <value>     (\"show settings pppoe-server draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change wireless",
+  "Help": "Wi-Fi: the country the cards follow",
+  "Usage": "<setting> <value>     (\"show settings wireless draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change ipv6",
+  "Help": "IPv6: the local prefix (ula)",
+  "Usage": "<setting> <value>     (\"show settings ipv6 draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
   "Path": "change dns-enforcement",
   "Help": "DNS enforcement: devices must use this firewall's DNS",
   "Usage": "<setting> <value>     (\"show settings dns-enforcement draft\" lists the settings)",
@@ -4082,7 +5350,7 @@
  },
  {
   "Path": "change openvpn",
-  "Help": "The OpenVPN server: port, network, what clients reach",
+  "Help": "The first OpenVPN server by the names of its settings (change openvpn-server does every server)",
   "Usage": "<setting> <value>     (\"show settings openvpn draft\" lists the settings)",
   "More": "",
   "Level": "edit",
@@ -4100,6 +5368,22 @@
   "Path": "change geoip",
   "Help": "Countries (GeoIP)",
   "Usage": "<setting> <value>     (\"show settings geoip draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change web-proxy",
+  "Help": "The web proxy: how devices reach it, whom it serves, kept pages, what goes around it",
+  "Usage": "<setting> <value>     (\"show settings web-proxy draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change mail-filter",
+  "Help": "The mail filter: names, scores, what is held, block lists",
+  "Usage": "<setting> <value>     (\"show settings mail-filter draft\" lists the settings)",
   "More": "",
   "Level": "edit",
   "Examples": []
@@ -4217,6 +5501,102 @@
   "Examples": []
  },
  {
+  "Path": "change admin-access",
+  "Help": "Admin access: from where the web interface, SSH and ping reach the firewall. A mistake here can shut you out: it is applied on trial",
+  "Usage": "<setting> <value>     (\"show settings admin-access draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change changes",
+  "Help": "How changes are applied: the trial and how long it waits, notes, versions kept",
+  "Usage": "<setting> <value>     (\"show settings changes draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change name-resolution",
+  "Help": "The DNS servers the firewall itself asks",
+  "Usage": "<setting> <value>     (\"show settings name-resolution draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change hardware",
+  "Help": "Hardware and power: the watchdog, what a crash does, heat limits, the power button, the UPS",
+  "Usage": "<setting> <value>     (\"show settings hardware draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change performance",
+  "Help": "Performance: the fast path, offload, the processor's speed",
+  "Usage": "<setting> <value>     (\"show settings performance draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change kernel",
+  "Help": "The kernel's network settings: redirects, reverse path filter, neighbour tables, ports",
+  "Usage": "<setting> <value>     (\"show settings kernel draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change encryption",
+  "Help": "Which ciphers and protocols the web interface and SSH take",
+  "Usage": "<setting> <value>     (\"show settings encryption draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change privacy",
+  "Help": "Privacy: working offline, and what the firewall asks the internet",
+  "Usage": "<setting> <value>     (\"show settings privacy draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change failover",
+  "Help": "High availability: this firewall's role, the other one, and when it takes over",
+  "Usage": "<setting> <value>     (\"show settings failover draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change state-sync",
+  "Help": "High availability: whether open connections are told to the other firewall",
+  "Usage": "<setting> <value>     (\"show settings state-sync draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change tailscale",
+  "Help": "Tailscale: on or off, the networks it announces, exit node",
+  "Usage": "<setting> <value>     (\"show settings tailscale draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change ai",
+  "Help": "The AI assistant: on or off, the service, the model, the monthly limit, what is hidden",
+  "Usage": "<setting> <value>     (\"show settings ai draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
   "Path": "change health-messages",
   "Help": "Messages about the firewall's health: quiet time, and whether back to normal is sent",
   "Usage": "<setting> <value>     (\"show settings health-messages draft\" lists the settings)",
@@ -4225,9 +5605,47 @@
   "Examples": []
  },
  {
+  "Path": "change cloud-apps",
+  "Help": "Cloud applications: watching (enabled), megabytes a connection may send where only taking is allowed (takeMB), the warning for unusual uploads (unusualTimes, unusualMB; the ready-made policy Far more than usual), days the use is kept (keepDays) and days the log of every connection is kept (logDays). The other policies are set with run cloud-policy",
+  "Usage": "<setting> <value>     (\"show settings cloud-apps draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change sentinel",
+  "Help": "Microsoft Sentinel: where the logs go, which logs, and whether Sentinel may block an address",
+  "Usage": "<setting> <value>     (\"show settings sentinel draft\" lists the settings)",
+  "More": "mode is collector (CEF to the Linux machine with Microsoft's agent: host, port, transport udp, tcp or tls, and with tls caCert, the authority of the collector's certificate) or direct (straight to Azure: tenantId, clientId, clientSecret, endpoint, ruleId, stream). logs are system, packets, audit, security, dns and web. respond lets a Sentinel playbook block an address through this firewall's API. The client secret is never shown again.",
+  "Level": "edit",
+  "Examples": [
+   "change sentinel mode collector",
+   "change sentinel host 192.168.1.40  # the collector",
+   "change sentinel logs security,audit,packets",
+   "change sentinel enabled yes",
+   "change sentinel respond yes  # Sentinel may block an address"
+  ]
+ },
+ {
+  "Path": "change vulnerabilities",
+  "Help": "Vulnerabilities: the daily list (enabled, hour), the night scan (scan, scanHour, networks) and where the list comes from",
+  "Usage": "<setting> <value>     (\"show settings vulnerabilities draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change debian-updates",
+  "Help": "Fixes for the system under the firewall, from Debian: on or off, what to take, the daily check",
+  "Usage": "<setting> <value>     (\"show settings debian-updates draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
   "Path": "change rule",
   "Help": "A firewall rule",
-  "Usage": "<interface> <number> [pass | block | reject | mark-only <mark>] [protocol tcp | udp | tcp-udp | icmp | sctp | esp | ah | gre | igmp | pim | ospf | vrrp | any]\n        [icmp-type <kind>[,<kind>] | icmp-type any] [tcp-flags <set | none> of <looked at> | tcp-flags any]\n        [from [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | user:<name> | user-group:<name> | any>]\n        [to [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | firewall | any>]\n        [port <ports | group:<name> | any>] [from-port <ports>] [family ipv4 | ipv6 | both]\n        [schedule <name> | schedule always] [gateway <name or group> | gateway default] [dscp <code point> | dscp any]\n        [connections <number> | connections any] [new-connections <number> per second | minute | hour | new-connections any]\n        [log | no-log] [protect <profile> | protect default]\n        [mark <name> | mark none] [marked <name> | marked any] [gateway-down default | block]\n        [remember source | destination in <group> for <minutes> | remember nothing]\n        [app <application | category:<name>>[,<more>] | app any]\n        [site <name>[,<name>] | site any] [carried <megabytes> | any] [faster-than <kbit/s> | any]\n        [all-connections <number> | any] [addresses <number> | any] [idle-time <minutes> | default] [tracking on | off]\n        [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | until never] [note \"<text>\"]",
+  "Usage": "<interface> <number> [pass | block | reject | mark-only <mark>] [protocol tcp | udp | tcp-udp | icmp | sctp | esp | ah | gre | igmp | pim | ospf | vrrp | any]\n        [icmp-type <kind>[,<kind>] | icmp-type any] [tcp-flags <set | none> of <looked at> | tcp-flags any]\n        [from [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | user:<name> | user-group:<name> | any>]\n        [to [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | firewall | any>]\n        [port <ports | group:<name> | any>] [from-port <ports>] [family ipv4 | ipv6 | both]\n        [to-zone <name> | to-zone any] [on <interface>[,<interface>] | on all]\n        [schedule <name> | schedule always] [gateway <name or group> | gateway default] [dscp <code point> | dscp any]\n        [connections <number> | connections any] [new-connections <number> per second | minute | hour | new-connections any]\n        [log | no-log] [protect <profile> | protect default]\n        [mark <name> | mark none] [marked <name> | marked any] [gateway-down default | block]\n        [remember source | destination in <group> for <minutes> | remember nothing]\n        [app <application | category:<name>>[,<more>] | app any]\n        [site <name>[,<name>] | site any] [carried <megabytes> | any] [faster-than <kbit/s> | any]\n        [all-connections <number> | any] [addresses <number> | any] [idle-time <minutes> | default] [tracking on | off]\n        [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | until never] [note \"<text>\"]",
   "More": "Only what you name changes. show rules lan gives the numbers.",
   "Level": "edit",
   "Examples": [
@@ -4315,13 +5733,16 @@
  {
   "Path": "change interface",
   "Help": "A network interface: role, addresses, MTU",
-  "Usage": "<name> [name <new name>] [card <card>] [role wan | lan] [note \"<text>\"]\n        [address dhcp | none | <address/length>] [gateway <address> | none]\n        [address6 dhcp | auto | none | <address/length> | follow <wan>] [gateway6 <address> | none]\n        [mtu <bytes> | mtu default] [mac <address> | mac default]\n        [dhcp-ask <option numbers, such as 121,249> | dhcp-ask none]\n        [dhcp-send <code>:<type>:<value>[,...] | dhcp-send none] [user-class <text> | user-class none]\n        [redial <HH:MM> | redial off] [pppoe-mtu <bytes> | pppoe-mtu default]\n        [provider-dns on | off] [line-dns <addresses with commas> | line-dns none]\n        [address dslite | mape] [from-dhcpv6 on | off] [aftr <name or IPv6 address>]\n        [rule6 <IPv6 prefix>] [rule4 <IPv4 prefix>] [ea-bits <n>] [psid-offset <n>]\n        [border-relay <IPv6 address>] [tunnel-mtu <bytes> | tunnel-mtu default]",
-  "More": "A wrong address can cut you off: apply puts it on trial, and it goes back unless you type keep. On a line with only IPv6, IPv4 goes in a tunnel: address dslite or mape, with IPv6 automatic. With only its name, it asks for the addresses one by one, as at the console. On a PPPoE line, provider-dns off stops asking the provider for DNS servers, and line-dns names up to three of your own in their place: the firewall's own lookups go to them while the line is up, when System > General > Name resolution leaves the servers to the network. What the devices behind the firewall ask is the resolver's business (change dns).",
+  "Usage": "<name> [name <new name>] [card <card>] [role wan | lan] [note \"<text>\"]\n        [address dhcp | none | <address/length>] [gateway <address> | none]\n        [address6 dhcp | auto | none | <address/length> | follow <wan> | from-tunnel <tunnel>] [gateway6 <address> | none]\n        [mtu <bytes> | mtu default] [mac <address> | mac default]\n        [dhcp-ask <option numbers, such as 121,249> | dhcp-ask none]\n        [dhcp-send <code>:<type>:<value>[,...] | dhcp-send none] [user-class <text> | user-class none]\n        [redial <HH:MM> | redial off] [pppoe-mtu <bytes> | pppoe-mtu default]\n        [provider-dns on | off] [line-dns <addresses with commas> | line-dns none]\n        [address dslite | mape] [from-dhcpv6 on | off] [aftr <name or IPv6 address>]\n        [rule6 <IPv6 prefix>] [rule4 <IPv4 prefix>] [ea-bits <n>] [psid-offset <n>]\n        [border-relay <IPv6 address>] [tunnel-mtu <bytes> | tunnel-mtu default]",
+  "More": "A wrong address can cut you off: apply puts it on trial, and it goes back unless you type keep. On a line with only IPv6, IPv4 goes in a tunnel: address dslite or mape, with IPv6 automatic. For IPv6 a LAN follows a WAN's delegated network (address6 follow), or takes a /64 of what an IPv6 tunnel broker routes here (address6 from-tunnel). With only its name, it asks for the addresses one by one, as at the console. On a PPPoE line, provider-dns off stops asking the provider for DNS servers, and line-dns names up to three of your own in their place: the firewall's own lookups go to them while the line is up, when System > General > Name resolution leaves the servers to the network. What the devices behind the firewall ask is the resolver's business (change dns).",
   "Level": "edit",
   "Examples": [
    "change interface lan address 192.168.5.1/24",
    "change interface wan address dhcp",
    "change interface lan name office",
+   "change interface wan address6 auto  # also on a PPPoE line",
+   "change interface lan address6 follow wan",
+   "change interface lan address6 from-tunnel my-broker",
    "change interface wan address dslite from-dhcpv6 on",
    "change interface wan address mape from-dhcpv6 off rule6 2001:db8::/40 rule4 192.0.2.0/24 ea-bits 16 psid-offset 6 border-relay 2001:db8:ffff::1",
    "change interface lan card enp3s0  # move it to another port",
@@ -4363,7 +5784,9 @@
   "Level": "edit",
   "Examples": [
    "change gateway-group backup-line WAN2_GW tier 1",
-   "change gateway-group backup-line when loss-or-latency"
+   "change gateway-group backup-line when loss-or-latency",
+   "change gateway-group backup-line limits latency 150 loss 5 recover 60  # a line worse than this is not used",
+   "change gateway-group backup-line limits none"
   ]
  },
  {
@@ -4391,7 +5814,7 @@
  {
   "Path": "change virtual-ip",
   "Help": "A virtual IP",
-  "Usage": "<number | ID | address | note> [address <address>] [on <interface>] [kind alias | proxy-arp | other] [announce | quiet] [note \"<text>\"]",
+  "Usage": "<number | ID | address | note> [address <address>] [on <interface>] [kind alias | proxy-arp | other | shared] [vrid <1-255>] [announce | quiet] [note \"<text>\"]",
   "More": "",
   "Level": "edit",
   "Examples": [
@@ -4495,8 +5918,8 @@
  {
   "Path": "change bridge",
   "Help": "A bridge: VLANs per port, ports kept apart, DHCP guard, 802.1X",
-  "Usage": "<name> [vlans-per-port on | off] [untagged-vlan <n>] [dhcp-guard on | off] [radius <server> | none]\n        [spanning-tree on | off] [note \"<text>\"]\n        [port <card> [untagged-vlan <n> | bridge] [tagged <n>[,<n>...] | none] [kept-apart on | off] [dhcp-trusted on | off] [802.1x on | off]] ...",
-  "More": "A bridge as a switch. vlans-per-port on lets each port carry its own VLANs: untagged-vlan is the VLAN of frames without a tag, tagged the VLANs a port carries with their tag. Ports kept apart reach only ports that are not kept apart. With dhcp-guard on, DHCP answers come in on dhcp-trusted ports only. 802.1x asks every device on a port to sign in, checked by the RADIUS server of the bridge (System > Sign-in servers, given by its address).",
+  "Usage": "<name> [cards <card>[,<card>...]] [vlans-per-port on | off] [untagged-vlan <n>] [dhcp-guard on | off] [radius <server> | none]\n        [spanning-tree on | off] [note \"<text>\"]\n        [port <card> [untagged-vlan <n> | bridge] [tagged <n>[,<n>...] | none] [kept-apart on | off] [dhcp-trusted on | off] [802.1x on | off]] ...",
+  "More": "A bridge as a switch. vlans-per-port on lets each port carry its own VLANs: untagged-vlan is the VLAN of frames without a tag, tagged the VLANs a port carries with their tag. Ports kept apart reach only ports that are not kept apart. With dhcp-guard on, DHCP answers come in on dhcp-trusted ports only. 802.1x asks every device on a port to sign in, checked by the RADIUS server of the bridge (System > Authentication servers, given by its address).",
   "Level": "edit",
   "Examples": [
    "change bridge br1 vlans-per-port on port enp2s0 tagged 10,20 port enp3s0 untagged-vlan 10  # a trunk and an access port",
@@ -4525,20 +5948,6 @@
   "Examples": [
    "change bfd interval 300 multiplier 3",
    "change bfd interval 100  # 300 ms with 3 packets"
-  ]
- },
- {
-  "Path": "change bgp-neighbour",
-  "Help": "BFD, the route filters and the part of a BGP neighbour",
-  "Usage": "<name | address> [bfd on | off] [filter-in <filter> | none] [filter-out <filter> | none] [part internet | clean-up] [given-up-mark <community> | common]",
-  "More": "BFD drops the neighbour's routes in under a second when it dies, instead of after the hold time. part clean-up makes it the provider that cleans your traffic of a flood: it hears a network only while that network is diverted. given-up-mark is the community this neighbour wants on an address you give up; common takes the one all get. The neighbours themselves are added in the web interface, Network > Dynamic routing.",
-  "Level": "edit",
-  "Examples": [
-   "change bgp-neighbour 192.0.2.1 bfd on",
-   "change bgp-neighbour Telco filter-in no-private filter-out customers",
-   "change bgp-neighbour Telco filter-in none",
-   "change bgp-neighbour Scrub part clean-up  # told a network only while it is diverted",
-   "change bgp-neighbour Telco given-up-mark 64500:666"
   ]
  },
  {
@@ -4576,16 +5985,6 @@
   "Examples": [
    "change ospf filter-in no-private",
    "change ospf filter-out none"
-  ]
- },
- {
-  "Path": "change ospf-interface",
-  "Help": "BFD on an interface that takes part in OSPF",
-  "Usage": "<interface> bfd on | off",
-  "More": "",
-  "Level": "edit",
-  "Examples": [
-   "change ospf-interface core bfd on"
   ]
  },
  {
@@ -4688,11 +6087,12 @@
  {
   "Path": "change priority-rule",
   "Help": "What goes first in the queues: voice, video, besteffort or bulk",
-  "Usage": "<name> [class voice | video | besteffort | bulk] [protocol any | tcp | udp | both] [from <address | network | group:<name> | any>] [to <address | network | group:<name> | any>] [port <ports | group:<name>>] [dscp <mark>]",
+  "Usage": "<name> [class voice | video | besteffort | bulk] [protocol any | tcp | udp | tcp-udp | icmp] [from <address | network | group:<name> | any>] [to <address | network | group:<name> | any>] [port <ports | group:<name>>] [dscp <mark>]",
   "More": "",
   "Level": "edit",
   "Examples": [
-   "change priority-rule backups class besteffort"
+   "change priority-rule backups class besteffort",
+   "change priority-rule backups protocol tcp-udp port 8081"
   ]
  },
  {
@@ -4708,11 +6108,15 @@
  {
   "Path": "change vpn-tunnel",
   "Help": "A WireGuard tunnel devices and sites connect to",
-  "Usage": "<name> [port <port>] [address <10.8.0.1/24>] [on wans | <wan>[,<wan>]] [endpoint <host name or address devices dial>] [name <new name>] [note \"<text>\"]",
-  "More": "",
+  "Usage": "<name> [port <port>] [address <10.8.0.1/24>] [on wans | <wan>[,<wan>]] [endpoint <host name or address devices dial>] [address6 <fd00:8::1/64> | none] [send all | networks] [networks <network | net:<interface>>[,...] | none] [dns firewall | custom | none] [dns-servers <address>[,<address>] | none] [mtu <bytes>] [keepalive <seconds> | 0] [mss off | auto | <bytes>] [name <new name>] [note \"<text>\"]",
+  "More": "What a device sends, its DNS and its keepalive are in the file or picture it was set up with: give it a new one after a change.",
   "Level": "edit",
   "Examples": [
-   "change vpn-tunnel devices endpoint vpn.example.com  # what devices dial"
+   "change vpn-tunnel devices endpoint vpn.example.com  # what devices dial",
+   "change vpn-tunnel devices send networks networks net:lan  # only the LAN goes through",
+   "change vpn-tunnel devices dns custom dns-servers 192.168.1.53",
+   "change vpn-tunnel devices address6 none",
+   "change vpn-tunnel devices mtu 1380 mss auto keepalive 25"
   ]
  },
  {
@@ -4730,13 +6134,37 @@
  },
  {
   "Path": "change openvpn-server",
-  "Help": "More OpenVPN servers, each with its own port, network and sign-in (server 1 is change openvpn)",
-  "Usage": "<name> [protocol udp | tcp] [port <port>] [network <IPv4 network>] [network6 <IPv6 network> | none] [endpoint <host> | none] [sign-in certificate | code | password | password-code | shared] [accounts servers | firewall | both] [groups <group>[,<group>] | none] [hours <hours signed in>] [dns firewall | custom | none] [dns-servers <address>[,<address>] | none] [send all | networks] [networks <network | net:<interface>>[,...] | none] [open-on wans | list] [interfaces <interface>[,<interface>] | none] [mss <bytes> | 0] [name <new name>]",
-  "More": "mss 1360 rewrites TCP handshakes through the tunnel; 0 is no limit.",
+  "Help": "The OpenVPN servers, each with its own port, network and sign-in",
+  "Usage": "<name> [protocol udp | tcp] [family both | ipv4 | ipv6] [port <port>] [network <IPv4 network>] [network6 <IPv6 network> | none] [endpoint <host> | none] [sign-in certificate | code | password | password-code | shared] [accounts firewall | servers | both] [groups <group>[,<group>] | none] [same-name yes | no] [hours <hours signed in>] [dns firewall | custom | none] [dns-servers <address>[,<address>] | none] [domain <domain> | none] [time-servers <address>[,<address>] | none] [only-this-dns yes | no] [empty-dns-cache yes | no] [netbios yes | no] [wins <address> | none] [send networks | all] [networks <network | net:<interface>>[,...] | none] [open-on wans | list] [interfaces <interface>[,<interface>] | none] [from-outside yes | no] [most <clients at once> | 0] [between-clients yes | no] [same-person <times> | usual] [mss <bytes> | 0] [authority firewall | <authority>] [certificate made | <certificate>] [client-certificates-only yes | no] [tls-key hide | check | none] [tls-direction usual | 0 | 1 | both] [tls-secret new | auto] [key-exchange curves | dh-2048 | dh-3072 | dh-4096] [curve <curve> | usual] [ciphers <cipher>[,<cipher>] | usual] [fallback <cipher> | none] [digest <digest> | usual] [ask-every <seconds> | usual] [gone-after <seconds> | usual] [unused <seconds> | never] [when-it-stops again | next | nothing] [layer 3 | 2] [addresses single | net30] [carry-priority yes | no] [fast-writes yes | no] [buffer <KiB> | system] [log usual | faults | little | packets | all] [lines \"<line>[; <line>]\" | none] [old-compression yes | no] [file-dials server | wans | <host>] [file-checks-server yes | no] [file-local-port <port> | random | none] [file-only-vpn-dns yes | no] [file-for-old yes | no] [file-proxy <host>:<port> | none] [file-proxy-asks yes | no] [file-lines \"<line>[; <line>]\" | none] [note \"<text>\" | none] [reach] [new-authority <name>] [name <new name>]",
+  "More": "What is not named stays. ciphers usual, authority firewall and certificate made go back to what the firewall chooses. Changing the authority, tls-key or tls-secret means a new file for everybody. mss 1360 helps when sites hang; file-... is what the client files hold.",
   "Level": "edit",
   "Examples": [
-   "change openvpn-server partners mss 1360",
-   "change openvpn-server partners send networks networks net:lan,172.16.0.0/12"
+   "change openvpn-server staff port 1196 most 100",
+   "change openvpn-server staff send networks networks net:lan,172.16.0.0/12",
+   "change openvpn-server staff file-dials wans file-only-vpn-dns yes",
+   "change openvpn-server staff ciphers AES-256-GCM,CHACHA20-POLY1305 fallback none",
+   "change openvpn-server staff lines \"push 'route 10.50.0.0 255.255.0.0'\"  # ' stands for \" inside the quotes"
+  ]
+ },
+ {
+  "Path": "change openvpn-authority",
+  "Help": "Certificate authorities of your own for the OpenVPN servers",
+  "Usage": "<name> [key 2048 | 3072 | 4096 | ec] [days <how long it lasts>] [country <two letters> | none] [state \"<state>\" | none] [city \"<city>\" | none] [organisation \"<organisation>\" | none] [server-name <name in the server's certificate> | none] [server-days <how long that certificate lasts>] [name <new name>]",
+  "More": "Once made only its name can change: make a new one for anything else.",
+  "Level": "edit",
+  "Examples": [
+   "change openvpn-authority office name head-office"
+  ]
+ },
+ {
+  "Path": "change openvpn-connection",
+  "Help": "Connections this firewall makes to the OpenVPN servers of other sites",
+  "Usage": "<name> [host <host> | none] [port <port> | file] [protocol udp | tcp | file] [family both | ipv4 | ipv6] [user <user name> | none] [password <password>] [networks <network>[,<network>] | none] [hide-ours yes | no] [leaves-by <interface> | any] [local-port <port> | any] [proxy <host>:<port> | none] [proxy-user <user name> | none] [proxy-password <proxy-password>] [proxy-ntlm yes | no] [authority file | <authority>] [certificate file | none | <certificate>] [again-when-refused yes | no] [tls-key file | hide | hide-v2 | check | none] [tls-direction usual | 0 | 1 | both] [ciphers <cipher>[,<cipher>] | usual] [fallback <cipher> | none] [digest <digest> | usual] [server-certificates-only yes | no] [address <IPv4 address> | none] [address6 <IPv6 address> | none] [take-routes yes | no] [no-routes yes | no] [limit <rate> | off] [ask-every <seconds> | usual] [gone-after <seconds> | usual] [unused <seconds> | never] [when-it-stops once | three | nothing] [layer 3 | 2] [addresses single | net30] [carry-priority yes | no] [fast-writes yes | no] [buffer <KiB> | system] [log usual | faults | little | packets | all] [lines \"<line>[; <line>]\" | none] [note \"<text>\" | none] [name <new name>]",
+  "More": "file goes back to what the file says. A password that is not named stays.",
+  "Level": "edit",
+  "Examples": [
+   "change openvpn-connection branch networks 192.168.60.0/24,192.168.61.0/24 limit 20M",
+   "change openvpn-connection branch leaves-by wan2 hide-ours yes"
   ]
  },
  {
@@ -4959,6 +6387,72 @@
   ]
  },
  {
+  "Path": "change bgp-neighbour",
+  "Help": "Routers the firewall speaks BGP with (Network > Dynamic routing)",
+  "Usage": "<name> [address <address>] [as <AS number>] [password <password>] [accept default | all | none] [tell own | none] [most-routes <n> | 0] [preference <n>] [prepend <n>] [hops <2-255> | 0] [from <interface> | any] [bfd yes | no] [filter-in <filter> | none] [filter-out <filter> | none] [part internet | clean-up] [given-up-mark <community> | common] [name <new name>]",
+  "More": "BFD drops the neighbour's routes in under a second when it dies, instead of after the hold time. part clean-up makes it the provider that cleans your traffic of a flood: it hears a network only while that network is diverted. given-up-mark is the community this neighbour wants on an address you give up; common takes the one all get. add bgp-neighbour makes one.",
+  "Level": "edit",
+  "Examples": [
+   "change bgp-neighbour 192.0.2.1 bfd on",
+   "change bgp-neighbour Telco filter-in no-private filter-out customers",
+   "change bgp-neighbour Telco filter-in none",
+   "change bgp-neighbour Scrub part clean-up  # told a network only while it is diverted",
+   "change bgp-neighbour Telco given-up-mark 64500:666"
+  ]
+ },
+ {
+  "Path": "change bgp-network",
+  "Help": "Your own blocks of addresses that BGP tells the neighbours",
+  "Usage": "<network> [always yes | no] [only-diverted yes | no] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change bgp-network 203.0.113.0/24 always no"
+  ]
+ },
+ {
+  "Path": "change ospf-interface",
+  "Help": "Interfaces that take part in OSPF",
+  "Usage": "<interface> [area <area, such as 0.0.0.0>] [cost <n> | 0] [passive yes | no] [point-to-point yes | no] [key <key>] [bfd yes | no]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change ospf-interface core bfd on",
+   "change ospf-interface core cost 20"
+  ]
+ },
+ {
+  "Path": "change tunnel",
+  "Help": "GRE, IP-in-IP and VXLAN tunnels (Network > Tunnels); they are not encrypted",
+  "Usage": "<name> [kind gre | ipip | vxlan] [remote <IPv4 address>] [local <IPv4 address> | any] [address <address/prefix> | none] [networks <network>[,...] | none] [mtu <bytes> | 0] [ttl <n> | 0] [key <n> | 0] [vni <n>] [port <n> | 0] [text \"<text>\"] [name <new name>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change tunnel Branch remote 198.51.100.8 mtu 1400"
+  ]
+ },
+ {
+  "Path": "change customer",
+  "Help": "Customers who dial in over PPPoE (Network > PPPoE server)",
+  "Usage": "<user name> [password <password>] [called \"<name>\"] [plan <plan> | default] [address <IPv4 address> | pool] [text \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change customer house12 plan default",
+   "change customer house12 address 10.90.0.12"
+  ]
+ },
+ {
+  "Path": "change customer-plan",
+  "Help": "Speeds for the PPPoE server's customers",
+  "Usage": "<name> [down <rate> | off] [up <rate> | off] [name <new name>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change customer-plan Fast up 100M"
+  ]
+ },
+ {
   "Path": "change health-event",
   "Help": "One event of the messages about the firewall's health",
   "Usage": "<event> [limit <number>] [minutes <minutes>]",
@@ -5023,9 +6517,141 @@
   ]
  },
  {
+  "Path": "change web-category",
+  "Help": "Block, log or allow a category in the web filter",
+  "Usage": "<category> block | log | allow",
+  "More": "The categories are those of Profiles > Categories. Keywords and file types are plain settings: change web-filter keywords a,b.",
+  "Level": "edit",
+  "Examples": [
+   "change web-category adult block",
+   "change web-category social log",
+   "change web-category social allow"
+  ]
+ },
+ {
+  "Path": "change own-app",
+  "Help": "An application of your own",
+  "Usage": "<name> [domains <domain>[,<domain>]] [allow | log | block]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change own-app shop-till log",
+   "change own-app shop-till domains till.example.com"
+  ]
+ },
+ {
+  "Path": "change link-aggregation",
+  "Help": "A link aggregation: its mode, cards and note",
+  "Usage": "<name> [mode lacp | failover | load-balance | round-robin | broadcast] [cards <card>[,<card>...]] [hash layer2 | layer2+3 | layer3+4] [lacp-rate slow | fast] [note \"<text>\"]",
+  "More": "It is changed in place, so the interface, the VLANs and the rules on it stay.",
+  "Level": "edit",
+  "Examples": [
+   "change link-aggregation bond0 cards enp0s9,enp0s10,enp0s11",
+   "change link-aggregation bond0 mode lacp lacp-rate fast"
+  ]
+ },
+ {
+  "Path": "change wifi-card",
+  "Help": "A Wi-Fi card: band, channel, width",
+  "Usage": "<card> [band 2.4 | 5] [channel <n> | auto] [width 20 | 40 | 80] [wifi6 yes | no]",
+  "More": "5 GHz is faster and reaches less far. channel auto lets the firewall choose.",
+  "Level": "edit",
+  "Examples": [
+   "change wifi-card wlan0 band 5 channel auto width 80"
+  ]
+ },
+ {
+  "Path": "change wifi-network",
+  "Help": "A Wi-Fi network",
+  "Usage": "<name> [protection wpa2-wpa3 | wpa3 | wpa2 | owe | open | wpa2-enterprise | wpa3-enterprise] [password <password>] [bridge <bridge> | none] [hidden yes | no] [kept-apart yes | no] [most-devices <n> | 0] [name <new name>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change wifi-network Office password quiet-river-31",
+   "change wifi-network Guests hidden yes most-devices 30"
+  ]
+ },
+ {
+  "Path": "change mobile-line",
+  "Help": "A 4G or 5G line",
+  "Usage": "<name> [device <card>] [apn <name>] [user <name> | none] [password <password>] [pin <PIN>] [roaming yes | no] [provider-dns yes | no] [ipv6 yes | no]\n        [allowance <GB> | 0] [allowance-from <day of the month>] [mtu <bytes> | 0] [name \"<name>\"]",
+  "More": "A change makes the line again, so it is down for some seconds.",
+  "Level": "edit",
+  "Examples": [
+   "change mobile-line Backup apn web.example",
+   "change mobile-line Backup roaming no ipv6 yes"
+  ]
+ },
+ {
+  "Path": "change dial",
+  "Help": "A PPPoE connection: the account, the card and the checks",
+  "Usage": "<interface> [user <name>] [password <password>] [port <card>] [service <name> | any] [concentrator <name> | any] [check-every <seconds> | 0] [checks-lost <n>]\n        [mac <hardware address> | none]",
+  "More": "Only what is named changes: the password stays when it is left out.",
+  "Level": "edit",
+  "Examples": [
+   "change dial wan user customer@provider.example password quiet-river-31",
+   "change dial wan check-every 20 checks-lost 3"
+  ]
+ },
+ {
+  "Path": "change prefix-request",
+  "Help": "What a WAN asks its provider for: the size of the IPv6 prefix",
+  "Usage": "<wan> [size <48-64> | provider] [ask-size yes | no] [wait-for-router yes | no] [prefix-only yes | no] | usual",
+  "More": "size is what the provider gives to one customer, often 56. usual goes back to what a firewall asks for by itself.",
+  "Level": "edit",
+  "Examples": [
+   "change prefix-request wan size 56 ask-size yes",
+   "change prefix-request wan wait-for-router no prefix-only yes",
+   "change prefix-request wan usual"
+  ]
+ },
+ {
+  "Path": "change pair",
+  "Help": "Two firewalls as one: role, the link between them, who takes over when",
+  "Usage": "[role primary | backup] [partner <name>] [link <interface>] [partner-address <IPv4 address>] [priority <1-254> | by-role] [advert <milliseconds>] [mode unicast | multicast] [take-back yes | no] [take-back-after <seconds>] [watch-gateways <gateway>[,<gateway>] | none] [gateway-weight <1-253>]",
+  "More": "The link is an interface that joins only the two firewalls; partner-address is the other one's address on it. watch-gateways lowers the priority by gateway-weight when that line is lost. take-back is for the primary: it takes the shared addresses again when it is back. A shared address itself is a virtual IP: add virtual-ip.",
+  "Level": "edit",
+  "Examples": [
+   "change pair role primary partner fw2 link sync partner-address 10.255.0.2",
+   "change pair priority 150 watch-gateways wan-gw gateway-weight 60",
+   "change pair take-back no"
+  ]
+ },
+ {
+  "Path": "change pair-address",
+  "Help": "The other firewall's own address on an interface with a shared address",
+  "Usage": "<interface> <IPv4 address>[,<IPv6 address>] | none",
+  "More": "Needed in unicast mode for every interface with a shared address.",
+  "Level": "edit",
+  "Examples": [
+   "change pair-address lan 192.168.1.3",
+   "change pair-address lan 192.168.1.3,fd00:1::3"
+  ]
+ },
+ {
+  "Path": "change settings-sync",
+  "Help": "Sending the settings to the other firewall",
+  "Usage": "[port <TCP port>] [accept yes | no]",
+  "More": "accept is for the backup: whether it takes what the primary sends. Which groups are sent: add sync-section.",
+  "Level": "edit",
+  "Examples": [
+   "change settings-sync port 9443 accept yes"
+  ]
+ },
+ {
+  "Path": "change connection-sync",
+  "Help": "Sending the open connections to the other firewall",
+  "Usage": "[port <UDP port>] [expected yes | no]",
+  "More": "expected is for connections a protocol opens beside its first, such as FTP's.",
+  "Level": "edit",
+  "Examples": [
+   "change connection-sync port 3780 expected yes"
+  ]
+ },
+ {
   "Path": "add rule",
   "Help": "A firewall rule, last on its interface",
-  "Usage": "<interface | floating> pass | block | reject | mark-only <mark> [protocol tcp | udp | tcp-udp | icmp | sctp | esp | ah | gre | igmp | pim | ospf | vrrp | any]\n        [icmp-type <kind>[,<kind>] | icmp-type any] [tcp-flags <set | none> of <looked at> | tcp-flags any]\n        [from [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | user:<name> | user-group:<name> | any>]\n        [to [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | firewall | any>]\n        [port <ports | group:<name> | any>] [from-port <ports>] [family ipv4 | ipv6 | both]\n        [schedule <name> | schedule always] [gateway <name or group> | gateway default] [dscp <code point> | dscp any]\n        [connections <number> | connections any] [new-connections <number> per second | minute | hour | new-connections any]\n        [log | no-log] [protect <profile> | protect default]\n        [mark <name> | mark none] [marked <name> | marked any] [gateway-down default | block]\n        [remember source | destination in <group> for <minutes> | remember nothing]\n        [app <application | category:<name>>[,<more>] | app any]\n        [site <name>[,<name>] | site any] [carried <megabytes> | any] [faster-than <kbit/s> | any]\n        [all-connections <number> | any] [addresses <number> | any] [idle-time <minutes> | default] [tracking on | off]\n        [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | until never] [note \"<text>\"]",
+  "Usage": "<interface | floating> pass | block | reject | mark-only <mark> [protocol tcp | udp | tcp-udp | icmp | sctp | esp | ah | gre | igmp | pim | ospf | vrrp | any]\n        [icmp-type <kind>[,<kind>] | icmp-type any] [tcp-flags <set | none> of <looked at> | tcp-flags any]\n        [from [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | user:<name> | user-group:<name> | any>]\n        [to [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | firewall | any>]\n        [port <ports | group:<name> | any>] [from-port <ports>] [family ipv4 | ipv6 | both]\n        [to-zone <name> | to-zone any] [on <interface>[,<interface>] | on all]\n        [schedule <name> | schedule always] [gateway <name or group> | gateway default] [dscp <code point> | dscp any]\n        [connections <number> | connections any] [new-connections <number> per second | minute | hour | new-connections any]\n        [log | no-log] [protect <profile> | protect default]\n        [mark <name> | mark none] [marked <name> | marked any] [gateway-down default | block]\n        [remember source | destination in <group> for <minutes> | remember nothing]\n        [app <application | category:<name>>[,<more>] | app any]\n        [site <name>[,<name>] | site any] [carried <megabytes> | any] [faster-than <kbit/s> | any]\n        [all-connections <number> | any] [addresses <number> | any] [idle-time <minutes> | default] [tracking on | off]\n        [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | until never] [note \"<text>\"]",
   "More": "It goes last on its interface. The first rule that matches decides, so put a block above a wider pass with move rule. An interface's rules are for what comes in on it: rules of lan are for your own devices.",
   "Level": "edit",
   "Examples": [
@@ -5093,10 +6719,11 @@
   "Path": "add forwarder",
   "Help": "A server the DNS resolver forwards to",
   "Usage": "<address> [secure <name on its certificate> | https <name>[/<path>]] [port <port>] [via <gateway>] [name \"<text>\"]",
-  "More": "With secure, the questions are encrypted (DNS over TLS).",
+  "More": "With secure, the questions are encrypted (DNS over TLS). A server may be an IPv6 address: it answers only when the line has IPv6.",
   "Level": "edit",
   "Examples": [
    "add forwarder 1.1.1.1 secure cloudflare-dns.com name \"Cloudflare\"",
+   "add forwarder 2606:4700:4700::1111 secure cloudflare-dns.com name \"Cloudflare, IPv6\"",
    "add forwarder 192.168.2.5",
    "add forwarder 9.9.9.9 https dns.quad9.net via WAN2_GW  # over HTTPS, out by the second line"
   ]
@@ -5104,7 +6731,7 @@
  {
   "Path": "add dynamic-dns-name",
   "Help": "A name kept pointing at the firewall's address",
-  "Usage": "<name> account \"<account>\" [records A | AAAA | A+AAAA] [interface <interface>] [ttl <seconds>] [create] [note \"<text>\"]",
+  "Usage": "<name> account \"<account>\" [records A | AAAA | A+AAAA] [interface <interface>] [address interface | internet] [ttl <seconds>] [create] [note \"<text>\"]",
   "More": "The account is made in the web interface, DNS > Dynamic DNS. Without create, the record has to be there already.",
   "Level": "edit",
   "Examples": [
@@ -5116,7 +6743,7 @@
   "Path": "add ssh-key",
   "Help": "A public key of an account, for SSH",
   "Usage": "<account> <type> <key> [<comment>]   (the line of id_ed25519.pub, after the account)",
-  "More": "Paste the account's name, then the line of its .pub file. An account may have several keys. Whether a key alone signs in is change ssh accountAuth: password, key (a key, then the password), key-only, or key-or-password.",
+  "More": "Paste the account's name, then the line of its .pub file. An account may have several keys. Whether a key alone signs in is change ssh accountAuth: password, key (a key, then the password), key-only, or key-or-password. It takes the right to change Users and access.",
   "Level": "edit",
   "Examples": [
    "add ssh-key anna ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl anna@laptop",
@@ -5225,11 +6852,12 @@
  {
   "Path": "add virtual-ip",
   "Help": "A further address the firewall answers for",
-  "Usage": "<address | network | first-last> on <interface> [kind alias | proxy-arp | other] [announce | quiet] [note \"<text>\"]",
+  "Usage": "<address | network | first-last> on <interface> [kind alias | proxy-arp | other | shared] [vrid <1-255>] [announce | quiet] [note \"<text>\"]",
   "More": "A further address on an interface, for a port forward or one-to-one.",
   "Level": "edit",
   "Examples": [
-   "add virtual-ip 203.0.113.11 on wan note \"Mail server\""
+   "add virtual-ip 203.0.113.11 on wan note \"Mail server\"",
+   "add virtual-ip 192.168.1.1/24 on lan kind shared vrid 10  # on both firewalls of a pair"
   ]
  },
  {
@@ -5294,8 +6922,8 @@
  },
  {
   "Path": "add vlan",
-  "Help": "A VLAN on a network card or a link aggregation",
-  "Usage": "<tag> on <card | link aggregation> [priority <0-7>] [name \"<text>\"]",
+  "Help": "A VLAN on a network card, a link aggregation or a bridge with VLANs per port",
+  "Usage": "<tag> on <card | link aggregation | bridge> [priority <0-7>] [name \"<text>\"]",
   "More": "The switch must carry the same tag. A VLAN may also run on a link aggregation (bond1). Then give the new interface its address with change interface.",
   "Level": "edit",
   "Examples": [
@@ -5307,7 +6935,7 @@
  {
   "Path": "add bridge",
   "Help": "A bridge: cards, VLANs, link aggregations or VXLAN tunnels joined as a switch",
-  "Usage": "<member>[,<member>...] [vlans-per-port on | off] [untagged-vlan <n>] [dhcp-guard on | off] [radius <server> | none]\n        [spanning-tree on | off] [note \"<text>\"]\n        [port <card> [untagged-vlan <n> | bridge] [tagged <n>[,<n>...] | none] [kept-apart on | off] [dhcp-trusted on | off] [802.1x on | off]] ...",
+  "Usage": "<member>[,<member>...] [cards <card>[,<card>...]] [vlans-per-port on | off] [untagged-vlan <n>] [dhcp-guard on | off] [radius <server> | none]\n        [spanning-tree on | off] [note \"<text>\"]\n        [port <card> [untagged-vlan <n> | bridge] [tagged <n>[,<n>...] | none] [kept-apart on | off] [dhcp-trusted on | off] [802.1x on | off]] ...",
   "More": "Members may be network cards, VLANs, link aggregations and VXLAN tunnels; none may be in use by an interface. GRE and IP-in-IP tunnels cannot join. It takes the settings of change bridge too.",
   "Level": "edit",
   "Examples": [
@@ -5454,7 +7082,7 @@
  {
   "Path": "add priority-rule",
   "Help": "What goes first in the queues: voice, video, besteffort or bulk",
-  "Usage": "<name> class voice | video | besteffort | bulk [protocol any | tcp | udp | both] [from <address | network | group:<name> | any>] [to <address | network | group:<name> | any>] [port <ports | group:<name>>] [dscp <mark>]",
+  "Usage": "<name> class voice | video | besteffort | bulk [protocol any | tcp | udp | tcp-udp | icmp] [from <address | network | group:<name> | any>] [to <address | network | group:<name> | any>] [port <ports | group:<name>>] [dscp <mark>]",
   "More": "Works in the queues. voice goes first, then video, besteffort and bulk.",
   "Level": "edit",
   "Examples": [
@@ -5478,7 +7106,7 @@
  {
   "Path": "add vpn-tunnel",
   "Help": "A WireGuard tunnel devices and sites connect to",
-  "Usage": "<name> [port <port>] [address <10.8.0.1/24>] [on wans | <wan>[,<wan>]] [endpoint <host name or address devices dial>] [note \"<text>\"]",
+  "Usage": "<name> [port <port>] [address <10.8.0.1/24>] [on wans | <wan>[,<wan>]] [endpoint <host name or address devices dial>] [address6 <fd00:8::1/64> | none] [send all | networks] [networks <network | net:<interface>>[,...] | none] [dns firewall | custom | none] [dns-servers <address>[,<address>] | none] [mtu <bytes>] [keepalive <seconds> | 0] [mss off | auto | <bytes>] [note \"<text>\"]",
   "More": "The port, the addresses and the key are chosen for you unless you name them.",
   "Level": "edit",
   "Examples": [
@@ -5490,7 +7118,7 @@
   "Path": "add vpn-user",
   "Help": "Who may connect with OpenVPN",
   "Usage": "<name> [days <how long the certificate lasts>] [networks <network>[,<network>] | none] [note \"<text>\"] [servers <server>[,<server>] | all] [address <IPv4 address> | none] [address6 <IPv6 address> | none] [routes <network>[,<network>] | none] [dns <address>[,<address>] | none] [at-once <connections> | 0] [devices <device>[,<device>] | none] [devices-off <device>[,<device>] | none]",
-  "More": "The server itself: change openvpn, turn on openvpn. The user's file: run vpn-file.",
+  "More": "The server itself: add openvpn-server. The user's file: run openvpn-file.",
   "Level": "edit",
   "Examples": [
    "add vpn-user aina days 365 note \"Laptop\""
@@ -5498,13 +7126,34 @@
  },
  {
   "Path": "add openvpn-server",
-  "Help": "More OpenVPN servers, each with its own port, network and sign-in (server 1 is change openvpn)",
-  "Usage": "<name> [protocol udp | tcp] port <port> network <IPv4 network> [network6 <IPv6 network> | none] [endpoint <host> | none] [sign-in certificate | code | password | password-code | shared] [accounts servers | firewall | both] [groups <group>[,<group>] | none] [hours <hours signed in>] [dns firewall | custom | none] [dns-servers <address>[,<address>] | none] [send all | networks] [networks <network | net:<interface>>[,...] | none] [open-on wans | list] [interfaces <interface>[,<interface>] | none] [mss <bytes> | 0]",
-  "More": "Server 1 is change openvpn. Each server has its own port and network; users may use every server unless their servers word says otherwise.",
+  "Help": "The OpenVPN servers, each with its own port, network and sign-in",
+  "Usage": "<name> [protocol udp | tcp] [family both | ipv4 | ipv6] [port <port>] [network <IPv4 network>] [network6 <IPv6 network> | none] [endpoint <host> | none] [sign-in certificate | code | password | password-code | shared] [accounts firewall | servers | both] [groups <group>[,<group>] | none] [same-name yes | no] [hours <hours signed in>] [dns firewall | custom | none] [dns-servers <address>[,<address>] | none] [domain <domain> | none] [time-servers <address>[,<address>] | none] [only-this-dns yes | no] [empty-dns-cache yes | no] [netbios yes | no] [wins <address> | none] [send networks | all] [networks <network | net:<interface>>[,...] | none] [open-on wans | list] [interfaces <interface>[,<interface>] | none] [from-outside yes | no] [most <clients at once> | 0] [between-clients yes | no] [same-person <times> | usual] [mss <bytes> | 0] [authority firewall | <authority>] [certificate made | <certificate>] [client-certificates-only yes | no] [tls-key hide | check | none] [tls-direction usual | 0 | 1 | both] [tls-secret new | auto] [key-exchange curves | dh-2048 | dh-3072 | dh-4096] [curve <curve> | usual] [ciphers <cipher>[,<cipher>] | usual] [fallback <cipher> | none] [digest <digest> | usual] [ask-every <seconds> | usual] [gone-after <seconds> | usual] [unused <seconds> | never] [when-it-stops again | next | nothing] [layer 3 | 2] [addresses single | net30] [carry-priority yes | no] [fast-writes yes | no] [buffer <KiB> | system] [log usual | faults | little | packets | all] [lines \"<line>[; <line>]\" | none] [old-compression yes | no] [file-dials server | wans | <host>] [file-checks-server yes | no] [file-local-port <port> | random | none] [file-only-vpn-dns yes | no] [file-for-old yes | no] [file-proxy <host>:<port> | none] [file-proxy-asks yes | no] [file-lines \"<line>[; <line>]\" | none] [note \"<text>\" | none] [reach] [new-authority <name>]",
+  "More": "Only the name is needed: the port, the tunnel's network and what clients reach are chosen for you, and people sign in with a certificate and the password of their account here. With reach the rules that let the clients reach the network are made too; without it, add them yourself. new-authority makes a certificate authority for this server alone. Then add the people (add vpn-user), apply, and give each a file (run openvpn-file).",
   "Level": "edit",
   "Examples": [
-   "add openvpn-server partners port 1195 network 10.19.0.0/24 sign-in password accounts firewall",
-   "add openvpn-server staff-tcp protocol tcp port 443 network 10.29.0.0/24 network6 fd00:29::/64"
+   "add openvpn-server staff reach  # everything chosen for you",
+   "add openvpn-server partners port 1195 network 10.29.0.0/24 sign-in certificate networks 192.168.30.0/24",
+   "add openvpn-server guests sign-in shared accounts servers send all protocol tcp port 443  # one file for everybody"
+  ]
+ },
+ {
+  "Path": "add openvpn-authority",
+  "Help": "Certificate authorities of your own for the OpenVPN servers",
+  "Usage": "<name> [key 2048 | 3072 | 4096 | ec] [days <how long it lasts>] [country <two letters> | none] [state \"<state>\" | none] [city \"<city>\" | none] [organisation \"<organisation>\" | none] [server-name <name in the server's certificate> | none] [server-days <how long that certificate lasts>]",
+  "More": "For a name and lengths of your choice. Give it to a server with change openvpn-server <server> authority <name>; its certificates are then made by it.",
+  "Level": "edit",
+  "Examples": [
+   "add openvpn-authority office key 3072 days 3650 organisation \"Example Ltd\" country MY"
+  ]
+ },
+ {
+  "Path": "add openvpn-connection",
+  "Help": "Connections this firewall makes to the OpenVPN servers of other sites",
+  "Usage": "<name> [host <host> | none] [port <port> | file] [protocol udp | tcp | file] [family both | ipv4 | ipv6] [user <user name> | none] [password <password>] [networks <network>[,<network>] | none] [hide-ours yes | no] [leaves-by <interface> | any] [local-port <port> | any] [proxy <host>:<port> | none] [proxy-user <user name> | none] [proxy-password <proxy-password>] [proxy-ntlm yes | no] [authority file | <authority>] [certificate file | none | <certificate>] [again-when-refused yes | no] [tls-key file | hide | hide-v2 | check | none] [tls-direction usual | 0 | 1 | both] [ciphers <cipher>[,<cipher>] | usual] [fallback <cipher> | none] [digest <digest> | usual] [server-certificates-only yes | no] [address <IPv4 address> | none] [address6 <IPv6 address> | none] [take-routes yes | no] [no-routes yes | no] [limit <rate> | off] [ask-every <seconds> | usual] [gone-after <seconds> | usual] [unused <seconds> | never] [when-it-stops once | three | nothing] [layer 3 | 2] [addresses single | net30] [carry-priority yes | no] [fast-writes yes | no] [buffer <KiB> | system] [log usual | faults | little | packets | all] [lines \"<line>[; <line>]\" | none] [note \"<text>\" | none]",
+  "More": "A file the other site sent is put in with VPN > OpenVPN > Connections in the web interface; here the same is typed by hand. What a rule lets through is on the connection's own tab.",
+  "Level": "edit",
+  "Examples": [
+   "add openvpn-connection branch host branch.example.com authority \"Branch CA\" certificate none user hq password s3cret-words networks 192.168.60.0/24"
   ]
  },
  {
@@ -5732,6 +7381,70 @@
   ]
  },
  {
+  "Path": "add bgp-neighbour",
+  "Help": "Routers the firewall speaks BGP with (Network > Dynamic routing)",
+  "Usage": "<name> address <address> as <AS number> [password <password>] [accept default | all | none] [tell own | none] [most-routes <n> | 0] [preference <n>] [prepend <n>] [hops <2-255> | 0] [from <interface> | any] [bfd yes | no] [filter-in <filter> | none] [filter-out <filter> | none] [part internet | clean-up] [given-up-mark <community> | common]",
+  "More": "accept default takes only the way to the internet, all takes everything it tells, none takes nothing. tell own tells it your own networks (add bgp-network). A new neighbour starts turned on; BGP itself is turned on with change bgp bgp.enabled yes.",
+  "Level": "edit",
+  "Examples": [
+   "add bgp-neighbour Telco address 192.0.2.1 as 64496",
+   "add bgp-neighbour Second address 198.51.100.1 as 64497 accept all most-routes 1500000 preference 90"
+  ]
+ },
+ {
+  "Path": "add bgp-network",
+  "Help": "Your own blocks of addresses that BGP tells the neighbours",
+  "Usage": "<network> [always yes | no] [only-diverted yes | no] [note \"<text>\"]",
+  "More": "always tells it whether or not a route for it is there. only-diverted tells it only while a flood is being cleaned.",
+  "Level": "edit",
+  "Examples": [
+   "add bgp-network 203.0.113.0/24",
+   "add bgp-network 203.0.113.128/25 only-diverted yes note \"Told while a flood is cleaned\""
+  ]
+ },
+ {
+  "Path": "add ospf-interface",
+  "Help": "Interfaces that take part in OSPF",
+  "Usage": "<interface> [area <area, such as 0.0.0.0>] [cost <n> | 0] [passive yes | no] [point-to-point yes | no] [key <key>] [bfd yes | no]",
+  "More": "passive tells the interface's network to the others and speaks OSPF with nobody there: right for a network with devices only.",
+  "Level": "edit",
+  "Examples": [
+   "add ospf-interface lan area 0.0.0.0",
+   "add ospf-interface guests passive yes"
+  ]
+ },
+ {
+  "Path": "add tunnel",
+  "Help": "GRE, IP-in-IP and VXLAN tunnels (Network > Tunnels); they are not encrypted",
+  "Usage": "<name> kind gre | ipip | vxlan remote <IPv4 address> [local <IPv4 address> | any] [address <address/prefix> | none] [networks <network>[,...] | none] [mtu <bytes> | 0] [ttl <n> | 0] [key <n> | 0] [vni <n>] [port <n> | 0] [text \"<text>\"]",
+  "More": "Both ends need the same kind and each other's address. Nothing in it is encrypted: for a way over the internet that must be private use a VPN. An IPv6 tunnel broker is made with add ipv6-broker.",
+  "Level": "edit",
+  "Examples": [
+   "add tunnel Branch kind gre remote 198.51.100.7 address 10.99.0.1/30 networks 192.168.50.0/24",
+   "add tunnel Lab kind vxlan remote 198.51.100.9 vni 42"
+  ]
+ },
+ {
+  "Path": "add customer",
+  "Help": "Customers who dial in over PPPoE (Network > PPPoE server)",
+  "Usage": "<user name> password <password> [called \"<name>\"] [plan <plan> | default] [address <IPv4 address> | pool] [text \"<text>\"]",
+  "More": "The password must be typed on the customer's router too. Without a plan the customer gets the default one.",
+  "Level": "edit",
+  "Examples": [
+   "add customer house12 password bright-kettle-59 plan Fast called \"House 12\""
+  ]
+ },
+ {
+  "Path": "add customer-plan",
+  "Help": "Speeds for the PPPoE server's customers",
+  "Usage": "<name> down <rate> | off up <rate> | off",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "add customer-plan Fast down 100M up 50M"
+  ]
+ },
+ {
   "Path": "add waf-exception",
   "Help": "Leave a rule of the WAF out for one field or below one path",
   "Usage": "<site> [rule <number>] [field <name>] [path <path>]",
@@ -5811,6 +7524,103 @@
   "Level": "edit",
   "Examples": [
    "add category-exception Advertising shop.example.com"
+  ]
+ },
+ {
+  "Path": "add web-rule",
+  "Help": "A site the web filter blocks or allows",
+  "Usage": "<domain | domain/path> block | allow [note \"<text>\"]",
+  "More": "The new rule goes first: the first that matches decides. A name covers every name under it. A path is seen only where the web proxy opens the connection.",
+  "Level": "edit",
+  "Examples": [
+   "add web-rule games.example.com block",
+   "add web-rule example.com allow note \"Our supplier\""
+  ]
+ },
+ {
+  "Path": "add own-app",
+  "Help": "An application of your own, by its domains",
+  "Usage": "<name> domains <domain>[,<domain>] [allow | log | block]",
+  "More": "Every name under a domain counts as the application.",
+  "Level": "edit",
+  "Examples": [
+   "add own-app \"Shop till\" domains till.example.com,pay.example.com block"
+  ]
+ },
+ {
+  "Path": "add alert-limit",
+  "Help": "How often an intrusion rule may raise its alert",
+  "Usage": "<rule number> <times> per <seconds> source | destination [note \"<text>\"]",
+  "More": "The rule still acts every time; only its alerts come less often.",
+  "Level": "edit",
+  "Examples": [
+   "add alert-limit 2210044 1 per 60 source"
+  ]
+ },
+ {
+  "Path": "add vouchers",
+  "Help": "Vouchers of the captive portal, at once",
+  "Usage": "<how many> minutes <n> [devices <n>] [days <n>] [group <name>] [up <kbit/s>] [down <kbit/s>] [data <MB>] [note \"<text>\"]",
+  "More": "They work at once and are shown here. minutes is how long a device is signed in; devices how many may use one code; days how long the code can be used.",
+  "Level": "edit",
+  "Examples": [
+   "add vouchers 10 minutes 120",
+   "add vouchers 50 minutes 1440 devices 2 days 7 group Conference down 5000 up 2000"
+  ]
+ },
+ {
+  "Path": "add portal-account",
+  "Help": "An account of the captive portal, at once",
+  "Usage": "<user name> [name \"<text>\"] [ref <text>] [group <name>] [devices <n>] [minutes <n>] [until <date>] [up <kbit/s>] [down <kbit/s>] [data <MB>] [note \"<text>\"]",
+  "More": "For a hotel room, a student or a visitor. The password is made up and shown once.",
+  "Level": "edit",
+  "Examples": [
+   "add portal-account room214 group Hotel until 2026-12-31",
+   "add portal-account ali name \"Ali\" devices 2"
+  ]
+ },
+ {
+  "Path": "add public-certificate",
+  "Help": "A certificate from Let's Encrypt",
+  "Usage": "<name>[,<name>] account <dynamic DNS account>",
+  "More": "A certificate that browsers trust, also for every name under a domain. Let's Encrypt checks the names through a dynamic DNS account that can write their records. It is ordered after you apply, and renewed by itself.",
+  "Level": "edit",
+  "Examples": [
+   "add public-certificate fw.example.com account ddns1",
+   "add public-certificate example.com,*.example.com account ddns1"
+  ]
+ },
+ {
+  "Path": "add wifi-network",
+  "Help": "A Wi-Fi network of the firewall's own card",
+  "Usage": "<name> on <card> [protection wpa2-wpa3 | wpa3 | wpa2 | owe | open | wpa2-enterprise | wpa3-enterprise] [password <password>] [bridge <bridge> | none] [hidden yes | no] [kept-apart yes | no] [most-devices <n> | 0]",
+  "More": "A password has 8 to 63 characters. bridge puts its devices on the same network as a bridge's; without one the network is assigned in Network > Interfaces.",
+  "Level": "edit",
+  "Examples": [
+   "add wifi-network Office on wlan0 password bright-kettle-59",
+   "add wifi-network Guests on wlan0 protection owe kept-apart yes"
+  ]
+ },
+ {
+  "Path": "add mobile-line",
+  "Help": "A 4G or 5G line",
+  "Usage": "<name> [device <card>] [apn <name>] [user <name> | none] [password <password>] [pin <PIN>] [roaming yes | no] [provider-dns yes | no] [ipv6 yes | no]\n        [allowance <GB> | 0] [allowance-from <day of the month>] [mtu <bytes> | 0] [name \"<name>\"]",
+  "More": "The APN comes from the provider of the SIM card. allowance is in GB a month: at 80 and 100 percent a message is sent.",
+  "Level": "edit",
+  "Examples": [
+   "add mobile-line Backup apn internet",
+   "add mobile-line Backup apn internet pin 1234 allowance 100 allowance-from 5"
+  ]
+ },
+ {
+  "Path": "add dial",
+  "Help": "A PPPoE connection, on a WAN that is there or a new one",
+  "Usage": "<interface> on <card> [vlan <tag>] user <name> password <password>",
+  "More": "Give the name of a WAN that is there to change how it connects, or a new name. vlan is the tag the provider asks for.",
+  "Level": "edit",
+  "Examples": [
+   "add dial wan on enp1s0 user customer@provider.example password bright-kettle-59",
+   "add dial wan on enp1s0 vlan 500 user customer@provider.example password bright-kettle-59"
   ]
  },
  {
@@ -5920,7 +7730,7 @@
   "Path": "remove gateway",
   "Help": "A gateway that was added",
   "Usage": "<name>",
-  "More": "",
+  "More": "One that a route, a group, a firewall rule, a DNS server, an automation or High availability uses stays: change that first.",
   "Level": "edit",
   "Examples": [
    "remove gateway OFFICE_GW"
@@ -5930,7 +7740,7 @@
   "Path": "remove gateway-group",
   "Help": "A gateway group",
   "Usage": "<name>",
-  "More": "",
+  "More": "One that a firewall rule uses, or that is a default gateway, stays: change that first.",
   "Level": "edit",
   "Examples": [
    "remove gateway-group backup-line"
@@ -6011,7 +7821,7 @@
   "Path": "remove ssh-key",
   "Help": "A public key of an account",
   "Usage": "<account> <number | fingerprint>",
-  "More": "show ssh-keys gives each account's keys by number, with their fingerprints.",
+  "More": "show ssh-keys gives each account's keys by number, with their fingerprints. It takes the right to change Users and access.",
   "Level": "edit",
   "Examples": [
    "remove ssh-key anna 1",
@@ -6092,11 +7902,12 @@
  {
   "Path": "remove vlan",
   "Help": "A VLAN",
-  "Usage": "<tag>",
-  "More": "",
+  "Usage": "<tag> [on <card>]",
+  "More": "on is needed only when two cards carry the same VLAN.",
   "Level": "edit",
   "Examples": [
-   "remove vlan 20"
+   "remove vlan 20",
+   "remove vlan 100 on enp3s0"
   ]
  },
  {
@@ -6264,7 +8075,7 @@
   "Path": "remove vpn-user",
   "Help": "Who may connect with OpenVPN",
   "Usage": "<name>",
-  "More": "",
+  "More": "From the next apply their client files let nobody in, for good: somebody added again under the same name needs a new file.",
   "Level": "edit",
   "Examples": [
    "remove vpn-user aina"
@@ -6272,12 +8083,32 @@
  },
  {
   "Path": "remove openvpn-server",
-  "Help": "More OpenVPN servers, each with its own port, network and sign-in (server 1 is change openvpn)",
+  "Help": "The OpenVPN servers, each with its own port, network and sign-in",
   "Usage": "<name>",
-  "More": "Its clients are disconnected at the next apply. Users limited to it need another server first.",
+  "More": "Files already given out stop working. People who could use this server alone are switched off. To stop it for a while, turn it off instead.",
   "Level": "edit",
   "Examples": [
    "remove openvpn-server partners"
+  ]
+ },
+ {
+  "Path": "remove openvpn-authority",
+  "Help": "Certificate authorities of your own for the OpenVPN servers",
+  "Usage": "<name>",
+  "More": "Only one that no server uses.",
+  "Level": "edit",
+  "Examples": [
+   "remove openvpn-authority office"
+  ]
+ },
+ {
+  "Path": "remove openvpn-connection",
+  "Help": "Connections this firewall makes to the OpenVPN servers of other sites",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove openvpn-connection branch"
   ]
  },
  {
@@ -6481,6 +8312,66 @@
   ]
  },
  {
+  "Path": "remove bgp-neighbour",
+  "Help": "Routers the firewall speaks BGP with (Network > Dynamic routing)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove bgp-neighbour Telco"
+  ]
+ },
+ {
+  "Path": "remove bgp-network",
+  "Help": "Your own blocks of addresses that BGP tells the neighbours",
+  "Usage": "<network>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove bgp-network 203.0.113.0/24"
+  ]
+ },
+ {
+  "Path": "remove ospf-interface",
+  "Help": "Interfaces that take part in OSPF",
+  "Usage": "<interface>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove ospf-interface guests"
+  ]
+ },
+ {
+  "Path": "remove tunnel",
+  "Help": "GRE, IP-in-IP and VXLAN tunnels (Network > Tunnels); they are not encrypted",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove tunnel Branch"
+  ]
+ },
+ {
+  "Path": "remove customer",
+  "Help": "Customers who dial in over PPPoE (Network > PPPoE server)",
+  "Usage": "<user name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove customer house12"
+  ]
+ },
+ {
+  "Path": "remove customer-plan",
+  "Help": "Speeds for the PPPoE server's customers",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove customer-plan Fast"
+  ]
+ },
+ {
   "Path": "remove waf-exception",
   "Help": "Use the rule there again",
   "Usage": "<site> <number>",
@@ -6548,6 +8439,76 @@
   "Level": "edit",
   "Examples": [
    "remove category-exception Advertising shop.example.com"
+  ]
+ },
+ {
+  "Path": "remove web-rule",
+  "Help": "A rule of the web filter",
+  "Usage": "<domain | domain/path>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove web-rule games.example.com"
+  ]
+ },
+ {
+  "Path": "remove own-app",
+  "Help": "An application of your own",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove own-app shop-till"
+  ]
+ },
+ {
+  "Path": "remove alert-limit",
+  "Help": "The limit on a rule's alerts",
+  "Usage": "<rule number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove alert-limit 2210044"
+  ]
+ },
+ {
+  "Path": "remove voucher",
+  "Help": "A voucher, with the devices it signed in",
+  "Usage": "<code>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove voucher K7QH2-M9XPA"
+  ]
+ },
+ {
+  "Path": "remove portal-account",
+  "Help": "An account of the captive portal",
+  "Usage": "<user name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove portal-account room214"
+  ]
+ },
+ {
+  "Path": "remove public-certificate",
+  "Help": "A certificate from Let's Encrypt",
+  "Usage": "<name | ID>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove public-certificate fw.example.com"
+  ]
+ },
+ {
+  "Path": "remove wifi-network",
+  "Help": "A Wi-Fi network",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove wifi-network Guests"
   ]
  },
  {
@@ -6993,12 +8954,22 @@
  },
  {
   "Path": "turn on openvpn-server",
-  "Help": "More OpenVPN servers, each with its own port, network and sign-in (server 1 is change openvpn)",
+  "Help": "The OpenVPN servers, each with its own port, network and sign-in",
   "Usage": "<name>",
   "More": "",
   "Level": "edit",
   "Examples": [
    "turn on openvpn-server partners"
+  ]
+ },
+ {
+  "Path": "turn on openvpn-connection",
+  "Help": "Connections this firewall makes to the OpenVPN servers of other sites",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on openvpn-connection branch"
   ]
  },
  {
@@ -7142,6 +9113,46 @@
   ]
  },
  {
+  "Path": "turn on bgp-neighbour",
+  "Help": "Routers the firewall speaks BGP with (Network > Dynamic routing)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on bgp-neighbour Telco"
+  ]
+ },
+ {
+  "Path": "turn on bgp-network",
+  "Help": "Your own blocks of addresses that BGP tells the neighbours",
+  "Usage": "<network>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on bgp-network 203.0.113.0/24"
+  ]
+ },
+ {
+  "Path": "turn on tunnel",
+  "Help": "GRE, IP-in-IP and VXLAN tunnels (Network > Tunnels); they are not encrypted",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on tunnel Branch"
+  ]
+ },
+ {
+  "Path": "turn on customer",
+  "Help": "Customers who dial in over PPPoE (Network > PPPoE server)",
+  "Usage": "<user name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on customer house12"
+  ]
+ },
+ {
   "Path": "turn on reverse-proxy",
   "Help": "Publishing the sites of the reverse proxy",
   "Usage": "",
@@ -7157,6 +9168,106 @@
   "Level": "edit",
   "Examples": [
    "turn on health-event update"
+  ]
+ },
+ {
+  "Path": "turn on web-proxy",
+  "Help": "The web proxy",
+  "Usage": "",
+  "More": "Choose how devices reach it first: change web-proxy transparent yes, or explicit yes.",
+  "Level": "edit",
+  "Examples": [
+   "turn on web-proxy"
+  ]
+ },
+ {
+  "Path": "turn on mail-filter",
+  "Help": "The mail filter",
+  "Usage": "",
+  "More": "It needs its name and your mail server (Services > Mail filter).",
+  "Level": "edit",
+  "Examples": [
+   "turn on mail-filter"
+  ]
+ },
+ {
+  "Path": "turn on portal-account",
+  "Help": "An account of the captive portal, at once",
+  "Usage": "<user name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on portal-account room214"
+  ]
+ },
+ {
+  "Path": "turn on pppoe-server",
+  "Help": "The PPPoE server for customers",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on pppoe-server"
+  ]
+ },
+ {
+  "Path": "turn on wifi-card",
+  "Help": "A Wi-Fi card",
+  "Usage": "<card>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on wifi-card wlan0"
+  ]
+ },
+ {
+  "Path": "turn on wifi-network",
+  "Help": "A Wi-Fi network",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on wifi-network Guests"
+  ]
+ },
+ {
+  "Path": "turn on pair",
+  "Help": "High availability: this firewall is one of a pair",
+  "Usage": "",
+  "More": "Set the role and the link first.",
+  "Level": "edit",
+  "Examples": [
+   "turn on pair"
+  ]
+ },
+ {
+  "Path": "turn on step-down",
+  "Help": "Hand the shared addresses to the other firewall, for maintenance",
+  "Usage": "",
+  "More": "For maintenance: the other firewall takes the shared addresses until this one returns to service.",
+  "Level": "edit",
+  "Examples": [
+   "turn on step-down"
+  ]
+ },
+ {
+  "Path": "turn on settings-sync",
+  "Help": "Send the settings to the other firewall",
+  "Usage": "",
+  "More": "On both firewalls, then pair them: run pair-key on the backup, run pair-join on the primary.",
+  "Level": "edit",
+  "Examples": [
+   "turn on settings-sync"
+  ]
+ },
+ {
+  "Path": "turn on connection-sync",
+  "Help": "Send the open connections to the other firewall",
+  "Usage": "",
+  "More": "Open connections then go on after a failover.",
+  "Level": "edit",
+  "Examples": [
+   "turn on connection-sync"
   ]
  },
  {
@@ -7222,7 +9333,7 @@
  },
  {
   "Path": "turn on openvpn",
-  "Help": "The OpenVPN server",
+  "Help": "The first OpenVPN server (each by its name: openvpn-server)",
   "Usage": "",
   "More": "",
   "Level": "edit",
@@ -7260,7 +9371,7 @@
   "Path": "turn on ipv6",
   "Help": "IPv6 on every card",
   "Usage": "",
-  "More": "",
+  "More": "IPv6 is on when this is on and an interface has IPv6 (change interface <name> address6 auto), or a tunnel broker brings it. Everything else that uses IPv6 can be set only then.",
   "Level": "edit",
   "Examples": [
    "turn on ipv6"
@@ -7640,12 +9751,22 @@
  },
  {
   "Path": "turn off openvpn-server",
-  "Help": "More OpenVPN servers, each with its own port, network and sign-in (server 1 is change openvpn)",
+  "Help": "The OpenVPN servers, each with its own port, network and sign-in",
+  "Usage": "<name>",
+  "More": "Whoever is connected is disconnected at the next apply. The settings, certificates and files stay.",
+  "Level": "edit",
+  "Examples": [
+   "turn off openvpn-server partners"
+  ]
+ },
+ {
+  "Path": "turn off openvpn-connection",
+  "Help": "Connections this firewall makes to the OpenVPN servers of other sites",
   "Usage": "<name>",
   "More": "",
   "Level": "edit",
   "Examples": [
-   "turn off openvpn-server partners"
+   "turn off openvpn-connection branch"
   ]
  },
  {
@@ -7789,6 +9910,46 @@
   ]
  },
  {
+  "Path": "turn off bgp-neighbour",
+  "Help": "Routers the firewall speaks BGP with (Network > Dynamic routing)",
+  "Usage": "<name>",
+  "More": "Ends the session and keeps its settings.",
+  "Level": "edit",
+  "Examples": [
+   "turn off bgp-neighbour Telco"
+  ]
+ },
+ {
+  "Path": "turn off bgp-network",
+  "Help": "Your own blocks of addresses that BGP tells the neighbours",
+  "Usage": "<network>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off bgp-network 203.0.113.0/24"
+  ]
+ },
+ {
+  "Path": "turn off tunnel",
+  "Help": "GRE, IP-in-IP and VXLAN tunnels (Network > Tunnels); they are not encrypted",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off tunnel Branch"
+  ]
+ },
+ {
+  "Path": "turn off customer",
+  "Help": "Customers who dial in over PPPoE (Network > PPPoE server)",
+  "Usage": "<user name>",
+  "More": "The customer cannot dial in any more. A session that runs is ended with run end-customer.",
+  "Level": "edit",
+  "Examples": [
+   "turn off customer house12"
+  ]
+ },
+ {
   "Path": "turn off reverse-proxy",
   "Help": "Publishing the sites of the reverse proxy",
   "Usage": "",
@@ -7804,6 +9965,106 @@
   "Level": "edit",
   "Examples": [
    "turn off health-event update"
+  ]
+ },
+ {
+  "Path": "turn off web-proxy",
+  "Help": "The web proxy",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off web-proxy"
+  ]
+ },
+ {
+  "Path": "turn off mail-filter",
+  "Help": "The mail filter",
+  "Usage": "",
+  "More": "Mail then goes straight to your mail server, through its port forward.",
+  "Level": "edit",
+  "Examples": [
+   "turn off mail-filter"
+  ]
+ },
+ {
+  "Path": "turn off portal-account",
+  "Help": "An account of the captive portal, at once",
+  "Usage": "<user name>",
+  "More": "It cannot sign in until it is turned on again.",
+  "Level": "edit",
+  "Examples": [
+   "turn off portal-account room214"
+  ]
+ },
+ {
+  "Path": "turn off pppoe-server",
+  "Help": "The PPPoE server for customers",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off pppoe-server"
+  ]
+ },
+ {
+  "Path": "turn off wifi-card",
+  "Help": "A Wi-Fi card",
+  "Usage": "<card>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off wifi-card wlan0"
+  ]
+ },
+ {
+  "Path": "turn off wifi-network",
+  "Help": "A Wi-Fi network",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off wifi-network Guests"
+  ]
+ },
+ {
+  "Path": "turn off pair",
+  "Help": "High availability: this firewall is one of a pair",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off pair"
+  ]
+ },
+ {
+  "Path": "turn off step-down",
+  "Help": "Return this firewall to service",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off step-down"
+  ]
+ },
+ {
+  "Path": "turn off settings-sync",
+  "Help": "Send the settings to the other firewall",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off settings-sync"
+  ]
+ },
+ {
+  "Path": "turn off connection-sync",
+  "Help": "Send the open connections to the other firewall",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off connection-sync"
   ]
  },
  {
@@ -7866,7 +10127,7 @@
  },
  {
   "Path": "turn off openvpn",
-  "Help": "The OpenVPN server",
+  "Help": "The first OpenVPN server (each by its name: openvpn-server)",
   "Usage": "",
   "More": "",
   "Level": "edit",
@@ -7904,7 +10165,7 @@
   "Path": "turn off ipv6",
   "Help": "IPv6 on every card, with one switch",
   "Usage": "",
-  "More": "One switch: IPv6 stops on every card, router advertisements and DHCPv6 stop, and IPv6 rules have nothing to match. The settings stay for when it is turned on again.",
+  "More": "One switch: IPv6 stops on every card, router advertisements and DHCPv6 stop, and IPv6 rules have nothing to match. The VPNs go on over IPv4, and nothing else can be turned on for IPv6 until it is back. The settings stay for when it is turned on again. A line that carries IPv4 inside IPv6 (DS-Lite, MAP-E) must be changed first.",
   "Level": "edit",
   "Examples": [
    "turn off ipv6"
