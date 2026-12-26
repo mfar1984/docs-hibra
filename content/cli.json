@@ -2687,13 +2687,16 @@
  },
  {
   "Path": "show usage",
-  "Help": "How much each device moved",
-  "Usage": "[days <n>] [find <text>] [count] [as json]",
-  "More": "",
+  "Help": "How much each device received and sent, by its hardware address (Devices > Bandwidth usage)",
+  "Usage": "[today | days <n> | from <date> [to <date>]] [device <name | address | hardware address>] [find <text>] [count] [as json]",
+  "More": "A device is one row, whatever addresses it uses. With device it shows that one: its addresses, applications, and its days or hours.",
   "Level": "view",
   "Examples": [
    "show usage  # the last seven days",
-   "show usage days 30"
+   "show usage today",
+   "show usage days 30",
+   "show usage from 2026-12-01 to 2026-12-14",
+   "show usage today device \"Meeting room TV\""
   ]
  },
  {

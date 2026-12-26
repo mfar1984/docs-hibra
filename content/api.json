@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-26T08:25:06.6288457Z",
+     "created": "2026-12-26T10:44:44.1464975Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-26T08:25:06.6288457Z",
+     "passwordChanged": "2026-12-26T10:44:44.1464975Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -949,6 +949,15 @@
   "area": "devices",
   "areaLabel": "Devices",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/devices/bandwidth/device",
+  "area": "devices",
+  "areaLabel": "Devices",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -3037,7 +3046,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-26T08:25:06Z",
+   "now": "2026-12-26T10:44:44Z",
    "running": {
     "list": []
    },
@@ -6732,7 +6741,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-26T08:25:06Z",
+   "now": "2026-12-26T10:44:44Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -10868,7 +10877,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-26T08:25:06.6288457Z",
+   "passwordChanged": "2026-12-26T10:44:44.1464975Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -14759,7 +14768,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-26T08:25:06Z",
+   "at": "2026-12-26T10:44:45Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15414,7 +15423,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fde6:8e6d:0106:1::1/64",
+    "address6": "fd41:94c1:b5f8:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
