@@ -177,14 +177,6 @@
   "Examples": []
  },
  {
-  "Path": "show devices",
-  "Help": "Devices seen on the networks",
-  "Usage": "[find <text>] [count] [as json]",
-  "More": "",
-  "Level": "view",
-  "Examples": []
- },
- {
   "Path": "show device-groups",
   "Help": "Groups of devices",
   "Usage": "[find <text>] [count] [as json]",
@@ -2415,6 +2407,18 @@
   "More": "",
   "Level": "view",
   "Examples": []
+ },
+ {
+  "Path": "show devices",
+  "Help": "Every device seen on the networks: its addresses, whether it is online, what it used today",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Find looks at every column, so a name, an address, a kind or a network finds the device.",
+  "Level": "view",
+  "Examples": [
+   "show devices",
+   "show devices find printer",
+   "show devices find 192.168.2"
+  ]
  },
  {
   "Path": "show unknown-devices",
