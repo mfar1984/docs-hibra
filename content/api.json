@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-26T14:18:03.3092138Z",
+     "created": "2026-12-26T15:08:11.2153068Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-26T14:18:03.3092138Z",
+     "passwordChanged": "2026-12-26T15:08:11.2153068Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -1084,6 +1084,15 @@
  {
   "method": "GET",
   "path": "/api/v1/devices/{mac}/actions",
+  "area": "devices",
+  "areaLabel": "Devices",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/devices/{mac}/activity",
   "area": "devices",
   "areaLabel": "Devices",
   "level": "view",
@@ -3099,7 +3108,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-26T14:18:03Z",
+   "now": "2026-12-26T15:08:11Z",
    "running": {
     "list": []
    },
@@ -6812,7 +6821,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-26T14:18:03Z",
+   "now": "2026-12-26T15:08:11Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -10966,7 +10975,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-26T14:18:03.3092138Z",
+   "passwordChanged": "2026-12-26T15:08:11.2153068Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -14857,7 +14866,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-26T14:18:03Z",
+   "at": "2026-12-26T15:08:12Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15512,7 +15521,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd10:3df2:1932:1::1/64",
+    "address6": "fd02:6bad:8a45:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

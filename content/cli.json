@@ -2694,12 +2694,14 @@
  {
   "Path": "show device",
   "Help": "One device: its addresses, limits and filtering, and what it did today",
-  "Usage": "<name | address | hardware address>",
-  "More": "With what it used, the names it asked for and how long it was online today.",
+  "Usage": "<name | address | hardware address> [activity [blocked]]",
+  "More": "With what it used, the names it asked for and how long it was online today. With activity: what it did last, from the query log, the web log, the firewall log and the alerts together, the newest first.",
   "Level": "view",
   "Examples": [
    "show device 52:54:00:12:34:56",
-   "show device 192.168.2.50"
+   "show device 192.168.2.50",
+   "show device \"Hall printer\" activity",
+   "show device 192.168.2.50 activity blocked  # only what was stopped, and alerts"
   ]
  },
  {

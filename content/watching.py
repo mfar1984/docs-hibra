@@ -37,7 +37,7 @@ WATCHING = ch('See what is happening now', 'What the firewall decides, who uses 
     ['p', 'Devices > All devices lists every device on the networks behind the firewall, one row for each hardware address with its IPv4 and IPv6 addresses. The firewall finds them by itself, from DHCP, static leases and the devices that talk to it or through it.'],
     ['p', 'Press a figure at the top to see only those devices: online, new in the last 24 hours, not approved, or blocked.'],
     ['steps', [
-        ['Press a device to open it', 'You see what it used today by the hour, the hours it was online in the last seven days, how many names it asked for, and what it did last.'],
+        ['Press a device to open it', 'You see what it used today by the hour, the hours it was online in the last seven days, how many names it asked for, and what it did last. All about it opens its own page.'],
         ['Say what it is', 'Give it a name, a kind, a note and its groups, choose its filtering profile, and press Save.'],
         ['Decide what it may do', 'Block it, set a data limit, or press Always the same address to give it a static lease.'],
         ['Change several at once', 'Tick them and choose Approve, Add to a group, Give a profile or Block in the bar that appears.'],
@@ -50,6 +50,23 @@ WATCHING = ch('See what is happening now', 'What the firewall decides, who uses 
         ['Why did a phone come back as a new device?', 'Phones can use a private hardware address that changes. Turn that off for your network in the phone’s Wi-Fi settings.'],
         ['When is a device forgotten?', 'After 30 days away, or the number of days you choose under Settings. A device with a name, a note, an approval or a static lease stays.'],
         ['Why are some hours dashed?', 'The firewall was not looking then, because it was off or had not started to keep those hours.']]],
+    ['h', 'Everything about one device'],
+    ['p', 'Press All about it in the opened row of a device, or its name on another page, to see all the firewall knows of it on one page. What you change there waits for Apply changes; closing a connection, a ping and a wake-up work at once.'],
+    ['table', ['Part of the page', 'What it is for'], [
+        ['The four boxes on top', 'What it is, with its name, kind and note. What it gets: its profile and groups. Its addresses. Its limits for data and speed.'],
+        ['The five figures', 'What it moves now, what it used today, the names it asked for, what the firewall stopped and its alerts. Press one to see the lines behind it.'],
+        ['What it used', 'Today, 7 or 30 days, as received and sent, by application, or by IPv4 and IPv6. Point at the graph for the amounts. Beside it are the hours it was online.'],
+        ['What it did', 'The names it asked for, the sites it opened, the packets the firewall wrote down and its alerts, in one list. Search it, or choose one source or decision.'],
+        ['Open now', 'Every connection it has at this moment. Close one, or all of them.'],
+        ['More', 'Ping it, scan its ports, wake it, close its connections, take back its approval or forget it.']]],
+    ['p', 'Press a line under What it did to open it. You can allow or block the name there, go to the page that decided, or press Explain to ask the AI assistant what it means.'],
+    ['table', ['Question', 'Answer'], [
+        ['Where do the lines come from?', 'From the DNS query log, the web log, the firewall log and the threat log. A log that is off, or does not keep who asked, has no lines here. The firewall log only holds what a rule or a protection writes down.'],
+        ['How far back does it go?', 'As far as each log is kept, but the firewall log for seven days here. Show older lines fetches more.'],
+        ['Whose lines are they when an address changes hands?', 'The page looks for the addresses the device has now, and the IPv6 addresses it used in the last seven days. For a device that is away it stops at the time it was last seen, so the next owner of the address does not show.'],
+        ['Why does the profile say Lost when its address changes?', 'The profile follows the address. Press Always the same to give the device a fixed one, and the profile stays with it.'],
+        ['What does a speed limit need?', 'Network > Traffic shaping has to be on. The limit is the first one in its list.'],
+        ['What happens to its open connections when I block it?', 'They stop as soon as you apply. It still gets an address and names from the firewall.']]],
     ['h', 'Devices that are treated alike: Groups'],
     ['p', 'Devices > Groups puts devices together, such as the cameras or the children’s phones, so that one profile, one data limit or one rule holds for all of them. A group keeps a device by its hardware address, so a new IP address changes nothing. A device can be in several groups.'],
     ['steps', [
@@ -106,4 +123,4 @@ WATCHING = ch('See what is happening now', 'What the firewall decides, who uses 
         ['What about the days before the update?', 'Their totals stay. Hours, applications and the amount for each address are kept from the update on.'],
         ['Why does one phone show twice?', 'Phones can use a private hardware address, which may change. Turn that off for your network in the phone’s Wi-Fi settings to keep it as one device.']]],
     ['h', 'The same from the command line'],
-    ['term', '> show traffic\n> show traffic applications last day\n> show traffic destinations device "Reception PC"\n> show traffic connections application Mail\n> show devices\n> show device "Reception PC"\n> change device 192.168.1.23 name "Reception PC"\n> show device-groups\n> show device-group children\n> change device-group children profile Kids\n> change device-group children fixed-addresses\n> show usage today\n> show usage from 2026-12-01 to 2026-12-14\n> show usage days 30 device "Reception PC"\n> show data-use\n> add data-limit guests for device-group:guests amount 2G per day then stop'])
+    ['term', '> show traffic\n> show traffic applications last day\n> show traffic destinations device "Reception PC"\n> show traffic connections application Mail\n> show devices\n> show device "Reception PC"\n> show device "Reception PC" activity\n> show device "Reception PC" activity blocked\n> change device 192.168.1.23 name "Reception PC"\n> show device-groups\n> show device-group children\n> change device-group children profile Kids\n> change device-group children fixed-addresses\n> show usage today\n> show usage from 2026-12-01 to 2026-12-14\n> show usage days 30 device "Reception PC"\n> show data-use\n> add data-limit guests for device-group:guests amount 2G per day then stop'])
