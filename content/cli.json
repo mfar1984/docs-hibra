@@ -1690,7 +1690,7 @@
   "Path": "show data-use",
   "Help": "What devices with a data limit used in this period",
   "Usage": "",
-  "More": "",
+  "More": "How far each limit is used, when it starts again, and the day it is used up at this pace. Under an amount a group shares stands who used how much of it.",
   "Level": "view",
   "Examples": [
    "show data-use"
@@ -2041,7 +2041,7 @@
  },
  {
   "Path": "show data-limits",
-  "Help": "How much data a device or a group may use (Devices > Data limits)",
+  "Help": "How much data a device or a group may use (Devices > Data usage)",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -2691,7 +2691,7 @@
  },
  {
   "Path": "show usage",
-  "Help": "How much each device received and sent, by its hardware address (Devices > Bandwidth usage)",
+  "Help": "How much each device received and sent, by its hardware address (Devices > Data usage)",
   "Usage": "[today | days <n> | from <date> [to <date>]] [device <name | address | hardware address>] [find <text>] [count] [as json]",
   "More": "A device is one row, whatever addresses it uses. With device it shows that one: its addresses, applications, and its days or hours.",
   "Level": "view",
@@ -6339,7 +6339,7 @@
  },
  {
   "Path": "change data-limit",
-  "Help": "How much data a device or a group may use (Devices > Data limits)",
+  "Help": "How much data a device or a group may use (Devices > Data usage)",
   "Usage": "<name> [for <hardware address | device-group:<name> | person:<sign-in name> | people:<group of people> | all>] [amount <50G | 500M | 1T>] [per <day | month | week>] [from-day <1-28>] [counts <both | down>] [then <slow | stop | tell>] [slow-to <rate> | off] [shared yes | no] [warn <percent>] [name <new name>]",
   "More": "",
   "Level": "edit",
@@ -7378,7 +7378,7 @@
  },
  {
   "Path": "add data-limit",
-  "Help": "How much data a device or a group may use (Devices > Data limits)",
+  "Help": "How much data a device or a group may use (Devices > Data usage)",
   "Usage": "<name> for <hardware address | device-group:<name> | person:<sign-in name> | people:<group of people> | all> amount <50G | 500M | 1T> [per <day | month | week>] [from-day <1-28>] [counts <both | down>] [then <slow | stop | tell>] [slow-to <rate> | off] [shared yes | no] [warn <percent>]",
   "More": "G is a gigabyte, M a megabyte. Without per, it is a month; without then, the device is slowed to 1 Mbit/s.",
   "Level": "edit",
@@ -8364,7 +8364,7 @@
  },
  {
   "Path": "remove data-limit",
-  "Help": "How much data a device or a group may use (Devices > Data limits)",
+  "Help": "How much data a device or a group may use (Devices > Data usage)",
   "Usage": "<name>",
   "More": "",
   "Level": "edit",
@@ -9245,7 +9245,7 @@
  },
  {
   "Path": "turn on data-limit",
-  "Help": "How much data a device or a group may use (Devices > Data limits)",
+  "Help": "How much data a device or a group may use (Devices > Data usage)",
   "Usage": "<name>",
   "More": "",
   "Level": "edit",
@@ -10052,7 +10052,7 @@
  },
  {
   "Path": "turn off data-limit",
-  "Help": "How much data a device or a group may use (Devices > Data limits)",
+  "Help": "How much data a device or a group may use (Devices > Data usage)",
   "Usage": "<name>",
   "More": "",
   "Level": "edit",

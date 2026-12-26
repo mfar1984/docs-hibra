@@ -1,7 +1,7 @@
 """How to see what happens now and who uses the line. Every fact is from the code: the pages
 Dashboard > Live activity and Traffic monitor, internal/livetraffic and internal/api/live_traffic.go;
 Devices > All devices, internal/devices and internal/api/device_about.go;
-Devices > Bandwidth usage, internal/bwacct and internal/api/bandwidth.go."""
+Devices > Data usage, internal/bwacct, internal/datalimit, internal/api/bandwidth.go and datalimits.go."""
 from activation import ch
 
 WATCHING = ch('See what is happening now', 'What the firewall decides, who uses the line now, which devices are there, and how much each one used.',
@@ -49,14 +49,32 @@ WATCHING = ch('See what is happening now', 'What the firewall decides, who uses 
         ['Why did a phone come back as a new device?', 'Phones can use a private hardware address that changes. Turn that off for your network in the phone’s Wi-Fi settings.'],
         ['When is a device forgotten?', 'After 30 days away, or the number of days you choose under Settings. A device with a name, a note, an approval or a static lease stays.'],
         ['Why are some hours dashed?', 'The firewall was not looking then, because it was off or had not started to keep those hours.']]],
-    ['h', 'How much each device used: Bandwidth usage'],
-    ['p', 'Devices > Bandwidth usage adds up what each device received and sent, for the last 62 days. A device is one row by its hardware address, with its IPv4 and IPv6 addresses together. A new address does not make a new row.'],
+    ['h', 'How much each device used: Data usage'],
+    ['p', 'Devices > Data usage adds up what each device received and sent, for the last 62 days. A device is one row by its hardware address, with its IPv4 and IPv6 addresses together. A new address does not make a new row.'],
     ['steps', [
         ['Choose the days', 'Today, 7 days, 30 days, this month, or Custom for any dates that are kept. A single day is shown by the hour.'],
         ['Find a device', 'Search by name, hardware address, IPv4 or IPv6, or choose a network. The figures and the graph at the top follow what you choose.'],
         ['Press a device to open it', 'The graph can be split into received and sent, applications, or IPv4 and IPv6. Below it are the hours it is used, and beside it what it used and how much each of its addresses carried.'],
-        ['Press Set a limit', 'The device then has a data limit of its own a day, week or month, once you apply. It follows the device when its address changes.'],
         ['Press Save as CSV', 'The file has the devices you see now, for the days you chose.']]],
+    ['h', 'A limit on what they use'],
+    ['p', 'The Limits part of the same page lists every data limit: whom it is for, the amount, what happens at the limit, how far it is used now and when it starts again. Press a limit to see who is under it.'],
+    ['steps', [
+        ['Press Add a limit, or open a device and press Set a limit', 'The sentence at the top of the form says in plain words what the limit does while you fill it in.'],
+        ['Choose whom it is for', 'One device, a group of devices, a person or a group of people who sign in to a VPN or the PPPoE server, or every device. A group can have an amount for each device or share one.'],
+        ['Choose the amount', 'In GB or MB, for a day, a week from Monday, or a month from the day your provider starts yours. Count download and upload, or download only.'],
+        ['Choose what happens at the limit', 'Slow down to a speed you give, Stop, or Only tell me. An early message can come at a share of the amount.'],
+        ['Press Save the limit, then Apply changes', 'Until then the limit is marked Waits for Apply.'],
+        ['Press Start again to give the whole amount back', 'It works at once, for that device or group, and needs no apply.']]],
+    ['p', 'An opened device shows how its amount was used up in this period, and the day it runs out if it goes on at this pace.'],
+    ['table', ['Question', 'Answer'], [
+        ['Which limit does a device follow?', 'Its own first. Without one, that of its group. Without that, the one for every device. A device can have one for a day and one for a month at the same time.'],
+        ['What counts?', 'Traffic with the internet. What stays between your own networks does not count and goes on at full speed.'],
+        ['Does a new address give a new amount?', 'No. The limit follows the hardware address, and a person’s limit follows the name they sign in with.'],
+        ['What does Stop do?', 'The device reaches nothing through the firewall until the amount starts again: no internet and no other network. What it has open ends. It can still reach devices on its own network.'],
+        ['Can a device go a little over?', 'Yes. The firewall counts once a minute, so a fast download can pass the limit by what it carries in that time.'],
+        ['Do pages through the web proxy count?', 'Yes, and a stopped device does not get them. A slowed device gets them at full speed, because the proxy sends them itself.'],
+        ['What about devices behind another router?', 'They count together, as that router.'],
+        ['Does Forget counts give the amounts back?', 'No. Limits keep what they counted; use Start again.']]],
     ['h', 'How the numbers are made'],
     ['table', ['Question', 'Answer'], [
         ['What is counted?', 'Traffic between a device and the internet. What stays between your own networks is not counted.'],
@@ -66,4 +84,4 @@ WATCHING = ch('See what is happening now', 'What the firewall decides, who uses 
         ['What about the days before the update?', 'Their totals stay. Hours, applications and the amount for each address are kept from the update on.'],
         ['Why does one phone show twice?', 'Phones can use a private hardware address, which may change. Turn that off for your network in the phone’s Wi-Fi settings to keep it as one device.']]],
     ['h', 'The same from the command line'],
-    ['term', '> show traffic\n> show traffic applications last day\n> show traffic destinations device "Reception PC"\n> show traffic connections application Mail\n> show devices\n> show device "Reception PC"\n> change device 192.168.1.23 name "Reception PC"\n> show usage today\n> show usage from 2026-12-01 to 2026-12-14\n> show usage days 30 device "Reception PC"'])
+    ['term', '> show traffic\n> show traffic applications last day\n> show traffic destinations device "Reception PC"\n> show traffic connections application Mail\n> show devices\n> show device "Reception PC"\n> change device 192.168.1.23 name "Reception PC"\n> show usage today\n> show usage from 2026-12-01 to 2026-12-14\n> show usage days 30 device "Reception PC"\n> show data-use\n> add data-limit guests for device-group:guests amount 2G per day then stop'])

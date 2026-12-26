@@ -8,8 +8,7 @@
  "DEV": [
   "All devices",
   "Groups",
-  "Bandwidth usage",
-  "Data limits"
+  "Data usage"
  ],
  "PRO": [
   "Filtering profiles",
