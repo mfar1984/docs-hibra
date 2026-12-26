@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/services/">
 <meta property="og:title" content="Services - API - HibraOS documentation"><meta property="og:description" content="DHCP, the reverse proxy, the web proxy, certificates, the guest portal and more. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/services/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?3dde30b253">
-<script src="/docs.js?3dde30b253" defer></script>
+<link rel="stylesheet" href="/docs.css?70f657daf0">
+<script src="/docs.js?70f657daf0" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -101,7 +101,7 @@
   &quot;public&quot;: false,
   &quot;served&quot;: []
  }
-}</pre></details><h2 id="dhcp">DHCP</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp</code><small>Change the settings. <i>Services: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp/<wbr>devices/<wbr><u>{mac}</<wbr>u></code><small>Change one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp/<wbr>leases</code><small>The addresses given out. <i>Services: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp/<wbr>leases/<wbr>remove</code><small>Remove. <i>Services: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/dhcp answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="dhcp">DHCP</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp</code><small>Read the settings. <i>Services: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp</code><small>Change the settings. <i>Services: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp/<wbr>devices</code><small>Save. <i>Services: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp/<wbr>devices/<wbr><u>{mac}</<wbr>u></code><small>Change one. <i>Services: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp/<wbr>leases</code><small>The addresses given out. <i>Services: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>services/<wbr>dhcp/<wbr>leases/<wbr>remove</code><small>Remove. <i>Services: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/services/dhcp answers on a new firewall</summary><pre>{
  &quot;domain&quot;: &quot;home.arpa&quot;,
  &quot;draft&quot;: {
   &quot;ra&quot;: [],

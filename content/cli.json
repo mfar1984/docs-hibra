@@ -177,14 +177,6 @@
   "Examples": []
  },
  {
-  "Path": "show device-groups",
-  "Help": "Groups of devices",
-  "Usage": "[find <text>] [count] [as json]",
-  "More": "",
-  "Level": "view",
-  "Examples": []
- },
- {
   "Path": "show vpn",
   "Help": "Every VPN at a glance",
   "Usage": "[find <text>] [count] [as json]",
@@ -2418,6 +2410,27 @@
    "show devices",
    "show devices find printer",
    "show devices find 192.168.2"
+  ]
+ },
+ {
+  "Path": "show device-groups",
+  "Help": "Groups of devices, and what each gets: profile, data limit, rules",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "The profile says on how many devices it is in force when that is not all of them.",
+  "Level": "view",
+  "Examples": [
+   "show device-groups",
+   "show device-groups find kids"
+  ]
+ },
+ {
+  "Path": "show device-group",
+  "Help": "One group of devices: what it gets, and its devices",
+  "Usage": "<name>",
+  "More": "With each device, whether it is online, and whether the group's profile is in force for it.",
+  "Level": "view",
+  "Examples": [
+   "show device-group kids"
   ]
  },
  {
@@ -6709,6 +6722,18 @@
   ]
  },
  {
+  "Path": "change device-group",
+  "Help": "Rename a group of devices, give it a filtering profile, or give its devices fixed addresses",
+  "Usage": "<name> name \"<text>\" | note \"<text>\" | profile <profile> | profile none | profile default | fixed-addresses",
+  "More": "A group's profile holds for its devices with a fixed address; fixed-addresses gives each the one it has now, as a static lease. profile none is no filtering, profile default takes the group's own profile away.",
+  "Level": "edit",
+  "Examples": [
+   "change device-group kids profile children",
+   "change device-group kids fixed-addresses",
+   "change device-group kids name \"The children\""
+  ]
+ },
+ {
   "Path": "change vpn-protection",
   "Help": "Choose the web filter and the DNS filtering profile for a VPN's devices",
   "Usage": "<vpn> [web-filter on | off] [dns-profile <profile> | default | none] [apps on | off] [intrusion on | off]\n        [web-proxy on | off] [not-filtered <name>[,group:<group>...] | not-filtered none] [download <Mbit/s> | none] [upload <Mbit/s> | none]",
@@ -7157,7 +7182,7 @@
   "Path": "add device-group",
   "Help": "A group of devices, such as Kids",
   "Usage": "<name> [note \"<text>\"]",
-  "More": "Give it a filtering profile with add profile-use group:<name>.",
+  "More": "Give it a filtering profile with change device-group <name> profile <profile>.",
   "Level": "edit",
   "Examples": [
    "add device-group kids note \"The children's devices\""

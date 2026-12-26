@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-26T13:28:49.1830934Z",
+     "created": "2026-12-26T14:18:03.3092138Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-26T13:28:49.1830934Z",
+     "passwordChanged": "2026-12-26T14:18:03.3092138Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -1012,6 +1012,7 @@
   "signIn": true,
   "token": true,
   "answer": {
+   "about": {},
    "draft": [],
    "running": []
   }
@@ -3098,7 +3099,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-26T13:28:49Z",
+   "now": "2026-12-26T14:18:03Z",
    "running": {
     "list": []
    },
@@ -6695,6 +6696,15 @@
   "token": true
  },
  {
+  "method": "PUT",
+  "path": "/api/v1/profiles/groups/{id}",
+  "area": "profiles",
+  "areaLabel": "Profiles",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
   "method": "GET",
   "path": "/api/v1/profiles/rules",
   "area": "profiles",
@@ -6802,7 +6812,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-26T13:28:49Z",
+   "now": "2026-12-26T14:18:03Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7160,6 +7170,15 @@
  {
   "method": "PUT",
   "path": "/api/v1/services/dhcp",
+  "area": "services",
+  "areaLabel": "Services",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/services/dhcp/devices",
   "area": "services",
   "areaLabel": "Services",
   "level": "edit",
@@ -10947,7 +10966,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-26T13:28:49.1830934Z",
+   "passwordChanged": "2026-12-26T14:18:03.3092138Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -14838,7 +14857,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-26T13:28:49Z",
+   "at": "2026-12-26T14:18:03Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15493,7 +15512,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd9a:c17c:1df5:1::1/64",
+    "address6": "fd10:3df2:1932:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

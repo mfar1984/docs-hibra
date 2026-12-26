@@ -1,6 +1,7 @@
 """How to see what happens now and who uses the line. Every fact is from the code: the pages
 Dashboard > Live activity and Traffic monitor, internal/livetraffic and internal/api/live_traffic.go;
 Devices > All devices, internal/devices and internal/api/device_about.go;
+Devices > Groups, internal/api/device_groups.go and internal/config/profiles.go;
 Devices > Data usage, internal/bwacct, internal/datalimit, internal/api/bandwidth.go and datalimits.go."""
 from activation import ch
 
@@ -49,6 +50,27 @@ WATCHING = ch('See what is happening now', 'What the firewall decides, who uses 
         ['Why did a phone come back as a new device?', 'Phones can use a private hardware address that changes. Turn that off for your network in the phone’s Wi-Fi settings.'],
         ['When is a device forgotten?', 'After 30 days away, or the number of days you choose under Settings. A device with a name, a note, an approval or a static lease stays.'],
         ['Why are some hours dashed?', 'The firewall was not looking then, because it was off or had not started to keep those hours.']]],
+    ['h', 'Devices that are treated alike: Groups'],
+    ['p', 'Devices > Groups puts devices together, such as the cameras or the children’s phones, so that one profile, one data limit or one rule holds for all of them. A group keeps a device by its hardware address, so a new IP address changes nothing. A device can be in several groups.'],
+    ['steps', [
+        ['Press Add a group', 'Give it a name and tick its devices, or press a kind, such as Every camera, to tick them all. More can be added later.'],
+        ['Press a group to open it', 'You see its profile, its data limit, the rules that name it, where else it is used, and its devices.'],
+        ['Choose its filtering profile', 'The line below says on how many of its devices the profile is in force. Press Give them a fixed address when some are left out.'],
+        ['Press Set a limit or Add a rule', 'The limit can be for each device, or one amount they share. The rule opens in Firewall > Rules with this group as its source.'],
+        ['Add or take out devices', 'Search by name, address or kind. A full hardware address adds a device the firewall has not seen yet.'],
+        ['Press Apply changes', 'Every change on this page waits until then.']]],
+    ['p', 'The devices in no group stand below the table. Choose a group beside one to put it in.'],
+    ['table', ['What names a group', 'Which of its devices it holds for'], [
+        ['Filtering profile', 'Those with a fixed address, that is a static lease on the firewall’s DHCP server. While IPv6 is on, it holds for the IPv6 addresses of those devices too.'],
+        ['Firewall rules', 'All of them, by hardware address, whatever address they have.'],
+        ['Data limit', 'All of them. Each has its own amount, or they share one.'],
+        ['Encrypted traffic inspection', 'All of them. Each needs the firewall’s certificate authority installed.'],
+        ['Cloud applications', 'All of them.']]],
+    ['table', ['Question', 'Answer'], [
+        ['Why does the profile reach only some devices?', 'The DNS resolver knows a device by its address. Without a fixed address the firewall cannot tell which device asks, so that device keeps the profile it had.'],
+        ['What does Gets another profile instead mean?', 'An entry for the device itself, or for another group listed earlier in Profiles > Who gets which profile, is stronger.'],
+        ['Why can I not remove a group?', 'A rule, a data limit, inspection or Cloud applications still names it. The page lists them: take the group out there first. Its profile entry goes with it by itself.'],
+        ['Can application control or traffic shaping use a group?', 'They take addresses and aliases. A firewall rule can name a group and applications together.']]],
     ['h', 'How much each device used: Data usage'],
     ['p', 'Devices > Data usage adds up what each device received and sent, for the last 62 days. A device is one row by its hardware address, with its IPv4 and IPv6 addresses together. A new address does not make a new row.'],
     ['steps', [
@@ -84,4 +106,4 @@ WATCHING = ch('See what is happening now', 'What the firewall decides, who uses 
         ['What about the days before the update?', 'Their totals stay. Hours, applications and the amount for each address are kept from the update on.'],
         ['Why does one phone show twice?', 'Phones can use a private hardware address, which may change. Turn that off for your network in the phone’s Wi-Fi settings to keep it as one device.']]],
     ['h', 'The same from the command line'],
-    ['term', '> show traffic\n> show traffic applications last day\n> show traffic destinations device "Reception PC"\n> show traffic connections application Mail\n> show devices\n> show device "Reception PC"\n> change device 192.168.1.23 name "Reception PC"\n> show usage today\n> show usage from 2026-12-01 to 2026-12-14\n> show usage days 30 device "Reception PC"\n> show data-use\n> add data-limit guests for device-group:guests amount 2G per day then stop'])
+    ['term', '> show traffic\n> show traffic applications last day\n> show traffic destinations device "Reception PC"\n> show traffic connections application Mail\n> show devices\n> show device "Reception PC"\n> change device 192.168.1.23 name "Reception PC"\n> show device-groups\n> show device-group children\n> change device-group children profile Kids\n> change device-group children fixed-addresses\n> show usage today\n> show usage from 2026-12-01 to 2026-12-14\n> show usage days 30 device "Reception PC"\n> show data-use\n> add data-limit guests for device-group:guests amount 2G per day then stop'])

@@ -635,7 +635,6 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-reservation/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/devices-and-users/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-customers/</loc></url>
-  <url><loc>https://docs.hibra.org/cli/commands/show-device-groups/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-captive-portal/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-device-names/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-signed-in/</loc></url>
@@ -644,6 +643,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-wake-machines/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-discovery/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-devices/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-device-groups/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-device-group/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-unknown-devices/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-usage/</loc></url>
@@ -657,6 +658,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-user-group/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-wake-machine/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-device-group/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-guest-portal/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-device-group/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-device-group-member/</loc></url>
