@@ -2489,14 +2489,15 @@
  },
  {
   "Path": "show traffic",
-  "Help": "Who and what uses the line now, and today's totals (Dashboard > Traffic monitor)",
-  "Usage": "[devices | applications | destinations | interfaces]",
-  "More": "The rates are an average of half a minute.",
+  "Help": "Who and what uses the internet lines, now or in the last hour, day or week (Dashboard > Traffic monitor)",
+  "Usage": "[devices | applications | destinations | connections | interfaces] [last hour|day|week] [device <name>] [application <name>] [to <site>] [line <internet line>]",
+  "More": "Without a time the rates are an average of the last half minute and the amounts are of today; with one, both are of all of it. Give a device, an application, a site or an internet line to see that alone.",
   "Level": "view",
   "Examples": [
    "show traffic",
-   "show traffic applications",
-   "show traffic destinations"
+   "show traffic applications last day",
+   "show traffic destinations device \"Reception PC\"",
+   "show traffic connections application Video"
   ]
  },
  {
