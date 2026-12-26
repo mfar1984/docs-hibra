@@ -96,6 +96,7 @@
   "UPnP and NAT-PMP",
   "Wake on LAN",
   "mDNS reflector",
+  "Watched services",
   "WAF",
   "SNMP",
   "IGMP proxy",
@@ -136,9 +137,7 @@
   "System resources",
   "Top talkers",
   "Uptime and SLA",
-  "Watched services",
-  "Queues",
-  "Command line"
+  "Queues"
  ],
  "DIAG": [
   "Hibra Trace",
@@ -193,6 +192,7 @@
   "AI assistant",
   "Automation",
   "API",
+  "Command line",
   "Plugins",
   "Hardware",
   "Power",

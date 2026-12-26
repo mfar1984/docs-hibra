@@ -5,7 +5,7 @@ GUIDE = [
   ['table', ['Where', 'When to use it'], [
     ['SSH', 'From your own computer, over the network. It is off on a new firewall: turn it on first.'],
     ['The console', 'A screen and keyboard, or a serial cable, at the firewall itself. It always works, also without a network.'],
-    ['Web interface', 'Status > Command line opens it in a page, already signed in as you. SSH may stay off.']]],
+    ['Web interface', 'System > Command line opens it in a page, already signed in as you. SSH may stay off.']]],
   ['h', 'What you see after signing in'],
   ['term', '''  HibraOS 1.0.0 on fw01.office.lan, up 3 days 04:12
   Internet: WAN1 up, WAN2 up
@@ -52,7 +52,7 @@ Which port goes to your network (LAN): 2'''],
     ['The internet', 'Closed. Add your address under Also allow from to open it for that address alone.']]],
   ['note', 'To manage the firewall from outside, a VPN is safer than opening SSH to the internet.'],
   ['h', 'Check it'],
-  ['p', 'In Status > Command line, or at the console:'],
+  ['p', 'In System > Command line, or at the console:'],
   ['term', '> show access\n> show settings ssh'], keys='enable ssh port 22 access activate hidupkan'),
  pg('Sign in over SSH', 'Sign in', 'Use the name and password of your firewall account: the same ones as in the web interface.', '$ ssh <account>@<firewall address>',
   ['steps', [
