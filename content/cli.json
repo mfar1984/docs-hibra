@@ -2676,9 +2676,9 @@
  },
  {
   "Path": "show device",
-  "Help": "One device: its addresses, limits and filtering",
+  "Help": "One device: its addresses, limits and filtering, and what it did today",
   "Usage": "<name | address | hardware address>",
-  "More": "",
+  "More": "With what it used, the names it asked for and how long it was online today.",
   "Level": "view",
   "Examples": [
    "show device 52:54:00:12:34:56",
@@ -6688,15 +6688,20 @@
  },
  {
   "Path": "change device",
-  "Help": "Block one device, limit its speed, or give it a filtering profile",
-  "Usage": "<name | address | hardware address> block | unblock | limit <down>/<up> | limit off | profile <profile> | profile none | profile default",
+  "Help": "Name one device, approve or block it, and set its groups, address, speed and filtering profile",
+  "Usage": "<name | address | hardware address> block | unblock | limit <down>/<up> | limit off | profile <profile> | profile none | profile default | name \"<name>\" | kind <kind> | note \"<text>\" | groups <group>[,<group>] | groups none | address <IPv4 address> | address none | approve",
   "More": "One device, by its name, address or hardware address. Everything here goes into the draft.",
   "Level": "edit",
   "Examples": [
    "change device 52:54:00:12:34:56 block  # no internet, nothing through the firewall",
    "change device 52:54:00:12:34:56 limit 20M/5M  # download/upload; needs turn on shaping",
    "change device 52:54:00:12:34:56 limit off",
-   "change device 52:54:00:12:34:56 profile default"
+   "change device 52:54:00:12:34:56 profile default",
+   "change device 192.168.2.50 name \"Hall printer\"",
+   "change device \"Hall printer\" kind printer  # phone, tablet, computer, tv, console, printer, camera, iot, network, server, other or none",
+   "change device \"Hall printer\" groups Office,Printers  # all its groups; none takes it out of every one",
+   "change device \"Hall printer\" address 192.168.2.60  # always the same address",
+   "change device 52:54:00:12:34:56 approve"
   ]
  },
  {

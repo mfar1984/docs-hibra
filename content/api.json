@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-26T10:44:44.1464975Z",
+     "created": "2026-12-26T12:44:30.7981037Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-26T10:44:44.1464975Z",
+     "passwordChanged": "2026-12-26T12:44:30.7981037Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -903,6 +903,7 @@
    "maxRemembered": 16384,
    "networks": [],
    "problems": [],
+   "profiles": [],
    "remembered": 0,
    "running": {
     "approved": [],
@@ -912,6 +913,11 @@
     "groups": [],
     "known": [],
     "limits": []
+   },
+   "scan": {
+    "at": null,
+    "running": false,
+    "tried": 0
    },
    "scanned": null
   }
@@ -958,6 +964,15 @@
   "area": "devices",
   "areaLabel": "Devices",
   "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/devices/change",
+  "area": "devices",
+  "areaLabel": "Devices",
+  "level": "edit",
   "signIn": true,
   "token": true
  },
@@ -1048,7 +1063,34 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/devices/today",
+  "area": "devices",
+  "areaLabel": "Devices",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/devices/{mac}/about",
+  "area": "devices",
+  "areaLabel": "Devices",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/devices/{mac}/actions",
+  "area": "devices",
+  "areaLabel": "Devices",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/devices/{mac}/day",
   "area": "devices",
   "areaLabel": "Devices",
   "level": "view",
@@ -2626,6 +2668,15 @@
  },
  {
   "method": "PUT",
+  "path": "/api/v1/firewall/blocked-devices",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "PUT",
   "path": "/api/v1/firewall/blocked-devices/{mac}",
   "area": "firewall",
   "areaLabel": "Firewall",
@@ -3046,7 +3097,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-26T10:44:44Z",
+   "now": "2026-12-26T12:44:30Z",
    "running": {
     "list": []
    },
@@ -6626,6 +6677,15 @@
  },
  {
   "method": "PUT",
+  "path": "/api/v1/profiles/devices",
+  "area": "profiles",
+  "areaLabel": "Profiles",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "PUT",
   "path": "/api/v1/profiles/devices/{mac}",
   "area": "profiles",
   "areaLabel": "Profiles",
@@ -6741,7 +6801,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-26T10:44:44Z",
+   "now": "2026-12-26T12:44:30Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7099,6 +7159,15 @@
  {
   "method": "PUT",
   "path": "/api/v1/services/dhcp",
+  "area": "services",
+  "areaLabel": "Services",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/services/dhcp/devices/{mac}",
   "area": "services",
   "areaLabel": "Services",
   "level": "edit",
@@ -10877,7 +10946,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-26T10:44:44.1464975Z",
+   "passwordChanged": "2026-12-26T12:44:30.7981037Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -14768,7 +14837,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-26T10:44:45Z",
+   "at": "2026-12-26T12:44:31Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15423,7 +15492,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd41:94c1:b5f8:1::1/64",
+    "address6": "fd19:153e:b255:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
