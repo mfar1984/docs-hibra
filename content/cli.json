@@ -2064,6 +2064,36 @@
   "Examples": []
  },
  {
+  "Path": "show ipsec-pairs",
+  "Help": "The pairs of networks of the IPsec tunnels (phase 2): branch/1, branch/2",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show ipsec-pairs"
+  ]
+ },
+ {
+  "Path": "show ipsec-shared-keys",
+  "Help": "Shared keys for IPsec sides that name themselves",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "The key of a tunnel is not here: show ipsec-key <tunnel>.",
+  "Level": "view",
+  "Examples": [
+   "show ipsec-shared-keys"
+  ]
+ },
+ {
+  "Path": "show ipsec-group-networks",
+  "Help": "Addresses of their own for groups of the people who dial in with IPsec",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show ipsec-group-networks"
+  ]
+ },
+ {
   "Path": "show watches",
   "Help": "A machine or service checked by ping, port, web page or DNS (Monitoring > Watched services)",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -2269,6 +2299,57 @@
   "Level": "admin",
   "Examples": [
    "show ipsec-key branch"
+  ]
+ },
+ {
+  "Path": "show ipsec-status",
+  "Help": "Each IPsec tunnel in four steps, where it stops and why, and who is connected",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "The four steps are: the other side answers, ciphers agreed, both signed in, networks open. What stands under a step that stops says what to change.",
+  "Level": "view",
+  "Examples": [
+   "show ipsec-status"
+  ]
+ },
+ {
+  "Path": "show ipsec-sheet",
+  "Help": "Everything the other side of an IPsec tunnel has to enter, without the key",
+  "Usage": "<tunnel>",
+  "More": "Send it to whoever looks after the other gateway. The key is not in it: tell it another way.",
+  "Level": "view",
+  "Examples": [
+   "show ipsec-sheet branch"
+  ]
+ },
+ {
+  "Path": "show ipsec-log",
+  "Help": "What was written about an IPsec tunnel in the last day",
+  "Usage": "<tunnel>",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show ipsec-log branch"
+  ]
+ },
+ {
+  "Path": "show ipsec-clients",
+  "Help": "What phones and computers get that dial in with IPsec",
+  "Usage": "[draft]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show ipsec-clients",
+   "show ipsec-clients draft"
+  ]
+ },
+ {
+  "Path": "show ipsec-people",
+  "Help": "Who may dial in with IPsec, and their certificates",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show ipsec-people"
   ]
  },
  {
@@ -4219,6 +4300,76 @@
   "Level": "admin",
   "Examples": [
    "run disconnect branch"
+  ]
+ },
+ {
+  "Path": "run ipsec-reach",
+  "Help": "Ask the other gateway of an IPsec tunnel for a sign of life",
+  "Usage": "<tunnel>",
+  "More": "Some gateways never answer a question like this one, although the tunnel works.",
+  "Level": "admin",
+  "Examples": [
+   "run ipsec-reach branch"
+  ]
+ },
+ {
+  "Path": "run ipsec-ping",
+  "Help": "Which tunnel an address goes through, and whether it answers",
+  "Usage": "<address>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run ipsec-ping 10.20.0.20"
+  ]
+ },
+ {
+  "Path": "run ipsec-certificate",
+  "Help": "Make the IPsec certificate of a user or device now",
+  "Usage": "<user> [device <device>]",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run ipsec-certificate aina device phone"
+  ]
+ },
+ {
+  "Path": "run ipsec-take-back",
+  "Help": "Take an IPsec certificate back: a copy of the file lets nobody in either",
+  "Usage": "<user> [device <device>]",
+  "More": "Whoever uses it is cut off at once. Other devices of the person go on. run ipsec-certificate makes a new one.",
+  "Level": "admin",
+  "Examples": [
+   "run ipsec-take-back aina device phone  # a phone that was lost"
+  ]
+ },
+ {
+  "Path": "run ipsec-link",
+  "Help": "A link, once, to the file that sets IPsec up on a phone or computer",
+  "Usage": "<user> [device <device>] for apple | windows | android | p12",
+  "More": "Anyone who opens the link first can connect. apple is for iPhone, iPad and Mac; p12 gives the certificates and what to type.",
+  "Level": "admin",
+  "Examples": [
+   "run ipsec-link aina device phone for android"
+  ]
+ },
+ {
+  "Path": "run ipsec-password",
+  "Help": "Give a person a password for IPsec alone, where the firewall checks passwords itself",
+  "Usage": "<user>",
+  "More": "It is asked for and not shown. The person's password for signing in elsewhere stays as it is.",
+  "Level": "edit",
+  "Examples": [
+   "run ipsec-password aina"
+  ]
+ },
+ {
+  "Path": "run ipsec-end",
+  "Help": "Disconnect a person who dialled in with IPsec",
+  "Usage": "<person>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run ipsec-end aina"
   ]
  },
  {
@@ -6192,15 +6343,47 @@
  {
   "Path": "change ipsec-tunnel",
   "Help": "An IPsec tunnel to another office or a cloud",
-  "Usage": "<name> [remote <address or host name of the other gateway>] [connect yes | no] [local net:<interface>|<network>[,...]] [networks <network>[,<network>]] [version ikev2 | ikev1] [aggressive yes | no] [local-id <identity>] [remote-id <identity>] [algorithms modern | compatible | custom] [ike-ciphers <cipher>[,...]] [ike-hashes <hash>[,...]] [ike-groups <group>[,...]] [esp-ciphers <cipher>[,...]] [esp-hashes <hash>[,...] | none] [pfs <group>[,...] | none] [ike-minutes <minutes, 0 for 4 hours>] [key-minutes <minutes, 0 for 1 hour>] [per-pair yes | no] [ipv6 yes | no] [line <wan> | none] [failover <wan> | none] [translate <network>=<as network>[,...] | none] [mss off | auto | <bytes>] [note \"<text>\"] [name <new name>]",
-  "More": "Algorithms by hand: algorithms custom with ike-ciphers, ike-hashes, ike-groups, esp-ciphers, esp-hashes and pfs. Identities: an address, a host name, @name, an email, a distinguished name or keyid:<hex>.",
+  "Usage": "<name> [remote <address or host name of the other gateway>] [connect yes | no] [local net:<interface>|<network>[,...]] [networks <network>[,<network>]] [version ikev2 | ikev1 | either] [aggressive yes | no] [local-id <identity>] [remote-id <identity>] [algorithms modern | compatible | custom] [ike-ciphers <cipher>[,...]] [ike-hashes <hash>[,...]] [ike-groups <group>[,...]] [esp-ciphers <cipher>[,...]] [esp-hashes <hash>[,...] | none] [pfs <group>[,...] | none] [ike-minutes <minutes, 0 for 4 hours>] [key-minutes <minutes, 0 for 1 hour>] [per-pair yes | no] [ipv6 yes | no] [line <wan> | none] [failover <wan> | none] [translate <network>=<as network>[,...] | none] [mss off | auto | <bytes>] [note \"<text>\"] [sign-in psk | cert] [key new | <key>] [certificate <certificate> | made] [authority <authority> | none] [offers <cipher>+<hash>+<group>[,...] | usual] [prf sha256 | sha384 | sha512 | aesxcbc | usual] [family any | ipv4 | ipv6] [begins itself | on-demand | other-side] [when-closed usual | again | on-demand | stay] [ike-end-minutes <minutes> | usual] [sign-in-minutes <minutes> | never] [random-minutes <minutes> | usual] [ask yes | no] [ask-every <seconds> | usual] [ask-misses <questions, IKEv1> | usual] [always-udp yes | no] [mobike yes | no] [port <port> | usual] [reach both | in | out] [name <new name>]",
+  "More": "local and networks are the first pair of the tunnel; add ipsec-pair adds others. offers are lines of algorithms for the connection, the best first. Algorithms by hand: algorithms custom with ike-ciphers, ike-hashes, ike-groups, esp-ciphers, esp-hashes and pfs. Identities: an address, a host name, @name, an email, a distinguished name or keyid:<hex>.",
   "Level": "edit",
   "Examples": [
    "change ipsec-tunnel branch algorithms custom ike-ciphers aes256 ike-hashes sha256 ike-groups modp2048 esp-ciphers aes256 esp-hashes sha256 pfs modp2048",
    "change ipsec-tunnel branch ike-minutes 480 key-minutes 60  # new keys every 8 hours and every hour",
    "change ipsec-tunnel branch line wan failover wan2  # leave by wan, by wan2 while wan is down",
    "change ipsec-tunnel branch translate 192.168.2.0/24=10.99.2.0/24  # the other side sees 10.99.2.x",
-   "change ipsec-tunnel branch mss 1360 per-pair yes remote-id \"C=MY, O=Example, CN=gw.example.com\""
+   "change ipsec-tunnel branch mss 1360 per-pair yes remote-id \"C=MY, O=Example, CN=gw.example.com\"",
+   "change ipsec-tunnel branch offers aes256gcm16+sha256+ecp384,aes256+sha256+modp2048 begins on-demand key new"
+  ]
+ },
+ {
+  "Path": "change ipsec-pair",
+  "Help": "The pairs of networks of the IPsec tunnels (phase 2): branch/1, branch/2",
+  "Usage": "<tunnel>/<number> [on yes | no] [kind networks | by-routes | gateways] [ours net:<interface>|<network>[,...]] [theirs <network>[,<network>]] [seen-as <network> | itself] [only-check yes | no] [ciphers <cipher>[,...] | usual] [hashes <hash>[,...] | usual] [pfs <group>[,...] | usual] [key-minutes <minutes> | usual] [key-end-minutes <minutes> | usual] [random-minutes <minutes> | usual] [ping <address over there> | none] [stay-closed yes | no] [note \"<text>\" | none]",
+  "More": "Without ciphers of its own a pair follows the tunnel's algorithms.",
+  "Level": "edit",
+  "Examples": [
+   "change ipsec-pair branch/1 ciphers aes256gcm16,aes256 hashes sha256 pfs modp2048 key-minutes 60",
+   "change ipsec-pair branch/2 on no"
+  ]
+ },
+ {
+  "Path": "change ipsec-shared-key",
+  "Help": "Shared keys for IPsec sides that name themselves",
+  "Usage": "<the name it gives> [key new | <key>] [note \"<text>\" | none]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change ipsec-shared-key gw@example.com key new"
+  ]
+ },
+ {
+  "Path": "change ipsec-group-network",
+  "Help": "Addresses of their own for groups of the people who dial in with IPsec",
+  "Usage": "<group> [network <network>] [dns <address> | usual]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change ipsec-group-network partners dns usual"
   ]
  },
  {
@@ -6450,6 +6633,19 @@
   "Level": "edit",
   "Examples": [
    "change customer-plan Fast up 100M"
+  ]
+ },
+ {
+  "Path": "change ipsec-clients",
+  "Help": "What phones and computers get that dial in with IPsec",
+  "Usage": "[on yes | no] [dial <name or address> | wan] [names <name>[,...] | none] [show certificate | radius | either | password] [radius <server>[,...] | none] [groups <group>[,...] | none] [accounting yes | no] [radius-addresses yes | no] [network <network>] [network6 <IPv6 network> | none] [send all | networks] [networks net:<interface>|<network>[,...] | none] [dns firewall | custom | none] [dns-servers <address>[,...] | none] [domain <domain> | none] [only-names <domain>[,...] | none] [wins <address> | none] [certificate <certificate> | made] [offers <cipher>+<hash>+<group>[,...] | usual] [ciphers <cipher>[,...] | usual] [hashes <hash>[,...] | usual] [pfs <group>[,...] | usual] [ike-minutes <minutes> | usual] [ask-every <seconds> | usual] [unused <minutes> | never] [mobike yes | no] [one-each yes | no] [mss off | auto | <bytes>]",
+  "More": "Phones and computers use what they have built in. The address they dial has to be in the firewall's certificate: put others in names. Then add the people (add vpn-user), apply, and give each a link (run ipsec-link).",
+  "Level": "edit",
+  "Examples": [
+   "change ipsec-clients on yes dial vpn.example.com network 10.30.0.0/24",
+   "change ipsec-clients send networks networks net:lan only-names example.com  # the internet stays on their own line",
+   "change ipsec-clients show either groups staff,partners",
+   "change ipsec-clients offers aes256gcm16+sha384+ecp384,aes256+sha256+modp2048  # usual goes back"
   ]
  },
  {
@@ -7183,12 +7379,44 @@
  {
   "Path": "add ipsec-tunnel",
   "Help": "An IPsec tunnel to another office or a cloud",
-  "Usage": "<name> [remote <address or host name of the other gateway>] [connect yes | no] local net:<interface>|<network>[,...] networks <network>[,<network>] [version ikev2 | ikev1] [aggressive yes | no] [local-id <identity>] [remote-id <identity>] [algorithms modern | compatible | custom] [ike-ciphers <cipher>[,...]] [ike-hashes <hash>[,...]] [ike-groups <group>[,...]] [esp-ciphers <cipher>[,...]] [esp-hashes <hash>[,...] | none] [pfs <group>[,...] | none] [ike-minutes <minutes, 0 for 4 hours>] [key-minutes <minutes, 0 for 1 hour>] [per-pair yes | no] [ipv6 yes | no] [line <wan> | none] [failover <wan> | none] [translate <network>=<as network>[,...] | none] [mss off | auto | <bytes>] [note \"<text>\"]",
+  "Usage": "<name> [remote <address or host name of the other gateway>] [connect yes | no] local net:<interface>|<network>[,...] networks <network>[,<network>] [version ikev2 | ikev1 | either] [aggressive yes | no] [local-id <identity>] [remote-id <identity>] [algorithms modern | compatible | custom] [ike-ciphers <cipher>[,...]] [ike-hashes <hash>[,...]] [ike-groups <group>[,...]] [esp-ciphers <cipher>[,...]] [esp-hashes <hash>[,...] | none] [pfs <group>[,...] | none] [ike-minutes <minutes, 0 for 4 hours>] [key-minutes <minutes, 0 for 1 hour>] [per-pair yes | no] [ipv6 yes | no] [line <wan> | none] [failover <wan> | none] [translate <network>=<as network>[,...] | none] [mss off | auto | <bytes>] [note \"<text>\"] [sign-in psk | cert] [key new | <key>] [certificate <certificate> | made] [authority <authority> | none] [offers <cipher>+<hash>+<group>[,...] | usual] [prf sha256 | sha384 | sha512 | aesxcbc | usual] [family any | ipv4 | ipv6] [begins itself | on-demand | other-side] [when-closed usual | again | on-demand | stay] [ike-end-minutes <minutes> | usual] [sign-in-minutes <minutes> | never] [random-minutes <minutes> | usual] [ask yes | no] [ask-every <seconds> | usual] [ask-misses <questions, IKEv1> | usual] [always-udp yes | no] [mobike yes | no] [port <port> | usual] [reach both | in | out]",
   "More": "A key is made for it; enter the same key, identities and networks on the other gateway. Rules for the tunnel are on its own tab, ipsec1 and so on: until there is one, nothing passes.",
   "Level": "edit",
   "Examples": [
    "add ipsec-tunnel branch remote 203.0.113.9 local net:lan networks 10.20.0.0/24  # IKEv2, modern algorithms",
+   "add ipsec-tunnel johor remote gw.example.com local net:lan networks 10.21.0.0/24 reach both  # lets IPsec in and makes the rules",
    "add ipsec-tunnel old-router remote 198.51.100.7 local net:lan networks 10.30.0.0/24 version ikev1 algorithms compatible  # an older gateway"
+  ]
+ },
+ {
+  "Path": "add ipsec-pair",
+  "Help": "The pairs of networks of the IPsec tunnels (phase 2): branch/1, branch/2",
+  "Usage": "<tunnel>/<number> [on yes | no] [kind networks | by-routes | gateways] [ours net:<interface>|<network>[,...]] [theirs <network>[,<network>]] [seen-as <network> | itself] [only-check yes | no] [ciphers <cipher>[,...] | usual] [hashes <hash>[,...] | usual] [pfs <group>[,...] | usual] [key-minutes <minutes> | usual] [key-end-minutes <minutes> | usual] [random-minutes <minutes> | usual] [ping <address over there> | none] [stay-closed yes | no] [note \"<text>\" | none]",
+  "More": "Each pair opens by itself, and the other side has to list the same one the other way round. by-routes lets gateways and dynamic routing use the tunnel's card; gateways carries only what the two gateways say to each other.",
+  "Level": "edit",
+  "Examples": [
+   "add ipsec-pair branch ours net:lan theirs 10.21.0.0/24",
+   "add ipsec-pair branch ours 192.168.2.0/24 theirs 10.22.0.0/24 seen-as 10.99.2.0/24 ping 10.22.0.1"
+  ]
+ },
+ {
+  "Path": "add ipsec-shared-key",
+  "Help": "Shared keys for IPsec sides that name themselves",
+  "Usage": "<the name it gives> [key new | <key>] [note \"<text>\" | none]",
+  "More": "For a side without a tunnel of its own that names itself. Without key the firewall makes one.",
+  "Level": "edit",
+  "Examples": [
+   "add ipsec-shared-key gw@example.com note \"Warehouse\""
+  ]
+ },
+ {
+  "Path": "add ipsec-group-network",
+  "Help": "Addresses of their own for groups of the people who dial in with IPsec",
+  "Usage": "<group> network <network> [dns <address> | usual]",
+  "More": "People of the group get an address from here, so a rule can be for them alone. Everybody else gets one from the network of ipsec-clients.",
+  "Level": "edit",
+  "Examples": [
+   "add ipsec-group-network partners network 10.31.0.0/24 dns 10.31.0.1"
   ]
  },
  {
@@ -8139,6 +8367,36 @@
   "Level": "edit",
   "Examples": [
    "remove ipsec-tunnel branch"
+  ]
+ },
+ {
+  "Path": "remove ipsec-pair",
+  "Help": "The pairs of networks of the IPsec tunnels (phase 2): branch/1, branch/2",
+  "Usage": "<tunnel>/<number>",
+  "More": "The last one goes with its tunnel.",
+  "Level": "edit",
+  "Examples": [
+   "remove ipsec-pair branch/2"
+  ]
+ },
+ {
+  "Path": "remove ipsec-shared-key",
+  "Help": "Shared keys for IPsec sides that name themselves",
+  "Usage": "<the name it gives>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove ipsec-shared-key gw@example.com"
+  ]
+ },
+ {
+  "Path": "remove ipsec-group-network",
+  "Help": "Addresses of their own for groups of the people who dial in with IPsec",
+  "Usage": "<group>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove ipsec-group-network partners"
   ]
  },
  {
@@ -9153,6 +9411,16 @@
   ]
  },
  {
+  "Path": "turn on ipsec",
+  "Help": "All of IPsec: the tunnels and the people who dial in",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on ipsec"
+  ]
+ },
+ {
   "Path": "turn on reverse-proxy",
   "Help": "Publishing the sites of the reverse proxy",
   "Usage": "",
@@ -9947,6 +10215,16 @@
   "Level": "edit",
   "Examples": [
    "turn off customer house12"
+  ]
+ },
+ {
+  "Path": "turn off ipsec",
+  "Help": "All of IPsec: the tunnels and the people who dial in",
+  "Usage": "",
+  "More": "Every tunnel closes at the next apply. The settings stay.",
+  "Level": "edit",
+  "Examples": [
+   "turn off ipsec"
   ]
  },
  {

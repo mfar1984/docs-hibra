@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-26T02:54:21.7855554Z",
+     "created": "2026-12-26T07:03:29.3842032Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-26T02:54:21.7855554Z",
+     "passwordChanged": "2026-12-26T07:03:29.3842032Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3037,7 +3037,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-26T02:54:21Z",
+   "now": "2026-12-26T07:03:29Z",
    "running": {
     "list": []
    },
@@ -6732,7 +6732,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-26T02:54:21Z",
+   "now": "2026-12-26T07:03:29Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -10868,7 +10868,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-26T02:54:21.7855554Z",
+   "passwordChanged": "2026-12-26T07:03:29.3842032Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -14369,25 +14369,64 @@
    "draft": {
     "ipsec": {
      "clients": {
+      "accounting": false,
+      "cert": "",
+      "ciphers": [],
       "clientNetworks": [],
       "clientRoutes": "all",
       "dns": "firewall",
       "dnsServers": [],
+      "domain": "",
+      "dpdEvery": 0,
       "enabled": false,
       "endpoint": "",
+      "groupNets": [],
+      "groups": [],
+      "hashes": [],
+      "idle": 0,
+      "ikeLines": [],
+      "life": 0,
+      "mss": {
+       "mode": "off",
+       "value": 0
+      },
+      "names": [],
       "network": "10.11.0.0/24",
       "network6": "",
+      "noMobike": false,
+      "once": false,
+      "onlyNames": [],
+      "pfs": [],
+      "radiusAddresses": false,
       "radiusServers": [],
-      "signIn": "certificate"
+      "signIn": "certificate",
+      "wins": ""
      },
      "configured": false,
      "enabled": false,
+     "keys": [],
      "openOn": "wans",
      "openOnList": [],
      "tunnels": []
     }
    },
    "endpoint": "",
+   "extra": {
+    "addresses": [],
+    "authorities": [],
+    "certs": [],
+    "dynamic": "",
+    "groups": [],
+    "localSignIn": false,
+    "mayRules": true,
+    "names": [],
+    "otherKeys": {},
+    "prfs": [
+     "sha256",
+     "sha384"
+    ],
+    "today": "2026-12-26"
+   },
    "interfaces": [],
    "keySet": {},
    "limits": {
@@ -14411,19 +14450,42 @@
    "running": {
     "ipsec": {
      "clients": {
+      "accounting": false,
+      "cert": "",
+      "ciphers": [],
       "clientNetworks": [],
       "clientRoutes": "all",
       "dns": "firewall",
       "dnsServers": [],
+      "domain": "",
+      "dpdEvery": 0,
       "enabled": false,
       "endpoint": "",
+      "groupNets": [],
+      "groups": [],
+      "hashes": [],
+      "idle": 0,
+      "ikeLines": [],
+      "life": 0,
+      "mss": {
+       "mode": "off",
+       "value": 0
+      },
+      "names": [],
       "network": "10.11.0.0/24",
       "network6": "",
+      "noMobike": false,
+      "once": false,
+      "onlyNames": [],
+      "pfs": [],
+      "radiusAddresses": false,
       "radiusServers": [],
-      "signIn": "certificate"
+      "signIn": "certificate",
+      "wins": ""
      },
      "configured": false,
      "enabled": false,
+     "keys": [],
      "openOn": "wans",
      "openOnList": [],
      "tunnels": []
@@ -14452,7 +14514,61 @@
  },
  {
   "method": "POST",
+  "path": "/api/v1/vpn/ipsec/file",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
   "path": "/api/v1/vpn/ipsec/key",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/ipsec/keys/{kid}/key",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/ipsec/links",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/ipsec/people",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/ipsec/ping",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/ipsec/sessions/{sid}/end",
   "area": "vpn",
   "areaLabel": "VPN",
   "level": "edit",
@@ -14470,7 +14586,61 @@
  },
  {
   "method": "POST",
+  "path": "/api/v1/vpn/ipsec/tunnels",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/vpn/ipsec/tunnels/{tid}",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
   "path": "/api/v1/vpn/ipsec/tunnels/{tid}/key",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/ipsec/tunnels/{tid}/log",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/ipsec/tunnels/{tid}/reach",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/ipsec/tunnels/{tid}/sheet",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/ipsec/users/{uid}/certificate",
   "area": "vpn",
   "areaLabel": "VPN",
   "level": "edit",
@@ -14483,6 +14653,33 @@
   "area": "vpn",
   "areaLabel": "VPN",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/ipsec/users/{uid}/password",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/ipsec/users/{uid}/revoke",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/ipsec/way",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -14562,7 +14759,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-26T02:54:22Z",
+   "at": "2026-12-26T07:03:29Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15217,7 +15414,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fdf5:2462:5951:1::1/64",
+    "address6": "fd20:24af:5283:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

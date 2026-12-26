@@ -692,8 +692,16 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-openvpn-authorities/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-openvpn-connections/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ipsec-tunnels/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-ipsec-pairs/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-ipsec-shared-keys/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-ipsec-group-networks/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-connections/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ipsec-key/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-ipsec-status/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-ipsec-sheet/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-ipsec-log/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-ipsec-clients/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-ipsec-people/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-split-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-protection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vpn-peers/</loc></url>
@@ -710,6 +718,13 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-mesh-sync/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-mesh-remove/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-mesh-leave/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-ipsec-reach/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-ipsec-ping/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-ipsec-certificate/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-ipsec-take-back/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-ipsec-link/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-ipsec-password/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-ipsec-end/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vpn-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-openvpn-disconnect/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-openvpn-file/</loc></url>
@@ -725,6 +740,10 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-openvpn-authority/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-openvpn-connection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-ipsec-tunnel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-ipsec-pair/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-ipsec-shared-key/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-ipsec-group-network/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-ipsec-clients/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-vpn-protection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-vpn-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-vpn-user/</loc></url>
@@ -732,6 +751,9 @@
   <url><loc>https://docs.hibra.org/cli/commands/add-openvpn-authority/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-openvpn-connection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-ipsec-tunnel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-ipsec-pair/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-ipsec-shared-key/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-ipsec-group-network/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-vpn-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-vpn-site/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-vpn-tunnel/</loc></url>
@@ -740,12 +762,16 @@
   <url><loc>https://docs.hibra.org/cli/commands/remove-openvpn-authority/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-openvpn-connection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-ipsec-tunnel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-ipsec-pair/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-ipsec-shared-key/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-ipsec-group-network/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-vpn-peer/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-vpn-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-vpn-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-openvpn-server/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-openvpn-connection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-ipsec-tunnel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-ipsec/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-vpn-peer/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-openvpn/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-vpn-on-active-only/</loc></url>
@@ -754,6 +780,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-openvpn-server/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-openvpn-connection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-ipsec-tunnel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-ipsec/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-vpn-peer/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-openvpn/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-vpn-on-active-only/</loc></url>
@@ -1085,6 +1112,7 @@
   <url><loc>https://docs.hibra.org/activation/your-fw-hibraos-com-name/</loc></url>
   <url><loc>https://docs.hibra.org/activation/if-something-goes-wrong/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/connect-people-with-openvpn/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/join-sites-and-devices-with-ipsec/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>
   <url><loc>https://docs.hibra.org/api/how-it-answers/</loc></url>
