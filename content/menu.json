@@ -21,8 +21,7 @@
   "Local records",
   "Dynamic DNS",
   "Resolver settings",
-  "Encrypted endpoints",
-  "Rebind and hijack protection"
+  "Encrypted endpoints"
  ],
  "FW": [
   "Rules",

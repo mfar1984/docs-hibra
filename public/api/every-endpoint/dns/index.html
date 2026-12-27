@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/dns/">
 <meta property="og:title" content="DNS - API - HibraOS documentation"><meta property="og:description" content="The resolver, records, blocklists and dynamic names. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/dns/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?e5c7730b96">
-<script src="/docs.js?e5c7730b96" defer></script>
+<link rel="stylesheet" href="/docs.css?1fb960abe0">
+<script src="/docs.js?1fb960abe0" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -311,7 +311,7 @@
  &quot;users&quot;: {},
  &quot;wanInUse&quot;: {},
  &quot;warnings&quot;: []
-}</pre></details><h2 id="endpoints">Endpoints</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>endpoints</code><small>Read the settings. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>endpoints</code><small>Change the settings. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>endpoints/<wbr>certificate</code><small>Certificate. <i>DNS: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/dns/endpoints answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="endpoints">Endpoints</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>endpoints</code><small>Read the settings. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>endpoints</code><small>Change the settings. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>endpoints/<wbr>certificate</code><small>Certificate. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>endpoints/<wbr>devices/<wbr><u>{id}</<wbr>u>/<wbr>qr</code><small>Read qr. <i>DNS: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/dns/endpoints answers on a new firewall</summary><pre>{
  &quot;draft&quot;: {
   &quot;devices&quot;: [],
   &quot;doh&quot;: true,
@@ -458,7 +458,8 @@
   &quot;running&quot;: false
  },
  &quot;running&quot;: [],
- &quot;warnings&quot;: []
+ &quot;warnings&quot;: [],
+ &quot;where&quot;: {}
 }</pre></details><h2 id="resolver">Resolver</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>resolver</code><small>Read the settings. <i>DNS: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>resolver</code><small>Change the settings. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>resolver/<wbr>flush</code><small>Flush. <i>DNS: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>dns/<wbr>resolver/<wbr>lookup</code><small>Look one up. <i>DNS: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/dns/resolver answers on a new firewall</summary><pre>{
  &quot;autoThreads&quot;: 1,
  &quot;canFlush&quot;: false,

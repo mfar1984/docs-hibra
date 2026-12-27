@@ -32,7 +32,7 @@ PROFILES = ch('Choose what devices may open', 'Block kinds of sites for some peo
     ['table', ['Question', 'Answer'], [
         ['Which profile does a device get?', 'The most exact one. A person who signed in comes first, then the device or its address, then its group, then the smallest network it is in, then what everyone else gets.'],
         ['What does Not reached mean?', 'The entry cannot be followed now, such as a network that may not ask the resolver, or a device whose fixed address is switched off. Hold the pointer on it to read why.'],
-        ['Why does a device still open a blocked site?', 'It may ask another resolver, or still remember the address for a few minutes. DNS > Rebind and hijack protection makes every device use the firewall.'],
+        ['Why does a device still open a blocked site?', 'It may ask another resolver, or still remember the address for a few minutes. DNS > Resolver settings > Security makes every device use the firewall.'],
         ['What happens when a profile is switched off?', 'Its devices are not filtered. They do not get what everyone else gets.'],
         ['Where do the figures of Blocked today come from?', 'From the query log, since midnight. They need the log to be on, in DNS > Query log. Show all opens the log with that profile chosen.'],
         ['What happens on one name for one device?', 'Type the name in the box of Profiles > Allowed and blocked sites and choose the device. It tells which profile the device gets now, and which site of yours or category decides.'],
@@ -61,7 +61,7 @@ SITES = ch('Allow or block a site', 'Decide on a site yourself, for some people 
     ['p', 'The table at the bottom lists the names a category blocked most since midnight, with the device that asked most. If one is blocked wrongly, press Allow: it is added for the profiles that blocked it.'],
     ['h', 'Questions'],
     ['table', ['Question', 'Answer'], [
-        ['Why does a site I blocked still open on one device?', 'The device may have no profile, or its filtering was lifted for a while. Choose the device beside the box to see. It may also ask another resolver: DNS > Rebind and hijack protection makes every device use the firewall.'],
+        ['Why does a site I blocked still open on one device?', 'The device may have no profile, or its filtering was lifted for a while. Choose the device beside the box to see. It may also ask another resolver: DNS > Resolver settings > Security makes every device use the firewall.'],
         ['Which wins, a site of one profile or of every profile?', 'For the same name, the one of the profile itself.'],
         ['Why does the page say a site does nothing?', 'The firewall answers that name itself, such as a record of yours or its own name, before any profile is looked at.'],
         ['What does the switch do?', 'Off, the site stays in the list and does not count.'],
@@ -185,7 +185,7 @@ QUERYLOG = ch('See what devices ask for', 'Every name the devices asked for, wha
         ['Clear the log', 'Removes every question and every figure at once. It cannot be undone, and the audit log keeps who did it.']]],
     ['h', 'Questions'],
     ['table', ['Question', 'Answer'], [
-        ['Why is a device not in the list?', 'It asks another DNS server, or its browser uses encrypted DNS of its own. DNS > Rebind and hijack protection can stop that.'],
+        ['Why is a device not in the list?', 'It asks another DNS server, or its browser uses encrypted DNS of its own. DNS > Resolver settings > Security can stop that.'],
         ['Why is a line called The firewall itself?', 'The firewall looks names up too, for updates and lists.'],
         ['The device has another name now. Why does the list show the old one?', 'A line keeps the name the device had when it asked.'],
         ['Where is Analytics?', 'On this page. The old address leads here.'],
