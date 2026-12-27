@@ -2625,7 +2625,7 @@
   "Path": "show rule-counters",
   "Help": "How often each firewall rule matched, and when last",
   "Usage": "[never]",
-  "More": "never lists the rules that matched nothing since the counters began: they may be of no use.",
+  "More": "Open now is how many connections the rule let in that are open. never lists the rules that matched nothing since the counters began: they may be of no use.",
   "Level": "view",
   "Examples": [
    "show rule-counters",

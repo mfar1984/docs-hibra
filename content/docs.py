@@ -11,6 +11,7 @@ from openvpn import OPENVPN
 from ipsec import IPSEC
 from watching import WATCHING
 from dns import DYNDNS, ENDPOINTS, RECORDS, RESOLVER
+from firewall import RULES
 from profiles import ACCESS, CATEGORIES, PROFILES, QUERYLOG, SITES
 DOCS = [
  ['Start here', [
@@ -36,7 +37,7 @@ DOCS = [
    ch('Work from elsewhere', 'Reach your network safely.', 'Connect a phone with WireGuard'),
    OPENVPN, IPSEC,
    ch('Open something to the internet', 'Let others in to one place only.', 'Open a port to a server', 'Publish a website with its own certificate'),
-   PROFILES, SITES, CATEGORIES, ACCESS, QUERYLOG, RESOLVER, ENDPOINTS, DYNDNS, RECORDS,
+   PROFILES, SITES, CATEGORIES, ACCESS, QUERYLOG, RESOLVER, ENDPOINTS, DYNDNS, RECORDS, RULES,
    ch('Control use', 'Who may open what, and how fast.', 'Block an application', 'Limit a device’s speed', 'A sign-in page for guests'),
    ch('Keep it running', 'For the day something breaks.', 'Backups by themselves', 'Set up a pair (HA)', 'Update the firewall'), WATCHING, ARCHIVE),
   doc('Troubleshooting and FAQ', 'What you see, and what to do', 'help',

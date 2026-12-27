@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-27T11:22:34.4697498Z",
+     "created": "2026-12-27T14:17:46.9451385Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-27T11:22:34.4697498Z",
+     "passwordChanged": "2026-12-27T14:17:46.9451385Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3136,7 +3136,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-27T11:22:34Z",
+   "now": "2026-12-27T14:17:47Z",
    "running": {
     "list": []
    },
@@ -6496,7 +6496,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
-   "minute": 682,
+   "minute": 857,
    "presets": [
     {
      "categories": [
@@ -6591,7 +6591,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-27T11:22:34Z",
+   "now": "2026-12-27T14:17:47Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -6960,7 +6960,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-27T11:22:34Z",
+   "now": "2026-12-27T14:17:47Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7067,7 +7067,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-27T11:22:34Z",
+   "now": "2026-12-27T14:17:47Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11292,7 +11292,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-27T11:22:34.4697498Z",
+   "passwordChanged": "2026-12-27T14:17:46.9451385Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -15192,7 +15192,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-27T11:22:34Z",
+   "at": "2026-12-27T14:17:48Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15847,7 +15847,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fdf7:b737:b4a1:1::1/64",
+    "address6": "fd96:2766:0256:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

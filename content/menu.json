@@ -31,13 +31,11 @@
   "Users",
   "Schedules",
   "Port knocking",
-  "Rule tester",
   "NAT",
   "Virtual IPs",
   "Zones",
   "Security profiles",
-  "Connection states",
-  "Rule hit counters"
+  "Connection states"
  ],
  "THR": [
   "Protection level",
