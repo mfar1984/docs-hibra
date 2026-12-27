@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-27T03:50:23.8556843Z",
+     "created": "2026-12-27T05:38:32.0832744Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-27T03:50:23.8556843Z",
+     "passwordChanged": "2026-12-27T05:38:32.0832744Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3108,7 +3108,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-27T03:50:23Z",
+   "now": "2026-12-27T05:38:32Z",
    "running": {
     "list": []
    },
@@ -6435,6 +6435,8 @@
   "token": true,
   "answer": {
    "allowed": [],
+   "blocked": {},
+   "by": {},
    "categories": [
     {
      "active": true,
@@ -6449,12 +6451,14 @@
      "name": "Trackers"
     }
    ],
+   "counting": false,
    "defaultState": {
     "id": "",
     "inForce": false,
     "networks": [],
     "why": ""
    },
+   "devices": {},
    "draft": {
     "default": "",
     "exceptions": [],
@@ -6464,6 +6468,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
+   "minute": 338,
    "presets": [
     {
      "categories": [
@@ -6498,6 +6503,8 @@
     "exceptions": [],
     "list": []
    },
+   "schedules": [],
+   "state": {},
    "states": [],
    "use": {}
   }
@@ -6879,7 +6886,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-27T03:50:24Z",
+   "now": "2026-12-27T05:38:32Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11095,7 +11102,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-27T03:50:23.8556843Z",
+   "passwordChanged": "2026-12-27T05:38:32.0832744Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -14995,7 +15002,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-27T03:50:28Z",
+   "at": "2026-12-27T05:38:32Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15650,7 +15657,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd6b:4aca:5bbc:1::1/64",
+    "address6": "fdbc:662c:0255:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

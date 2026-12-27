@@ -6224,13 +6224,14 @@
  {
   "Path": "change profile",
   "Help": "Filtering profiles: what kinds of sites a device cannot open",
-  "Usage": "<name> [block <category>[,<category>]] [unblock <category>[,<category>]] [safe-search on | off] [youtube off | moderate | strict] [only-during <schedule> | always] [except-during <schedule>] [name <new name>] [note \"<text>\"]",
+  "Usage": "<name> [block <category>[,<category>]] [unblock <category>[,<category>]] [safe-search on | off] [youtube off | moderate | strict] [only-during <schedule> | always] [except-during <schedule>] [otherwise <profile> | none] [name <new name>] [note \"<text>\"]",
   "More": "",
   "Level": "edit",
   "Examples": [
    "change profile kids block social",
    "change profile kids unblock social",
    "change profile kids only-during school  # a schedule",
+   "change profile kids only-during school otherwise staff",
    "change profile kids only-during always"
   ]
  },
@@ -7310,8 +7311,8 @@
  {
   "Path": "add profile",
   "Help": "Filtering profiles: what kinds of sites a device cannot open",
-  "Usage": "<name> [block <category>[,<category>]] [unblock <category>[,<category>]] [safe-search on | off] [youtube off | moderate | strict] [only-during <schedule> | always] [except-during <schedule>] [note \"<text>\"]",
-  "More": "What its devices cannot open. Then say who gets it with add profile-use. show profiles lists the categories; one without a list blocks nothing yet: add blocklist.",
+  "Usage": "<name> [block <category>[,<category>]] [unblock <category>[,<category>]] [safe-search on | off] [youtube off | moderate | strict] [only-during <schedule> | always] [except-during <schedule>] [otherwise <profile> | none] [note \"<text>\"]",
+  "More": "What its devices cannot open. otherwise is the profile they get outside the times of only-during or except-during; without it nothing is blocked then. Then say who gets it with add profile-use. show profiles lists the categories; one without a list blocks nothing yet: add blocklist.",
   "Level": "edit",
   "Examples": [
    "add profile kids block adult,gambling safe-search on youtube strict",
