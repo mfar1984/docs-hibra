@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-27T00:51:27.9390208Z",
+     "created": "2026-12-27T01:24:08.5713321Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-27T00:51:27.9390208Z",
+     "passwordChanged": "2026-12-27T01:24:08.5713321Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3108,7 +3108,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-27T00:51:28Z",
+   "now": "2026-12-27T01:24:08Z",
    "running": {
     "list": []
    },
@@ -6821,7 +6821,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-27T00:51:28Z",
+   "now": "2026-12-27T01:24:08Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -10975,7 +10975,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-27T00:51:27.9390208Z",
+   "passwordChanged": "2026-12-27T01:24:08.5713321Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -14858,6 +14858,15 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/vpn/live",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/vpn/mesh",
   "area": "vpn",
   "areaLabel": "VPN",
@@ -14866,7 +14875,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-27T00:51:30Z",
+   "at": "2026-12-27T01:24:08Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15521,7 +15530,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd38:16aa:96e3:1::1/64",
+    "address6": "fdee:9ced:9f96:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
