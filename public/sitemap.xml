@@ -40,12 +40,14 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-rules/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-online-services/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-schedules/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-security-profile-traffic/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-rule-counters/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-apps/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-online-service/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-online-service-traffic/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-online-service-changes/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-rule-counters/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-drop-profile-connections/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-answer-online-service/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-online-services/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-rule/</loc></url>
@@ -66,6 +68,11 @@
   <url><loc>https://docs.hibra.org/cli/topics/address-translation/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-translation/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-nat64/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-nat-traffic/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-nat-translations/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-test-nat/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-test-nat-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-reset-nat-counters/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-forward/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-outbound/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-one-to-one/</loc></url>
@@ -97,7 +104,11 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-groups/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-zones/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-virtual-ips/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-virtual-ip-use/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-address-plan/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-refresh-groups/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-check-address/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-announce-virtual-ip/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-zone/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-virtual-ip/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-group/</loc></url>
@@ -445,6 +456,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-threat-feed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-country-policy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-waf-rule/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-security-profile/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-web-proxy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-file-blocking/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-ruleset/</loc></url>
@@ -459,6 +471,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-threat-feed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-country-policy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-waf-rule/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-security-profile/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-web-proxy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-file-blocking/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-ruleset/</loc></url>
@@ -1176,6 +1189,9 @@
   <url><loc>https://docs.hibra.org/how-to/use-aliases/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/block-countries/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/online-services/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/security-profiles/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/nat/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/virtual-ips/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>

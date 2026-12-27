@@ -2443,6 +2443,62 @@
   ]
  },
  {
+  "Path": "show virtual-ip-use",
+  "Help": "Who uses each virtual IP, and what happened to it",
+  "Usage": "[<number | ID | address | note>]",
+  "More": "The virtual IPs in force: whether each is where it should be, the NAT entries that use it, open connections and the last one. Of one, also its history.",
+  "Level": "view",
+  "Examples": [
+   "show virtual-ip-use",
+   "show virtual-ip-use 203.0.113.11  # one, with its history"
+  ]
+ },
+ {
+  "Path": "show address-plan",
+  "Help": "The addresses of a network and what holds each",
+  "Usage": "[<network>]",
+  "More": "Without a network, the networks the firewall has addresses in. With one, every address of it: held by the firewall, by a device, or free.",
+  "Level": "view",
+  "Examples": [
+   "show address-plan",
+   "show address-plan 203.0.113.0/27"
+  ]
+ },
+ {
+  "Path": "show nat-traffic",
+  "Help": "What each NAT entry and automatic rule took, and who uses it now",
+  "Usage": "[<id>]",
+  "More": "Connections each entry took since its counters started, those open now, and for one entry its rules, sources and open connections. IDs are those of \"show translation\".",
+  "Level": "view",
+  "Examples": [
+   "show nat-traffic",
+   "show nat-traffic f2  # one entry, with who uses it"
+  ]
+ },
+ {
+  "Path": "show nat-translations",
+  "Help": "The open connections whose address NAT changed",
+  "Usage": "[<id> | <word>]",
+  "More": "Each connection before and after NAT. A word narrows it: an address, a port, a device or an entry's ID.",
+  "Level": "view",
+  "Examples": [
+   "show nat-translations",
+   "show nat-translations f2",
+   "show nat-translations 192.168.1.20"
+  ]
+ },
+ {
+  "Path": "show security-profile-traffic",
+  "Help": "What the security profiles do now: connections, traffic of today, devices",
+  "Usage": "[<name>]",
+  "More": "The profiles in force: open connections, the traffic of their rules since midnight, what went past the intrusion engine, and the devices.",
+  "Level": "view",
+  "Examples": [
+   "show security-profile-traffic",
+   "show security-profile-traffic Backup  # one, with all its devices"
+  ]
+ },
+ {
   "Path": "show access-requests",
   "Help": "Who asks for a blocked site, what is open for a while, and what was answered (Profiles > Access requests)",
   "Usage": "[find <text>] [count] [as json]",
@@ -4713,6 +4769,68 @@
   "More": "",
   "Level": "admin",
   "Examples": []
+ },
+ {
+  "Path": "run test-nat",
+  "Help": "What the NAT entries make of a packet; nothing is sent",
+  "Usage": "<in> <source> <destination> [tcp|udp|icmp] [<port>] [draft]",
+  "More": "Walks the entries as the kernel does and says which one takes the packet and why the others do not. in is the interface it comes in on. draft asks the settings that are not applied yet.",
+  "Level": "view",
+  "Examples": [
+   "run test-nat wan 198.51.100.23 203.0.113.10 tcp 443",
+   "run test-nat lan 192.168.1.20 198.51.100.9 tcp 25 draft"
+  ]
+ },
+ {
+  "Path": "run check-address",
+  "Help": "Whether another device answers for an address",
+  "Usage": "<address> on <interface>",
+  "More": "Asks on the interface who holds the address, before you give it to a virtual IP.",
+  "Level": "edit",
+  "Examples": [
+   "run check-address 203.0.113.12 on wan"
+  ]
+ },
+ {
+  "Path": "run announce-virtual-ip",
+  "Help": "Tell the network an IP alias is here, or ask for a missing one again",
+  "Usage": "<number | ID | address | note>",
+  "More": "For a router that still sends to the old holder of an IP alias. One that is missing is asked for again, once nobody else answers for it; that sets its card up again, which can stop its traffic for a second.",
+  "Level": "edit",
+  "Examples": [
+   "run announce-virtual-ip 203.0.113.11"
+  ]
+ },
+ {
+  "Path": "run test-nat-device",
+  "Help": "Whether the device of a port forward or 1:1 entry answers",
+  "Usage": "<id>",
+  "More": "Pings the device from the firewall and tries the ports of the forward.",
+  "Level": "edit",
+  "Examples": [
+   "run test-nat-device f2"
+  ]
+ },
+ {
+  "Path": "run reset-nat-counters",
+  "Help": "Count the NAT entries from nothing again",
+  "Usage": "[<id>]",
+  "More": "Of one entry, or of all of them.",
+  "Level": "edit",
+  "Examples": [
+   "run reset-nat-counters f2",
+   "run reset-nat-counters"
+  ]
+ },
+ {
+  "Path": "run drop-profile-connections",
+  "Help": "End the open connections of a security profile, so they start again",
+  "Usage": "<name>",
+  "More": "After a change, so what is open follows it too. Downloads and calls break off; the devices connect again.",
+  "Level": "admin",
+  "Examples": [
+   "run drop-profile-connections Backup"
+  ]
  },
  {
   "Path": "run send-report",
@@ -9833,6 +9951,16 @@
   ]
  },
  {
+  "Path": "turn on security-profile",
+  "Help": "Which checks the traffic of a rule goes through (Firewall > Security profiles)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on security-profile Backup"
+  ]
+ },
+ {
   "Path": "turn on dns-device",
   "Help": "Phones and laptops outside that use this firewall's DNS (DNS > Encrypted endpoints)",
   "Usage": "<name>",
@@ -10657,6 +10785,16 @@
   "Level": "edit",
   "Examples": [
    "turn off flow-rule dns1"
+  ]
+ },
+ {
+  "Path": "turn off security-profile",
+  "Help": "Which checks the traffic of a rule goes through (Firewall > Security profiles)",
+  "Usage": "<name>",
+  "More": "Its rules keep it, and their traffic goes through every check again.",
+  "Level": "edit",
+  "Examples": [
+   "turn off security-profile Backup"
   ]
  },
  {

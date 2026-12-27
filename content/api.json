@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-27T16:56:21.6922108Z",
+     "created": "2026-12-27T21:04:11.023279Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-27T16:56:21.6922108Z",
+     "passwordChanged": "2026-12-27T21:04:11.023279Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3034,10 +3034,55 @@
  },
  {
   "method": "POST",
+  "path": "/api/v1/firewall/nat/check-device",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
   "path": "/api/v1/firewall/nat/publish",
   "area": "firewall",
   "areaLabel": "Firewall",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/firewall/nat/reset-counters",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/firewall/nat/status",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/firewall/nat/test",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/firewall/nat/translations",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -3229,7 +3274,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-27T16:56:21Z",
+   "now": "2026-12-27T21:04:11Z",
    "running": {
     "list": []
    },
@@ -3558,6 +3603,42 @@
   "area": "firewall",
   "areaLabel": "Firewall",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/firewall/virtual-ips/announce",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/firewall/virtual-ips/check",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/firewall/virtual-ips/plan",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/firewall/virtual-ips/usage",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -6667,7 +6748,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
-   "minute": 1016,
+   "minute": 1264,
    "presets": [
     {
      "categories": [
@@ -6762,7 +6843,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-27T16:56:21Z",
+   "now": "2026-12-27T21:04:11Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7131,7 +7212,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-27T16:56:21Z",
+   "now": "2026-12-27T21:04:11Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7238,7 +7319,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-27T16:56:21Z",
+   "now": "2026-12-27T21:04:11Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11465,7 +11546,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-27T16:56:21.6922108Z",
+   "passwordChanged": "2026-12-27T21:04:11.023279Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -15365,7 +15446,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-27T16:56:21Z",
+   "at": "2026-12-27T21:04:11Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -16020,7 +16101,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd56:4974:7301:1::1/64",
+    "address6": "fda5:9d1b:eed5:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
