@@ -799,7 +799,7 @@
  },
  {
   "Path": "show settings geoip",
-  "Help": "Countries (GeoIP)",
+  "Help": "GeoIP: addresses in no country, before the database is there, how reject answers, open connections, the log, messages, when the database is fetched",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -2121,6 +2121,27 @@
   "Examples": []
  },
  {
+  "Path": "show country-policies",
+  "Help": "Policies that block whole countries; the first that fits decides (Firewall > GeoIP)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show country-policies",
+   "show country-policies draft"
+  ]
+ },
+ {
+  "Path": "show country-exceptions",
+  "Help": "Addresses, networks and groups that GeoIP never blocks (Firewall > GeoIP > Exceptions)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show country-exceptions draft"
+  ]
+ },
+ {
   "Path": "show sites",
   "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -2926,6 +2947,28 @@
   "Level": "view",
   "Examples": [
    "show automation-runs"
+  ]
+ },
+ {
+  "Path": "show country-blocks",
+  "Help": "What GeoIP blocked: countries, and the last connections",
+  "Usage": "[last <n>] [days <n>] [holding <word>]",
+  "More": "The counts hold every policy; the list of connections only the policies with log yes. The same connection tried again within a minute counts once.",
+  "Level": "view",
+  "Examples": [
+   "show country-blocks",
+   "show country-blocks days 30",
+   "show country-blocks last 50 holding latvia"
+  ]
+ },
+ {
+  "Path": "show country-database",
+  "Help": "The editions of the country database on this firewall, and which is in use",
+  "Usage": "",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show country-database"
   ]
  },
  {
@@ -4835,6 +4878,16 @@
   ]
  },
  {
+  "Path": "run use-country-database",
+  "Help": "Go back to an earlier edition of the country database, or to a newer one",
+  "Usage": "<edition>",
+  "More": "It takes effect at once, without apply, and stays until the next edition is fetched.",
+  "Level": "admin",
+  "Examples": [
+   "run use-country-database 2026-11"
+  ]
+ },
+ {
   "Path": "run set-protection",
   "Help": "Put the settings of a protection level into the draft",
   "Usage": "<home | school | office | government>",
@@ -5701,7 +5754,7 @@
  },
  {
   "Path": "change geoip",
-  "Help": "Countries (GeoIP)",
+  "Help": "GeoIP: addresses in no country, before the database is there, how reject answers, open connections, the log, messages, when the database is fetched",
   "Usage": "<setting> <value>     (\"show settings geoip draft\" lists the settings)",
   "More": "",
   "Level": "edit",
@@ -6602,6 +6655,28 @@
   "Examples": [
    "change port-knock ssh-door for 120",
    "change port-knock ssh-door ports 7001,8001,9001 within 15"
+  ]
+ },
+ {
+  "Path": "change country-policy",
+  "Help": "Policies that block whole countries; the first that fits decides (Firewall > GeoIP)",
+  "Usage": "<name> [match listed | others] [countries <country>[,<country>...]] [way both | in | out] [for everything | forwards | firewall | vpn | <interface>] [action drop | reject] [log yes | no] [place <number>] [name <new name>]",
+  "More": "place moves it: 1 is looked at first.",
+  "Level": "edit",
+  "Examples": [
+   "change country-policy never countries LV,Chile",
+   "change country-policy no-data-to place 1",
+   "change country-policy never log no"
+  ]
+ },
+ {
+  "Path": "change country-exception",
+  "Help": "Addresses, networks and groups that GeoIP never blocks (Firewall > GeoIP > Exceptions)",
+  "Usage": "<address | network | group:<name>> [on yes | no] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change country-exception 203.0.113.44 on no"
   ]
  },
  {
@@ -7703,6 +7778,29 @@
   ]
  },
  {
+  "Path": "add country-policy",
+  "Help": "Policies that block whole countries; the first that fits decides (Firewall > GeoIP)",
+  "Usage": "<name> [match listed | others] countries <country>[,<country>...] [way both | in | out] [for everything | forwards | firewall | vpn | <interface>] [action drop | reject] [log yes | no] [place <number>]",
+  "More": "A country is written by its two letters or its name; a continent stands for all of its countries. match others blocks every country but the ones you name. for says what is guarded: everything, the port forwards, the firewall itself, the VPNs, or one interface; forwards and vpn only look at what comes in. The first policy that fits decides, and a new one goes to the end. The firewall never blocks the address you apply from.",
+  "Level": "edit",
+  "Examples": [
+   "add country-policy never countries LV,Chile,Uruguay",
+   "add country-policy vpn-from-home match others countries NZ,AU way in for vpn  # the VPN only answers these two",
+   "add country-policy no-data-to countries Mongolia way out action reject"
+  ]
+ },
+ {
+  "Path": "add country-exception",
+  "Help": "Addresses, networks and groups that GeoIP never blocks (Firewall > GeoIP > Exceptions)",
+  "Usage": "<address | network | group:<name>> [on yes | no] [note \"<text>\"]",
+  "More": "Never blocked by GeoIP, in either way, whatever its country. The other protections and the rules still look at it.",
+  "Level": "edit",
+  "Examples": [
+   "add country-exception 203.0.113.44 note \"Partner\"",
+   "add country-exception 198.51.100.0/24"
+  ]
+ },
+ {
   "Path": "add site",
   "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
   "Usage": "<name> domains <name>[,<name>] servers <http://address:port>[,...] [certificate auto | letsencrypt | public | import | none] [waf off | detect | balanced | strict] [choose in-turn | least-busy | same-visitor] [redirect yes | no] [hsts yes | no] [keep-host yes | no] [from <address | network>[,...] | none] [countries any | only:<code>[,...] | not:<code>[,...]] [sign-in yes | no] [sign-in-groups <group>[,...] | none] [sign-in-hours <hours>] [login-form <path>[,...] | none] [login-tries <number>] [login-minutes <minutes>] [scan-uploads yes | no] [json-only <path>[,...] | none] [waf-skip <path>[,...] | none] [waf-off <rule>[,...] | none] [headers yes | no] [compress yes | no] [cache yes | no] [challenge off | busy | always] [challenge-work <bits>] [challenge-minutes <minutes>] [challenge-skip <path>[,...] | none] [health <path>] [any-certificate yes | no] [largest-upload <MB>]",
@@ -8710,6 +8808,26 @@
   ]
  },
  {
+  "Path": "remove country-policy",
+  "Help": "Policies that block whole countries; the first that fits decides (Firewall > GeoIP)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove country-policy never"
+  ]
+ },
+ {
+  "Path": "remove country-exception",
+  "Help": "Addresses, networks and groups that GeoIP never blocks (Firewall > GeoIP > Exceptions)",
+  "Usage": "<address | network | group:<name>>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove country-exception 203.0.113.44"
+  ]
+ },
+ {
   "Path": "remove site",
   "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
   "Usage": "<name>",
@@ -9581,6 +9699,16 @@
   ]
  },
  {
+  "Path": "turn on country-policy",
+  "Help": "Policies that block whole countries; the first that fits decides (Firewall > GeoIP)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on country-policy never"
+  ]
+ },
+ {
   "Path": "turn on site",
   "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
   "Usage": "<name>",
@@ -9889,6 +10017,16 @@
   "Level": "edit",
   "Examples": [
    "turn on antivirus-pattern 1203"
+  ]
+ },
+ {
+  "Path": "turn on geoip",
+  "Help": "Blocking whole countries by policies (Firewall > GeoIP)",
+  "Usage": "",
+  "More": "The country database is fetched after apply, and again every month.",
+  "Level": "edit",
+  "Examples": [
+   "turn on geoip"
   ]
  },
  {
@@ -10388,6 +10526,16 @@
   ]
  },
  {
+  "Path": "turn off country-policy",
+  "Help": "Policies that block whole countries; the first that fits decides (Firewall > GeoIP)",
+  "Usage": "<name>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off country-policy never"
+  ]
+ },
+ {
   "Path": "turn off site",
   "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
   "Usage": "<name>",
@@ -10693,6 +10841,16 @@
   "Level": "edit",
   "Examples": [
    "turn off antivirus-pattern 1203"
+  ]
+ },
+ {
+  "Path": "turn off geoip",
+  "Help": "Blocking whole countries by policies (Firewall > GeoIP)",
+  "Usage": "",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn off geoip"
   ]
  },
  {

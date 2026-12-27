@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/firewall/">
 <meta property="og:title" content="Firewall - API - HibraOS documentation"><meta property="og:description" content="Rules, address translation, aliases, zones, schedules and virtual addresses. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/firewall/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?7eeffe03f7">
-<script src="/docs.js?7eeffe03f7" defer></script>
+<link rel="stylesheet" href="/docs.css?b2a7ed9cdc">
+<script src="/docs.js?b2a7ed9cdc" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -56,43 +56,69 @@
  &quot;timedReady&quot;: [],
  &quot;usedBy&quot;: {},
  &quot;uses&quot;: {}
-}</pre></details><h2 id="blocked-devices">Blocked devices</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>blocked-devices</code><small>Save. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>blocked-devices/<wbr><u>{mac}</<wbr>u></code><small>Change one. <i>Firewall: change.</i></small></td></tr></tbody></table></div><h2 id="geoip">GeoIP</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip/<wbr>lookup</code><small>Look one up. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip/<wbr>update</code><small>Update it. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/geoip answers on a new firewall</summary><pre>{
- &quot;attribution&quot;: {
-  &quot;note&quot;: &quot;The country data is DB-IP&#x27;s \&quot;IP to Country Lite\&quot; database, licensed under CC BY 4.0. Part of it is sourced from GeoNames (CC BY).&quot;,
-  &quot;text&quot;: &quot;IP Geolocation by DB-IP&quot;,
-  &quot;url&quot;: &quot;https://db-ip.com&quot;
- },
+}</pre></details><h2 id="blocked-devices">Blocked devices</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>blocked-devices</code><small>Save. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>blocked-devices/<wbr><u>{mac}</<wbr>u></code><small>Change one. <i>Firewall: change.</i></small></td></tr></tbody></table></div><h2 id="geoip">GeoIP</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip/<wbr>blocks</code><small>Read blocks. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip/<wbr>counts</code><small>Read counts. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip/<wbr>edition</code><small>Edition. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip/<wbr>file</code><small>File. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip/<wbr>lookup</code><small>Look one up. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>geoip/<wbr>update</code><small>Update it. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/geoip answers on a new firewall</summary><pre>{
+ &quot;aliases&quot;: [],
+ &quot;continents&quot;: [
+  &quot;Africa&quot;,
+  &quot;Antarctica&quot;
+ ],
  &quot;countries&quot;: [
   {
    &quot;code&quot;: &quot;AF&quot;,
+   &quot;continent&quot;: &quot;Asia&quot;,
    &quot;name&quot;: &quot;Afghanistan&quot;,
    &quot;ranges&quot;: 0
   },
   {
    &quot;code&quot;: &quot;AL&quot;,
+   &quot;continent&quot;: &quot;Europe&quot;,
    &quot;name&quot;: &quot;Albania&quot;,
    &quot;ranges&quot;: 0
   }
  ],
  &quot;draft&quot;: {
-  &quot;action&quot;: &quot;drop&quot;,
-  &quot;allow&quot;: [],
   &quot;autoUpdate&quot;: true,
-  &quot;countries&quot;: [],
-  &quot;direction&quot;: &quot;both&quot;,
+  &quot;before&quot;: &quot;pass&quot;,
   &quot;enabled&quot;: false,
-  &quot;log&quot;: false
+  &quot;exceptions&quot;: [],
+  &quot;keepBlocks&quot;: 7,
+  &quot;keepCounts&quot;: 90,
+  &quot;keepEditions&quot;: 3,
+  &quot;logRate&quot;: 10,
+  &quot;open&quot;: &quot;end&quot;,
+  &quot;own&quot;: &quot;keep&quot;,
+  &quot;policies&quot;: [],
+  &quot;rejectWith&quot;: &quot;reset&quot;,
+  &quot;tell&quot;: &quot;surge&quot;,
+  &quot;tellFailed&quot;: &quot;yes&quot;,
+  &quot;tellNumber&quot;: 10000,
+  &quot;tellOld&quot;: &quot;yes&quot;,
+  &quot;unknown&quot;: &quot;pass&quot;,
+  &quot;updateAt&quot;: &quot;night&quot;
  },
- &quot;maxAllow&quot;: 64,
+ &quot;interfaces&quot;: [],
+ &quot;maxExceptions&quot;: 64,
+ &quot;maxPolicies&quot;: 32,
  &quot;missing&quot;: [],
  &quot;running&quot;: {
-  &quot;action&quot;: &quot;drop&quot;,
-  &quot;allow&quot;: [],
   &quot;autoUpdate&quot;: true,
-  &quot;countries&quot;: [],
-  &quot;direction&quot;: &quot;both&quot;,
+  &quot;before&quot;: &quot;pass&quot;,
   &quot;enabled&quot;: false,
-  &quot;log&quot;: false
+  &quot;exceptions&quot;: [],
+  &quot;keepBlocks&quot;: 7,
+  &quot;keepCounts&quot;: 90,
+  &quot;keepEditions&quot;: 3,
+  &quot;logRate&quot;: 10,
+  &quot;open&quot;: &quot;end&quot;,
+  &quot;own&quot;: &quot;keep&quot;,
+  &quot;policies&quot;: [],
+  &quot;rejectWith&quot;: &quot;reset&quot;,
+  &quot;tell&quot;: &quot;surge&quot;,
+  &quot;tellFailed&quot;: &quot;yes&quot;,
+  &quot;tellNumber&quot;: 10000,
+  &quot;tellOld&quot;: &quot;yes&quot;,
+  &quot;unknown&quot;: &quot;pass&quot;,
+  &quot;updateAt&quot;: &quot;night&quot;
  },
  &quot;status&quot;: {
   &quot;due&quot;: &quot;&quot;,
@@ -102,12 +128,41 @@
   &quot;state&quot;: {
    &quot;bytes&quot;: 0,
    &quot;countries&quot;: null,
+   &quot;edition&quot;: &quot;&quot;,
+   &quot;editions&quot;: [],
    &quot;error&quot;: &quot;&quot;,
    &quot;month&quot;: &quot;&quot;,
    &quot;ranges&quot;: 0,
    &quot;v4&quot;: 0,
    &quot;v6&quot;: 0
   }
+ },
+ &quot;today&quot;: {
+  &quot;bars&quot;: [
+   {
+    &quot;at&quot;: &quot;2026-12-28T00:00:00+08:00&quot;,
+    &quot;n&quot;: 0
+   },
+   {
+    &quot;at&quot;: &quot;2026-12-28T01:00:00+08:00&quot;,
+    &quot;n&quot;: 0
+   }
+  ],
+  &quot;countries&quot;: [],
+  &quot;days&quot;: 1,
+  &quot;of&quot;: {},
+  &quot;policies&quot;: {},
+  &quot;services&quot;: [],
+  &quot;sources&quot;: [],
+  &quot;total&quot;: 0
+ },
+ &quot;vpn&quot;: false,
+ &quot;you&quot;: {
+  &quot;address&quot;: &quot;192.168.1.50&quot;,
+  &quot;code&quot;: &quot;&quot;,
+  &quot;country&quot;: &quot;&quot;,
+  &quot;kept&quot;: false,
+  &quot;policy&quot;: &quot;&quot;
  }
 }</pre></details><h2 id="knocking">Knocking</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>knocking</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>knocking</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/knocking answers on a new firewall</summary><pre>{
  &quot;aliases&quot;: [],
@@ -321,7 +376,7 @@
   &quot;schedules&quot;: 32,
   &quot;windows&quot;: 8
  },
- &quot;now&quot;: &quot;2026-12-27T14:54:22Z&quot;,
+ &quot;now&quot;: &quot;2026-12-27T16:00:19Z&quot;,
  &quot;running&quot;: {
   &quot;list&quot;: []
  },

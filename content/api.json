@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-27T14:54:22.216375Z",
+     "created": "2026-12-27T16:00:19.124217Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-27T14:54:22.216375Z",
+     "passwordChanged": "2026-12-27T16:00:19.124217Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -2734,42 +2734,68 @@
   "signIn": true,
   "token": true,
   "answer": {
-   "attribution": {
-    "note": "The country data is DB-IP's \"IP to Country Lite\" database, licensed under CC BY 4.0. Part of it is sourced from GeoNames (CC BY).",
-    "text": "IP Geolocation by DB-IP",
-    "url": "https://db-ip.com"
-   },
+   "aliases": [],
+   "continents": [
+    "Africa",
+    "Antarctica"
+   ],
    "countries": [
     {
      "code": "AF",
+     "continent": "Asia",
      "name": "Afghanistan",
      "ranges": 0
     },
     {
      "code": "AL",
+     "continent": "Europe",
      "name": "Albania",
      "ranges": 0
     }
    ],
    "draft": {
-    "action": "drop",
-    "allow": [],
     "autoUpdate": true,
-    "countries": [],
-    "direction": "both",
+    "before": "pass",
     "enabled": false,
-    "log": false
+    "exceptions": [],
+    "keepBlocks": 7,
+    "keepCounts": 90,
+    "keepEditions": 3,
+    "logRate": 10,
+    "open": "end",
+    "own": "keep",
+    "policies": [],
+    "rejectWith": "reset",
+    "tell": "surge",
+    "tellFailed": "yes",
+    "tellNumber": 10000,
+    "tellOld": "yes",
+    "unknown": "pass",
+    "updateAt": "night"
    },
-   "maxAllow": 64,
+   "interfaces": [],
+   "maxExceptions": 64,
+   "maxPolicies": 32,
    "missing": [],
    "running": {
-    "action": "drop",
-    "allow": [],
     "autoUpdate": true,
-    "countries": [],
-    "direction": "both",
+    "before": "pass",
     "enabled": false,
-    "log": false
+    "exceptions": [],
+    "keepBlocks": 7,
+    "keepCounts": 90,
+    "keepEditions": 3,
+    "logRate": 10,
+    "open": "end",
+    "own": "keep",
+    "policies": [],
+    "rejectWith": "reset",
+    "tell": "surge",
+    "tellFailed": "yes",
+    "tellNumber": 10000,
+    "tellOld": "yes",
+    "unknown": "pass",
+    "updateAt": "night"
    },
    "status": {
     "due": "",
@@ -2779,18 +2805,83 @@
     "state": {
      "bytes": 0,
      "countries": null,
+     "edition": "",
+     "editions": [],
      "error": "",
      "month": "",
      "ranges": 0,
      "v4": 0,
      "v6": 0
     }
+   },
+   "today": {
+    "bars": [
+     {
+      "at": "2026-12-28T00:00:00+08:00",
+      "n": 0
+     },
+     {
+      "at": "2026-12-28T01:00:00+08:00",
+      "n": 0
+     }
+    ],
+    "countries": [],
+    "days": 1,
+    "of": {},
+    "policies": {},
+    "services": [],
+    "sources": [],
+    "total": 0
+   },
+   "vpn": false,
+   "you": {
+    "address": "192.168.1.50",
+    "code": "",
+    "country": "",
+    "kept": false,
+    "policy": ""
    }
   }
  },
  {
   "method": "PUT",
   "path": "/api/v1/firewall/geoip",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/firewall/geoip/blocks",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/firewall/geoip/counts",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/firewall/geoip/edition",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/firewall/geoip/file",
   "area": "firewall",
   "areaLabel": "Firewall",
   "level": "edit",
@@ -3138,7 +3229,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-27T14:54:22Z",
+   "now": "2026-12-27T16:00:19Z",
    "running": {
     "list": []
    },
@@ -6253,10 +6344,12 @@
    "countries": [
     {
      "code": "AF",
+     "continent": "Asia",
      "name": "Afghanistan"
     },
     {
      "code": "AL",
+     "continent": "Europe",
      "name": "Albania"
     }
    ],
@@ -6498,7 +6591,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
-   "minute": 894,
+   "minute": 960,
    "presets": [
     {
      "categories": [
@@ -6593,7 +6686,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-27T14:54:22Z",
+   "now": "2026-12-27T16:00:19Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -6962,7 +7055,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-27T14:54:22Z",
+   "now": "2026-12-27T16:00:19Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7069,7 +7162,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-27T14:54:22Z",
+   "now": "2026-12-27T16:00:19Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -9529,10 +9622,12 @@
    "countries": [
     {
      "code": "AF",
+     "continent": "Asia",
      "name": "Afghanistan"
     },
     {
      "code": "AL",
+     "continent": "Europe",
      "name": "Albania"
     }
    ],
@@ -10138,7 +10233,7 @@
     "inventory": [
      {
       "connections": 0,
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -10146,7 +10241,7 @@
      },
      {
       "connections": 0,
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -11294,7 +11389,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-27T14:54:22.216375Z",
+   "passwordChanged": "2026-12-27T16:00:19.124217Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -14851,7 +14946,7 @@
      "sha256",
      "sha384"
     ],
-    "today": "2026-12-27"
+    "today": "2026-12-28"
    },
    "interfaces": [],
    "keySet": {},
@@ -15194,7 +15289,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-27T14:54:22Z",
+   "at": "2026-12-27T16:00:19Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15849,7 +15944,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fda7:9403:f9e8:1::1/64",
+    "address6": "fd27:3a77:197d:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

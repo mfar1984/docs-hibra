@@ -72,3 +72,39 @@ ALIASES = ch('Use aliases', 'One name for several addresses or ports, used in ma
         ['Does renaming break a rule?', 'No. Rules point at the ID of the alias, which never changes.'],
         ['The alias is not offered somewhere', 'Static routes, limiters, application control and the ports of a port forward take only fixed entries.'],
         ['A rule for everything but an alias matches nothing', 'It waits until all of the alias is known, so that nothing passes by mistake.']]])
+
+GEOIP = ch('Block countries', 'Stop connections from and to whole countries with GeoIP policies.',
+    ['h', 'What it does'],
+    ['p', 'GeoIP looks up the country of an address outside and blocks the connection when one of your policies says so. It looks before the firewall rules, so it can only block: what a policy lets pass still needs a rule that passes it.'],
+    ['p', 'It works for IPv4 and IPv6. Private addresses are in no country and are never blocked.'],
+    ['h', 'Make a policy'],
+    ['steps', [
+        ['Open Firewall > GeoIP and press Add', 'Give the policy a name.'],
+        ['Choose Match', 'Listed blocks the countries you tick. All but listed blocks every country except them.'],
+        ['Choose Way and Applies to', 'Coming in, Going out or Both ways, and what is guarded: everything, the port forwards, the firewall itself, VPN and remote access, or one interface.'],
+        ['Tick the countries', 'A tick at a continent takes all of its countries. The search takes a name or a code.'],
+        ['Press OK, switch on Enable GeoIP, press Save, then Apply changes', 'The country database is fetched once GeoIP is on. The policies work as soon as it has arrived.']]],
+    ['p', 'The first policy that fits decides. Move up and Move down change the order.'],
+    ['h', 'Two examples'],
+    ['table', ['You want', 'The policy'], [
+        ['No connection with three countries', 'Listed, those three countries, Both ways, Everything.'],
+        ['The VPN only from the country you work in', 'All but listed, your country, Coming in, VPN and remote access.']]],
+    ['p', 'Think twice before All but listed for what goes out: updates, mail and many web sites are hosted in other countries.'],
+    ['h', 'Drop or reject'],
+    ['p', 'What comes in is always dropped without an answer. For what goes out, Reject tells the device at once, so a program does not wait.'],
+    ['h', 'Exceptions'],
+    ['p', 'An address, a network or an alias under Exceptions is never blocked by GeoIP, in either way. Use it for a partner in a country you block. The rules and the other protections still look at it.'],
+    ['h', 'See what was blocked'],
+    ['p', 'Below the policies stand the blocked connections by hour or day, by country, by address outside and by service. Recent blocks lists single connections, for the policies that have Log on. The same connection tried again within a minute counts once, and in a flood the counts are the least there were.'],
+    ['h', 'The country database'],
+    ['p', 'The database is IP to Country Lite of DB-IP, a free one that is renewed every month. It is fetched only while GeoIP is on, and never while Offline mode is on. A firewall with no way out takes it as a file, under Settings. Earlier editions stay, and Use this one goes back to one of them.'],
+    ['h', 'What it cannot do'],
+    ['table', ['Limit', 'Why'], [
+        ['A VPN or a rented server looks like another country', 'Only the address counts, not where the person is.'],
+        ['A big web service may be in an unexpected country', 'Such services answer from many places, and their addresses are registered in one.'],
+        ['Some addresses are in the wrong country or in none', 'Addresses change hands, and the free database is renewed once a month. Address in no country, under Settings, says what happens to those in none.']]],
+    ['h', 'Questions'],
+    ['table', ['Question', 'Answer'], [
+        ['Can I lock myself out?', 'Your own address, under Settings, keeps the address you apply a change from out of every policy. An apply that is not kept also goes back by itself.'],
+        ['Why is an address blocked?', 'The tab Look up names its country, its network and the policy that decides.'],
+        ['The state says Waiting', 'No database has arrived yet. Look under Settings for the error of the last fetch, or load a file.']]])

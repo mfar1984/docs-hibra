@@ -346,6 +346,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-infected/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-files/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-threat-feeds/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-country-policies/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-country-exceptions/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-waf-rules/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-security-profiles/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-waf-exceptions/</loc></url>
@@ -358,6 +360,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-protection-levels/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ruleset/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-intrusion-debug/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-country-blocks/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-country-database/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vulnerabilities/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attack-sim/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-blocked-threats/</loc></url>
@@ -368,6 +372,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/reset-block/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-refused-certificate/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-web-log/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-use-country-database/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-set-protection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-renew/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-scan/</loc></url>
@@ -394,6 +399,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-web-proxy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-vulnerabilities/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-threat-feed/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-country-policy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-country-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-waf-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-security-profile/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-web-category/</loc></url>
@@ -401,6 +408,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/add-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-inspected-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-threat-feed/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-country-policy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-country-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-waf-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-security-profile/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-waf-exception/</loc></url>
@@ -411,6 +420,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/remove-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-inspected-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-threat-feed/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-country-policy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-country-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-waf-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-security-profile/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-waf-exception/</loc></url>
@@ -425,11 +436,13 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-threat-feed/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-country-policy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-waf-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-web-proxy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-file-blocking/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-ruleset/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-antivirus-pattern/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-geoip/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-intrusion/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-threat-intel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-web-filter/</loc></url>
@@ -437,11 +450,13 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-threat-feed/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-country-policy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-waf-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-web-proxy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-file-blocking/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-ruleset/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-antivirus-pattern/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-geoip/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/cloud-applications/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-cloud-apps/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-cloud-apps/</loc></url>
@@ -1152,6 +1167,7 @@
   <url><loc>https://docs.hibra.org/how-to/give-devices-names-of-your-own/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/write-firewall-rules/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/use-aliases/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/block-countries/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>
