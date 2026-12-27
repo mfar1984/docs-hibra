@@ -1080,6 +1080,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-log-firewall/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-report-mails/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-monitor-boards/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-screens/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-report/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-traffic/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-graph/</loc></url>
@@ -1102,10 +1103,13 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-trace/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-report-mail/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-board/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-screen/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-report-mail/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-board/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-screen/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-report-mail/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-board/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-screen/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-report-mail/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-report-mail/</loc></url>
   <url><loc>https://docs.hibra.org/activation/</loc></url>
@@ -1139,6 +1143,7 @@
   <url><loc>https://docs.hibra.org/api/every-endpoint/reports/</loc></url>
   <url><loc>https://docs.hibra.org/api/every-endpoint/weblog/</loc></url>
   <url><loc>https://docs.hibra.org/api/every-endpoint/boards/</loc></url>
+  <url><loc>https://docs.hibra.org/api/every-endpoint/screen/</loc></url>
   <url><loc>https://docs.hibra.org/api/every-endpoint/audit/</loc></url>
   <url><loc>https://docs.hibra.org/api/every-endpoint/assistant/</loc></url>
   <url><loc>https://docs.hibra.org/api/every-endpoint/fleet/</loc></url>

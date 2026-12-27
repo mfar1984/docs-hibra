@@ -2,6 +2,7 @@
 Dashboard > Overview, internal/api/overview.go; Live activity and Traffic monitor, internal/livetraffic and internal/api/live_traffic.go;
 Devices > All devices, internal/devices and internal/api/device_about.go;
 Devices > Groups, internal/api/device_groups.go and internal/config/profiles.go;
+Dashboard > Monitor boards, internal/api/screens.go, internal/auth/screens.go and internal/worldmap;
 Devices > Data usage, internal/bwacct, internal/datalimit, internal/api/bandwidth.go and datalimits.go."""
 from activation import ch
 
@@ -126,6 +127,35 @@ WATCHING = ch('See what is happening now', 'Whether all is well, what the firewa
         ['Do pages through the web proxy count?', 'Yes, and a stopped device does not get them. A slowed device gets them at full speed, because the proxy sends them itself.'],
         ['What about devices behind another router?', 'They count together, as that router.'],
         ['Does Forget counts give the amounts back?', 'No. Limits keep what they counted; use Start again.']]],
+    ['h', 'A screen on the wall: Monitor boards'],
+    ['p', 'Dashboard > Monitor boards holds up to six boards. Each is one full page for a TV on the wall or a second PC, with no menu. Press Add a board and choose its look, give it a name, save, and apply the change.'],
+    ['table', ['Look', 'What it is'], [
+        ['Operations wall, Night map, Radar, Flow', 'Whole screens around the world map. They need nothing more.'],
+        ['Site mesh', 'Your sites and the tunnels between them.'],
+        ['Overview, Security, Network', 'Widgets that are placed already. Move, add or take away what you like.'],
+        ['Empty', 'You place every widget yourself, up to 24 on a board.']]],
+    ['p', 'Edit opens a board. Drag a widget to move it and pull its corner to resize it: those in its way make room. The list at the side adds one. Press a widget to change its title, or to let it show one interface only. Fill the gaps lets the widgets grow into the space that is left. With the keyboard, the arrows move the chosen widget, Shift with the arrows resizes it, and Delete takes it away.'],
+    ['h', 'Let a TV in with a code'],
+    ['steps', [
+        ['On the TV or PC, open the address of your firewall with /screen behind it', 'Such as https://192.168.1.1/screen. It shows a code of six digits.'],
+        ['In Dashboard > Monitor boards, press Add a screen', 'It is under Screens. Type the code there.'],
+        ['Give the screen a name, tick its boards and press Let it in', 'With more than one board they take turns.']]],
+    ['table', ['Question', 'Answer'], [
+        ['What may the screen see?', 'Its own boards and the figures on them. It has no account, can change nothing, and every other page stays closed to it.'],
+        ['How long is a code good for?', 'Ten minutes. The screen then shows a new one.'],
+        ['Does it come back after a restart?', 'Yes, by itself, as long as its browser keeps the cookie of the firewall.'],
+        ['Who may let one in?', 'An account that may change Users and access. It works at once: there is nothing to apply.'],
+        ['The TV was sold or lost?', 'Press Edit beside the screen, then Remove this screen. It shows nothing from that moment.'],
+        ['Can a PC show a board without a code?', 'Yes. Copy link gives the address of the board; whoever opens it signs in first.']]],
+    ['h', 'What the world map shows'],
+    ['table', ['Question', 'Answer'], [
+        ['What are the lines?', 'Connections as they open: outgoing when a device of yours opened it, incoming when an outside address did.'],
+        ['What counts as blocked?', 'What the firewall log and the threat protections stopped. A rule that drops without logging is not counted.'],
+        ['How does it know the country?', 'From the country database of Firewall > GeoIP, which is on the firewall. No address is sent anywhere. Without the database the lists fill, but nothing can be drawn.'],
+        ['Why the middle of a country?', 'The database knows countries, not cities.'],
+        ['How far back do the counts go?', 'The last minute and the last hour. They are kept in memory, start again with the firewall, and are counted only while a board is open somewhere.'],
+        ['Are all connections drawn?', 'At most 40 new ones every two seconds. All of them are counted.']]],
+    ['p', 'Places on the map says where the map draws this firewall and the other end of each VPN. Choose a country, or give the latitude and longitude for the exact spot. The line to a VPN moves while the VPN is up, and is broken and red while it is down.'],
     ['h', 'How the numbers are made'],
     ['table', ['Question', 'Answer'], [
         ['What is counted?', 'Traffic between a device and the internet. What stays between your own networks is not counted.'],
@@ -135,4 +165,4 @@ WATCHING = ch('See what is happening now', 'Whether all is well, what the firewa
         ['What about the days before the update?', 'Their totals stay. Hours, applications and the amount for each address are kept from the update on.'],
         ['Why does one phone show twice?', 'Phones can use a private hardware address, which may change. Turn that off for your network in the phone’s Wi-Fi settings to keep it as one device.']]],
     ['h', 'The same from the command line'],
-    ['term', '> show overview\n> show overview about threats\n> show traffic\n> show traffic applications last day\n> show traffic destinations device "Reception PC"\n> show traffic connections application Mail\n> show devices\n> show device "Reception PC"\n> show device "Reception PC" activity\n> show device "Reception PC" activity blocked\n> change device 192.168.1.23 name "Reception PC"\n> show device-groups\n> show device-group children\n> change device-group children profile Kids\n> change device-group children fixed-addresses\n> show usage today\n> show usage from 2026-12-01 to 2026-12-14\n> show usage days 30 device "Reception PC"\n> show data-use\n> add data-limit guests for device-group:guests amount 2G per day then stop'])
+    ['term', '> show overview\n> show overview about threats\n> show monitor-boards\n> show screens\n> add screen 482719 name "Reception TV" boards wall\n> show traffic\n> show traffic applications last day\n> show traffic destinations device "Reception PC"\n> show traffic connections application Mail\n> show devices\n> show device "Reception PC"\n> show device "Reception PC" activity\n> show device "Reception PC" activity blocked\n> change device 192.168.1.23 name "Reception PC"\n> show device-groups\n> show device-group children\n> change device-group children profile Kids\n> change device-group children fixed-addresses\n> show usage today\n> show usage from 2026-12-01 to 2026-12-14\n> show usage days 30 device "Reception PC"\n> show data-use\n> add data-limit guests for device-group:guests amount 2G per day then stop'])

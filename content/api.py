@@ -23,6 +23,7 @@ PARTS = [
  ('reports', 'Reports', 'Reports and what is sent by itself.'),
  ('weblog', 'Web log', 'Sites visited.'),
  ('boards', 'Monitor boards', 'The boards for a screen on the wall.'),
+ ('screen', 'Wall screens', 'What a TV asks for itself: to be let in with a code, and the boards it shows.'),
  ('audit', 'Audit log', 'Who changed what, and when.'),
  ('assistant', 'AI assistant', 'Ask it, and what it proposes.'),
  ('fleet', 'Other firewalls', 'What one firewall asks another: its state, and the shared policy.'),

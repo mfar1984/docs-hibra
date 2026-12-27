@@ -2377,6 +2377,16 @@
   "Examples": []
  },
  {
+  "Path": "show screens",
+  "Help": "The TVs and PCs that show monitor boards without an account",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "A screen is on while it asks for its boards; Since is when it came on, or when it was last seen.",
+  "Level": "view",
+  "Examples": [
+   "show screens"
+  ]
+ },
+ {
   "Path": "show bypass-codes",
   "Help": "Codes that lift filtering for a while, and the devices not filtered now",
   "Usage": "[find <text>] [count] [as json]",
@@ -6674,6 +6684,17 @@
   ]
  },
  {
+  "Path": "change screen",
+  "Help": "What a screen shows, and its name",
+  "Usage": "<name> [name \"<name>\"] [boards <board>[,...]] [every <seconds>]",
+  "More": "It works at once.",
+  "Level": "edit",
+  "Examples": [
+   "change screen \"Reception TV\" boards office",
+   "change screen \"Reception TV\" every 30"
+  ]
+ },
+ {
   "Path": "change health-event",
   "Help": "One event of the messages about the firewall's health",
   "Usage": "<event> [limit <number>] [minutes <minutes>]",
@@ -7726,6 +7747,17 @@
   ]
  },
  {
+  "Path": "add screen",
+  "Help": "Let in a TV or PC that shows monitor boards",
+  "Usage": "<code> name \"<name>\" boards <board>[,...] [every <seconds>]",
+  "More": "Open /screen of this firewall on the TV or PC first: it shows a code of six digits, good for ten minutes. The screen needs no account and may read only what its boards show. It takes the right to change Users and access, and works at once: there is nothing to apply.",
+  "Level": "edit",
+  "Examples": [
+   "add screen 482719 name \"Reception TV\" boards wall",
+   "add screen 482719 name \"Front desk\" boards office,wall every 60  # one minute each"
+  ]
+ },
+ {
   "Path": "add known-device",
   "Help": "Say that a device is known",
   "Usage": "<hardware address> | all",
@@ -8679,6 +8711,16 @@
   "Level": "edit",
   "Examples": [
    "remove waf-exception shop 1"
+  ]
+ },
+ {
+  "Path": "remove screen",
+  "Help": "Shut a screen out",
+  "Usage": "<name>",
+  "More": "For a TV that was sold or lost. It works at once.",
+  "Level": "edit",
+  "Examples": [
+   "remove screen \"Reception TV\""
   ]
  },
  {

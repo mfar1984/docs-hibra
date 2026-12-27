@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-27T01:24:08.5713321Z",
+     "created": "2026-12-27T02:01:26.9712284Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-27T01:24:08.5713321Z",
+     "passwordChanged": "2026-12-27T02:01:26.9712284Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3108,7 +3108,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-27T01:24:08Z",
+   "now": "2026-12-27T02:01:27Z",
    "running": {
     "list": []
    },
@@ -6821,7 +6821,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-27T01:24:08Z",
+   "now": "2026-12-27T02:01:27Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -6869,6 +6869,28 @@
   "areaLabel": "Audit log",
   "level": "view",
   "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/screen",
+  "area": "",
+  "areaLabel": "",
+  "level": "",
+  "signIn": false,
+  "token": true,
+  "answer": {
+   "boards": [],
+   "state": "none"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/screen",
+  "area": "",
+  "areaLabel": "",
+  "level": "",
+  "signIn": false,
   "token": true
  },
  {
@@ -9303,6 +9325,46 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/system/general/boards/screens",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "max": 24,
+   "screens": []
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/system/general/boards/screens",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/system/general/boards/screens/{id}",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/system/general/boards/screens/{id}",
+  "area": "access",
+  "areaLabel": "Users and access",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/system/general/changes",
   "area": "system",
   "areaLabel": "System settings",
@@ -10975,7 +11037,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-27T01:24:08.5713321Z",
+   "passwordChanged": "2026-12-27T02:01:26.9712284Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -14875,7 +14937,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-27T01:24:08Z",
+   "at": "2026-12-27T02:01:27Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15530,7 +15592,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fdee:9ced:9f96:1::1/64",
+    "address6": "fd66:972d:c321:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
