@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-27T02:39:59.5202855Z",
+     "created": "2026-12-27T03:30:54.3301439Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-27T02:39:59.5202855Z",
+     "passwordChanged": "2026-12-27T03:30:54.3301439Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3108,7 +3108,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-27T02:39:59Z",
+   "now": "2026-12-27T03:30:54Z",
    "running": {
     "list": []
    },
@@ -5227,17 +5227,33 @@
   "token": true,
   "answer": {
    "draft": {
-    "fullPercent": 95,
+    "bands": [
+     {
+      "colour": "green",
+      "fromPercent": 10
+     },
+     {
+      "colour": "yellow",
+      "fromPercent": 30
+     }
+    ],
     "lines": [],
-    "seconds": 10,
-    "warnPercent": 80
+    "seconds": 10
    },
    "lines": [],
    "running": {
-    "fullPercent": 95,
+    "bands": [
+     {
+      "colour": "green",
+      "fromPercent": 10
+     },
+     {
+      "colour": "yellow",
+      "fromPercent": 30
+     }
+    ],
     "lines": [],
-    "seconds": 10,
-    "warnPercent": 80
+    "seconds": 10
    }
   }
  },
@@ -6285,6 +6301,15 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/overview/details",
+  "area": "",
+  "areaLabel": "",
+  "level": "",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/portal-api/accounts",
   "area": "",
   "areaLabel": "",
@@ -6854,7 +6879,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-27T02:39:59Z",
+   "now": "2026-12-27T03:30:54Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11070,7 +11095,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-27T02:39:59.5202855Z",
+   "passwordChanged": "2026-12-27T03:30:54.3301439Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -14970,7 +14995,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-27T02:39:59Z",
+   "at": "2026-12-27T03:31:00Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15625,7 +15650,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd85:57c6:0990:1::1/64",
+    "address6": "fd84:0333:136f:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

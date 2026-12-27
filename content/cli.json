@@ -711,7 +711,7 @@
  },
  {
   "Path": "show settings line-load",
-  "Help": "When an internet line or a port counts as nearly full and full (the colours of the map on the Overview), and over how many seconds; change line-speed says how fast a line is",
+  "Help": "Over how many seconds the load of a wire on the map of the Overview is counted; change line-colour chooses the four steps with their colours, and change line-speed how fast a line is",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -2515,11 +2515,12 @@
  {
   "Path": "show overview",
   "Help": "Dashboard > Overview: what protects the firewall, what is left to set up, the internet lines, the networks, who is connected by VPN, and what happened in the last 24 hours",
-  "Usage": "[about threats|devices|changes|network|vpn|accounts|system] [find <text>] [count] [as json]",
-  "More": "The line marked In use is the one new connections leave by. A VPN is listed only while someone is connected by it; a tunnel to another site that has been down for more than three minutes is named below. With about, only the events about that are listed.",
+  "Usage": "[details | about threats|devices|changes|network|vpn|accounts|system] [find <text>] [count] [as json]",
+  "More": "The line marked In use is the one new connections leave by. A VPN is listed only while someone is connected by it; a tunnel to another site that has been down for more than three minutes is named below. With about, only the events about that are listed. details prints what the hardware and the kernel run with now, and every port with its card, traffic and errors.",
   "Level": "view",
   "Examples": [
    "show overview",
+   "show overview details",
    "show overview about threats",
    "show overview about changes"
   ]
@@ -2816,7 +2817,7 @@
  },
  {
   "Path": "show line-load",
-  "Help": "How full each internet line and port is, and what counts as nearly full",
+  "Help": "How full each internet line and port is, and which colour a wire of the map has from how full on",
   "Usage": "[find <text>] [count] [as json]",
   "More": "A line is as fast as change line-speed says, else as its queue of Traffic shaping, else as its port.",
   "Level": "view",
@@ -5498,7 +5499,7 @@
  },
  {
   "Path": "change line-load",
-  "Help": "When an internet line or a port counts as nearly full and full (the colours of the map on the Overview), and over how many seconds; change line-speed says how fast a line is",
+  "Help": "Over how many seconds the load of a wire on the map of the Overview is counted; change line-colour chooses the four steps with their colours, and change line-speed how fast a line is",
   "Usage": "<setting> <value>     (\"show settings line-load draft\" lists the settings)",
   "More": "",
   "Level": "edit",
@@ -6822,6 +6823,17 @@
   "Examples": [
    "change own-app shop-till log",
    "change own-app shop-till domains till.example.com"
+  ]
+ },
+ {
+  "Path": "change line-colour",
+  "Help": "From how full on a wire of the map (Dashboard > Overview) has which colour, in four steps",
+  "Usage": "<1-4> [from <percent>] [colour <colour>]",
+  "More": "There are four steps, the lowest first; each goes on to where the next begins, the last to 100 percent. The colours are green, teal, blue, purple, pink, yellow, orange and red.",
+  "Level": "edit",
+  "Examples": [
+   "change line-colour 2 from 40 colour blue",
+   "change line-colour 4 colour pink"
   ]
  },
  {
