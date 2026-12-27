@@ -711,7 +711,7 @@
  },
  {
   "Path": "show settings line-load",
-  "Help": "Over how many seconds the load of a wire on the map of the Overview is counted; change line-colour chooses the four steps with their colours, and change line-speed how fast a line is",
+  "Help": "Over how many seconds the load of a wire on the map of the Overview is counted; add, change and remove line-colour choose its colours, and change line-speed how fast a line is",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -5499,7 +5499,7 @@
  },
  {
   "Path": "change line-load",
-  "Help": "Over how many seconds the load of a wire on the map of the Overview is counted; change line-colour chooses the four steps with their colours, and change line-speed how fast a line is",
+  "Help": "Over how many seconds the load of a wire on the map of the Overview is counted; add, change and remove line-colour choose its colours, and change line-speed how fast a line is",
   "Usage": "<setting> <value>     (\"show settings line-load draft\" lists the settings)",
   "More": "",
   "Level": "edit",
@@ -6827,13 +6827,13 @@
  },
  {
   "Path": "change line-colour",
-  "Help": "From how full on a wire of the map (Dashboard > Overview) has which colour, in four steps",
-  "Usage": "<1-4> [from <percent>] [colour <colour>]",
-  "More": "There are four steps, the lowest first; each goes on to where the next begins, the last to 100 percent. The colours are green, teal, blue, purple, pink, yellow, orange and red.",
+  "Help": "From how full on a wire of the map (Dashboard > Overview) has which colour: one of its steps",
+  "Usage": "<percent> [from <percent>] [colour <colour>]",
+  "More": "The first word is where the step begins now, as show line-load lists it. The colours are green, teal, blue, purple, pink, yellow, orange and red.",
   "Level": "edit",
   "Examples": [
-   "change line-colour 2 from 40 colour blue",
-   "change line-colour 4 colour pink"
+   "change line-colour 30 colour blue",
+   "change line-colour 30 from 40"
   ]
  },
  {
@@ -7975,6 +7975,17 @@
   ]
  },
  {
+  "Path": "add line-colour",
+  "Help": "Another colour a wire of the map (Dashboard > Overview) takes, from how full on",
+  "Usage": "<percent> <colour>",
+  "More": "Each step goes on to where the next begins, the last to 100 percent; there can be up to 20. The colours are green, teal, blue, purple, pink, yellow, orange and red.",
+  "Level": "edit",
+  "Examples": [
+   "add line-colour 45 pink",
+   "add line-colour 95 purple"
+  ]
+ },
+ {
   "Path": "add wifi-user",
   "Help": "A person who joins a Wi-Fi network with their own name and password",
   "Usage": "<network> <name> password <password> [note \"<text>\"]",
@@ -8890,6 +8901,16 @@
   "Level": "edit",
   "Examples": [
    "remove public-certificate fw.example.com"
+  ]
+ },
+ {
+  "Path": "remove line-colour",
+  "Help": "A step of the colours of a wire",
+  "Usage": "<percent>",
+  "More": "The step below it then goes on to where the next one begins. One step always stays.",
+  "Level": "edit",
+  "Examples": [
+   "remove line-colour 30"
   ]
  },
  {

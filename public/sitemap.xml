@@ -176,6 +176,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/add-wifi-network/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-mobile-line/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-dial/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-line-colour/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-wifi-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-ipv6-broker/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-interface/</loc></url>
@@ -187,6 +188,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/remove-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-customer/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-customer-plan/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-line-colour/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-wifi-network/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-wifi-user/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-ipv6-broker/</loc></url>
