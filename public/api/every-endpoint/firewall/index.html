@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/firewall/">
 <meta property="og:title" content="Firewall - API - HibraOS documentation"><meta property="og:description" content="Rules, address translation, aliases, zones, schedules and virtual addresses. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/firewall/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?b2a7ed9cdc">
-<script src="/docs.js?b2a7ed9cdc" defer></script>
+<link rel="stylesheet" href="/docs.css?2899a3b5a2">
+<script src="/docs.js?2899a3b5a2" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -376,7 +376,7 @@
   &quot;schedules&quot;: 32,
   &quot;windows&quot;: 8
  },
- &quot;now&quot;: &quot;2026-12-27T16:00:19Z&quot;,
+ &quot;now&quot;: &quot;2026-12-27T16:56:21Z&quot;,
  &quot;running&quot;: {
   &quot;list&quot;: []
  },
@@ -435,7 +435,7 @@
  &quot;squidChoices&quot;: true,
  &quot;usedBy&quot;: {},
  &quot;warnings&quot;: []
-}</pre></details><h2 id="services">Services</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services/<wbr>lookup</code><small>Look one up. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services/<wbr>update</code><small>Update it. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/services answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="services">Services</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services/<wbr>answer</code><small>Answer. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services/<wbr>changes</code><small>Read changes. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services/<wbr>lookup</code><small>Look one up. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services/<wbr>networks</code><small>Read networks. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>services/<wbr>update</code><small>Update it. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/services answers on a new firewall</summary><pre>{
  &quot;catalogue&quot;: [
   {
    &quot;about&quot;: &quot;Exchange Online, Teams, SharePoint, OneDrive, signing in and the rest of Microsoft 365. Parts that Microsoft serves from shared networks have names only, no ...&quot;,
@@ -443,14 +443,18 @@
    &quot;id&quot;: &quot;microsoft365&quot;,
    &quot;name&quot;: &quot;Microsoft 365&quot;,
    &quot;ports&quot;: &quot;TCP 443, 80, 25, 587, 143, 993, 995; UDP 443, 3478-3481&quot;,
+   &quot;regions&quot;: [],
+   &quot;rules&quot;: [],
    &quot;source&quot;: &quot;endpoints.office.com&quot;,
    &quot;status&quot;: {
+    &quot;bytes&quot;: 0,
     &quot;error&quot;: &quot;&quot;,
     &quot;fetching&quot;: false,
     &quot;loaded&quot;: false,
     &quot;ready&quot;: false,
     &quot;v4&quot;: 0,
-    &quot;v6&quot;: 0
+    &quot;v6&quot;: 0,
+    &quot;wait&quot;: null
    },
    &quot;usedBy&quot;: []
   },
@@ -460,23 +464,68 @@
    &quot;id&quot;: &quot;m365_exchange&quot;,
    &quot;name&quot;: &quot;Exchange Online and Outlook&quot;,
    &quot;ports&quot;: &quot;TCP 443, 80, 25, 587, 143, 993, 995; UDP 443&quot;,
+   &quot;regions&quot;: [],
+   &quot;rules&quot;: [],
    &quot;source&quot;: &quot;endpoints.office.com&quot;,
    &quot;status&quot;: {
+    &quot;bytes&quot;: 0,
     &quot;error&quot;: &quot;&quot;,
     &quot;fetching&quot;: false,
     &quot;loaded&quot;: false,
     &quot;ready&quot;: false,
     &quot;v4&quot;: 0,
-    &quot;v6&quot;: 0
+    &quot;v6&quot;: 0,
+    &quot;wait&quot;: null
    },
    &quot;usedBy&quot;: []
   }
  ],
  &quot;draft&quot;: {
-  &quot;services&quot;: []
+  &quot;choices&quot;: [],
+  &quot;services&quot;: [],
+  &quot;settings&quot;: {
+   &quot;ask&quot;: &quot;ask&quot;,
+   &quot;at&quot;: &quot;night&quot;,
+   &quot;count&quot;: &quot;yes&quot;,
+   &quot;every&quot;: &quot;day&quot;,
+   &quot;grow&quot;: 200,
+   &quot;keepChanges&quot;: 90,
+   &quot;line&quot;: &quot;&quot;,
+   &quot;open&quot;: &quot;keep&quot;,
+   &quot;retry&quot;: &quot;hour&quot;,
+   &quot;shrink&quot;: 50,
+   &quot;tellChange&quot;: &quot;no&quot;,
+   &quot;tellOld&quot;: &quot;yes&quot;,
+   &quot;tellWait&quot;: &quot;yes&quot;
+  }
  },
+ &quot;gateways&quot;: [],
+ &quot;interfaces&quot;: [],
  &quot;running&quot;: {
-  &quot;services&quot;: []
+  &quot;choices&quot;: [],
+  &quot;services&quot;: [],
+  &quot;settings&quot;: {
+   &quot;ask&quot;: &quot;ask&quot;,
+   &quot;at&quot;: &quot;night&quot;,
+   &quot;count&quot;: &quot;yes&quot;,
+   &quot;every&quot;: &quot;day&quot;,
+   &quot;grow&quot;: 200,
+   &quot;keepChanges&quot;: 90,
+   &quot;line&quot;: &quot;&quot;,
+   &quot;open&quot;: &quot;keep&quot;,
+   &quot;retry&quot;: &quot;hour&quot;,
+   &quot;shrink&quot;: 50,
+   &quot;tellChange&quot;: &quot;no&quot;,
+   &quot;tellOld&quot;: &quot;yes&quot;,
+   &quot;tellWait&quot;: &quot;yes&quot;
+  }
+ },
+ &quot;today&quot;: {
+  &quot;all&quot;: 0,
+  &quot;counting&quot;: false,
+  &quot;devices&quot;: [],
+  &quot;lines&quot;: [],
+  &quot;services&quot;: {}
  }
 }</pre></details><h2 id="tester">Tester</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>tester</code><small>Read tester. <i>Firewall: view.</i></small></td></tr></tbody></table></div><h2 id="virtual-ips">Virtual ips</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>virtual-ips</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>virtual-ips</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/virtual-ips answers on a new firewall</summary><pre>{
  &quot;clashes&quot;: [],

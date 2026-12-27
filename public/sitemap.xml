@@ -36,15 +36,22 @@
   <url><loc>https://docs.hibra.org/cli/commands/done/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/exit/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/firewall-rules/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-online-services/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-rules/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-online-services/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-schedules/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-rule-counters/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-apps/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-online-service/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-online-service-traffic/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-online-service-changes/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-rule-counters/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-answer-online-service/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-online-services/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-schedule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-app/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-online-service/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-heading/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-schedule/</loc></url>
@@ -1168,6 +1175,7 @@
   <url><loc>https://docs.hibra.org/how-to/write-firewall-rules/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/use-aliases/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/block-countries/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/online-services/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>

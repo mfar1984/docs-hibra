@@ -806,6 +806,14 @@
   "Examples": []
  },
  {
+  "Path": "show settings online-services",
+  "Help": "How the address lists of online services are kept up to date: how often and when, the line, large changes, open connections, messages, counting traffic. change online-service chooses what is taken of one list",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show settings web-proxy",
   "Help": "The web proxy: how devices reach it, whom it serves, kept pages, what goes around it",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -2972,6 +2980,37 @@
   ]
  },
  {
+  "Path": "show online-service",
+  "Help": "One online service: its list, the rules that name it, its traffic today",
+  "Usage": "<name>",
+  "More": "Its list, what of it is taken, the rules that name it and its traffic today.",
+  "Level": "view",
+  "Examples": [
+   "show online-service zoom"
+  ]
+ },
+ {
+  "Path": "show online-service-traffic",
+  "Help": "What went to and came from the online services today, by service, device and line",
+  "Usage": "",
+  "More": "Since midnight, for the services that are on. A service inside another, such as Teams in Microsoft 365, is in both lines.",
+  "Level": "view",
+  "Examples": [
+   "show online-service-traffic"
+  ]
+ },
+ {
+  "Path": "show online-service-changes",
+  "Help": "What the providers changed in their address lists",
+  "Usage": "[<name>]",
+  "More": "The networks that providers added to their lists or took out.",
+  "Level": "view",
+  "Examples": [
+   "show online-service-changes",
+   "show online-service-changes aws"
+  ]
+ },
+ {
   "Path": "show openvpn-sessions",
   "Help": "Who is connected to the OpenVPN servers",
   "Usage": "[find <text>] [count] [as json]",
@@ -4297,7 +4336,7 @@
   "Path": "run update online-services",
   "Help": "Fetch the address list of every online service that is on",
   "Usage": "",
-  "More": "They are fetched every day anyway.",
+  "More": "They are fetched by themselves too: change online-services settings.every.",
   "Level": "admin",
   "Examples": [
    "run update online-services"
@@ -4885,6 +4924,17 @@
   "Level": "admin",
   "Examples": [
    "run use-country-database 2026-11"
+  ]
+ },
+ {
+  "Path": "run answer-online-service",
+  "Help": "Take a list that changed a lot and waits for you, or keep the one before",
+  "Usage": "<name> use | refuse",
+  "More": "A list that gets much smaller or larger waits, and the one before stays in the rules. show online-service says how much changed.",
+  "Level": "edit",
+  "Examples": [
+   "run answer-online-service zoom use",
+   "run answer-online-service zoom refuse"
   ]
  },
  {
@@ -5759,6 +5809,18 @@
   "More": "",
   "Level": "edit",
   "Examples": []
+ },
+ {
+  "Path": "change online-services",
+  "Help": "How the address lists of online services are kept up to date: how often and when, the line, large changes, open connections, messages, counting traffic. change online-service chooses what is taken of one list",
+  "Usage": "<setting> <value>     (\"show settings online-services draft\" lists the settings)",
+  "More": "settings.every is 6h, 12h, day or hand; settings.at is night or any, for lists fetched once a day; settings.retry is hour or quarter; settings.line is the ID of an internet line, \"\" for the firewall's own choice; settings.ask is ask or take, with settings.shrink and settings.grow the percent from which a list waits for you; settings.open is keep or end, for open connections with networks that came or went.",
+  "Level": "edit",
+  "Examples": [
+   "change online-services settings.every 6h",
+   "change online-services settings.ask take  # never wait for me",
+   "change online-services settings.count no  # do not count traffic by service"
+  ]
  },
  {
   "Path": "change web-proxy",
@@ -7163,6 +7225,18 @@
   "Level": "edit",
   "Examples": [
    "change connection-sync port 3780 expected yes"
+  ]
+ },
+ {
+  "Path": "change online-service",
+  "Help": "What is taken of a service's list: regions, IPv6, networks left out",
+  "Usage": "<name> [regions all | <region>[,<region>...]] [ipv6 yes | no] [without none | <network>[,<network>...]]",
+  "More": "Only the clouds have regions: asia-pacific, europe, north-america, south-america, middle-east-africa. Networks a provider puts in no region always stay.",
+  "Level": "edit",
+  "Examples": [
+   "change online-service aws regions europe,north-america  # leave the rest of the world out",
+   "change online-service zoom ipv6 no",
+   "change online-service google without 203.0.113.0/27  # none takes it back"
   ]
  },
  {
@@ -9991,7 +10065,7 @@
   "Path": "turn on online-service",
   "Help": "An online service, for rules to name",
   "Usage": "<name>",
-  "More": "The provider's own list of addresses is fetched every day, so a rule for it needs no editing.",
+  "More": "The provider's own list of addresses is kept up to date, so a rule for it needs no editing.",
   "Level": "edit",
   "Examples": [
    "turn on online-service zoom  # then: add rule lan pass to service:zoom gateway line2",

@@ -2,7 +2,7 @@
 has no topic, so a new command of the firewall cannot be forgotten here."""
 TOPICS = [
  ('First steps', 'Sign in, unlock, and change settings safely: a draft, a review, then apply.', 'help ai clear unlock lock edit review apply keep discard done exit changes history version restore-defaults overview'),
- ('Firewall rules', 'What may pass, from where to where, and when.', 'rule rules heading rule-counters apps app schedule schedules online-service online-services'),
+ ('Firewall rules', 'What may pass, from where to where, and when.', 'rule rules heading rule-counters apps app schedule schedules online-service online-services online-service-traffic online-service-changes answer-online-service'),
  ('Address translation', 'Port forwards, outbound addresses, one-to-one and NAT64.', 'forward outbound one-to-one prefix-map nat64 translation'),
  ('Groups, zones and addresses', 'Names for addresses, ports, devices and interfaces.', 'group groups zone zones virtual-ip virtual-ips refresh-groups'),
  ('Interfaces and links', 'Network cards, VLANs, bridges, Wi-Fi, dial-up and mobile.', 'interface interfaces card cards vlan vlans bridge bridges link-aggregation link-aggregations line-load line-colour line-speed dial mobile ask-lease release-lease renew release ipv6 ipv6-broker ipv6-brokers ipv6-leases softwire wireless wifi-user wifi-users lldp lldp-neighbours advertisements connect disconnect managed-networks managed-wifi access-points access-point check-access-points send-wifi pppoe-server customer customer-plan customer-plans customer-accounts end-customer wifi-card wifi-network wifi-networks mobile-line prefix-request tunnel tunnels'),

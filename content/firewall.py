@@ -108,3 +108,38 @@ GEOIP = ch('Block countries', 'Stop connections from and to whole countries with
         ['Can I lock myself out?', 'Your own address, under Settings, keeps the address you apply a change from out of every policy. An apply that is not kept also goes back by itself.'],
         ['Why is an address blocked?', 'The tab Look up names its country, its network and the policy that decides.'],
         ['The state says Waiting', 'No database has arrived yet. Look under Settings for the error of the last fetch, or load a file.']]])
+
+ONLINE = ch('Online services', 'Name Microsoft 365, Zoom or a cloud in a rule, and let the firewall keep its addresses.',
+    ['h', 'What it does'],
+    ['p', 'Some companies publish the addresses of their own servers. The firewall fetches those lists and keeps them up to date, so a rule can name a service as its source or destination and never needs editing. New addresses go into the rules by themselves, without an apply.'],
+    ['p', 'A list says where, not what: the protocol and the ports of the rule still decide.'],
+    ['h', 'Use a service in a rule'],
+    ['steps', [
+        ['Open Firewall > Online services and open the row of the service', 'Press Enable, Save and Apply changes. Its list is fetched only while it is on.'],
+        ['Press Use in a rule', 'Say what the rule is for: reach it, stop it, send it out through another line, or let only this service reach a server of yours.'],
+        ['Press Open in Rules', 'The rule opens filled in. Check it and press OK, then Save and Apply changes.']]],
+    ['p', 'A rule matches nothing until the first list has arrived. So do not write a rule for everything but a service.'],
+    ['h', 'Take only a part of a list'],
+    ['p', 'Edit limits what is taken: networks to leave out, no IPv6, and for Amazon Web Services, Google Cloud, Oracle Cloud and DigitalOcean only some regions. Networks that a provider puts in no region always stay.'],
+    ['h', 'What the page shows'],
+    ['table', ['Place', 'What it holds'], [
+        ['The opened row', 'The rules that name the service, its traffic today by hour, and the last changes of its list.'],
+        ['The three tables below', 'Traffic today by service, by device and by internet line. They scroll.'],
+        ['List changes', 'The networks that providers added and took out, also as a file.'],
+        ['Look up', 'Which service an address or a name belongs to, and the rules that name it.'],
+        ['Settings', 'When lists are fetched and through which line, large changes, messages, history and counting.']]],
+    ['h', 'When a list changes a lot'],
+    ['p', 'A list that suddenly loses half of its addresses, or becomes three times as large, may be a mistake of the provider. It waits, and the one before stays in the rules. The row says Waits for you: choose Use the new one or Keep the one before. The limits are under Settings.'],
+    ['p', 'Open connections go on when a list changes. Settings can end those with networks that came or went, so that they meet the rules again.'],
+    ['h', 'When a provider does not answer'],
+    ['p', 'The list from before stays in use and the row says Old list. The firewall tries again every hour. Lists are kept on the disk, so the rules work right after a restart.'],
+    ['h', 'What it cannot do'],
+    ['table', ['Limit', 'Why'], [
+        ['Do not block Cloudflare, Fastly or Amazon to block one site', 'A great many other sites live on the same networks. Use the web filter or Application control for a site or an application.'],
+        ['Google services cannot be told apart', 'Search, Gmail, Meet and YouTube share their addresses.'],
+        ['Facebook, WhatsApp, Instagram, TikTok and Netflix are not here', 'They publish no such list. Application control knows them.']]],
+    ['h', 'Questions'],
+    ['table', ['Question', 'Answer'], [
+        ['Why can I not disable a service?', 'A rule names it. Open the row, change that rule first.'],
+        ['What do the providers learn?', 'That this firewall asked for the public list. Microsoft asks for a random number with each request, and the firewall makes one up. Nothing is fetched while Offline mode is on.'],
+        ['Why is the traffic of Teams also in Microsoft 365?', 'Teams is a part of it, so its addresses are in both lists.']]])

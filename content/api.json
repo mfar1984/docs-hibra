@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-27T16:00:19.124217Z",
+     "created": "2026-12-27T16:56:21.6922108Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-27T16:00:19.124217Z",
+     "passwordChanged": "2026-12-27T16:56:21.6922108Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3229,7 +3229,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-27T16:00:19Z",
+   "now": "2026-12-27T16:56:21Z",
    "running": {
     "list": []
    },
@@ -3352,14 +3352,18 @@
      "id": "microsoft365",
      "name": "Microsoft 365",
      "ports": "TCP 443, 80, 25, 587, 143, 993, 995; UDP 443, 3478-3481",
+     "regions": [],
+     "rules": [],
      "source": "endpoints.office.com",
      "status": {
+      "bytes": 0,
       "error": "",
       "fetching": false,
       "loaded": false,
       "ready": false,
       "v4": 0,
-      "v6": 0
+      "v6": 0,
+      "wait": null
      },
      "usedBy": []
     },
@@ -3369,23 +3373,68 @@
      "id": "m365_exchange",
      "name": "Exchange Online and Outlook",
      "ports": "TCP 443, 80, 25, 587, 143, 993, 995; UDP 443",
+     "regions": [],
+     "rules": [],
      "source": "endpoints.office.com",
      "status": {
+      "bytes": 0,
       "error": "",
       "fetching": false,
       "loaded": false,
       "ready": false,
       "v4": 0,
-      "v6": 0
+      "v6": 0,
+      "wait": null
      },
      "usedBy": []
     }
    ],
    "draft": {
-    "services": []
+    "choices": [],
+    "services": [],
+    "settings": {
+     "ask": "ask",
+     "at": "night",
+     "count": "yes",
+     "every": "day",
+     "grow": 200,
+     "keepChanges": 90,
+     "line": "",
+     "open": "keep",
+     "retry": "hour",
+     "shrink": 50,
+     "tellChange": "no",
+     "tellOld": "yes",
+     "tellWait": "yes"
+    }
    },
+   "gateways": [],
+   "interfaces": [],
    "running": {
-    "services": []
+    "choices": [],
+    "services": [],
+    "settings": {
+     "ask": "ask",
+     "at": "night",
+     "count": "yes",
+     "every": "day",
+     "grow": 200,
+     "keepChanges": 90,
+     "line": "",
+     "open": "keep",
+     "retry": "hour",
+     "shrink": 50,
+     "tellChange": "no",
+     "tellOld": "yes",
+     "tellWait": "yes"
+    }
+   },
+   "today": {
+    "all": 0,
+    "counting": false,
+    "devices": [],
+    "lines": [],
+    "services": {}
    }
   }
  },
@@ -3399,8 +3448,35 @@
   "token": true
  },
  {
+  "method": "POST",
+  "path": "/api/v1/firewall/services/answer",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/firewall/services/changes",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
   "method": "GET",
   "path": "/api/v1/firewall/services/lookup",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/firewall/services/networks",
   "area": "firewall",
   "areaLabel": "Firewall",
   "level": "view",
@@ -6591,7 +6667,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
-   "minute": 960,
+   "minute": 1016,
    "presets": [
     {
      "categories": [
@@ -6686,7 +6762,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-27T16:00:19Z",
+   "now": "2026-12-27T16:56:21Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7055,7 +7131,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-27T16:00:19Z",
+   "now": "2026-12-27T16:56:21Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7162,7 +7238,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-27T16:00:19Z",
+   "now": "2026-12-27T16:56:21Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -9388,7 +9464,7 @@
    "groups": [
     {
      "id": "objects",
-     "keeps": "Nothing: aliases and schedules made on the other firewall go away. One that a rule there still uses stops the whole sending.",
+     "keeps": "How it updates the lists of online services. Aliases and schedules made on the other firewall go away. One that a rule there still uses stops the whole sending.",
      "label": "Aliases, schedules, security profiles and online services"
     },
     {
@@ -11389,7 +11465,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-27T16:00:19.124217Z",
+   "passwordChanged": "2026-12-27T16:56:21.6922108Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -15289,7 +15365,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-27T16:00:19Z",
+   "at": "2026-12-27T16:56:21Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15944,7 +16020,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd27:3a77:197d:1::1/64",
+    "address6": "fd56:4974:7301:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
