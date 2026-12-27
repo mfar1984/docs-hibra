@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-27T06:19:13.48522Z",
+     "created": "2026-12-27T07:52:56.5603157Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-27T06:19:13.48522Z",
+     "passwordChanged": "2026-12-27T07:52:56.5603157Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3108,7 +3108,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-27T06:19:13Z",
+   "now": "2026-12-27T07:52:56Z",
    "running": {
     "list": []
    },
@@ -6468,7 +6468,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
-   "minute": 379,
+   "minute": 472,
    "presets": [
     {
      "categories": [
@@ -6631,10 +6631,14 @@
      "ownUsed": true,
      "sources": [
       {
+       "count": 0,
        "enabled": false,
+       "error": "",
+       "here": false,
        "id": "hibra-ads",
        "name": "Hibra advertising",
        "names": 0,
+       "own": true,
        "status": ""
       }
      ],
@@ -6661,10 +6665,14 @@
      "ownUsed": true,
      "sources": [
       {
+       "count": 0,
        "enabled": false,
+       "error": "",
+       "here": false,
        "id": "hibra-trackers",
        "name": "Hibra trackers",
        "names": 0,
+       "own": true,
        "status": ""
       }
      ],
@@ -6735,7 +6743,25 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/profiles/categories/holding",
+  "area": "profiles",
+  "areaLabel": "Profiles",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/profiles/categories/names",
+  "area": "profiles",
+  "areaLabel": "Profiles",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/profiles/categories/today",
   "area": "profiles",
   "areaLabel": "Profiles",
   "level": "view",
@@ -6790,7 +6816,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-27T06:19:13Z",
+   "now": "2026-12-27T07:52:56Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -6897,7 +6923,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-27T06:19:13Z",
+   "now": "2026-12-27T07:52:56Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11122,7 +11148,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-27T06:19:13.48522Z",
+   "passwordChanged": "2026-12-27T07:52:56.5603157Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -15022,7 +15048,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-27T06:19:13Z",
+   "at": "2026-12-27T07:52:56Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15677,7 +15703,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd83:84ef:bff0:1::1/64",
+    "address6": "fd06:e543:83c7:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

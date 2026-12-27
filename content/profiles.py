@@ -10,7 +10,7 @@ PROFILES = ch('Choose what devices may open', 'Block kinds of sites for some peo
     ['steps', [
         ['Press Add profile', 'Start from Basic protection, Family or No ads, from what another profile blocks, or from nothing. Give it a name, such as Kids.'],
         ['Under Who gets it, press Change', 'Tick groups of devices, networks and devices, or type an address, a network such as 192.168.1.64/26, or the name of a person who signs in to a VPN, the captive portal or the PPPoE server.'],
-        ['Press the categories to block or allow them', 'A category marked No list yet blocks nothing until a list fills it, in DNS > Blocklist sources.'],
+        ['Press the categories to block or allow them', 'A category marked No list yet blocks nothing until it has names: open it on Profiles > Categories.'],
         ['Press Apply changes in the bar at the top', 'The devices follow the profile from then on.']]],
     ['p', 'At the top of the page you choose what everyone else gets: a profile, or no filtering. Never filtered names those who are left alone whatever else holds for them.'],
     ['h', 'The hours it holds'],
@@ -69,3 +69,38 @@ SITES = ch('Allow or block a site', 'Decide on a site yourself, for some people 
         ['How many sites can I add?', 'One thousand. A site for three profiles counts as three.']]],
     ['h', 'The same from the command line'],
     ['term', '> show domain-rules\n> add domain-rule example.com action allow profile kids until 2h\n> add domain-rule betting.example.net action block\n> add domain-rule intranet.example.com action redirect to 192.168.1.20\n> change domain-rule example.com@kids until never\n> remove domain-rule betting.example.net\n> apply'])
+
+CATEGORIES = ch('Categories and their names', 'See what each category holds, choose its lists, add a name or take one out, and make a category of your own.',
+    ['h', 'What a category is'],
+    ['p', 'A category is a kind of site with all the names that belong to it, such as advertising or gambling. A category does nothing by itself: it counts once a profile blocks it and a device gets that profile. A name in a category covers every name below it.'],
+    ['p', 'Profiles > Categories shows them all in one table: which profiles block each one, how many names it has, when its lists changed, and what it blocked today. Press a row to open it.'],
+    ['h', 'Block a category'],
+    ['steps', [
+        ['Open the category and press a profile under Blocked for', 'Press it again to let that profile open the category.'],
+        ['See that it has names', 'A category without names blocks nothing. Under Its lists, switch on Reviewed by us, Long list or a list of your own.'],
+        ['Press Apply changes in the bar at the top', 'The new names are read while the resolver keeps running.']]],
+    ['h', 'The three kinds of lists'],
+    ['table', ['List', 'What it is'], [
+        ['Reviewed by us', 'A short list of the well-known names, checked by hand. It is part of the firewall. Malware and phishing have none, because their names change by the hour.'],
+        ['Long list', 'Our full list of the category. It arrives with System > Updates and nothing is fetched for it, so it also works without internet.'],
+        ['A list of your own', 'A text file at a web address you give. The firewall fetches it once the list is on and applied, and looks for a newer one at every update. That server sees only the public address of your firewall.']]],
+    ['p', 'A list of your own can be a hosts file, one name on each line, names such as *.example.com, or ad blocker rules such as ||example.com^. It can be up to 64 MB. Try the address reads it at once and shows how many names it holds. If a fetch fails later, the names from before stay.'],
+    ['h', 'Find a name, add one, take one out'],
+    ['steps', [
+        ['Type a site in the box on top of the page', 'It says which categories hold the site.'],
+        ['Open the category and type the name in the box of names', 'Every name of all its lists is there, two hundred thousand or more.'],
+        ['Press Take out to let it through, or Add to block it', 'What you add and take out stays when the lists are updated. Up to 500 of each for one category.']]],
+    ['p', 'Taking a name out holds for that one category. If another category has the name too, it stays blocked there. To open a site whatever the categories say, use Profiles > Allowed and blocked sites, or write it under Never blocked by any category in Settings.'],
+    ['h', 'Make a category of your own'],
+    ['p', 'Press Add a category, give it a name and write its names, one on each line. It appears at the bottom of the table, and in every profile. You can have up to 64 categories in all. A category with a list of your own is removed after its list.'],
+    ['h', 'Settings of the lists'],
+    ['p', 'Settings says how often the lists are updated, the most names in one category, whether a blocked site is told not to exist or shows a page that says why, and the names no category may block. Every name takes memory, so raise the limit only on a machine that has it to spare.'],
+    ['h', 'Questions'],
+    ['table', ['Question', 'Answer'], [
+        ['Why is a name in the category and still opens?', 'The profile may allow the site itself, the name may be one that is never blocked (such as those of system updates), the device may have no profile, or it may ask another resolver. The box on Profiles > Allowed and blocked sites tells which.'],
+        ['Why does a long list say it is not on the firewall yet?', 'It arrives with the first update. Press Update the lists in System > Updates.'],
+        ['Where does Blocked today come from?', 'From the query log, since midnight. It needs the log to be on, in DNS > Query log. Show all opens the log with only that category.'],
+        ['Where is DNS > Blocklist sources?', 'On this page. The old address leads here.'],
+        ['Can my own computer names be blocked by a list?', 'No. Names in DNS > Local records are answered before any list is looked at.']]],
+    ['h', 'The same from the command line'],
+    ['term', '> show categories\n> show category-names Advertising doubleclick\n> add category-exception Advertising shop.example.com\n> add category Shopping note "Online shops"\n> add category-name Shopping shop.example.com\n> add blocklist our-list url https://lists.example.com/names.txt category Shopping\n> change profile kids block Shopping\n> apply'])

@@ -558,6 +558,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-profiles/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-profile-uses/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-domain-rules/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-categories/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-blocklists/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-dns-devices/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-bypass-codes/</loc></url>
@@ -583,6 +584,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-profile/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-profile-use/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-domain-rule/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-category/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-blocklist/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-dns-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-default-profile/</loc></url>
@@ -593,6 +595,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/add-profile/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-profile-use/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-domain-rule/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-category/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-blocklist/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-dns-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-category-name/</loc></url>
@@ -604,6 +607,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/remove-profile/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-profile-use/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-domain-rule/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-category/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-blocklist/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-dns-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-category-name/</loc></url>
@@ -1128,6 +1132,7 @@
   <url><loc>https://docs.hibra.org/how-to/join-sites-and-devices-with-ipsec/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/choose-what-devices-may-open/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/allow-or-block-a-site/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/categories-and-their-names/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>

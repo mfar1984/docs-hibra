@@ -1937,8 +1937,19 @@
   "Examples": []
  },
  {
+  "Path": "show categories",
+  "Help": "The kinds of sites a filtering profile can block (Profiles > Categories)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "Each category: the profiles that block it, how many names it has, the lists it uses and what it blocked today.",
+  "Level": "view",
+  "Examples": [
+   "show categories",
+   "show categories draft"
+  ]
+ },
+ {
   "Path": "show blocklists",
-  "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
+  "Help": "Lists of sites that fill the filtering categories (Profiles > Categories)",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -6257,8 +6268,18 @@
   ]
  },
  {
+  "Path": "change category",
+  "Help": "The kinds of sites a filtering profile can block (Profiles > Categories)",
+  "Usage": "<name> [reviewed-names yes | no] [name <new name>] [note \"<text>\"]",
+  "More": "reviewed-names says whether a built-in category uses the names we reviewed; its name and note cannot be changed.",
+  "Level": "edit",
+  "Examples": [
+   "change category Advertising reviewed-names no"
+  ]
+ },
+ {
   "Path": "change blocklist",
-  "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
+  "Help": "Lists of sites that fill the filtering categories (Profiles > Categories)",
   "Usage": "<name> [url <address>] [category <category>] [format auto | hosts | domains | adblock] [name <new name>] [note \"<text>\"]",
   "More": "",
   "Level": "edit",
@@ -7349,8 +7370,18 @@
   ]
  },
  {
+  "Path": "add category",
+  "Help": "The kinds of sites a filtering profile can block (Profiles > Categories)",
+  "Usage": "<name> [reviewed-names yes | no] [note \"<text>\"]",
+  "More": "A category of your own. Give it names with add category-name, or a list with add blocklist, and block it in a profile: change profile <profile> block <category>.",
+  "Level": "edit",
+  "Examples": [
+   "add category Shopping note \"Online shops\""
+  ]
+ },
+ {
   "Path": "add blocklist",
-  "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
+  "Help": "Lists of sites that fill the filtering categories (Profiles > Categories)",
   "Usage": "<name> [url <address>] [category <category>] [format auto | hosts | domains | adblock] [note \"<text>\"]",
   "More": "For a list of your own, by its address. The firewall's own lists are there already and only need turning on; show blocklists has them. A list of your own is fetched after apply.",
   "Level": "edit",
@@ -8368,8 +8399,18 @@
   ]
  },
  {
+  "Path": "remove category",
+  "Help": "The kinds of sites a filtering profile can block (Profiles > Categories)",
+  "Usage": "<name>",
+  "More": "Only one of your own, once no list fills it. The profiles that blocked it no longer do.",
+  "Level": "edit",
+  "Examples": [
+   "remove category Shopping"
+  ]
+ },
+ {
   "Path": "remove blocklist",
-  "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
+  "Help": "Lists of sites that fill the filtering categories (Profiles > Categories)",
   "Usage": "<name>",
   "More": "",
   "Level": "edit",
@@ -9288,7 +9329,7 @@
  },
  {
   "Path": "turn on blocklist",
-  "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
+  "Help": "Lists of sites that fill the filtering categories (Profiles > Categories)",
   "Usage": "<name>",
   "More": "The firewall's own lists come with System > Updates and are fetched from nobody. A category must also be blocked in a filtering profile to count.",
   "Level": "edit",
@@ -10097,7 +10138,7 @@
  },
  {
   "Path": "turn off blocklist",
-  "Help": "Lists of sites that fill the filtering categories (DNS > Blocklist sources)",
+  "Help": "Lists of sites that fill the filtering categories (Profiles > Categories)",
   "Usage": "<name>",
   "More": "",
   "Level": "edit",
