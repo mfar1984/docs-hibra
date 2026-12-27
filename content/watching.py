@@ -1,11 +1,22 @@
 """How to see what happens now and who uses the line. Every fact is from the code: the pages
-Dashboard > Live activity and Traffic monitor, internal/livetraffic and internal/api/live_traffic.go;
+Dashboard > Overview, internal/api/overview.go; Live activity and Traffic monitor, internal/livetraffic and internal/api/live_traffic.go;
 Devices > All devices, internal/devices and internal/api/device_about.go;
 Devices > Groups, internal/api/device_groups.go and internal/config/profiles.go;
 Devices > Data usage, internal/bwacct, internal/datalimit, internal/api/bandwidth.go and datalimits.go."""
 from activation import ch
 
-WATCHING = ch('See what is happening now', 'What the firewall decides, who uses the line now, which devices are there, and how much each one used.',
+WATCHING = ch('See what is happening now', 'Whether all is well, what the firewall decides, who uses the line now, which devices are there, and how much each one used.',
+    ['h', 'Whether all is well: Overview'],
+    ['p', 'Dashboard > Overview is the first page after signing in. The sentence at the top says whether everything works. When something needs you, it is listed right below with a button that opens the page to put it right. A new firewall lists the steps that are left to set up in the same place.'],
+    ['table', ['Part', 'What it tells'], [
+        ['Internet', 'Each line: in use, ready, or down and since when, with its delay and how much is lost.'],
+        ['Networks', 'How many devices are online on each network, of all that were ever seen there, and who is connected by VPN.'],
+        ['Protection', 'The eight protections. A grey one is off, and the words below it lead to where it is turned on. An amber one only reports.'],
+        ['System', 'Processor, memory, storage and open connections.'],
+        ['The map', 'How much goes through each line and network now. A wire moves while something goes through it and is thicker for more; a broken red one is a line that is down. Press a line, a network or the VPN to see its addresses and rates. Press the firewall to see its ports, version, backup, licence and security check.'],
+        ['The five figures', 'Traffic, devices online, names asked, threats stopped and requests from outside. Press one to see its graph over 1, 6 or 24 hours, and beside it who or what stands behind it.'],
+        ['What happened in 24 hours', 'Threats, new devices, applied changes, lines that went down or came back, and sign-ins, newest first. Press a kind to see only that, or a line to open its page.']]],
+    ['p', 'Devices online is the most that were online at once in each quarter of an hour. A part your account may not see is left out.'],
     ['h', 'What the firewall decides: Live activity'],
     ['p', 'Dashboard > Live activity is one table of every decision as it happens, newest first. The strip at the top counts what was allowed, blocked and reported in the last five minutes. Press a count to see those lines only.'],
     ['table', ['Seen by', 'What it shows', 'It needs'], [
@@ -123,4 +134,4 @@ WATCHING = ch('See what is happening now', 'What the firewall decides, who uses 
         ['What about the days before the update?', 'Their totals stay. Hours, applications and the amount for each address are kept from the update on.'],
         ['Why does one phone show twice?', 'Phones can use a private hardware address, which may change. Turn that off for your network in the phone’s Wi-Fi settings to keep it as one device.']]],
     ['h', 'The same from the command line'],
-    ['term', '> show traffic\n> show traffic applications last day\n> show traffic destinations device "Reception PC"\n> show traffic connections application Mail\n> show devices\n> show device "Reception PC"\n> show device "Reception PC" activity\n> show device "Reception PC" activity blocked\n> change device 192.168.1.23 name "Reception PC"\n> show device-groups\n> show device-group children\n> change device-group children profile Kids\n> change device-group children fixed-addresses\n> show usage today\n> show usage from 2026-12-01 to 2026-12-14\n> show usage days 30 device "Reception PC"\n> show data-use\n> add data-limit guests for device-group:guests amount 2G per day then stop'])
+    ['term', '> show overview\n> show overview about threats\n> show traffic\n> show traffic applications last day\n> show traffic destinations device "Reception PC"\n> show traffic connections application Mail\n> show devices\n> show device "Reception PC"\n> show device "Reception PC" activity\n> show device "Reception PC" activity blocked\n> change device 192.168.1.23 name "Reception PC"\n> show device-groups\n> show device-group children\n> change device-group children profile Kids\n> change device-group children fixed-addresses\n> show usage today\n> show usage from 2026-12-01 to 2026-12-14\n> show usage days 30 device "Reception PC"\n> show data-use\n> add data-limit guests for device-group:guests amount 2G per day then stop'])

@@ -2496,12 +2496,14 @@
  },
  {
   "Path": "show overview",
-  "Help": "Dashboard > Overview: what protects the firewall, what is left to set up, the internet lines",
-  "Usage": "[find <text>] [count] [as json]",
-  "More": "",
+  "Help": "Dashboard > Overview: what protects the firewall, what is left to set up, the internet lines, the networks, and what happened in the last 24 hours",
+  "Usage": "[about threats|devices|changes|network|vpn|accounts|system] [find <text>] [count] [as json]",
+  "More": "The line marked In use is the one new connections leave by. With about, only the events about that are listed.",
   "Level": "view",
   "Examples": [
-   "show overview"
+   "show overview",
+   "show overview about threats",
+   "show overview about changes"
   ]
  },
  {
