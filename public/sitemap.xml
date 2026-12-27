@@ -573,6 +573,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-dynamic-dns/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-dns-address/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-make-bypass-code/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-allow-for-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-block-for-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-allow-request/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-refuse-request/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-extend-request/</loc></url>
@@ -1143,6 +1145,7 @@
   <url><loc>https://docs.hibra.org/how-to/allow-or-block-a-site/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/categories-and-their-names/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/let-people-ask-for-a-blocked-site/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/see-what-devices-ask-for/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>

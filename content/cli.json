@@ -2568,24 +2568,27 @@
  {
   "Path": "show dns-queries",
   "Help": "What devices looked up, newest first (DNS > Query log)",
-  "Usage": "[last <n>] [action allowed | cached | blocked | redirected | passed] [device <address or name>] [type <type>] [holding <text>]",
-  "More": "What happened is allowed, cached, blocked, redirected or passed; By is the list or rule that decided. More than one word can be given.",
+  "Usage": "[last <n>] [action answered | cached | blocked | redirected | passed | noanswer] [device <address or name>] [name <whole name>] [type <type>] [holding <text>]",
+  "More": "What happened is allowed, cached, blocked, redirected or passed; By is the list or rule that decided. action noanswer picks the names that do not exist and those whose servers were silent. More than one word can be given.",
   "Level": "view",
   "Examples": [
    "show dns-queries",
    "show dns-queries action blocked last 50",
-   "show dns-queries device 192.168.1.23 holding video"
+   "show dns-queries device 192.168.1.23 holding video",
+   "show dns-queries name ads.example.net"
   ]
  },
  {
   "Path": "show dns-stats",
-  "Help": "DNS figures: most asked and most blocked names, busiest devices (DNS > Analytics)",
-  "Usage": "[24h | 7d | 30d]",
-  "More": "",
+  "Help": "DNS figures: asked and blocked most, busiest devices, what decided; for one device or name too (DNS > Query log)",
+  "Usage": "[1h | 24h | 7d | 30d] [device <address or name>] [name <whole name>] [action answered | cached | blocked | redirected | passed | noanswer]",
+  "More": "The last 24 hours without a word. With device, name or action the figures come from the questions that are kept, which may begin later.",
   "Level": "view",
   "Examples": [
    "show dns-stats",
-   "show dns-stats 7d"
+   "show dns-stats 7d",
+   "show dns-stats 24h device 192.168.1.23",
+   "show dns-stats 1h action blocked"
   ]
  },
  {
@@ -4480,6 +4483,28 @@
   "Examples": [
    "run make-bypass-code",
    "run make-bypass-code minutes 60 uses 1 valid 8 for \"Aisyah, homework\""
+  ]
+ },
+ {
+  "Path": "run allow-for-device",
+  "Help": "Open a site for one device that did not ask for it",
+  "Usage": "<device address> <site> [long hour | today | week | always]",
+  "More": "It works at once and needs no apply. Without long it holds for an hour; long today is until midnight; always stays until run end-request. The device must have a filtering profile. For a whole profile, use add domain-rule.",
+  "Level": "admin",
+  "Examples": [
+   "run allow-for-device 192.168.1.23 play.example.org",
+   "run allow-for-device 192.168.1.23 play.example.org long today"
+  ]
+ },
+ {
+  "Path": "run block-for-device",
+  "Help": "Block a site for one device",
+  "Usage": "<device address> <site> [long hour | today | week | always]",
+  "More": "It works at once and needs no apply, and covers every name below the site too. show access-requests has its ID, for run end-request.",
+  "Level": "admin",
+  "Examples": [
+   "run block-for-device 192.168.1.23 video.example.net",
+   "run block-for-device 192.168.1.23 video.example.net long always"
   ]
  },
  {
