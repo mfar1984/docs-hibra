@@ -27,7 +27,7 @@ PROFILES = ch('Choose what devices may open', 'Block kinds of sites for some peo
         ['YouTube', 'www.youtube.com, m.youtube.com, www.youtube-nocookie.com and the two names its apps use']]],
     ['p', 'Other search engines have no such address. Block them as a site of the profile if you need to. What counts as safe is decided by the search engine, and is not perfect.'],
     ['h', 'Sites of one profile only'],
-    ['p', 'Type a name such as example.com and choose Block or Allow. It covers the name and everything below it, and wins over the categories. Profiles > Custom rules holds the sites of every profile, and can also answer a name with an address of your own.'],
+    ['p', 'Type a name such as example.com and choose Block or Allow. It covers the name and everything below it, and wins over the categories. Profiles > Allowed and blocked sites holds them all, for one profile, some or every one. See Allow or block a site.'],
     ['h', 'Questions'],
     ['table', ['Question', 'Answer'], [
         ['Which profile does a device get?', 'The most exact one. A person who signed in comes first, then the device or its address, then its group, then the smallest network it is in, then what everyone else gets.'],
@@ -35,7 +35,37 @@ PROFILES = ch('Choose what devices may open', 'Block kinds of sites for some peo
         ['Why does a device still open a blocked site?', 'It may ask another resolver, or still remember the address for a few minutes. DNS > Rebind and hijack protection makes every device use the firewall.'],
         ['What happens when a profile is switched off?', 'Its devices are not filtered. They do not get what everyone else gets.'],
         ['Where do the figures of Blocked today come from?', 'From the query log, since midnight. They need the log to be on, in DNS > Query log. Show all opens the log with that profile chosen.'],
-        ['What happens on one name for one device?', 'Profiles > Custom rules > Check a name tells it in words: which profile the device gets now, and which rule or category decides.'],
+        ['What happens on one name for one device?', 'Type the name in the box of Profiles > Allowed and blocked sites and choose the device. It tells which profile the device gets now, and which site of yours or category decides.'],
         ['Can a device be let through for a while?', 'Yes, with a code. See Profiles > Bypass codes.']]],
     ['h', 'The same from the command line'],
     ['term', '> show profiles\n> add profile kids block adult,gambling safe-search on youtube strict\n> add profile family block malware,phishing\n> change profile kids only-during school otherwise family\n> change profile kids unblock gambling\n> add profile-use group:children profile kids\n> show profile-uses\n> apply'])
+
+SITES = ch('Allow or block a site', 'Decide on a site yourself, for some people or for everyone, for good or for a while, and see why a site is blocked.',
+    ['h', 'What the page does'],
+    ['p', 'Profiles > Allowed and blocked sites lists the sites you decided on. They win over the categories: a site you allow opens even where its category is blocked, and a site you block stays shut even where no category holds it.'],
+    ['p', 'A site always covers every name below it. With example.com, www.example.com and mail.example.com are covered too, but not example.org and not notexample.com. Where two of your sites cover a name, the longer one decides: block example.com and allow shop.example.com, and only the shop opens.'],
+    ['h', 'Find out why a site is blocked'],
+    ['steps', [
+        ['Type the site in the box on top', 'A web address you paste is cut down to the name of the site, and www. in front is left out.'],
+        ['Read what each profile does with it', 'Blocked, opens or allowed, and what decides: a category, or a site of yours. Choose a device beside the box to see only what that device gets now.']]],
+    ['h', 'Add a site'],
+    ['steps', [
+        ['Type the site, then press Allow it or Block it', 'It is added for every profile, or for the one the list is narrowed to, and opens so that you can change the rest.'],
+        ['Under For whom, press the profiles it counts for', 'Every profile, or one or more of them. To allow a site for some and block it for others, add it to the list twice from the command line or from the profile itself.'],
+        ['Under How long, choose when it ends', 'After an hour, today at 18:00, after a day or a week, or at a day and time of your own. When the time is over the profiles decide again, within about twenty seconds. The site stays in the list as Ended, so you can give it more time or remove it.'],
+        ['Press Apply changes in the bar at the top', 'A device may remember an answer it got earlier for a few minutes.']]],
+    ['p', 'Add many takes a whole list, one site on each line. Sites that are in the list already stay as they are.'],
+    ['h', 'Send a site to an address of your own'],
+    ['p', 'Send it to an address answers the name with an address you give, such as the server of your intranet. A site reached over HTTPS still shows a certificate warning when the machine at that address is not really that site.'],
+    ['h', 'What was blocked today'],
+    ['p', 'The table at the bottom lists the names a category blocked most since midnight, with the device that asked most. If one is blocked wrongly, press Allow: it is added for the profiles that blocked it.'],
+    ['h', 'Questions'],
+    ['table', ['Question', 'Answer'], [
+        ['Why does a site I blocked still open on one device?', 'The device may have no profile, or its filtering was lifted by a code. Choose the device beside the box to see. It may also ask another resolver: DNS > Rebind and hijack protection makes every device use the firewall.'],
+        ['Which wins, a site of one profile or of every profile?', 'For the same name, the one of the profile itself.'],
+        ['Why does the page say a site does nothing?', 'The firewall answers that name itself, such as a record of yours or its own name, before any profile is looked at.'],
+        ['What does the switch do?', 'Off, the site stays in the list and does not count.'],
+        ['Where does Asked today come from?', 'From the query log, since midnight, with every name below the site. It needs the log to be on, in DNS > Query log.'],
+        ['How many sites can I add?', 'One thousand. A site for three profiles counts as three.']]],
+    ['h', 'The same from the command line'],
+    ['term', '> show domain-rules\n> add domain-rule example.com action allow profile kids until 2h\n> add domain-rule betting.example.net action block\n> add domain-rule intranet.example.com action redirect to 192.168.1.20\n> change domain-rule example.com@kids until never\n> remove domain-rule betting.example.net\n> apply'])

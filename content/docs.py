@@ -10,7 +10,7 @@ from archive import ARCHIVE
 from openvpn import OPENVPN
 from ipsec import IPSEC
 from watching import WATCHING
-from profiles import PROFILES
+from profiles import PROFILES, SITES
 DOCS = [
  ['Start here', [
   doc('Getting started', 'From the box to the first device online', 'getting-started',
@@ -35,7 +35,7 @@ DOCS = [
    ch('Work from elsewhere', 'Reach your network safely.', 'Connect a phone with WireGuard'),
    OPENVPN, IPSEC,
    ch('Open something to the internet', 'Let others in to one place only.', 'Open a port to a server', 'Publish a website with its own certificate'),
-   PROFILES,
+   PROFILES, SITES,
    ch('Control use', 'Who may open what, and how fast.', 'Block an application', 'Limit a device’s speed', 'A sign-in page for guests'),
    ch('Keep it running', 'For the day something breaks.', 'Backups by themselves', 'Set up a pair (HA)', 'Update the firewall'), WATCHING, ARCHIVE),
   doc('Troubleshooting and FAQ', 'What you see, and what to do', 'help',

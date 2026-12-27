@@ -1930,7 +1930,7 @@
  },
  {
   "Path": "show domain-rules",
-  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Custom rules)",
+  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Allowed and blocked sites)",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -6247,12 +6247,13 @@
  },
  {
   "Path": "change domain-rule",
-  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Custom rules)",
-  "Usage": "<site> [action block | allow | redirect] [to <address>] [profile <profile> | all] [note \"<text>\"]",
-  "More": "",
+  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Allowed and blocked sites)",
+  "Usage": "<site> [action block | allow | redirect] [to <address>] [profile <profile> | all] [until <time> | <how long> | never] [note \"<text>\"]",
+  "More": "Where a site has a rule for more than one profile, name the one: tiktok.com@kids, or tiktok.com@all for the rule of every profile.",
   "Level": "edit",
   "Examples": [
-   "change domain-rule tiktok.com action allow"
+   "change domain-rule tiktok.com action allow",
+   "change domain-rule tiktok.com until never"
   ]
  },
  {
@@ -7335,13 +7336,15 @@
  },
  {
   "Path": "add domain-rule",
-  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Custom rules)",
-  "Usage": "<site> action block | allow | redirect [to <address>] [profile <profile> | all] [note \"<text>\"]",
-  "More": "Comes before the categories. A name counts with everything below it.",
+  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Allowed and blocked sites)",
+  "Usage": "<site> action block | allow | redirect [to <address>] [profile <profile> | all] [until <time> | <how long> | never] [note \"<text>\"]",
+  "More": "Comes before the categories. A name counts with everything below it. until takes a time on the firewall's clock (18:00, or 2027-01-31T18:00) or how long from now (30m, 2h, 7d). The rule then ends by itself and stays in the list as ended.",
   "Level": "edit",
   "Examples": [
    "add domain-rule tiktok.com action block  # for everyone who is filtered",
    "add domain-rule example.com action allow profile kids",
+   "add domain-rule game.example.com action allow profile kids until 2h",
+   "add domain-rule video.example.com action block until 2027-01-31T18:00",
    "add domain-rule intranet.example.com action redirect to 192.168.2.10"
   ]
  },
@@ -8356,7 +8359,7 @@
  },
  {
   "Path": "remove domain-rule",
-  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Custom rules)",
+  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Allowed and blocked sites)",
   "Usage": "<site>",
   "More": "",
   "Level": "edit",
@@ -9275,7 +9278,7 @@
  },
  {
   "Path": "turn on domain-rule",
-  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Custom rules)",
+  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Allowed and blocked sites)",
   "Usage": "<site>",
   "More": "",
   "Level": "edit",
@@ -10084,7 +10087,7 @@
  },
  {
   "Path": "turn off domain-rule",
-  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Custom rules)",
+  "Help": "A site blocked, allowed or sent elsewhere by its name, for one profile or all (Profiles > Allowed and blocked sites)",
   "Usage": "<site>",
   "More": "",
   "Level": "edit",
