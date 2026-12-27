@@ -61,7 +61,7 @@ SITES = ch('Allow or block a site', 'Decide on a site yourself, for some people 
     ['p', 'The table at the bottom lists the names a category blocked most since midnight, with the device that asked most. If one is blocked wrongly, press Allow: it is added for the profiles that blocked it.'],
     ['h', 'Questions'],
     ['table', ['Question', 'Answer'], [
-        ['Why does a site I blocked still open on one device?', 'The device may have no profile, or its filtering was lifted by a code. Choose the device beside the box to see. It may also ask another resolver: DNS > Rebind and hijack protection makes every device use the firewall.'],
+        ['Why does a site I blocked still open on one device?', 'The device may have no profile, or its filtering was lifted for a while. Choose the device beside the box to see. It may also ask another resolver: DNS > Rebind and hijack protection makes every device use the firewall.'],
         ['Which wins, a site of one profile or of every profile?', 'For the same name, the one of the profile itself.'],
         ['Why does the page say a site does nothing?', 'The firewall answers that name itself, such as a record of yours or its own name, before any profile is looked at.'],
         ['What does the switch do?', 'Off, the site stays in the list and does not count.'],
@@ -104,3 +104,42 @@ CATEGORIES = ch('Categories and their names', 'See what each category holds, cho
         ['Can my own computer names be blocked by a list?', 'No. Names in DNS > Local records are answered before any list is looked at.']]],
     ['h', 'The same from the command line'],
     ['term', '> show categories\n> show category-names Advertising doubleclick\n> add category-exception Advertising shop.example.com\n> add category Shopping note "Online shops"\n> add category-name Shopping shop.example.com\n> add blocklist our-list url https://lists.example.com/names.txt category Shopping\n> change profile kids block Shopping\n> apply'])
+
+ACCESS = ch('Let people ask for a blocked site', 'Answer who asks, open a site or a whole device for a while, and hand out codes.',
+    ['h', 'What a request is'],
+    ['p', 'When a site is blocked for a device, the block page can show Ask for access. The person writes why they need the site and waits on that page. You answer in Profiles > Access requests, and the page on their device changes by itself.'],
+    ['h', 'Let people ask'],
+    ['steps', [
+        ['Press Settings on Profiles > Access requests', 'Under People may ask, press the profiles whose devices may ask. At first nobody may.'],
+        ['Look at Never for', 'A site in one of these categories cannot be asked for. Malware, phishing and adult content are chosen at first.'],
+        ['Choose whether you get a message', 'Send a message uses what is set up in System > Notifications.'],
+        ['Press Save, then Apply changes in the bar at the top', 'The block page must be on: Profiles > Categories > Settings, A blocked site shows the block page.']]],
+    ['p', 'A person who sees no block page, for example in an app, can open /ask on the address of the firewall and type the site there.'],
+    ['h', 'Answer a request'],
+    ['p', 'The buttons on the row answer for that one device: 1 hour, Always or Refuse. Press the row to see who asks, why the site is blocked and how often it was tried today, and to give a fuller answer:'],
+    ['table', ['Choice', 'What it does'], [
+        ['This device', 'Only the device that asked may open the site. When its address changes, the answer goes along.'],
+        ['Everyone with the profile', 'Every device that has the same profile may open it.'],
+        ['1 hour, Today, 1 week, Always', 'Today ends at midnight on the clock of the firewall. Always stays until you end it.'],
+        ['A line back', 'The person reads it on the page where they wait.']]],
+    ['p', 'An answer works at once, without Apply. It opens the site and every name below it, and wins over the categories and over the sites you blocked yourself. The device may remember the old answer for up to a minute. A request nobody answers ends after a day.'],
+    ['h', 'What is open now'],
+    ['p', 'Open now lists every site you opened and every device that is lifted, with the time that is left. 30 min more adds time, End now blocks it again. Answered this week keeps the answers for a week; Change takes an answer back so that you can give another.'],
+    ['h', 'Lift a device'],
+    ['p', 'Lift a device opens every site on one device for 15 minutes to 2 hours. Safe results are off for that time as well. Its profile comes back by itself. The rules of the firewall still hold.'],
+    ['h', 'Codes'],
+    ['steps', [
+        ['Press Make a code', 'Give it a name, how long it lifts a device, how many times it can be used and how long it works.'],
+        ['Write the code down', 'It has ten letters and digits and is shown only now. The firewall keeps no copy it could show again.'],
+        ['The person enters it on their device', 'With I have a code on the block page, or at /ask/code on the address of the firewall. Every site then opens on that device for the time of the code.']]],
+    ['p', 'Codes must be on in Settings. Five wrong codes lock a device out for ten minutes. Every code that is entered is in the audit log. Removing a code does not end what it already lifted: press End now for that.'],
+    ['h', 'Questions'],
+    ['table', ['Question', 'Answer'], [
+        ['Why does the block page not show Ask for access?', 'The profile of the device may not ask, the site is in a category under Never for, or the change is not applied yet.'],
+        ['The site is allowed but still does not open. Why?', 'Wait a minute and open it again. If the site loads parts from other names that are blocked, those need an answer too: DNS > Query log shows them. A device that asks another resolver is not touched by any of this.'],
+        ['Does it work for sites that Inspect or the web proxy refuses?', 'No. What is refused inside the web proxy cannot be asked for, and an answer does not open it there.'],
+        ['How many requests can one device make?', 'Five in an hour, unless Settings says otherwise. Asking again for a site that waits already does not count.'],
+        ['Where is Bypass codes?', 'On this page. The old address leads here.'],
+        ['Are requests in the backup?', 'No. The settings are, the requests and codes are not.']]],
+    ['h', 'The same from the command line'],
+    ['term', '> show access-requests\n> run allow-request 3f9a1c20b7e4 for profile long week say "Only for the homework"\n> run refuse-request 3f9a1c20b7e4 say "After school"\n> run end-request 3f9a1c20b7e4\n> run lift-device 192.168.1.23 minutes 60\n> run make-bypass-code minutes 60 uses 1 for "Visitors"'])

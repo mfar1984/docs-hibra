@@ -543,6 +543,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-dns/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-dns/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-encrypted-dns/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-access-requests/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-bypass-codes/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-dns-enforcement/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-dns-log/</loc></url>
@@ -561,6 +562,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-categories/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-blocklists/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-dns-devices/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-access-requests/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-bypass-codes/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-dns-queries/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-dns-stats/</loc></url>
@@ -571,9 +573,16 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-dynamic-dns/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-dns-address/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-make-bypass-code/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-allow-request/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-refuse-request/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-extend-request/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-end-request/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-reopen-request/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-lift-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-end-bypass/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-dns/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-encrypted-dns/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-access-requests/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-bypass-codes/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-dns-enforcement/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-dns-log/</loc></url>
@@ -1133,6 +1142,7 @@
   <url><loc>https://docs.hibra.org/how-to/choose-what-devices-may-open/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/allow-or-block-a-site/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/categories-and-their-names/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/let-people-ask-for-a-blocked-site/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>

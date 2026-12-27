@@ -598,6 +598,14 @@
   "Examples": []
  },
  {
+  "Path": "show settings access-requests",
+  "Help": "Access requests: which profiles may ask for a blocked site, the categories nobody can ask for, how many in an hour, messages, and codes",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show settings bypass-codes",
   "Help": "Codes that lift filtering for a while: on or off, how long, how many uses",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -2404,6 +2412,14 @@
   "Examples": [
    "show screens"
   ]
+ },
+ {
+  "Path": "show access-requests",
+  "Help": "Who asks for a blocked site, what is open for a while, and what was answered (Profiles > Access requests)",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
  },
  {
   "Path": "show bypass-codes",
@@ -4467,6 +4483,68 @@
   ]
  },
  {
+  "Path": "run allow-request",
+  "Help": "Open the site somebody asked for",
+  "Usage": "<request ID> [for device | profile] [long hour | today | week | always] [say \"<a line back>\"]",
+  "More": "show access-requests has the ID. Without more words it opens for that device for an hour. for profile opens it for everyone who has the same profile; long today is until midnight; always stays until you end it.",
+  "Level": "admin",
+  "Examples": [
+   "run allow-request 3f9a1c20b7e4",
+   "run allow-request 3f9a1c20b7e4 for profile long week say \"Only for the homework\""
+  ]
+ },
+ {
+  "Path": "run refuse-request",
+  "Help": "Keep the site somebody asked for blocked",
+  "Usage": "<request ID> [say \"<a line back>\"]",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run refuse-request 3f9a1c20b7e4 say \"After school\""
+  ]
+ },
+ {
+  "Path": "run extend-request",
+  "Help": "Keep an opened site open for 30 minutes more",
+  "Usage": "<request ID>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run extend-request 3f9a1c20b7e4"
+  ]
+ },
+ {
+  "Path": "run end-request",
+  "Help": "Block an opened site again at once",
+  "Usage": "<request ID>",
+  "More": "",
+  "Level": "admin",
+  "Examples": [
+   "run end-request 3f9a1c20b7e4"
+  ]
+ },
+ {
+  "Path": "run reopen-request",
+  "Help": "Take an answer back, so the request waits again",
+  "Usage": "<request ID>",
+  "More": "An answer taken back ends what it opened.",
+  "Level": "admin",
+  "Examples": [
+   "run reopen-request 3f9a1c20b7e4"
+  ]
+ },
+ {
+  "Path": "run lift-device",
+  "Help": "Open every site on one device for a while, without a code",
+  "Usage": "<device address> [minutes <n>]",
+  "More": "Its profile comes back by itself when the time is up. The rules of the firewall still hold.",
+  "Level": "admin",
+  "Examples": [
+   "run lift-device 192.168.1.23",
+   "run lift-device 192.168.1.23 minutes 60"
+  ]
+ },
+ {
   "Path": "run end-bypass",
   "Help": "End a code, or filter a device again at once",
   "Usage": "<code ID | device address>",
@@ -5382,6 +5460,14 @@
   "Path": "change encrypted-dns",
   "Help": "Encrypted DNS for devices outside: DoH and DoT, name, ports, certificate",
   "Usage": "<setting> <value>     (\"show settings encrypted-dns draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change access-requests",
+  "Help": "Access requests: which profiles may ask for a blocked site, the categories nobody can ask for, how many in an hour, messages, and codes",
+  "Usage": "<setting> <value>     (\"show settings access-requests draft\" lists the settings)",
   "More": "",
   "Level": "edit",
   "Examples": []

@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-27T07:52:56.5603157Z",
+     "created": "2026-12-27T08:31:15.6107611Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-27T07:52:56.5603157Z",
+     "passwordChanged": "2026-12-27T08:31:15.6107611Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3108,7 +3108,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-27T07:52:56Z",
+   "now": "2026-12-27T08:31:15Z",
    "running": {
     "list": []
    },
@@ -6468,7 +6468,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
-   "minute": 472,
+   "minute": 511,
    "presets": [
     {
      "categories": [
@@ -6520,6 +6520,95 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/profiles/access",
+  "area": "profiles",
+  "areaLabel": "Profiles",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "askPath": "/ask",
+   "categories": [
+    {
+     "active": true,
+     "description": "Servers that deliver adverts to web pages and apps.",
+     "id": "ads",
+     "name": "Advertising"
+    },
+    {
+     "active": true,
+     "description": "Servers that follow what people do across sites and apps.",
+     "id": "trackers",
+     "name": "Trackers"
+    }
+   ],
+   "codePath": "/ask/code",
+   "codes": [],
+   "devices": [],
+   "draft": {
+    "access": {
+     "never": [
+      "malware",
+      "phishing"
+     ],
+     "perHour": 5,
+     "profiles": [],
+     "quiet": false
+    },
+    "codes": {
+     "enabled": false,
+     "minutes": 30,
+     "uses": 1
+    }
+   },
+   "lifted": [],
+   "messages": false,
+   "now": "2026-12-27T08:31:15Z",
+   "page": false,
+   "profiles": [],
+   "requests": [],
+   "resolver": {
+    "draft": false,
+    "running": false
+   },
+   "running": {
+    "access": {
+     "never": [
+      "malware",
+      "phishing"
+     ],
+     "perHour": 5,
+     "profiles": [],
+     "quiet": false
+    },
+    "codes": {
+     "enabled": false,
+     "minutes": 30,
+     "uses": 1
+    }
+   }
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/profiles/access",
+  "area": "profiles",
+  "areaLabel": "Profiles",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/profiles/access/requests/{id}",
+  "area": "profiles",
+  "areaLabel": "Profiles",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/profiles/bypass",
   "area": "profiles",
   "areaLabel": "Profiles",
@@ -6542,7 +6631,7 @@
     "minutes": 1440,
     "uses": 100
    },
-   "path": "/bypass",
+   "path": "/ask/code",
    "resolver": {
     "draft": false,
     "running": false
@@ -6557,6 +6646,24 @@
  {
   "method": "PUT",
   "path": "/api/v1/profiles/bypass",
+  "area": "profiles",
+  "areaLabel": "Profiles",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/profiles/bypass/active",
+  "area": "profiles",
+  "areaLabel": "Profiles",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/profiles/bypass/active/{addr}",
   "area": "profiles",
   "areaLabel": "Profiles",
   "level": "edit",
@@ -6816,7 +6923,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-27T07:52:56Z",
+   "now": "2026-12-27T08:31:15Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -6923,7 +7030,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-27T07:52:56Z",
+   "now": "2026-12-27T08:31:15Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11148,7 +11255,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-27T07:52:56.5603157Z",
+   "passwordChanged": "2026-12-27T08:31:15.6107611Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -15048,7 +15155,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-27T07:52:56Z",
+   "at": "2026-12-27T08:31:15Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15703,7 +15810,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd06:e543:83c7:1::1/64",
+    "address6": "fd7a:492b:21e8:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
@@ -15862,6 +15969,42 @@
   "areaLabel": "Web log",
   "level": "view",
   "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/ask",
+  "area": "",
+  "areaLabel": "",
+  "level": "",
+  "signIn": false,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/ask",
+  "area": "",
+  "areaLabel": "",
+  "level": "",
+  "signIn": false,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/ask/code",
+  "area": "",
+  "areaLabel": "",
+  "level": "",
+  "signIn": false,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/ask/code",
+  "area": "",
+  "areaLabel": "",
+  "level": "",
+  "signIn": false,
   "token": true
  },
  {
