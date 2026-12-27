@@ -111,6 +111,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-wireless/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-mobile/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ipv6/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-line-load/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-lldp/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-pppoe-server/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-wireless/</loc></url>
@@ -126,6 +127,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-customer-accounts/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-customer-plans/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-wifi-networks/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-line-load/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-wifi-users/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ipv6-brokers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-dial/</loc></url>
@@ -139,6 +141,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-check-access-points/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-send-wifi/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-end-customer/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-line-load/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-lldp/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-pppoe-server/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-wireless/</loc></url>
@@ -153,6 +156,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-tunnel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-customer/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-customer-plan/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-line-speed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-link-aggregation/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-wifi-card/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-wifi-network/</loc></url>

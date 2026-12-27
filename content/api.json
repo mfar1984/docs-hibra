@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-27T02:01:26.9712284Z",
+     "created": "2026-12-27T02:39:59.5202855Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-27T02:01:26.9712284Z",
+     "passwordChanged": "2026-12-27T02:39:59.5202855Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3108,7 +3108,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-27T02:01:27Z",
+   "now": "2026-12-27T02:39:59Z",
    "running": {
     "list": []
    },
@@ -5219,6 +5219,39 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/network/line-load",
+  "area": "network",
+  "areaLabel": "Network",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "draft": {
+    "fullPercent": 95,
+    "lines": [],
+    "seconds": 10,
+    "warnPercent": 80
+   },
+   "lines": [],
+   "running": {
+    "fullPercent": 95,
+    "lines": [],
+    "seconds": 10,
+    "warnPercent": 80
+   }
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/network/line-load",
+  "area": "network",
+  "areaLabel": "Network",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/network/lldp",
   "area": "network",
   "areaLabel": "Network",
@@ -6821,7 +6854,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-27T02:01:27Z",
+   "now": "2026-12-27T02:39:59Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11037,7 +11070,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-27T02:01:26.9712284Z",
+   "passwordChanged": "2026-12-27T02:39:59.5202855Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -14937,7 +14970,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-27T02:01:27Z",
+   "at": "2026-12-27T02:39:59Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15592,7 +15625,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd66:972d:c321:1::1/64",
+    "address6": "fd85:57c6:0990:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

@@ -710,6 +710,14 @@
   "Examples": []
  },
  {
+  "Path": "show settings line-load",
+  "Help": "When an internet line or a port counts as nearly full and full (the colours of the map on the Overview), and over how many seconds; change line-speed says how fast a line is",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show settings lldp",
   "Help": "Neighbours seen by LLDP: on or off, telling the firewall's name, how often, which cards",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -2805,6 +2813,16 @@
   "More": "",
   "Level": "view",
   "Examples": []
+ },
+ {
+  "Path": "show line-load",
+  "Help": "How full each internet line and port is, and what counts as nearly full",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "A line is as fast as change line-speed says, else as its queue of Traffic shaping, else as its port.",
+  "Level": "view",
+  "Examples": [
+   "show line-load"
+  ]
  },
  {
   "Path": "show routing-table",
@@ -5479,6 +5497,14 @@
   "Examples": []
  },
  {
+  "Path": "change line-load",
+  "Help": "When an internet line or a port counts as nearly full and full (the colours of the map on the Overview), and over how many seconds; change line-speed says how fast a line is",
+  "Usage": "<setting> <value>     (\"show settings line-load draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
   "Path": "change lldp",
   "Help": "Neighbours seen by LLDP: on or off, telling the firewall's name, how often, which cards",
   "Usage": "<setting> <value>     (\"show settings lldp draft\" lists the settings)",
@@ -6796,6 +6822,17 @@
   "Examples": [
    "change own-app shop-till log",
    "change own-app shop-till domains till.example.com"
+  ]
+ },
+ {
+  "Path": "change line-speed",
+  "Help": "How fast an internet line is, as the provider sells it: what its load is counted against",
+  "Usage": "<internet line> [download <rate>] [upload <rate>] | from-port",
+  "More": "Give what the provider sells. from-port takes the figures out again.",
+  "Level": "edit",
+  "Examples": [
+   "change line-speed wan download 500M upload 100M",
+   "change line-speed wan from-port"
   ]
  },
  {
