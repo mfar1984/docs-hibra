@@ -36,3 +36,39 @@ RULES = ch('Write firewall rules', 'Decide what may pass, on one page with a tab
         ['My block rule does not stop a page that is open', 'A rule decides when a connection opens. Close the open ones in Firewall > Connection states.'],
         ['There is no tab for my VPN', 'Turn the VPN on. An unused VPN that is off has no tab.'],
         ['Who made the rule?', 'Open it: General shows who made and last changed it, and when.']]])
+
+ALIASES = ch('Use aliases', 'One name for several addresses or ports, used in many rules.',
+    ['h', 'What an alias is'],
+    ['p', 'An alias is a name for a group, such as Servers for five addresses. A rule names the alias, and when the group changes you change it in one place. Every rule that uses it follows at the next apply.'],
+    ['h', 'The kinds'],
+    ['table', ['Kind', 'What it holds'], [
+        ['Hosts', 'Addresses, ranges such as 192.168.1.10-192.168.1.20, and names.'],
+        ['Networks', 'Networks such as 10.0.0.0/8, everything Hosts takes, lists from the web and the ready-made lists.'],
+        ['Ports', 'Ports and ranges such as 8000-8100, and lists of ports from the web.'],
+        ['Timed', 'Addresses that each stay for a time and then leave by themselves. A rule with Remember the address or a port knock puts them in, and so can you.']]],
+    ['h', 'Make an alias'],
+    ['steps', [
+        ['Open Firewall > Aliases and press Add', 'Give it a name and choose the kind.'],
+        ['Press Add above the entries and type one', 'Type shows what it was read as. Give it a note if you like. Enter begins the next one. Several lines pasted together become a row each.'],
+        ['Or press Edit as text', 'One entry on each line. After a space and # comes a note.'],
+        ['Press OK, then Save, then Apply changes', 'Now choose the alias in Firewall > Rules or Firewall > NAT.']]],
+    ['p', 'Import on the page makes a new alias from a file with one entry on each line. Import inside the window adds the lines to the alias that is open.'],
+    ['h', 'Entries that change by themselves'],
+    ['table', ['Entry', 'What it stands for'], [
+        ['mail.example.net', 'The addresses the name has now. It is looked up every minute, and an address stays for 15 minutes after the name last answered with it.'],
+        ['*.example.net', 'The addresses of that name and every name under it, as devices ask for them. Only plain DNS that passes the firewall is seen. Sites that share an address come along, so the sites of a rule are more exact for allowing or blocking a web site.'],
+        ['https://example.net/list.txt', 'The list behind the address, fetched every day or as often as you choose. When it cannot be fetched, the last one stays in force.'],
+        ['Ready-made lists', 'The private networks, the networks reserved on the internet, and the networks of your VPNs.'],
+        ['Another alias', 'Everything in it. Aliases cannot list each other in a circle.']]],
+    ['p', 'These need no apply when they change. Update now looks them all up again at once.'],
+    ['h', 'Read the table'],
+    ['p', 'Holds now is the number of addresses, networks or ports the alias stands for at this moment. An amber number means that a name or a list had no answer. A press on a row opens its entries and what uses it, and each use is a link to its page.'],
+    ['h', 'Find an address'],
+    ['p', 'The tab Find takes an address or a port and lists every applied alias that holds it, the entry that brings it in, and what uses the alias.'],
+    ['h', 'Questions'],
+    ['table', ['Question', 'Answer'], [
+        ['Delete cannot be pressed', 'Something uses the alias. Open the row, follow the links under Used by and take the alias out there first.'],
+        ['The kind cannot be changed', 'An alias in use cannot change between addresses, ports and timed.'],
+        ['Does renaming break a rule?', 'No. Rules point at the ID of the alias, which never changes.'],
+        ['The alias is not offered somewhere', 'Static routes, limiters, application control and the ports of a port forward take only fixed entries.'],
+        ['A rule for everything but an alias matches nothing', 'It waits until all of the alias is known, so that nothing passes by mistake.']]])

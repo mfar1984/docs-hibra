@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-27T14:17:46.9451385Z",
+     "created": "2026-12-27T14:54:22.216375Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-27T14:17:46.9451385Z",
+     "passwordChanged": "2026-12-27T14:54:22.216375Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -2631,7 +2631,8 @@
     "description": 120,
     "entries": 5000,
     "name": 32,
-    "refreshHours": 168
+    "refreshHours": 168,
+    "total": 20000
    },
    "ready": [
     {
@@ -2657,7 +2658,8 @@
    "sources": {},
    "timed": {},
    "timedReady": [],
-   "usedBy": {}
+   "usedBy": {},
+   "uses": {}
   }
  },
  {
@@ -3136,7 +3138,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-27T14:17:47Z",
+   "now": "2026-12-27T14:54:22Z",
    "running": {
     "list": []
    },
@@ -6496,7 +6498,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
-   "minute": 857,
+   "minute": 894,
    "presets": [
     {
      "categories": [
@@ -6591,7 +6593,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-27T14:17:47Z",
+   "now": "2026-12-27T14:54:22Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -6960,7 +6962,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-27T14:17:47Z",
+   "now": "2026-12-27T14:54:22Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7067,7 +7069,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-27T14:17:47Z",
+   "now": "2026-12-27T14:54:22Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11292,7 +11294,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-27T14:17:46.9451385Z",
+   "passwordChanged": "2026-12-27T14:54:22.216375Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -15192,7 +15194,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-27T14:17:48Z",
+   "at": "2026-12-27T14:54:22Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -15847,7 +15849,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd96:2766:0256:1::1/64",
+    "address6": "fda7:9403:f9e8:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
