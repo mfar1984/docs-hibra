@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-28T02:13:16.9999664Z",
+     "created": "2026-12-28T03:44:53.2287995Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-28T02:13:16.9999664Z",
+     "passwordChanged": "2026-12-28T03:44:53.2287995Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3311,7 +3311,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-28T02:13:17Z",
+   "now": "2026-12-28T03:44:53Z",
    "running": {
     "list": []
    },
@@ -6795,7 +6795,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
-   "minute": 133,
+   "minute": 224,
    "presets": [
     {
      "categories": [
@@ -6890,7 +6890,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-28T02:13:17Z",
+   "now": "2026-12-28T03:44:53Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7259,7 +7259,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-28T02:13:17Z",
+   "now": "2026-12-28T03:44:53Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7366,7 +7366,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-28T02:13:17Z",
+   "now": "2026-12-28T03:44:53Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11593,7 +11593,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-28T02:13:16.9999664Z",
+   "passwordChanged": "2026-12-28T03:44:53.2287995Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -12850,6 +12850,15 @@
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/attacks/track/{id}",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -14318,6 +14327,38 @@
     "Attackers are blocked by themselves: scans, attacks on web sites and known attacks.",
     "Limits against floods, for the firewall, its web interface and published sites."
    ],
+   "compared": [
+    {
+     "changed": false,
+     "id": "auto.block",
+     "label": "Block attackers",
+     "levels": {
+      "government": "On",
+      "home": "On",
+      "office": "On",
+      "school": "On"
+     },
+     "now": "On",
+     "page": "/threats/attacks?tab=settings",
+     "protection": "auto",
+     "with": "On"
+    },
+    {
+     "changed": false,
+     "id": "auto.kinds",
+     "label": "Kinds of attack that are blocked",
+     "levels": {
+      "government": "4 of 10",
+      "home": "4 of 10",
+      "office": "4 of 10",
+      "school": "4 of 10"
+     },
+     "now": "4 of 10",
+     "page": "/threats/attacks?tab=settings",
+     "protection": "auto",
+     "with": "4 of 10"
+    }
+   ],
    "differs": 0,
    "level": "",
    "levels": [
@@ -14340,9 +14381,94 @@
      "name": "School"
     }
    ],
+   "lists": [],
    "mayEdit": true,
    "memoryMiB": 0,
-   "running": ""
+   "networks": [],
+   "protections": [
+    {
+     "changed": 0,
+     "counted": true,
+     "engines": [
+      "scan",
+      "signin"
+     ],
+     "group": "Attacks",
+     "id": "auto",
+     "levels": {
+      "government": "On",
+      "home": "On",
+      "office": "On",
+      "school": "On"
+     },
+     "name": "Automatic blocking",
+     "now": "On",
+     "on": true,
+     "page": "/threats/attacks?tab=settings",
+     "today": {
+      "blocked": 0,
+      "passed": 0,
+      "seen": 0
+     }
+    },
+    {
+     "changed": 0,
+     "counted": true,
+     "engines": [
+      "intrusion"
+     ],
+     "group": "Attacks",
+     "id": "ips",
+     "levels": {
+      "government": "Security",
+      "home": "Connectivity",
+      "office": "Balanced",
+      "school": "Balanced"
+     },
+     "name": "Intrusion prevention",
+     "now": "Off",
+     "on": false,
+     "page": "/threats",
+     "today": {
+      "blocked": 0,
+      "passed": 0,
+      "seen": 0
+     }
+    }
+   ],
+   "running": "",
+   "settings": [
+    {
+     "changed": false,
+     "id": "auto.block",
+     "label": "Block attackers",
+     "levels": {
+      "government": "On",
+      "home": "On",
+      "office": "On",
+      "school": "On"
+     },
+     "now": "On",
+     "page": "/threats/attacks?tab=settings",
+     "protection": "auto",
+     "with": "On"
+    },
+    {
+     "changed": false,
+     "id": "auto.kinds",
+     "label": "Kinds of attack that are blocked",
+     "levels": {
+      "government": "4 of 10",
+      "home": "4 of 10",
+      "office": "4 of 10",
+      "school": "4 of 10"
+     },
+     "now": "4 of 10",
+     "page": "/threats/attacks?tab=settings",
+     "protection": "auto",
+     "with": "4 of 10"
+    }
+   ]
   }
  },
  {
@@ -14351,6 +14477,15 @@
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/protection/history",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -14651,6 +14786,15 @@
  {
   "method": "GET",
   "path": "/api/v1/threats/security-events",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/security-events/chart",
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "view",
@@ -15493,7 +15637,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-28T02:13:19Z",
+   "at": "2026-12-28T03:44:53Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -16148,7 +16292,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fda9:5aec:3a82:1::1/64",
+    "address6": "fd21:21f2:30e2:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

@@ -2830,12 +2830,13 @@
  {
   "Path": "show security-events",
   "Help": "What every protection blocked, let through or saw, in one list (Security > Attacks)",
-  "Usage": "[blocked | passed | seen] [from <protection>] [severity low | medium | high] [days <n>] [last <n>] [<word to find>]",
+  "Usage": "[blocked | passed | seen] [from <protection>] [severity low | medium | high] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
   "More": "Every protection writes here: intrusion detection, the WAF, floods, scans, threat lists, malware, the antivirus, mail, and what your own filters refused. The same thing within a minute is one line with a count. With a word it shows the lines that hold it.",
   "Level": "view",
   "Examples": [
    "show security-events",
-   "show security-events blocked from intel days 7",
+   "show security-events blocked from intel range 7d",
+   "show security-events between 2026-12-01 2026-12-05  # whole days",
    "show security-events 198.51.100.7  # one address"
   ]
  },
@@ -2843,11 +2844,33 @@
   "Path": "show protection-levels",
   "Help": "The protection levels: home, school, office, government",
   "Usage": "[<level>] [find <text>] [count] [as json]",
-  "More": "A level is one choice that turns on the protections for a kind of place. Name a level to see what it does and what it would change here.",
+  "More": "A level is one choice that turns on the protections for a kind of place. The table compares what is set now with every level. Name a level to see each setting it would change here, with the word run set-protection knows it by.",
   "Level": "view",
   "Examples": [
    "show protection-levels",
    "show protection-levels school"
+  ]
+ },
+ {
+  "Path": "show protection-history",
+  "Help": "Who chose a protection level or changed a setting of it, and when",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Taken from the audit log, the newest first.",
+  "Level": "view",
+  "Examples": [
+   "show protection-history"
+  ]
+ },
+ {
+  "Path": "show security-chart",
+  "Help": "How much the protections blocked and let through, over time",
+  "Usage": "[range 1h | 24h | 7d | 30d] [between <day> <day>] [of <protection>,...]",
+  "More": "The line chart of Security > Attacks as numbers. Traffic floods are left out unless you name them, since one flood counts more than everything else. show security-events lists the names of the protections.",
+  "Level": "view",
+  "Examples": [
+   "show security-chart",
+   "show security-chart range 7d of waf,intrusion",
+   "show security-chart between 2026-12-01 2026-12-05"
   ]
  },
  {
@@ -5113,12 +5136,13 @@
  {
   "Path": "run set-protection",
   "Help": "Put the settings of a protection level into the draft",
-  "Usage": "<home | school | office | government>",
+  "Usage": "<home | school | office | government> [only <setting>,...]",
   "More": "It only turns on: a stronger setting of yours stays, and each setting can be changed on its own afterwards. Nothing changes before apply.",
   "Level": "edit",
   "Examples": [
    "run set-protection school",
-   "run set-protection government"
+   "run set-protection government",
+   "run set-protection office only web.on,dns.doh  # these settings, the level stays"
   ]
  },
  {

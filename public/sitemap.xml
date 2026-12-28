@@ -377,6 +377,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-service-of/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-security-events/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-protection-levels/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-protection-history/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-security-chart/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ruleset/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-intrusion-debug/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-country-blocks/</loc></url>
@@ -1202,6 +1204,8 @@
   <url><loc>https://docs.hibra.org/how-to/port-knocking/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/zones/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/open-connections/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/choose-a-protection-level/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/see-and-stop-attacks/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>
