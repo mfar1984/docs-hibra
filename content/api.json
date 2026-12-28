@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-28T16:44:29.4023838Z",
+     "created": "2026-12-28T17:40:19.1181216Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-28T16:44:29.4023838Z",
+     "passwordChanged": "2026-12-28T17:40:19.1181216Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3311,7 +3311,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-28T16:44:29Z",
+   "now": "2026-12-28T17:40:19Z",
    "running": {
     "list": []
    },
@@ -6795,7 +6795,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
-   "minute": 1004,
+   "minute": 1060,
    "presets": [
     {
      "categories": [
@@ -6890,7 +6890,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-28T16:44:29Z",
+   "now": "2026-12-28T17:40:19Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7259,7 +7259,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-28T16:44:29Z",
+   "now": "2026-12-28T17:40:19Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7366,7 +7366,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-28T16:44:29Z",
+   "now": "2026-12-28T17:40:19Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11593,7 +11593,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-28T16:44:29.4023838Z",
+   "passwordChanged": "2026-12-28T17:40:19.1181216Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -13951,42 +13951,52 @@
   "signIn": true,
   "token": true,
   "answer": {
-   "blocksProblem": "",
+   "aliases": [],
    "draft": {
-    "allow": [],
     "allowPrivate": false,
+    "configured": true,
     "enabled": true,
+    "exceptions": [],
     "feeds": [
      {
       "action": "drop",
       "description": "Networks hijacked or run by criminals. Nothing legitimate lives there: safe to block in both directions.",
       "direction": "both",
       "enabled": false,
+      "every": 0,
       "id": "hibra-criminal-networks",
       "log": true,
       "name": "Hibra criminal networks",
       "own": "hibra-criminal-networks",
       "preset": "",
+      "quiet": false,
       "url": ""
      }
     ],
+    "keepBlocks": 90,
+    "keepCounts": 365,
     "maxPerFeed": 200000,
     "maxTotal": 400000,
-    "updateHours": 12
+    "newAction": "drop",
+    "newDirection": "both",
+    "onFail": "keep",
+    "open": "end",
+    "tellAgain": "day",
+    "tellDevice": "yes",
+    "tellFailed": "yes",
+    "tellSize": "no",
+    "updateHours": 12,
+    "writeIn": "yes",
+    "writeOut": "yes"
    },
    "dryRun": false,
    "here": false,
-   "hits": {
-    "error": "",
-    "feeds": {},
-    "here": false,
-    "loaded": false
-   },
    "limits": {
     "maxAllow": 256,
-    "maxBlocks": 500,
     "maxFeedBytes": 33554432,
     "maxFeeds": 32,
+    "maxKeepBlocks": 365,
+    "maxKeepCounts": 1825,
     "maxPerFeed": 1000000,
     "maxTotal": 2000000,
     "maxUpdateHours": 168,
@@ -13995,7 +14005,6 @@
     "minUpdateHours": 1
    },
    "listsVersion": "",
-   "logging": false,
    "offline": false,
    "own": [
     {
@@ -14031,27 +14040,44 @@
      "url": "https://rules.emergingthreats.net/blockrules/compromised-ips.txt"
     }
    ],
+   "problem": "",
+   "protected": {},
    "running": {
-    "allow": [],
     "allowPrivate": false,
+    "configured": true,
     "enabled": true,
+    "exceptions": [],
     "feeds": [
      {
       "action": "drop",
       "description": "Networks hijacked or run by criminals. Nothing legitimate lives there: safe to block in both directions.",
       "direction": "both",
       "enabled": false,
+      "every": 0,
       "id": "hibra-criminal-networks",
       "log": true,
       "name": "Hibra criminal networks",
       "own": "hibra-criminal-networks",
       "preset": "",
+      "quiet": false,
       "url": ""
      }
     ],
+    "keepBlocks": 90,
+    "keepCounts": 365,
     "maxPerFeed": 200000,
     "maxTotal": 400000,
-    "updateHours": 12
+    "newAction": "drop",
+    "newDirection": "both",
+    "onFail": "keep",
+    "open": "end",
+    "tellAgain": "day",
+    "tellDevice": "yes",
+    "tellFailed": "yes",
+    "tellSize": "no",
+    "updateHours": 12,
+    "writeIn": "yes",
+    "writeOut": "yes"
    },
    "state": {
     "feeds": [],
@@ -14060,6 +14086,17 @@
     "queued": [],
     "total": 0,
     "updating": ""
+   },
+   "table": {
+    "error": "",
+    "here": false,
+    "loaded": false
+   },
+   "today": {
+    "devices": 0,
+    "exceptions": {},
+    "in": 0,
+    "out": 0
    },
    "warnings": []
   }
@@ -14084,6 +14121,15 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/threats/intel/blocks/download",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/threats/intel/entries",
   "area": "threats",
   "areaLabel": "Threat protection",
@@ -14097,6 +14143,33 @@
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/intel/report",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/intel/report/download",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/intel/report/{address}",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -15745,7 +15818,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-28T16:44:29Z",
+   "at": "2026-12-28T17:40:25Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -16400,7 +16473,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd66:fd6f:c697:1::1/64",
+    "address6": "fd6b:4857:cbe5:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

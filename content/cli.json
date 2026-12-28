@@ -495,7 +495,7 @@
  },
  {
   "Path": "show settings threat-intel",
-  "Help": "Threat intelligence: how often feeds update, limits, addresses never blocked",
+  "Help": "Threat intelligence: how often feeds update, what happens when one fails, limits, open connections, what new feeds start with, what is written and kept, messages",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -2152,6 +2152,16 @@
   ]
  },
  {
+  "Path": "show threat-exceptions",
+  "Help": "Addresses, networks and aliases no threat feed blocks (Security > Threat intelligence > Exceptions)",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show threat-exceptions draft"
+  ]
+ },
+ {
   "Path": "show sites",
   "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
   "Usage": "[draft] [find <text>] [count] [as json]",
@@ -3267,6 +3277,32 @@
   "Examples": [
    "show app-of www.example.com",
    "show app-of www.tiktok.com for group:staff"
+  ]
+ },
+ {
+  "Path": "show threat-addresses",
+  "Help": "The listed addresses that were blocked, with their country, services and feeds; one of them; or devices, countries or services",
+  "Usage": "[<address> [out] | devices | countries | services] [in | out] [feed <feed>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "The addresses of the feeds that were blocked, those blocked most first. inbound is what came from a listed address, outbound a device of yours that reached for one: look at that device. Name an address for the devices behind it. Whole days are counted: range 1h and 24h give today.",
+  "Level": "view",
+  "Examples": [
+   "show threat-addresses",
+   "show threat-addresses out range 7d",
+   "show threat-addresses devices  # who reached out",
+   "show threat-addresses 203.0.113.7",
+   "show threat-addresses feed Hibra-criminal-networks last 10"
+  ]
+ },
+ {
+  "Path": "show threat-blocks",
+  "Help": "The connections the threat feeds blocked, one by one",
+  "Usage": "[in | out] [feed <feed>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "The blocks one by one, newest first. A feed with blocks no is only counted.",
+  "Level": "view",
+  "Examples": [
+   "show threat-blocks",
+   "show threat-blocks out range 7d last 20",
+   "show threat-blocks between 2026-12-01 2026-12-09 203.0.113.7"
   ]
  },
  {
@@ -5819,7 +5855,7 @@
  },
  {
   "Path": "change threat-intel",
-  "Help": "Threat intelligence: how often feeds update, limits, addresses never blocked",
+  "Help": "Threat intelligence: how often feeds update, what happens when one fails, limits, open connections, what new feeds start with, what is written and kept, messages",
   "Usage": "<setting> <value>     (\"show settings threat-intel draft\" lists the settings)",
   "More": "",
   "Level": "edit",
@@ -6849,11 +6885,13 @@
  {
   "Path": "change threat-feed",
   "Help": "Lists of known bad addresses (Security > Threat intelligence)",
-  "Usage": "<ready-made feed | name> [url <address>] [direction inbound | outbound | both] [action drop | reject] [log yes | no] [name <new name>] [note \"<text>\"]",
+  "Usage": "<ready-made feed | name> [url <address>] [direction inbound | outbound | both] [action drop | reject] [log yes | no] [every settings | <hours> | hand] [blocks yes | no] [name <new name>] [note \"<text>\"]",
   "More": "",
   "Level": "edit",
   "Examples": [
-   "change threat-feed my-feed direction inbound log yes"
+   "change threat-feed my-feed direction inbound log yes",
+   "change threat-feed my-feed every 6  # hours; settings for the time all feeds have, hand for only when asked",
+   "change threat-feed my-feed blocks no  # counted, not listed one by one"
   ]
  },
  {
@@ -7072,6 +7110,17 @@
   "Level": "edit",
   "Examples": [
    "change country-exception 203.0.113.44 on no"
+  ]
+ },
+ {
+  "Path": "change threat-exception",
+  "Help": "Addresses, networks and aliases no threat feed blocks (Security > Threat intelligence > Exceptions)",
+  "Usage": "<address | network | alias:<name>> [name \"<text>\"] [until <17:30 | 2h | 3d | 2026-12-31> | never] [on yes | no] [note \"<text>\"]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change threat-exception 203.0.113.7 on no",
+   "change threat-exception 203.0.113.7 until never"
   ]
  },
  {
@@ -8008,7 +8057,7 @@
  {
   "Path": "add threat-feed",
   "Help": "Lists of known bad addresses (Security > Threat intelligence)",
-  "Usage": "<ready-made feed | name> [url <address>] [direction inbound | outbound | both] [action drop | reject] [log yes | no] [note \"<text>\"]",
+  "Usage": "<ready-made feed | name> [url <address>] [direction inbound | outbound | both] [action drop | reject] [log yes | no] [every settings | <hours> | hand] [blocks yes | no] [note \"<text>\"]",
   "More": "The firewall's own list is there already: turn on threat-feed Hibra-criminal-networks. A feed of another publisher needs only its name and is fetched from that publisher; show threat-feeds has the names. turn on threat-intel makes them count.",
   "Level": "edit",
   "Examples": [
@@ -8229,6 +8278,18 @@
   "Examples": [
    "add country-exception 203.0.113.44 note \"Partner\"",
    "add country-exception 198.51.100.0/24"
+  ]
+ },
+ {
+  "Path": "add threat-exception",
+  "Help": "Addresses, networks and aliases no threat feed blocks (Security > Threat intelligence > Exceptions)",
+  "Usage": "<address | network | alias:<name>> [name \"<text>\"] [until <17:30 | 2h | 3d | 2026-12-31> | never] [on yes | no] [note \"<text>\"]",
+  "More": "No feed blocks it, in either way. Rules, GeoIP and the other protections still look at it. until ends the exception by itself.",
+  "Level": "edit",
+  "Examples": [
+   "add threat-exception 203.0.113.7 name \"Branch office\"",
+   "add threat-exception 198.51.100.0/28 until 3d note \"Supplier's tests\"",
+   "add threat-exception alias:Partners"
   ]
  },
  {
@@ -9268,6 +9329,16 @@
   "Level": "edit",
   "Examples": [
    "remove country-exception 203.0.113.44"
+  ]
+ },
+ {
+  "Path": "remove threat-exception",
+  "Help": "Addresses, networks and aliases no threat feed blocks (Security > Threat intelligence > Exceptions)",
+  "Usage": "<address | network | alias:<name>>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove threat-exception 203.0.113.7"
   ]
  },
  {

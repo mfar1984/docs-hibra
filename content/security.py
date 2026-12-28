@@ -128,3 +128,42 @@ APPLICATIONS = ch('Control applications', 'Allow, log or block applications by w
         ['The name is not in the open', 'Encrypted Client Hello, a VPN or a relay hides it. Block the category VPN and proxies as well.'],
         ['A security profile leaves the traffic alone', 'A profile that skips the intrusion engine skips application control too.'],
         ['A page still opens', 'It was open already, or it comes from a shared domain. Check a name tells which.']]])
+
+# internal/config/threats_intel.go and intel_more.go, internal/intel, internal/modules/intel, internal/api/threats_intel.go.
+THREATINTEL = ch('Block known bad addresses', 'Feeds list addresses of attackers, botnet servers and hijacked networks. The firewall blocks connections with them.',
+    ['h', 'Turn on a feed'],
+    ['steps', [
+        ['Open Security > Threat intelligence', 'The feeds are at the left of the Addresses tab. The firewall\'s own list is on its disk; nothing is fetched for it.'],
+        ['Choose a feed and tick Use', 'What it holds is written beside the tick. Choose its direction, and what happens to the connection.'],
+        ['Save, then Apply changes', 'A feed of another publisher is fetched from that publisher now, and then as often as the settings say.']]],
+    ['table', ['Direction', 'What is blocked'], [
+        ['Inbound', 'Everything that comes from a listed address, answers included.'],
+        ['Outbound', 'Your devices, and the firewall itself, reaching for a listed address. Right for lists of botnet servers.'],
+        ['Both ways', 'Both.']]],
+    ['p', 'Reject tells a device inside at once that the connection is refused. What comes from outside is always dropped without an answer.'],
+    ['p', 'Feeds are read before the firewall rules, and need neither the intrusion engine nor the web proxy. When feeds are on, every way to a listed address is closed, whatever a rule allows.'],
+    ['h', 'Read what was blocked'],
+    ['p', 'The two charts show inbound and outbound apart. Inbound blocks are the ordinary noise of the internet: scans that never stop. An outbound block means that a device of yours reached for a listed address, and that deserves a look.'],
+    ['p', 'The table under the charts lists the addresses, those blocked most first. Press one for its details: its country, the feeds that list it, the services asked for, and the devices behind it. The lists hold whole days; the charts follow the period exactly.'],
+    ['p', 'The Blocks tab has every block, one line for each address and service in 10 seconds. When very many come at once, the rest are only counted, and the foot of the table says how many.'],
+    ['h', 'When a device reached out'],
+    ['steps', [
+        ['Open the address', 'Press the device under Devices that reached for it to see what else it did.'],
+        ['Check the device', 'Look for software nobody installed, and run its antivirus. A device that tries the same address again and again is the likeliest to be infected.'],
+        ['Or the site is harmless', 'Many sites can share one address. Look the address up, and make an exception when you are sure.']]],
+    ['h', 'Never block an address'],
+    ['p', 'Press Never block it in the details, or Add on the Exceptions tab. An exception is an address, a network or an alias, and can end by itself. It holds for every feed and both directions; the rules and the other protections still look at the traffic.'],
+    ['p', 'The networks, addresses and gateways of the firewall itself are never blocked, whatever a feed lists. They are under Always protected.'],
+    ['p', 'Look up an address says whether an address is blocked now, by which feed, and why not when it is not. Nothing is asked outside the firewall.'],
+    ['h', 'Add a feed of your own'],
+    ['p', 'Add a feed takes the web address of a text file with one address, network or range on each line. Try it fetches the file once and says how it was read and how many entries would be loaded.'],
+    ['p', 'Addresses that are never on the internet, private ranges, and networks too wide to block are left out.'],
+    ['h', 'Settings'],
+    ['table', ['Setting', 'What it does'], [
+        ['Update every', 'The time all feeds have. A feed can have its own.'],
+        ['When a feed fails', 'The last list stays in use. Or stop using it after 7 days without a good fetch.'],
+        ['Limits', 'The most entries of one feed and of all together. Every entry takes memory.'],
+        ['Open connections', 'End them when an address comes to a list, or let them finish.'],
+        ['Records', 'Which way is listed one by one, and how long blocks and counts are kept. Both ways are always counted.'],
+        ['Messages', 'Tell you when a device reaches for a listed address, when a feed fails three times, or when it suddenly doubles or halves.']]],
+    ['note', 'In offline mode no feed is fetched. The lists that are here stay in use, and the firewall\'s own list comes with System > Updates.'])

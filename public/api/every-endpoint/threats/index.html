@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/threats/">
 <meta property="og:title" content="Security - API - HibraOS documentation"><meta property="og:description" content="Intrusion prevention, web filter, antivirus, attacks and floods, and every security event. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/threats/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?c68fb02ace">
-<script src="/docs.js?c68fb02ace" defer></script>
+<link rel="stylesheet" href="/docs.css?8fda684865">
+<script src="/docs.js?8fda684865" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -917,43 +917,53 @@
  },
  &quot;warnings&quot;: [],
  &quot;why&quot;: &quot;inspection is off&quot;
-}</pre></details><h2 id="intel">Threat feeds</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>blocks</code><small>Read blocks. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>entries</code><small>Read entries. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>lookup</code><small>Look one up. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>try</code><small>Try. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>update</code><small>Update it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/intel answers on a new firewall</summary><pre>{
- &quot;blocksProblem&quot;: &quot;&quot;,
+}</pre></details><h2 id="intel">Threat feeds</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>blocks</code><small>Read blocks. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>blocks/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>entries</code><small>Read entries. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>lookup</code><small>Look one up. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>report</code><small>Read report. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>report/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>report/<wbr><u>{address}</<wbr>u></code><small>Read one. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>try</code><small>Try. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>update</code><small>Update it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/intel answers on a new firewall</summary><pre>{
+ &quot;aliases&quot;: [],
  &quot;draft&quot;: {
-  &quot;allow&quot;: [],
   &quot;allowPrivate&quot;: false,
+  &quot;configured&quot;: true,
   &quot;enabled&quot;: true,
+  &quot;exceptions&quot;: [],
   &quot;feeds&quot;: [
    {
     &quot;action&quot;: &quot;drop&quot;,
     &quot;description&quot;: &quot;Networks hijacked or run by criminals. Nothing legitimate lives there: safe to block in both directions.&quot;,
     &quot;direction&quot;: &quot;both&quot;,
     &quot;enabled&quot;: false,
+    &quot;every&quot;: 0,
     &quot;id&quot;: &quot;hibra-criminal-networks&quot;,
     &quot;log&quot;: true,
     &quot;name&quot;: &quot;Hibra criminal networks&quot;,
     &quot;own&quot;: &quot;hibra-criminal-networks&quot;,
     &quot;preset&quot;: &quot;&quot;,
+    &quot;quiet&quot;: false,
     &quot;url&quot;: &quot;&quot;
    }
   ],
+  &quot;keepBlocks&quot;: 90,
+  &quot;keepCounts&quot;: 365,
   &quot;maxPerFeed&quot;: 200000,
   &quot;maxTotal&quot;: 400000,
-  &quot;updateHours&quot;: 12
+  &quot;newAction&quot;: &quot;drop&quot;,
+  &quot;newDirection&quot;: &quot;both&quot;,
+  &quot;onFail&quot;: &quot;keep&quot;,
+  &quot;open&quot;: &quot;end&quot;,
+  &quot;tellAgain&quot;: &quot;day&quot;,
+  &quot;tellDevice&quot;: &quot;yes&quot;,
+  &quot;tellFailed&quot;: &quot;yes&quot;,
+  &quot;tellSize&quot;: &quot;no&quot;,
+  &quot;updateHours&quot;: 12,
+  &quot;writeIn&quot;: &quot;yes&quot;,
+  &quot;writeOut&quot;: &quot;yes&quot;
  },
  &quot;dryRun&quot;: false,
  &quot;here&quot;: false,
- &quot;hits&quot;: {
-  &quot;error&quot;: &quot;&quot;,
-  &quot;feeds&quot;: {},
-  &quot;here&quot;: false,
-  &quot;loaded&quot;: false
- },
  &quot;limits&quot;: {
   &quot;maxAllow&quot;: 256,
-  &quot;maxBlocks&quot;: 500,
   &quot;maxFeedBytes&quot;: 33554432,
   &quot;maxFeeds&quot;: 32,
+  &quot;maxKeepBlocks&quot;: 365,
+  &quot;maxKeepCounts&quot;: 1825,
   &quot;maxPerFeed&quot;: 1000000,
   &quot;maxTotal&quot;: 2000000,
   &quot;maxUpdateHours&quot;: 168,
@@ -962,7 +972,6 @@
   &quot;minUpdateHours&quot;: 1
  },
  &quot;listsVersion&quot;: &quot;&quot;,
- &quot;logging&quot;: false,
  &quot;offline&quot;: false,
  &quot;own&quot;: [
   {
@@ -998,27 +1007,44 @@
    &quot;url&quot;: &quot;https://rules.emergingthreats.net/blockrules/compromised-ips.txt&quot;
   }
  ],
+ &quot;problem&quot;: &quot;&quot;,
+ &quot;protected&quot;: {},
  &quot;running&quot;: {
-  &quot;allow&quot;: [],
   &quot;allowPrivate&quot;: false,
+  &quot;configured&quot;: true,
   &quot;enabled&quot;: true,
+  &quot;exceptions&quot;: [],
   &quot;feeds&quot;: [
    {
     &quot;action&quot;: &quot;drop&quot;,
     &quot;description&quot;: &quot;Networks hijacked or run by criminals. Nothing legitimate lives there: safe to block in both directions.&quot;,
     &quot;direction&quot;: &quot;both&quot;,
     &quot;enabled&quot;: false,
+    &quot;every&quot;: 0,
     &quot;id&quot;: &quot;hibra-criminal-networks&quot;,
     &quot;log&quot;: true,
     &quot;name&quot;: &quot;Hibra criminal networks&quot;,
     &quot;own&quot;: &quot;hibra-criminal-networks&quot;,
     &quot;preset&quot;: &quot;&quot;,
+    &quot;quiet&quot;: false,
     &quot;url&quot;: &quot;&quot;
    }
   ],
+  &quot;keepBlocks&quot;: 90,
+  &quot;keepCounts&quot;: 365,
   &quot;maxPerFeed&quot;: 200000,
   &quot;maxTotal&quot;: 400000,
-  &quot;updateHours&quot;: 12
+  &quot;newAction&quot;: &quot;drop&quot;,
+  &quot;newDirection&quot;: &quot;both&quot;,
+  &quot;onFail&quot;: &quot;keep&quot;,
+  &quot;open&quot;: &quot;end&quot;,
+  &quot;tellAgain&quot;: &quot;day&quot;,
+  &quot;tellDevice&quot;: &quot;yes&quot;,
+  &quot;tellFailed&quot;: &quot;yes&quot;,
+  &quot;tellSize&quot;: &quot;no&quot;,
+  &quot;updateHours&quot;: 12,
+  &quot;writeIn&quot;: &quot;yes&quot;,
+  &quot;writeOut&quot;: &quot;yes&quot;
  },
  &quot;state&quot;: {
   &quot;feeds&quot;: [],
@@ -1027,6 +1053,17 @@
   &quot;queued&quot;: [],
   &quot;total&quot;: 0,
   &quot;updating&quot;: &quot;&quot;
+ },
+ &quot;table&quot;: {
+  &quot;error&quot;: &quot;&quot;,
+  &quot;here&quot;: false,
+  &quot;loaded&quot;: false
+ },
+ &quot;today&quot;: {
+  &quot;devices&quot;: 0,
+  &quot;exceptions&quot;: {},
+  &quot;in&quot;: 0,
+  &quot;out&quot;: 0
  },
  &quot;warnings&quot;: []
 }</pre></details><h2 id="ips">Intrusion engine</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips/<wbr>detections</code><small>Read detections. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips/<wbr>detections/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips/<wbr>detections/<wbr><u>{gid}</<wbr>u>/<wbr><u>{sid}</<wbr>u></code><small>Read one. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips/<wbr>meter</code><small>Read meter. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips/<wbr>restart</code><small>Restart it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/ips answers on a new firewall</summary><pre>{
