@@ -3134,6 +3134,93 @@
   ]
  },
  {
+  "Path": "show detections",
+  "Help": "What the intrusion engine's rules found, rule by rule",
+  "Usage": "[blocked | alerted] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "One line for each rule that found something, the newest first, as on Security > Intrusion detection. Does says what the rule does now. A word shows only the lines that hold it: a rule number, an address, a device, a category.",
+  "Level": "view",
+  "Examples": [
+   "show detections",
+   "show detections blocked range 7d",
+   "show detections between 2026-12-01 2026-12-05  # whole days",
+   "show detections 198.51.100.7  # one address"
+  ]
+ },
+ {
+  "Path": "show detection",
+  "Help": "One rule: what it found, who set it off, what it was after, and the rule itself",
+  "Usage": "<rule number> [range 1h | 24h | 7d | 30d] [between <day> <day>]",
+  "More": "The rule number is in the first column of show detections.",
+  "Level": "view",
+  "Examples": [
+   "show detection 2010935",
+   "show detection 2010935 range 30d"
+  ]
+ },
+ {
+  "Path": "show detection-chart",
+  "Help": "How much the intrusion rules blocked and only alerted about, over time",
+  "Usage": "[range 1h | 24h | 7d | 30d] [between <day> <day>]",
+  "More": "The line chart of Security > Intrusion detection as numbers.",
+  "Level": "view",
+  "Examples": [
+   "show detection-chart",
+   "show detection-chart range 7d"
+  ]
+ },
+ {
+  "Path": "show intrusion-rules",
+  "Help": "Find rules of the rule sets by number or words",
+  "Usage": "<number or words>",
+  "More": "It looks in every rule set the firewall holds. change intrusion-rule changes what one does.",
+  "Level": "view",
+  "Examples": [
+   "show intrusion-rules 2010935",
+   "show intrusion-rules mail server"
+  ]
+ },
+ {
+  "Path": "show changed-rules",
+  "Help": "The rules that were changed by hand, by whom and when",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Who and when come from the audit log.",
+  "Level": "view",
+  "Examples": [
+   "show changed-rules"
+  ]
+ },
+ {
+  "Path": "show ruleset-renewals",
+  "Help": "When the rule sets were renewed, and what came of it",
+  "Usage": "",
+  "More": "The newest first. The same failure again and again is one line with a count.",
+  "Level": "view",
+  "Examples": [
+   "show ruleset-renewals"
+  ]
+ },
+ {
+  "Path": "show intrusion-load",
+  "Help": "How much traffic the intrusion engine reads now, its threads and queues",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "The engine counts its traffic once a minute; threads and queues are measured every 15 seconds. In prevent each thread reads a queue; packets waiting in one mean that the engine hardly keeps up.",
+  "Level": "view",
+  "Examples": [
+   "show intrusion-load"
+  ]
+ },
+ {
+  "Path": "show intrusion-log",
+  "Help": "The log of the intrusion engine",
+  "Usage": "[warnings]",
+  "More": "The newest line is at the bottom. warnings leaves out what is only information.",
+  "Level": "view",
+  "Examples": [
+   "show intrusion-log",
+   "show intrusion-log warnings"
+  ]
+ },
+ {
   "Path": "show openvpn-sessions",
   "Help": "Who is connected to the OpenVPN servers",
   "Usage": "[find <text>] [count] [as json]",
@@ -7437,6 +7524,17 @@
   ]
  },
  {
+  "Path": "change intrusion-rule",
+  "Help": "What one rule of a rule set does",
+  "Usage": "<rule number> off | alert | block [note \"<text>\"]",
+  "More": "It holds whatever the policy of the rule's set says. alert writes an alert and lets the traffic pass; block stops it while the engine prevents. For a false alarm of one device, add suppression is gentler.",
+  "Level": "edit",
+  "Examples": [
+   "change intrusion-rule 2010935 off",
+   "change intrusion-rule 2010935 alert note \"our own scanner\""
+  ]
+ },
+ {
   "Path": "add rule",
   "Help": "A firewall rule, last on its interface",
   "Usage": "<interface | floating> pass | block | reject | mark-only <mark> [protocol tcp | udp | tcp-udp | icmp | sctp | esp | ah | gre | igmp | pim | ospf | vrrp | any]\n        [icmp-type <kind>[,<kind>] | icmp-type any] [tcp-flags <set | none> of <looked at> | tcp-flags any]\n        [from [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | user:<name> | user-group:<name> | any>]\n        [to [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | firewall | any>]\n        [port <ports | group:<name> | any>] [from-port <ports>] [family ipv4 | ipv6 | both]\n        [to-zone <name> | to-zone any] [on <interface>[,<interface>] | on all]\n        [schedule <name> | schedule always] [gateway <name or group> | gateway default] [dscp <code point> | dscp any]\n        [connections <number> | connections any] [new-connections <number> per second | minute | hour | new-connections any]\n        [log | no-log] [protect <profile> | protect default]\n        [mark <name> | mark none] [marked <name> | marked any] [gateway-down default | block]\n        [remember source | destination in <group> for <minutes> | remember nothing]\n        [app <application | category:<name>>[,<more>] | app any]\n        [site <name>[,<name>] | site any] [carried <megabytes> | any] [faster-than <kbit/s> | any]\n        [all-connections <number> | any] [addresses <number> | any] [idle-time <minutes> | default] [tracking on | off]\n        [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | until never] [note \"<text>\"]",
@@ -9467,6 +9565,16 @@
   "Level": "edit",
   "Examples": [
    "remove wifi-network Guests"
+  ]
+ },
+ {
+  "Path": "remove intrusion-rule",
+  "Help": "The change made to a rule by hand: it does what its set says again",
+  "Usage": "<rule number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove intrusion-rule 2010935"
   ]
  },
  {

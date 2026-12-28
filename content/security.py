@@ -1,4 +1,4 @@
-"""Security: the protection level and attacks. Every fact is from the code: internal/config/protection.go and
+"""Security: the protection level, attacks and intrusion detection. Every fact is from the code: internal/config/protection.go and
 protection_settings.go, internal/api/protection.go; internal/attacks, internal/secevents, internal/api/threats_attacks.go
 and secevents.go, internal/spoof."""
 from activation import ch
@@ -46,3 +46,46 @@ ATTACKS = ch('See and stop attacks', 'Who attacks, what was stopped, and what to
     ['p', 'Silence rule makes the intrusion engine say nothing more of one rule, for one source, one target or everyone. The list is in Security > Suppressions. For a published site, use the exceptions of the WAF.'],
     ['h', 'False addresses'],
     ['p', 'A device that claims the address of the firewall, or again and again that of another device, is shown as Address spoofing, and blocked by its hardware address when you choose so. Devices on one switch or Wi-Fi reach each other without the firewall: turn on ARP inspection on the switch, and client isolation on guest Wi-Fi.'])
+
+# internal/config/ips.go and rulesets.go, internal/ruleset, internal/threatlog, internal/api/threats_detections.go.
+INTRUSION = ch('Find and stop intrusions', 'Rules that know the traffic of malware, break-ins and scans, and what to do with what they find.',
+    ['h', 'Turn it on'],
+    ['steps', [
+        ['Open the Settings tab', 'Security > Intrusion detection > Settings. Every WAN is read by default; untick it to choose interfaces yourself.'],
+        ['Choose the mode', 'Detect reads a copy of the traffic and only alerts. Prevent has the traffic pass through the engine, so a rule set to Block stops it.'],
+        ['Turn on a rule set', 'On the Rule sets tab, the firewall\'s own set is there already. Choose its policy.'],
+        ['Save, then Apply changes', 'Start with Detect for a few days, look at what is found, then change to Prevent.']]],
+    ['note', 'In Prevent, connections of the interfaces it reads do not take the fast path, so they are slower. The engine sees traffic that passes through the firewall; This firewall\'s traffic on the Settings tab adds the firewall\'s own.'],
+    ['h', 'Read what was found'],
+    ['p', 'The Detections tab has one row for each rule that found something, the newest first, below a chart of what was blocked and what was only alerted about. Choose Custom dates for days of your own. Open a row to see who set the rule off, what it was after, and the rule itself.'],
+    ['table', ['Action', 'What the rule does now'], [
+        ['Block', 'It stops the traffic and writes an alert. In Detect it only alerts.'],
+        ['Alert', 'It writes an alert and lets the traffic pass.'],
+        ['Off', 'It was on when it found this, and is off now.']]],
+    ['p', 'Explain asks the AI assistant what the rule looks for. Block next to a source keeps that address out altogether.'],
+    ['h', 'When it is a false alarm'],
+    ['steps', [
+        ['Open the row and press Silence', 'Silence the rule for one source or one target. For everyone is there too, and is rarely right.'],
+        ['Or change This rule', 'Off or Alert holds for every device, whatever the policy of the set says.'],
+        ['Save, then Apply changes', 'The engine reads its rules again without a restart.']]],
+    ['note', 'A silenced rule raises no alert, but a rule set to Block still blocks. To let the traffic pass, set the rule to Alert or Off.'],
+    ['p', 'Fewer alerts of one rule, on the Exceptions tab, keeps a rule that fires very often from filling the list: at most so many alerts in a time, counted for each source or each target.'],
+    ['h', 'Rule sets and policies'],
+    ['table', ['Policy', 'What it is for'], [
+        ['Connectivity', 'Only the surest rules, so that nothing useful is stopped.'],
+        ['Balanced', 'The usual choice, and right for a firewall with a few gigabytes of memory.'],
+        ['Security', 'More categories block. Expect some false alarms.'],
+        ['Custom', 'What it becomes when you change a category yourself.']]],
+    ['p', 'The firewall\'s own set is on its disk: nothing is fetched for it, newer rules come with System > Updates > Update the lists, and it works in offline mode. A set of another publisher is fetched from its address, as often as you choose. When the publisher does not answer, the last good rules stay in use. Renewals shows what each one brought.'],
+    ['p', 'When two sets have a rule of the same number, the set listed first keeps it. A few rules only help another rule: they remember something and raise no alert.'],
+    ['p', 'Every rule takes memory. The Memory panel tells how much the rules on the page would need and how much this firewall has.'],
+    ['h', 'Rules'],
+    ['p', 'On the Rules tab, find any rule by its number or by words. Changed by hand lists those you changed, with who did it and when; Put back gives a rule to its set again.'],
+    ['p', 'My own rules makes a rule from a few fields: from, to, protocol, port, and the text or name to look for. Write the rule by hand is for everything else:'],
+    ['table', ['Part', 'What to write'], [
+        ['Action', 'alert, drop (stops, only in Prevent), reject (stops and tells both ends) or pass (no other rule looks).'],
+        ['Protocol, source, target', 'Such as tcp $HOME_NET any -> $EXTERNAL_NET 23. <> in place of -> means both ways.'],
+        ['Options', 'In brackets, each ended by a semicolon. msg says what it finds, sid is its number, from 1000000 to 1999999, and rev its revision.']]],
+    ['p', 'Check and add reads the rule first and says what is wrong with it. The engine reads it when you apply.'],
+    ['h', 'Watch the engine'],
+    ['p', 'The Engine tab shows the traffic it read in the last hour, minute by minute, how busy each thread is, and its log. Packets not read means that the engine did not keep up: choose the Light profile, a lighter policy, or fewer interfaces. When it is down, on the Settings tab, says whether traffic then passes unread or stops.'])

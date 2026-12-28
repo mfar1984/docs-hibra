@@ -383,6 +383,14 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-intrusion-debug/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-country-blocks/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-country-database/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-detections/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-detection/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-detection-chart/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-intrusion-rules/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-changed-rules/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-ruleset-renewals/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-intrusion-load/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-intrusion-log/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vulnerabilities/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attack-sim/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-blocked-threats/</loc></url>
@@ -426,6 +434,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-security-profile/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-web-category/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-own-app/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-intrusion-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-inspected-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-threat-feed/</loc></url>
@@ -450,6 +459,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/remove-allowed-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-web-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-own-app/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-intrusion-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-intrusion/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-threat-intel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-web-filter/</loc></url>
@@ -1206,6 +1216,7 @@
   <url><loc>https://docs.hibra.org/how-to/open-connections/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/choose-a-protection-level/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-and-stop-attacks/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/find-and-stop-intrusions/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>

@@ -49,9 +49,7 @@
   "Gateway antivirus",
   "File blocking",
   "Encrypted traffic inspection",
-  "Rulesets",
-  "Honeypot",
-  "Suppressions"
+  "Honeypot"
  ],
  "DDOS": [
   "Overview",
