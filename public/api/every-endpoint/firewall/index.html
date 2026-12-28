@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/firewall/">
 <meta property="og:title" content="Firewall - API - HibraOS documentation"><meta property="og:description" content="Rules, address translation, aliases, zones, schedules and virtual addresses. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/firewall/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?1d0100add6">
-<script src="/docs.js?1d0100add6" defer></script>
+<link rel="stylesheet" href="/docs.css?d5b1bc2b51">
+<script src="/docs.js?d5b1bc2b51" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -164,7 +164,7 @@
   &quot;kept&quot;: false,
   &quot;policy&quot;: &quot;&quot;
  }
-}</pre></details><h2 id="knocking">Knocking</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>knocking</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>knocking</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/knocking answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="knocking">Knocking</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>knocking</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>knocking</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>knocking/<wbr>status</code><small>Its state now. <i>Firewall: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/knocking answers on a new firewall</summary><pre>{
  &quot;aliases&quot;: [],
  &quot;draft&quot;: {
   &quot;knocks&quot;: []
@@ -180,7 +180,8 @@
  &quot;lines&quot;: {},
  &quot;running&quot;: {
   &quot;knocks&quot;: []
- }
+ },
+ &quot;sources&quot;: []
 }</pre></details><h2 id="nat">NAT</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>nat</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>nat</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>nat/<wbr>check-device</code><small>Check device. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>nat/<wbr>publish</code><small>Publish. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>nat/<wbr>reset-counters</code><small>Reset counters. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>nat/<wbr>status</code><small>Its state now. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>nat/<wbr>test</code><small>Try it. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>nat/<wbr>translations</code><small>Read translations. <i>Firewall: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/nat answers on a new firewall</summary><pre>{
  &quot;aliases&quot;: [],
  &quot;automatic&quot;: [],
@@ -252,7 +253,7 @@
  &quot;stamps&quot;: {},
  &quot;virtualIps&quot;: [],
  &quot;warnings&quot;: []
-}</pre></details><h2 id="people">People</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>people</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>people</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/people answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="people">People</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>people</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>people</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>people/<wbr>sign-out</code><small>Sign out. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>people/<wbr>status</code><small>Its state now. <i>Firewall: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/people answers on a new firewall</summary><pre>{
  &quot;draft&quot;: {
   &quot;groups&quot;: []
  },
@@ -376,13 +377,14 @@
   &quot;schedules&quot;: 32,
   &quot;windows&quot;: 8
  },
- &quot;now&quot;: &quot;2026-12-27T21:04:11Z&quot;,
+ &quot;now&quot;: &quot;2026-12-28T02:13:17Z&quot;,
  &quot;running&quot;: {
   &quot;list&quot;: []
  },
  &quot;terms&quot;: {},
  &quot;timezone&quot;: &quot;Etc/UTC&quot;,
- &quot;usedBy&quot;: {}
+ &quot;usedBy&quot;: {},
+ &quot;uses&quot;: {}
 }</pre></details><h2 id="security-profiles">Security profiles</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>security-profiles</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>security-profiles</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>security-profiles/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>security-profiles/<wbr><u>{id}</<wbr>u>/<wbr>drop-connections</code><small>Drop connections, for one. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/security-profiles answers on a new firewall</summary><pre>{
  &quot;canDrop&quot;: false,
  &quot;checks&quot;: {
@@ -568,7 +570,7 @@
  },
  &quot;users&quot;: {},
  &quot;warnings&quot;: []
-}</pre></details><h2 id="zones">Zones</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>zones</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>zones</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/zones answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="zones">Zones</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>zones</code><small>Read the settings. <i>Firewall: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>zones</code><small>Change the settings. <i>Firewall: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>firewall/<wbr>zones/<wbr>usage</code><small>Read usage. <i>Firewall: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/firewall/zones answers on a new firewall</summary><pre>{
  &quot;draft&quot;: {
   &quot;list&quot;: []
  },

@@ -1307,12 +1307,14 @@
  {
   "Path": "show states",
   "Help": "The connections the firewall tracks now",
-  "Usage": "[address <address or network>] [port <n>] [protocol <name>] [interface <name>] [rule <id>]",
+  "Usage": "[address <address or network>] [port <n>] [protocol <name>] [interface <name>] [rule <id>] [device <name>] [state open|opening|closing|answered|waiting] [path source|destination|plain|fast] [family IPv4|IPv6]",
   "More": "",
   "Level": "view",
   "Examples": [
    "show states address 192.168.2.10  # its open connections",
-   "show states port 443 protocol tcp"
+   "show states port 443 protocol tcp",
+   "show states device \"Reception PC\" state waiting  # what gets no answer",
+   "show states path fast"
   ]
  },
  {
@@ -2440,6 +2442,48 @@
   "Level": "view",
   "Examples": [
    "show screens"
+  ]
+ },
+ {
+  "Path": "show port-knock-use",
+  "Help": "Who port knocking let in, who knocked wrong, and today's counts",
+  "Usage": "[<name>]",
+  "More": "Knocks by step says how far people come: a step that nobody passes points at a port that a network on the way keeps. Without a name, every sequence.",
+  "Level": "view",
+  "Examples": [
+   "show port-knock-use",
+   "show port-knock-use ssh-door  # one, with who is let in"
+  ]
+ },
+ {
+  "Path": "show zone-traffic",
+  "Help": "What passed and what was blocked between the zones today",
+  "Usage": "",
+  "More": "Since midnight, from each zone, or interface in no zone, to each other and to the firewall itself.",
+  "Level": "view",
+  "Examples": [
+   "show zone-traffic"
+  ]
+ },
+ {
+  "Path": "show connection-table",
+  "Help": "How full the connection table is, what it refused, and which connections were closed",
+  "Usage": "",
+  "More": "\"Table full\" above 0 means there was no room: raise it with change connections, or look for the device that opens too many with show traffic.",
+  "Level": "view",
+  "Examples": [
+   "show connection-table"
+  ]
+ },
+ {
+  "Path": "show sign-ins",
+  "Help": "Who signed in and out, and who was refused: captive portal, OpenVPN, IKEv2, PPPoE server",
+  "Usage": "[<user>]",
+  "More": "The newest 50, or those of one user.",
+  "Level": "view",
+  "Examples": [
+   "show sign-ins",
+   "show sign-ins ali"
   ]
  },
  {
@@ -3620,7 +3664,7 @@
  {
   "Path": "run close",
   "Help": "Close every connection of an address",
-  "Usage": "<address> [port <n>] ... | [address <address or network>] [port <n>] [protocol <name>] [interface <name>] [rule <id>]",
+  "Usage": "<address> [port <n>] ... | [address <address or network>] [port <n>] [protocol <name>] [interface <name>] [rule <id>] [device <name>] [state open|opening|closing|answered|waiting] [path source|destination|plain|fast] [family IPv4|IPv6]",
   "More": "The programs open them again if the rules still let them.",
   "Level": "view",
   "Examples": [
@@ -4820,6 +4864,17 @@
   "Examples": [
    "run reset-nat-counters f2",
    "run reset-nat-counters"
+  ]
+ },
+ {
+  "Path": "run end-sign-in",
+  "Help": "End the sessions of a person who is signed in",
+  "Usage": "<user | address>",
+  "More": "Ends the sessions at once. To keep a person out, take the password, the certificate or the account back too.",
+  "Level": "admin",
+  "Examples": [
+   "run end-sign-in ali",
+   "run end-sign-in 10.8.0.6"
   ]
  },
  {
@@ -6829,7 +6884,7 @@
  {
   "Path": "change port-knock",
   "Help": "Port knocking: ports knocked on in order let a source in for a while (Firewall > Port knocking)",
-  "Usage": "<name> [on <interface>[,<interface>] | wans] [protocol tcp | udp] [ports <port>,<port>[,<port>...]] [within <seconds>] [into <timed group>] [for <minutes>] [opens none | firewall <tcp|udp>/<ports> | forward <tcp|udp>/<ports>] [name <new name>] [note \"<text>\"]",
+  "Usage": "<name> [on <interface>[,<interface>] | wans] [protocol tcp | udp] [ports <port>,<port>[,<port>...]] [within <seconds>] [into <timed group>] [for <minutes>] [opens none | firewall <tcp|udp>/<ports> | forward <tcp|udp>/<ports>] [from any | <group>] [block-wrong yes | no] [close-after yes | no] [alert yes | no] [name <new name>] [note \"<text>\"]",
   "More": "",
   "Level": "edit",
   "Examples": [
@@ -7960,12 +8015,13 @@
  {
   "Path": "add port-knock",
   "Help": "Port knocking: ports knocked on in order let a source in for a while (Firewall > Port knocking)",
-  "Usage": "<name> [on <interface>[,<interface>] | wans] [protocol tcp | udp] ports <port>,<port>[,<port>...] [within <seconds>] into <timed group> [for <minutes>] [opens none | firewall <tcp|udp>/<ports> | forward <tcp|udp>/<ports>] [note \"<text>\"]",
-  "More": "A source that knocks on the ports in order, each within the seconds given, goes into the timed group for the minutes given; a wrong port on the way starts it again. Make the timed group first (add group <name> timed). Choose ports nothing listens on.",
+  "Usage": "<name> [on <interface>[,<interface>] | wans] [protocol tcp | udp] ports <port>,<port>[,<port>...] [within <seconds>] into <timed group> [for <minutes>] [opens none | firewall <tcp|udp>/<ports> | forward <tcp|udp>/<ports>] [from any | <group>] [block-wrong yes | no] [close-after yes | no] [alert yes | no] [note \"<text>\"]",
+  "More": "A source that knocks on the ports in order, each within the seconds given, goes into the timed group for the minutes given; a wrong port on the way starts it again. Make the timed group first (add group <name> timed). Choose ports nothing listens on. from lets only a group knock; block-wrong leaves a source out for an hour after 3 wrong ports in 10 minutes; close-after ends its connections when the time is over; alert sends a message when a source is let in.",
   "Level": "edit",
   "Examples": [
    "add port-knock ssh-door ports 7000,8000,9000 into knocked opens firewall:tcp/22  # SSH for those who knocked",
    "add port-knock nas on wan protocol udp ports 4100,4200,4300 within 5 into knocked for 30 opens forward:tcp/8443",
+   "add port-knock office ports 7000,8000,9000 into knocked from branch block-wrong yes close-after yes alert yes opens firewall:tcp/22",
    "add port-knock list-only ports 7100,7200 into knocked  # only the group: your own rules decide what it may reach"
   ]
  },

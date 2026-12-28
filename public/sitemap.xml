@@ -104,6 +104,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-groups/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-zones/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-virtual-ips/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-zone-traffic/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-virtual-ip-use/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-address-plan/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-refresh-groups/</loc></url>
@@ -527,6 +528,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-flow-peers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-flow-rules/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-challenges/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-port-knock-use/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-adaptive-defense/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attackers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-ban/</loc></url>
@@ -698,6 +700,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-guests/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-user-groups/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-wake-machines/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-sign-ins/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-discovery/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-devices/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-device-groups/</loc></url>
@@ -710,6 +713,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-sign-out/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-wake/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-discover-devices/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-end-sign-in/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-captive-portal/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-guest-portal/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-user-group/</loc></url>
@@ -1138,6 +1142,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-report-mails/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-monitor-boards/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-screens/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-connection-table/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-report/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-traffic/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-graph/</loc></url>
@@ -1192,6 +1197,11 @@
   <url><loc>https://docs.hibra.org/how-to/security-profiles/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/nat/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/virtual-ips/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/rules-for-people/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/schedules/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/port-knocking/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/zones/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/open-connections/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>

@@ -8,6 +8,7 @@
  "DEV": [
   "All devices",
   "Groups",
+  "Users",
   "Data usage"
  ],
  "PRO": [
@@ -28,7 +29,6 @@
   "Aliases",
   "GeoIP",
   "Online services",
-  "Users",
   "Schedules",
   "Port knocking",
   "NAT",

@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-27T21:04:11.023279Z",
+     "created": "2026-12-28T02:13:16.9999664Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-27T21:04:11.023279Z",
+     "passwordChanged": "2026-12-28T02:13:16.9999664Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -1682,6 +1682,15 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/diagnostics/states/use",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/diagnostics/support",
   "area": "diagnostics",
   "areaLabel": "Diagnostics",
@@ -2930,7 +2939,8 @@
    "lines": {},
    "running": {
     "knocks": []
-   }
+   },
+   "sources": []
   }
  },
  {
@@ -2939,6 +2949,15 @@
   "area": "firewall",
   "areaLabel": "Firewall",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/firewall/knocking/status",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -3129,6 +3148,24 @@
   "token": true
  },
  {
+  "method": "POST",
+  "path": "/api/v1/firewall/people/sign-out",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/firewall/people/status",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
   "method": "GET",
   "path": "/api/v1/firewall/rules",
   "area": "firewall",
@@ -3274,13 +3311,14 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-27T21:04:11Z",
+   "now": "2026-12-28T02:13:17Z",
    "running": {
     "list": []
    },
    "terms": {},
    "timezone": "Etc/UTC",
-   "usedBy": {}
+   "usedBy": {},
+   "uses": {}
   }
  },
  {
@@ -3695,6 +3733,15 @@
   "area": "firewall",
   "areaLabel": "Firewall",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/firewall/zones/usage",
+  "area": "firewall",
+  "areaLabel": "Firewall",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -6748,7 +6795,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
-   "minute": 1264,
+   "minute": 133,
    "presets": [
     {
      "categories": [
@@ -6843,7 +6890,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-27T21:04:11Z",
+   "now": "2026-12-28T02:13:17Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7212,7 +7259,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-27T21:04:11Z",
+   "now": "2026-12-28T02:13:17Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7319,7 +7366,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-27T21:04:11Z",
+   "now": "2026-12-28T02:13:17Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11546,7 +11593,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-27T21:04:11.023279Z",
+   "passwordChanged": "2026-12-28T02:13:16.9999664Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -15446,7 +15493,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-27T21:04:11Z",
+   "at": "2026-12-28T02:13:19Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -16101,7 +16148,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fda5:9d1b:eed5:1::1/64",
+    "address6": "fda9:5aec:3a82:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

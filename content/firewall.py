@@ -251,3 +251,118 @@ ONLINE = ch('Online services', 'Name Microsoft 365, Zoom or a cloud in a rule, a
         ['Why can I not disable a service?', 'A rule names it. Open the row, change that rule first.'],
         ['What do the providers learn?', 'That this firewall asked for the public list. Microsoft asks for a random number with each request, and the firewall makes one up. Nothing is fetched while Offline mode is on.'],
         ['Why is the traffic of Teams also in Microsoft 365?', 'Teams is a part of it, so its addresses are in both lists.']]])
+
+USERS = ch('Rules for people', 'Let a rule follow a person instead of an address, wherever they sign in.',
+    ['h', 'How a person gets an address'],
+    ['p', 'Whoever signs in at the captive portal, OpenVPN, IKEv2 or the PPPoE server is known to the firewall by name. A rule for that person follows the address they have at that moment, and stops when they sign out.'],
+    ['table', ['Point', 'Detail'], [
+        ['One name', 'One name is one person, wherever they sign in and on however many devices.'],
+        ['Groups', 'Groups come from Devices > Users, from the accounts and vouchers of the portal, from a directory and from RADIUS (Class and Filter-Id). Groups with the same name are one group.'],
+        ['How fast', 'The portal counts at once. A VPN or PPPoE counts after up to 15 seconds.'],
+        ['Shared addresses', 'Everybody behind one address counts as the person who signed in with it.'],
+        ['IPv6', 'The IPv6 addresses of a device at the portal count too.']]],
+    ['h', 'Make a rule for a person or a group'],
+    ['steps', [
+        ['Open Devices > Users, tab Groups, and press Add', 'Give the group a name and add its people. Leave this out when the group comes from a directory.'],
+        ['Open Firewall > Rules', 'As the source choose a user who is signed in, or a group of users.'],
+        ['Put it above the rule for everybody', 'The first rule that matches decides.']]],
+    ['p', 'Open connections go on when somebody joins or leaves a group. New ones follow the change.'],
+    ['h', 'What the page shows'],
+    ['table', ['Tab', 'What it holds'], [
+        ['People', 'Who is signed in, on which device, since when, and the traffic of the session. A row opens to the rules that name the person. Sign out ends a session.'],
+        ['Groups', 'Each group with its people and everything that uses it.'],
+        ['Sign-ins', 'Who came, who left and who was refused, with the reason.']]],
+    ['p', 'Ending a session does not keep a person out. Change the password, or take back the certificate or the account, as well.'])
+
+SCHEDULES = ch('Schedules', 'Let a rule, a speed limit or a filtering profile work only at the hours you choose.',
+    ['h', 'What a schedule does'],
+    ['p', 'A schedule holds times of the week, dates and days off. A rule with a schedule counts only inside it. Outside it, the rules below decide.'],
+    ['h', 'Block games in the evening'],
+    ['steps', [
+        ['Open Firewall > Schedules and press Add', 'Name it Evening and choose the days, from 21:00 to 07:00. An end before the start runs into the next day.'],
+        ['Open Firewall > Rules and add a block rule', 'Choose the games as the application and Evening as the schedule.'],
+        ['Put it above the rule that lets everything pass', 'Then apply.']]],
+    ['h', 'When a time ends'],
+    ['p', 'The firewall closes the connections that only the schedule let through, and those that are blocked from then on. One it cannot judge for certain stays open.'],
+    ['h', 'What the page shows'],
+    ['table', ['Tab', 'What it holds'], [
+        ['Schedules', 'Each schedule, whether it is on now, when that changes, and what uses it.'],
+        ['Week plan', 'The week of every schedule, one under the other.'],
+        ['Days off', 'Dates on which schedules rest or keep other hours.']]],
+    ['h', 'Good to know'],
+    ['table', ['Point', 'Detail'], [
+        ['Time zone', 'Hours are in the time zone of System > General and follow summer time.'],
+        ['End of the day', '24:00 is the end of a day.'],
+        ['Removing one', 'A schedule that something uses cannot be removed. The opened row lists what does.']]])
+
+KNOCKING = ch('Port knocking', 'Keep a port hidden until somebody knocks on other ports in the right order.',
+    ['h', 'What it does'],
+    ['p', 'A source that knocks on your ports in order, each knock in time, is let in for some minutes. To everybody else the service looks closed.'],
+    ['p', 'It hides a service; it is not a password. Knocks travel in the open, and anyone who sees them can repeat them. Keep a password or a key on the service itself.'],
+    ['h', 'Set it up'],
+    ['steps', [
+        ['Open Firewall > Port knocking and press Add', 'Type at least two ports that nothing listens on, in the order to knock.'],
+        ['Choose where a source goes', 'A timed alias holds the sources that are let in. New timed alias makes one.'],
+        ['Choose what it opens', 'A port of the firewall, a port that Firewall > NAT forwards, or nothing: then a rule of your own that names the alias decides.'],
+        ['Save and apply, then press Knock commands', 'It gives the lines to knock with from a computer.']]],
+    ['h', 'Settings of a sequence'],
+    ['table', ['Setting', 'What it does'], [
+        ['Who may knock', 'Only the addresses of an alias, or anyone.'],
+        ['Block after wrong ports', 'Three wrong ports in 10 minutes leave the source out for an hour.'],
+        ['Close when the time is over', 'Ends the connections of the source. Without it, what is open goes on.'],
+        ['Alert', 'Sends a message when a source is let in.']]],
+    ['h', 'When nothing opens'],
+    ['table', ['What you see', 'What it means'], [
+        ['A step stays at 0', 'That port does not reach the firewall. A provider or a network on the way keeps it: choose another.'],
+        ['Wrong ports are counted', 'The order or the ports differ from the sequence. A wrong port starts it again.'],
+        ['No target', 'Nothing uses the alias. Choose what the sequence opens, or make a rule that names the alias.'],
+        ['Port taken', 'A port forward takes one of the ports before the knock is seen. Choose another port.'],
+        ['The forward is missing', 'A port to a device inside opens only while its port forward exists.']]],
+    ['p', 'The ports of the web interface cannot be opened this way. The log of the firewall names knocks fw-knock.'])
+
+ZONES = ch('Zones', 'Put interfaces in groups, so one tab of rules covers them all.',
+    ['h', 'What a zone is'],
+    ['p', 'Without zones every interface has a tab of its own in Firewall > Rules. A zone gives its members one tab together.'],
+    ['h', 'The order of the rules'],
+    ['table', ['Step', 'What is looked at'], [
+        ['1', 'What is always allowed: replies, DHCP and DNS where the firewall answers, and Admin access.'],
+        ['2', 'Floating rules.'],
+        ['3', 'The rules of the zone the traffic comes in from.'],
+        ['4', 'The rules of the interface itself.'],
+        ['5', 'Traffic between members, when the zone allows it.'],
+        ['6', 'Everything else is dropped.']]],
+    ['p', 'The first rule that matches decides, so a rule of an interface cannot undo one of its zone. An exception for one member goes into a floating rule that names the interface.'],
+    ['h', 'Make a zone'],
+    ['steps', [
+        ['Open Firewall > Zones and press Add', 'Name it and choose its interfaces. An interface is in one zone at most.'],
+        ['Choose whether its members may talk to each other', 'It is off for a new zone. When on, it comes after all rules, so a block rule still wins.'],
+        ['Save, then apply', 'The change is a trial: it goes back by itself unless you keep it.']]],
+    ['h', 'Matrix'],
+    ['p', 'Each cell is traffic from the zone at the left to the zone above. Rules says Open, Closed or Depends. It counts the rules that can decide and does not look at their addresses, so use the rule tester for one address. Traffic and Blocked show what happened since midnight.'],
+    ['p', 'Blocked counts attempts. A device that tries again is counted again.'],
+    ['h', 'Good to know'],
+    ['table', ['Point', 'Detail'], [
+        ['WAN', 'A WAN shares a zone only with other WANs, and such a zone never lets its members talk to each other.'],
+        ['As a source or destination', 'A zone stands for the networks of its members with a fixed address. For all that comes in from a zone, write the rule on its tab instead.'],
+        ['Port forwards', 'They pass by their own entry in Firewall > NAT.'],
+        ['Admin access', 'It alone decides the web interface, SSH and ping. No zone opens them or cuts them off.'],
+        ['Renaming', 'Changes nothing in the rules.'],
+        ['Removing', 'A zone that rules use cannot be removed.']]])
+
+STATES = ch('Open connections', 'See every connection the firewall follows, find the one you want, and close it.',
+    ['h', 'Read the list'],
+    ['p', 'Firewall > Connection states lists the connections and reads them again every 2 seconds. Click a line for its details: both ends, NAT, the rule that let it in and the traffic so far.'],
+    ['table', ['Column', 'What it means'], [
+        ['State', 'Where the connection stands. No answer means that nothing came back yet.'],
+        ['Rate', 'What passes now, out and in. It needs traffic counting, in System > General > Connections.'],
+        ['Ends in', 'How long the entry stays when no more traffic comes.']]],
+    ['h', 'Find a connection'],
+    ['p', 'Type a device, a name or an address, or narrow by protocol, port, interface, rule or state. Press a column to sort. Beside the list stand the devices, destinations and rules with the most connections.'],
+    ['h', 'Close connections'],
+    ['steps', [
+        ['Tick them, or narrow the list to what you mean', 'Your own connection to this page is kept.'],
+        ['Press Close', 'The entries are removed at once.']]],
+    ['p', 'Closing does not block. What goes on talking is judged again as new, and connects when the rules allow it. Change the rule first to keep it closed.'],
+    ['h', 'Table use'],
+    ['p', 'The tab shows how full the table was in the last 24 hours, how long each kind of connection stays, and whether one was ever refused. A refusal means the table was full: raise its size in System > General > Connections, or look for the device that opens too many.'],
+    ['p', 'Connections on the fast path skip most of the work of the firewall, so its rules count only their first packets.'])
