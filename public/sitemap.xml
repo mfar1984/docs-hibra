@@ -391,6 +391,10 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-ruleset-renewals/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-intrusion-load/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-intrusion-log/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-app-usage/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-app-uses/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-app-exceptions/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-app-of/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vulnerabilities/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attack-sim/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-blocked-threats/</loc></url>
@@ -435,6 +439,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-web-category/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-own-app/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-intrusion-rule/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-app-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-inspected-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-threat-feed/</loc></url>
@@ -447,6 +452,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/add-allowed-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-web-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-own-app/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-app-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-inspected-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-threat-feed/</loc></url>
@@ -460,12 +466,14 @@
   <url><loc>https://docs.hibra.org/cli/commands/remove-web-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-own-app/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-intrusion-rule/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-app-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-intrusion/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-threat-intel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-web-filter/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-antivirus/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-honeypot/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-app-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-threat-feed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-country-policy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-waf-rule/</loc></url>
@@ -481,6 +489,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-antivirus/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-honeypot/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-app-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-threat-feed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-country-policy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-waf-rule/</loc></url>
@@ -1217,6 +1226,7 @@
   <url><loc>https://docs.hibra.org/how-to/choose-a-protection-level/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-and-stop-attacks/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/find-and-stop-intrusions/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/control-applications/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>

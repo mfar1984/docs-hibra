@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/threats/">
 <meta property="og:title" content="Security - API - HibraOS documentation"><meta property="og:description" content="Intrusion prevention, web filter, antivirus, attacks and floods, and every security event. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/threats/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?3c9af6b5d1">
-<script src="/docs.js?3c9af6b5d1" defer></script>
+<link rel="stylesheet" href="/docs.css?c68fb02ace">
+<script src="/docs.js?c68fb02ace" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -118,7 +118,7 @@
  },
  &quot;updatesRun&quot;: false,
  &quot;warnings&quot;: []
-}</pre></details><h2 id="apps">Applications</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps/<wbr>match</code><small>Match. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/apps answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="apps">Applications</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps/<wbr>match</code><small>Match. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps/<wbr>report</code><small>Read report. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps/<wbr>report/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps/<wbr>report/<wbr><u>{id}</<wbr>u></code><small>Read one. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps/<wbr>uses</code><small>Read uses. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps/<wbr>uses/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/apps answers on a new firewall</summary><pre>{
  &quot;active&quot;: false,
  &quot;aliases&quot;: [],
  &quot;catalog&quot;: [
@@ -163,16 +163,20 @@
    &quot;name&quot;: &quot;Video and music&quot;
   }
  ],
+ &quot;devices&quot;: [],
  &quot;draft&quot;: {
   &quot;appliesTo&quot;: &quot;all&quot;,
   &quot;blockQuic&quot;: false,
   &quot;categories&quot;: {},
   &quot;choices&quot;: {},
+  &quot;count&quot;: &quot;yes&quot;,
   &quot;custom&quot;: [],
   &quot;default&quot;: &quot;allow&quot;,
+  &quot;exceptions&quot;: [],
   &quot;exempt&quot;: [],
   &quot;sources&quot;: []
  },
+ &quot;groups&quot;: [],
  &quot;interfaces&quot;: [],
  &quot;nobody&quot;: false,
  &quot;running&quot;: {
@@ -180,11 +184,15 @@
   &quot;blockQuic&quot;: false,
   &quot;categories&quot;: {},
   &quot;choices&quot;: {},
+  &quot;count&quot;: &quot;yes&quot;,
   &quot;custom&quot;: [],
   &quot;default&quot;: &quot;allow&quot;,
+  &quot;exceptions&quot;: [],
   &quot;exempt&quot;: [],
   &quot;sources&quot;: []
  },
+ &quot;schedules&quot;: [],
+ &quot;vpn&quot;: [],
  &quot;warnings&quot;: [],
  &quot;why&quot;: &quot;&quot;
 }</pre></details><h2 id="attacks">Attacks</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>block</code><small>Block. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>example</code><small>Example. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>live</code><small>Read live. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>playbook/<wbr><u>{id}</<wbr>u></code><small>Read one. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>playbook/<wbr><u>{id}</<wbr>u></code><small>Act on one. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>track/<wbr><u>{id}</<wbr>u></code><small>Read one. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>unblock</code><small>Unblock. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/attacks answers on a new firewall</summary><pre>{

@@ -1,4 +1,4 @@
-"""Security: the protection level, attacks and intrusion detection. Every fact is from the code: internal/config/protection.go and
+"""Security: the protection level, attacks, intrusion detection and application control. Every fact is from the code: internal/config/protection.go and
 protection_settings.go, internal/api/protection.go; internal/attacks, internal/secevents, internal/api/threats_attacks.go
 and secevents.go, internal/spoof."""
 from activation import ch
@@ -89,3 +89,42 @@ INTRUSION = ch('Find and stop intrusions', 'Rules that know the traffic of malwa
     ['p', 'Check and add reads the rule first and says what is wrong with it. The engine reads it when you apply.'],
     ['h', 'Watch the engine'],
     ['p', 'The Engine tab shows the traffic it read in the last hour, minute by minute, how busy each thread is, and its log. Packets not read means that the engine did not keep up: choose the Light profile, a lighter policy, or fewer interfaces. When it is down, on the Settings tab, says whether traffic then passes unread or stops.'])
+
+APPLICATIONS = ch('Control applications', 'Allow, log or block applications by what their traffic says, for everybody or for some.',
+    ['h', 'How an application is recognised'],
+    ['p', 'The firewall reads the name a device asks for when a connection opens: the server name of TLS and QUIC, or the host of plain HTTP. Protocols such as SSH, RDP and BitTorrent are known by their first packets. Nothing is decrypted, and neither the intrusion engine nor the web proxy is needed.'],
+    ['p', 'Domains that several services share are left out of the catalogue, so that blocking one application does not break another. The row of an application says so where it matters.'],
+    ['h', 'Block or log'],
+    ['steps', [
+        ['Open Security > Application control', 'The Applications tab has a row for each category. Press a row to see its applications.'],
+        ['Choose an action', 'For the whole category in its row, or for one application inside it. An action for the category replaces the choices of its applications.'],
+        ['Save, then Apply changes', 'New connections follow at once. A blocked connection is ended when its name is read.']]],
+    ['table', ['Action', 'What happens'], [
+        ['Allow', 'The traffic passes and is counted. No line is written.'],
+        ['Log', 'The traffic passes, and each use is on the Uses tab.'],
+        ['Block', 'The connection is ended, and each use is on the Uses tab.']]],
+    ['note', 'Log an application for a few days before you block it: the Uses tab then shows who would notice.'],
+    ['h', 'Make an exception'],
+    ['p', 'An exception gives an application or a category another action for some devices, groups of devices, networks, aliases or addresses. It can keep to the hours of a schedule and end by itself.'],
+    ['steps', [
+        ['Start where you see the need', 'Allow or Block beside a device in an open application, the same buttons in the details of a use, or Add on the Exceptions tab.'],
+        ['Say for whom, when, and until when', 'Leave For at Everybody for an exception that holds for all.'],
+        ['Check the order', 'Exceptions are read from the top and the first that fits decides. Move up and Move down change the order.']]],
+    ['p', 'Check a name tells which application a name belongs to, and what happens to it for the device, group or network you choose.'],
+    ['h', 'Add an application of your own'],
+    ['p', 'On the My applications tab, give it a name and up to 20 domains; names below a domain count too. Not in the catalogue, under the tables, lists names that carried traffic and belong to no application: Add starts one from there.'],
+    ['h', 'What is counted'],
+    ['p', 'For each day the firewall keeps the traffic with the internet of each application and device, the names asked for, and the uses that were blocked or logged. The lists hold whole days; the chart follows the period exactly. To count uses only, untick Count traffic on the Settings tab.'],
+    ['p', 'Uses writes one line for each device and application in 10 seconds, however many connections were opened.'],
+    ['h', 'Settings'],
+    ['table', ['Setting', 'What it does'], [
+        ['Networks it applies to', 'Every network, or only those you tick, with single addresses and aliases added to them.'],
+        ['New applications', 'The action of an application that an update adds to the catalogue, and of each category without an action of its own.'],
+        ['QUIC (HTTP/3)', 'Read the name and decide is enough for most networks. Block makes browsers use TLS over TCP instead.'],
+        ['Never controlled', 'Devices and networks that are left alone, whatever the exceptions say.']]],
+    ['h', 'When it does not block'],
+    ['table', ['What you see', 'Why'], [
+        ['State says Not working', 'The reason is at the top of the page.'],
+        ['The name is not in the open', 'Encrypted Client Hello, a VPN or a relay hides it. Block the category VPN and proxies as well.'],
+        ['A security profile leaves the traffic alone', 'A profile that skips the intrusion engine skips application control too.'],
+        ['A page still opens', 'It was open already, or it comes from a shared domain. Check a name tells which.']]])

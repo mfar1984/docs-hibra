@@ -487,7 +487,7 @@
  },
  {
   "Path": "show settings app-control",
-  "Help": "Application control: the default, QUIC, who it applies to",
+  "Help": "Application control: the default, QUIC, who it applies to, who it never applies to, whether traffic is counted (count)",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -3221,6 +3221,55 @@
   ]
  },
  {
+  "Path": "show app-usage",
+  "Help": "What each application carried, and how often it was blocked or logged; or one application, the devices, or names no application has",
+  "Usage": "[<application | category> | devices | unknown] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>]",
+  "More": "What each application carried and how often it was blocked or logged, as on Security > Application control. Whole days are counted: range 1h and 24h give today. Name an application for its devices and the names they asked for, or a category for its applications; devices lists who used most, and unknown the names no application has, which can become one of your own (add own-app).",
+  "Level": "view",
+  "Examples": [
+   "show app-usage",
+   "show app-usage youtube range 7d  # one application: who used it",
+   "show app-usage social range 30d",
+   "show app-usage devices",
+   "show app-usage unknown range 7d"
+  ]
+ },
+ {
+  "Path": "show app-uses",
+  "Help": "The uses of applications that were blocked or logged, one by one",
+  "Usage": "[blocked | logged] [app <application | category>] [device <name | address>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "The uses that were blocked or logged, one by one. An application that is allowed leaves no line. Decided by says whether an exception or the application's own action decided.",
+  "Level": "view",
+  "Examples": [
+   "show app-uses",
+   "show app-uses blocked app tiktok range 7d",
+   "show app-uses device laptop-3 last 20",
+   "show app-uses between 2026-12-01 2026-12-07 app video"
+  ]
+ },
+ {
+  "Path": "show app-exceptions",
+  "Help": "The exceptions of application control, in the order they are read",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "The exceptions, in the order they are read: the first that fits decides, and without one the action of the application holds.",
+  "Level": "view",
+  "Examples": [
+   "show app-exceptions",
+   "show app-exceptions draft"
+  ]
+ },
+ {
+  "Path": "show app-of",
+  "Help": "Which application a site belongs to, and what happens to it, for a device if you name one",
+  "Usage": "<site> [for <device | group | network | address>]",
+  "More": "Looks a site up in the catalogue and says what the draft does with it. With for, it also looks at the exceptions of that device, group or network.",
+  "Level": "view",
+  "Examples": [
+   "show app-of www.example.com",
+   "show app-of www.tiktok.com for group:staff"
+  ]
+ },
+ {
   "Path": "show openvpn-sessions",
   "Help": "Who is connected to the OpenVPN servers",
   "Usage": "[find <text>] [count] [as json]",
@@ -5762,7 +5811,7 @@
  },
  {
   "Path": "change app-control",
-  "Help": "Application control: the default, QUIC, who it applies to",
+  "Help": "Application control: the default, QUIC, who it applies to, who it never applies to, whether traffic is counted (count)",
   "Usage": "<setting> <value>     (\"show settings app-control draft\" lists the settings)",
   "More": "",
   "Level": "edit",
@@ -7535,6 +7584,18 @@
   ]
  },
  {
+  "Path": "change app-exception",
+  "Help": "An exception of application control",
+  "Usage": "<number> [<application | category>] [allow | log | block] [for <who>[,<who>] | everybody] [schedule <name> | always] [until <17:30 | 2h | 3d | 2026-12-31> | until never] [note \"<text>\"] [place <number>]",
+  "More": "Changes only what you name. everybody, always and until never take away whom, when and the end. place moves it.",
+  "Level": "edit",
+  "Examples": [
+   "change app-exception 2 block",
+   "change app-exception 2 for group:staff,192.168.1.20",
+   "change app-exception 3 place 1  # read it first"
+  ]
+ },
+ {
   "Path": "add rule",
   "Help": "A firewall rule, last on its interface",
   "Usage": "<interface | floating> pass | block | reject | mark-only <mark> [protocol tcp | udp | tcp-udp | icmp | sctp | esp | ah | gre | igmp | pim | ospf | vrrp | any]\n        [icmp-type <kind>[,<kind>] | icmp-type any] [tcp-flags <set | none> of <looked at> | tcp-flags any]\n        [from [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | user:<name> | user-group:<name> | any>]\n        [to [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | firewall | any>]\n        [port <ports | group:<name> | any>] [from-port <ports>] [family ipv4 | ipv6 | both]\n        [to-zone <name> | to-zone any] [on <interface>[,<interface>] | on all]\n        [schedule <name> | schedule always] [gateway <name or group> | gateway default] [dscp <code point> | dscp any]\n        [connections <number> | connections any] [new-connections <number> per second | minute | hour | new-connections any]\n        [log | no-log] [protect <profile> | protect default]\n        [mark <name> | mark none] [marked <name> | marked any] [gateway-down default | block]\n        [remember source | destination in <group> for <minutes> | remember nothing]\n        [app <application | category:<name>>[,<more>] | app any]\n        [site <name>[,<name>] | site any] [carried <megabytes> | any] [faster-than <kbit/s> | any]\n        [all-connections <number> | any] [addresses <number> | any] [idle-time <minutes> | default] [tracking on | off]\n        [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | until never] [note \"<text>\"]",
@@ -8600,6 +8661,18 @@
   ]
  },
  {
+  "Path": "add app-exception",
+  "Help": "Another action for an application: for somebody, for some hours, or until a time",
+  "Usage": "<application | category> allow | log | block [for <who>[,<who>] | everybody] [schedule <name> | always] [until <17:30 | 2h | 3d | 2026-12-31> | until never] [note \"<text>\"]",
+  "More": "The application keeps its action for everybody else. for takes devices, device groups, networks, aliases and addresses, with commas; without it the exception is for everybody. schedule keeps it to the hours of a schedule, until ends it. A new one goes to the end: \"change app-exception 5 place 1\" puts it first.",
+  "Level": "edit",
+  "Examples": [
+   "add app-exception tiktok allow for group:marketing schedule office-hours note \"Campaigns\"",
+   "add app-exception youtube allow for 192.168.1.50 until 2h  # one device, for two hours",
+   "add app-exception gaming block for net:lan  # a whole category, for one network"
+  ]
+ },
+ {
   "Path": "add wifi-user",
   "Help": "A person who joins a Wi-Fi network with their own name and password",
   "Usage": "<network> <name> password <password> [note \"<text>\"]",
@@ -9578,6 +9651,16 @@
   ]
  },
  {
+  "Path": "remove app-exception",
+  "Help": "An exception of application control",
+  "Usage": "<number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove app-exception 2"
+  ]
+ },
+ {
   "Path": "remove wifi-user",
   "Help": "A person of a Wi-Fi network",
   "Usage": "<network> <name>",
@@ -9905,6 +9988,16 @@
   "More": "",
   "Level": "edit",
   "Examples": []
+ },
+ {
+  "Path": "turn on app-exception",
+  "Help": "An exception of application control",
+  "Usage": "<number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on app-exception 2"
+  ]
  },
  {
   "Path": "turn on dns-record",
@@ -10744,6 +10837,16 @@
   "More": "",
   "Level": "edit",
   "Examples": []
+ },
+ {
+  "Path": "turn off app-exception",
+  "Help": "An exception of application control",
+  "Usage": "<number>",
+  "More": "It stays in the list and is not read.",
+  "Level": "edit",
+  "Examples": [
+   "turn off app-exception 2"
+  ]
  },
  {
   "Path": "turn off dns-record",

@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-28T07:18:44.2083097Z",
+     "created": "2026-12-28T16:44:29.4023838Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-28T07:18:44.2083097Z",
+     "passwordChanged": "2026-12-28T16:44:29.4023838Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -2826,11 +2826,11 @@
    "today": {
     "bars": [
      {
-      "at": "2026-12-28T00:00:00+08:00",
+      "at": "2026-12-29T00:00:00+08:00",
       "n": 0
      },
      {
-      "at": "2026-12-28T01:00:00+08:00",
+      "at": "2026-12-29T01:00:00+08:00",
       "n": 0
      }
     ],
@@ -3311,7 +3311,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-28T07:18:44Z",
+   "now": "2026-12-28T16:44:29Z",
    "running": {
     "list": []
    },
@@ -6795,7 +6795,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
-   "minute": 438,
+   "minute": 1004,
    "presets": [
     {
      "categories": [
@@ -6890,7 +6890,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-28T07:18:44Z",
+   "now": "2026-12-28T16:44:29Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7259,7 +7259,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-28T07:18:44Z",
+   "now": "2026-12-28T16:44:29Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7366,7 +7366,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-28T07:18:44Z",
+   "now": "2026-12-28T16:44:29Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -10437,7 +10437,7 @@
     "inventory": [
      {
       "connections": 0,
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -10445,7 +10445,7 @@
      },
      {
       "connections": 0,
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -11593,7 +11593,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-28T07:18:44.2083097Z",
+   "passwordChanged": "2026-12-28T16:44:29.4023838Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -12634,16 +12634,20 @@
      "name": "Video and music"
     }
    ],
+   "devices": [],
    "draft": {
     "appliesTo": "all",
     "blockQuic": false,
     "categories": {},
     "choices": {},
+    "count": "yes",
     "custom": [],
     "default": "allow",
+    "exceptions": [],
     "exempt": [],
     "sources": []
    },
+   "groups": [],
    "interfaces": [],
    "nobody": false,
    "running": {
@@ -12651,11 +12655,15 @@
     "blockQuic": false,
     "categories": {},
     "choices": {},
+    "count": "yes",
     "custom": [],
     "default": "allow",
+    "exceptions": [],
     "exempt": [],
     "sources": []
    },
+   "schedules": [],
+   "vpn": [],
    "warnings": [],
    "why": ""
   }
@@ -12675,6 +12683,51 @@
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/apps/report",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/apps/report/download",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/apps/report/{id}",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/apps/uses",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/apps/uses/download",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -15349,7 +15402,7 @@
      "sha256",
      "sha384"
     ],
-    "today": "2026-12-28"
+    "today": "2026-12-29"
    },
    "interfaces": [],
    "keySet": {},
@@ -15692,7 +15745,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-28T07:18:44Z",
+   "at": "2026-12-28T16:44:29Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -16347,7 +16400,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fdc6:4a36:ba61:1::1/64",
+    "address6": "fd66:fd6f:c697:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
