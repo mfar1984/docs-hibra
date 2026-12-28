@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/threats/">
 <meta property="og:title" content="Security - API - HibraOS documentation"><meta property="og:description" content="Intrusion prevention, web filter, antivirus, attacks and floods, and every security event. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/threats/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?653d3622f1">
-<script src="/docs.js?653d3622f1" defer></script>
+<link rel="stylesheet" href="/docs.css?cce0fc6d5f">
+<script src="/docs.js?cce0fc6d5f" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -1223,80 +1223,122 @@
  &quot;threads&quot;: 1,
  &quot;warnings&quot;: [],
  &quot;watched&quot;: []
-}</pre></details><h2 id="malware">Malware</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>forget</code><small>Forget. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>handled</code><small>Handled. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/malware answers on a new firewall</summary><pre>{
- &quot;bounds&quot;: {
-  &quot;maxIgnore&quot;: 100,
-  &quot;maxKeepDays&quot;: 90,
-  &quot;maxThreshold&quot;: 1000,
-  &quot;maxWindow&quot;: 1440,
-  &quot;minKeepDays&quot;: 1,
-  &quot;minThreshold&quot;: 1,
-  &quot;minWindow&quot;: 5
- },
- &quot;categories&quot;: [
-  {
-   &quot;active&quot;: false,
-   &quot;id&quot;: &quot;malware&quot;,
-   &quot;name&quot;: &quot;Malware&quot;
-  },
-  {
-   &quot;active&quot;: true,
-   &quot;id&quot;: &quot;cryptomining&quot;,
-   &quot;name&quot;: &quot;Crypto mining&quot;
-  }
- ],
- &quot;checked&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+}</pre></details><h2 id="malware">Malware</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware</code><small>Read malware. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>check</code><small>Check it now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>cleaned</code><small>Cleaned. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>device</code><small>Read device. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>forget</code><small>Forget. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>isolate</code><small>Isolate. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>release</code><small>Release. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>settings</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>settings</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>signs</code><small>Read signs. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/malware/settings answers on a new firewall</summary><pre>{
+ &quot;aliases&quot;: [],
  &quot;devices&quot;: [],
  &quot;draft&quot;: {
-  &quot;alerts&quot;: true,
-  &quot;categories&quot;: [
-   &quot;malware&quot;,
-   &quot;cryptomining&quot;
-  ],
+  &quot;allNetworks&quot;: true,
   &quot;configured&quot;: true,
   &quot;enabled&quot;: true,
-  &quot;feeds&quot;: true,
-  &quot;ignore&quot;: [],
-  &quot;keepDays&quot;: 30,
-  &quot;threshold&quot;: 5,
-  &quot;windowMinutes&quot;: 60
+  &quot;exceptions&quot;: [],
+  &quot;hours&quot;: 24,
+  &quot;isolate&quot;: &quot;signs&quot;,
+  &quot;isolateFor&quot;: &quot;ever&quot;,
+  &quot;keepDevices&quot;: 365,
+  &quot;keepSigns&quot;: 90,
+  &quot;likelyFrom&quot;: 100,
+  &quot;networks&quot;: [],
+  &quot;neverIsolate&quot;: [],
+  &quot;page&quot;: true,
+  &quot;reach&quot;: [],
+  &quot;signs&quot;: [
+   {
+    &quot;enabled&quot;: true,
+    &quot;id&quot;: &quot;control&quot;,
+    &quot;isolate&quot;: false,
+    &quot;points&quot;: 100
+   },
+   {
+    &quot;enabled&quot;: true,
+    &quot;id&quot;: &quot;calls&quot;,
+    &quot;isolate&quot;: false,
+    &quot;points&quot;: 60
+   }
+  ],
+  &quot;suspectFrom&quot;: 10,
+  &quot;tellAgain&quot;: &quot;day&quot;,
+  &quot;tellIsolated&quot;: true,
+  &quot;tellLikely&quot;: true,
+  &quot;tellSuspected&quot;: false
  },
  &quot;dryRun&quot;: false,
- &quot;every&quot;: 30,
- &quot;handled&quot;: 0,
- &quot;likely&quot;: 0,
- &quot;recent&quot;: [],
- &quot;running&quot;: {
-  &quot;alerts&quot;: true,
-  &quot;categories&quot;: [
-   &quot;malware&quot;,
-   &quot;cryptomining&quot;
-  ],
-  &quot;configured&quot;: true,
-  &quot;enabled&quot;: true,
-  &quot;feeds&quot;: true,
-  &quot;ignore&quot;: [],
-  &quot;keepDays&quot;: 30,
-  &quot;threshold&quot;: 5,
-  &quot;windowMinutes&quot;: 60
+ &quot;kept&quot;: {
+  &quot;bytes&quot;: 0,
+  &quot;devices&quot;: 0,
+  &quot;oldest&quot;: &quot;&quot;,
+  &quot;problem&quot;: &quot;&quot;,
+  &quot;signs&quot;: 0
  },
- &quot;sources&quot;: [
+ &quot;kinds&quot;: [
   {
-   &quot;counted&quot;: true,
-   &quot;href&quot;: &quot;/dns/resolver&quot;,
-   &quot;kind&quot;: &quot;dns&quot;,
-   &quot;ready&quot;: false,
-   &quot;why&quot;: &quot;The DNS resolver is off, so the firewall sees no lookups.&quot;
+   &quot;about&quot;: &quot;An address on a feed of control servers, or an alert about one&quot;,
+   &quot;by&quot;: &quot;Threat intelligence, intrusion detection&quot;,
+   &quot;call&quot;: true,
+   &quot;enabled&quot;: true,
+   &quot;id&quot;: &quot;control&quot;,
+   &quot;isolate&quot;: false,
+   &quot;missing&quot;: {
+    &quot;href&quot;: &quot;/threats/intel&quot;,
+    &quot;text&quot;: &quot;No feed of control servers is on, and intrusion detection gives no alerts.&quot;
+   },
+   &quot;name&quot;: &quot;Control server reached&quot;,
+   &quot;page&quot;: &quot;/threats/intel&quot;,
+   &quot;points&quot;: 100,
+   &quot;today&quot;: 0
   },
   {
-   &quot;counted&quot;: true,
-   &quot;href&quot;: &quot;/threats/intel&quot;,
-   &quot;kind&quot;: &quot;feed&quot;,
-   &quot;ready&quot;: false,
-   &quot;why&quot;: &quot;Threat intelligence is off or has no feed that is on.&quot;
+   &quot;about&quot;: &quot;One server without a name, at even times, with little data&quot;,
+   &quot;by&quot;: &quot;Connections&quot;,
+   &quot;call&quot;: true,
+   &quot;enabled&quot;: true,
+   &quot;id&quot;: &quot;calls&quot;,
+   &quot;isolate&quot;: false,
+   &quot;missing&quot;: {
+    &quot;href&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&quot;
+   },
+   &quot;name&quot;: &quot;Regular calls&quot;,
+   &quot;page&quot;: &quot;/traffic&quot;,
+   &quot;points&quot;: 60,
+   &quot;today&quot;: 0
   }
  ],
- &quot;suspected&quot;: 0
+ &quot;networks&quot;: [],
+ &quot;running&quot;: {
+  &quot;allNetworks&quot;: true,
+  &quot;configured&quot;: true,
+  &quot;enabled&quot;: true,
+  &quot;exceptions&quot;: [],
+  &quot;hours&quot;: 24,
+  &quot;isolate&quot;: &quot;signs&quot;,
+  &quot;isolateFor&quot;: &quot;ever&quot;,
+  &quot;keepDevices&quot;: 365,
+  &quot;keepSigns&quot;: 90,
+  &quot;likelyFrom&quot;: 100,
+  &quot;networks&quot;: [],
+  &quot;neverIsolate&quot;: [],
+  &quot;page&quot;: true,
+  &quot;reach&quot;: [],
+  &quot;signs&quot;: [
+   {
+    &quot;enabled&quot;: true,
+    &quot;id&quot;: &quot;control&quot;,
+    &quot;isolate&quot;: false,
+    &quot;points&quot;: 100
+   },
+   {
+    &quot;enabled&quot;: true,
+    &quot;id&quot;: &quot;calls&quot;,
+    &quot;isolate&quot;: false,
+    &quot;points&quot;: 60
+   }
+  ],
+  &quot;suspectFrom&quot;: 10,
+  &quot;tellAgain&quot;: &quot;day&quot;,
+  &quot;tellIsolated&quot;: true,
+  &quot;tellLikely&quot;: true,
+  &quot;tellSuspected&quot;: false
+ }
 }</pre></details><h2 id="protection">Protection</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>protection</code><small>Read the list. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>protection</code><small>Add one. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>protection/<wbr>history</code><small>What happened earlier. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>protection/<wbr>preview</code><small>See what it would change, without changing it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/protection answers on a new firewall</summary><pre>{
  &quot;base&quot;: [
   &quot;Attackers are blocked by themselves: scans, attacks on web sites and known attacks.&quot;,

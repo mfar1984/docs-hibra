@@ -363,7 +363,6 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-shared-rules/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attack-sources/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-honeypot/</loc></url>
-  <url><loc>https://docs.hibra.org/cli/commands/show-infected/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-files/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-threat-feeds/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-country-policies/</loc></url>
@@ -401,21 +400,29 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-threat-blocks/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-blocked/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-let-through/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-infected/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-malware-signs/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-malware-detection/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-malware-exceptions/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vulnerabilities/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attack-sim/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-alerts/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-web-flood/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-site-flood/</loc></url>
-  <url><loc>https://docs.hibra.org/cli/commands/reset-infected/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-block/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-refused-certificate/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-web-log/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-let-through/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/reset-infected/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-use-country-database/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-set-protection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-why-blocked/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-let-through/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-check-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-isolate-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-release-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-mark-cleaned/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-renew/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-scan/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-shield/</loc></url>
@@ -451,6 +458,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-own-app/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-intrusion-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-app-exception/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-malware-sign/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-malware-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-inspected-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-threat-feed/</loc></url>
@@ -465,6 +474,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/add-web-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-own-app/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-app-exception/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-malware-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-inspected-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-threat-feed/</loc></url>
@@ -480,6 +490,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/remove-own-app/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-intrusion-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-app-exception/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-malware-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-intrusion/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-threat-intel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-web-filter/</loc></url>
@@ -1242,6 +1253,7 @@
   <url><loc>https://docs.hibra.org/how-to/control-applications/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/block-known-bad-addresses/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-was-blocked-and-let-it-through/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/find-an-infected-device-and-isolate-it/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>

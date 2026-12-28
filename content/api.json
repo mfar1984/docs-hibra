@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-28T18:43:18.6353184Z",
+     "created": "2026-12-28T23:12:57.7994039Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-28T18:43:18.6353184Z",
+     "passwordChanged": "2026-12-28T23:12:57.7994039Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3311,7 +3311,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-28T18:43:18Z",
+   "now": "2026-12-28T23:12:57Z",
    "running": {
     "list": []
    },
@@ -6795,7 +6795,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
-   "minute": 1123,
+   "minute": 1392,
    "presets": [
     {
      "categories": [
@@ -6890,7 +6890,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-28T18:43:18Z",
+   "now": "2026-12-28T23:12:57Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7259,7 +7259,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-28T18:43:18Z",
+   "now": "2026-12-28T23:12:57Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7366,7 +7366,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-28T18:43:18Z",
+   "now": "2026-12-28T23:12:57Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11593,7 +11593,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-28T18:43:18.6353184Z",
+   "passwordChanged": "2026-12-28T23:12:57.7994039Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -14529,86 +14529,20 @@
   "areaLabel": "Threat protection",
   "level": "view",
   "signIn": true,
-  "token": true,
-  "answer": {
-   "bounds": {
-    "maxIgnore": 100,
-    "maxKeepDays": 90,
-    "maxThreshold": 1000,
-    "maxWindow": 1440,
-    "minKeepDays": 1,
-    "minThreshold": 1,
-    "minWindow": 5
-   },
-   "categories": [
-    {
-     "active": false,
-     "id": "malware",
-     "name": "Malware"
-    },
-    {
-     "active": true,
-     "id": "cryptomining",
-     "name": "Crypto mining"
-    }
-   ],
-   "checked": "0001-01-01T00:00:00Z",
-   "devices": [],
-   "draft": {
-    "alerts": true,
-    "categories": [
-     "malware",
-     "cryptomining"
-    ],
-    "configured": true,
-    "enabled": true,
-    "feeds": true,
-    "ignore": [],
-    "keepDays": 30,
-    "threshold": 5,
-    "windowMinutes": 60
-   },
-   "dryRun": false,
-   "every": 30,
-   "handled": 0,
-   "likely": 0,
-   "recent": [],
-   "running": {
-    "alerts": true,
-    "categories": [
-     "malware",
-     "cryptomining"
-    ],
-    "configured": true,
-    "enabled": true,
-    "feeds": true,
-    "ignore": [],
-    "keepDays": 30,
-    "threshold": 5,
-    "windowMinutes": 60
-   },
-   "sources": [
-    {
-     "counted": true,
-     "href": "/dns/resolver",
-     "kind": "dns",
-     "ready": false,
-     "why": "The DNS resolver is off, so the firewall sees no lookups."
-    },
-    {
-     "counted": true,
-     "href": "/threats/intel",
-     "kind": "feed",
-     "ready": false,
-     "why": "Threat intelligence is off or has no feed that is on."
-    }
-   ],
-   "suspected": 0
-  }
+  "token": true
  },
  {
-  "method": "PUT",
-  "path": "/api/v1/threats/malware",
+  "method": "GET",
+  "path": "/api/v1/threats/malware/check",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/malware/cleaned",
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
@@ -14625,6 +14559,15 @@
   "token": true
  },
  {
+  "method": "GET",
+  "path": "/api/v1/threats/malware/device",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
   "method": "POST",
   "path": "/api/v1/threats/malware/forget",
   "area": "threats",
@@ -14635,10 +14578,163 @@
  },
  {
   "method": "POST",
-  "path": "/api/v1/threats/malware/handled",
+  "path": "/api/v1/threats/malware/isolate",
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/malware/release",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/malware/settings",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "aliases": [],
+   "devices": [],
+   "draft": {
+    "allNetworks": true,
+    "configured": true,
+    "enabled": true,
+    "exceptions": [],
+    "hours": 24,
+    "isolate": "signs",
+    "isolateFor": "ever",
+    "keepDevices": 365,
+    "keepSigns": 90,
+    "likelyFrom": 100,
+    "networks": [],
+    "neverIsolate": [],
+    "page": true,
+    "reach": [],
+    "signs": [
+     {
+      "enabled": true,
+      "id": "control",
+      "isolate": false,
+      "points": 100
+     },
+     {
+      "enabled": true,
+      "id": "calls",
+      "isolate": false,
+      "points": 60
+     }
+    ],
+    "suspectFrom": 10,
+    "tellAgain": "day",
+    "tellIsolated": true,
+    "tellLikely": true,
+    "tellSuspected": false
+   },
+   "dryRun": false,
+   "kept": {
+    "bytes": 0,
+    "devices": 0,
+    "oldest": "",
+    "problem": "",
+    "signs": 0
+   },
+   "kinds": [
+    {
+     "about": "An address on a feed of control servers, or an alert about one",
+     "by": "Threat intelligence, intrusion detection",
+     "call": true,
+     "enabled": true,
+     "id": "control",
+     "isolate": false,
+     "missing": {
+      "href": "/threats/intel",
+      "text": "No feed of control servers is on, and intrusion detection gives no alerts."
+     },
+     "name": "Control server reached",
+     "page": "/threats/intel",
+     "points": 100,
+     "today": 0
+    },
+    {
+     "about": "One server without a name, at even times, with little data",
+     "by": "Connections",
+     "call": true,
+     "enabled": true,
+     "id": "calls",
+     "isolate": false,
+     "missing": {
+      "href": "",
+      "text": ""
+     },
+     "name": "Regular calls",
+     "page": "/traffic",
+     "points": 60,
+     "today": 0
+    }
+   ],
+   "networks": [],
+   "running": {
+    "allNetworks": true,
+    "configured": true,
+    "enabled": true,
+    "exceptions": [],
+    "hours": 24,
+    "isolate": "signs",
+    "isolateFor": "ever",
+    "keepDevices": 365,
+    "keepSigns": 90,
+    "likelyFrom": 100,
+    "networks": [],
+    "neverIsolate": [],
+    "page": true,
+    "reach": [],
+    "signs": [
+     {
+      "enabled": true,
+      "id": "control",
+      "isolate": false,
+      "points": 100
+     },
+     {
+      "enabled": true,
+      "id": "calls",
+      "isolate": false,
+      "points": 60
+     }
+    ],
+    "suspectFrom": 10,
+    "tellAgain": "day",
+    "tellIsolated": true,
+    "tellLikely": true,
+    "tellSuspected": false
+   }
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/threats/malware/settings",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/malware/signs",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -15984,7 +16080,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-28T18:43:18Z",
+   "at": "2026-12-28T23:12:58Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -16639,7 +16735,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fdd3:7b24:4fbf:1::1/64",
+    "address6": "fd8a:d994:78a7:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

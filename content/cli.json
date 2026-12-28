@@ -703,7 +703,7 @@
  },
  {
   "Path": "show settings malware",
-  "Help": "Malware and C2: what counts as a sign of an infected device",
+  "Help": "Malware and C2: from how many points a device counts as infected, when it is isolated and what it still reaches, networks, messages, records",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -1457,14 +1457,6 @@
  {
   "Path": "show honeypot",
   "Help": "Honeypot: the decoy ports, and the devices that tried them",
-  "Usage": "[find <text>] [count] [as json]",
-  "More": "",
-  "Level": "view",
-  "Examples": []
- },
- {
-  "Path": "show infected",
-  "Help": "Devices that show signs of malware (Malware and C2)",
   "Usage": "[find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -3338,6 +3330,52 @@
   ]
  },
  {
+  "Path": "show infected",
+  "Help": "Devices that show signs of malware, how sure that is, and which are cut off; or the signs of one device",
+  "Usage": "[<device>] [range 1h | 24h | 7d | 30d] [between <day> <day>]",
+  "More": "Every sign has points, and those of the last hours add up: from 10 a device is suspected, from 100 likely infected (change malware suspectFrom, likelyFrom, hours). Name a device for its signs. Points show - for a sign that does not count, because of an exception or because it is older.",
+  "Level": "view",
+  "Examples": [
+   "show infected",
+   "show infected range 7d",
+   "show infected laptop-3"
+  ]
+ },
+ {
+  "Path": "show malware-signs",
+  "Help": "The signs of malware one by one, newest first",
+  "Usage": "[sign <kind>] [device <name | address>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "One line for each sign, the newest first. Blocked means a protection stopped the traffic; only seen means it went through.",
+  "Level": "view",
+  "Examples": [
+   "show malware-signs",
+   "show malware-signs sign control range 7d",
+   "show malware-signs device laptop-3 last 20"
+  ]
+ },
+ {
+  "Path": "show malware-detection",
+  "Help": "The kinds of sign that are looked for, their points, and why one cannot be seen now",
+  "Usage": "[draft]",
+  "More": "Each kind of sign, its points, and what follows. Kinds that cannot be seen now are listed below with the reason, such as a protection that is off.",
+  "Level": "view",
+  "Examples": [
+   "show malware-detection",
+   "show malware-detection draft"
+  ]
+ },
+ {
+  "Path": "show malware-exceptions",
+  "Help": "Signs that do not count",
+  "Usage": "[draft]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show malware-exceptions",
+   "show malware-exceptions draft"
+  ]
+ },
+ {
   "Path": "show openvpn-sessions",
   "Help": "Who is connected to the OpenVPN servers",
   "Usage": "[find <text>] [count] [as json]",
@@ -3626,14 +3664,6 @@
   "Examples": []
  },
  {
-  "Path": "reset infected",
-  "Help": "Empty the list of devices that show signs of malware",
-  "Usage": "",
-  "More": "",
-  "Level": "admin",
-  "Examples": []
- },
- {
   "Path": "reset honeypot",
   "Help": "Empty the list of devices that tried a decoy port",
   "Usage": "",
@@ -3736,6 +3766,17 @@
   "Level": "edit",
   "Examples": [
    "reset let-through intel:203.0.113.7"
+  ]
+ },
+ {
+  "Path": "reset infected",
+  "Help": "Take one device, or all, off the list of devices that show signs of malware",
+  "Usage": "[<device>]",
+  "More": "With a device, only that one, with its signs, and it is let back. Without one, devices that are isolated stay isolated.",
+  "Level": "admin",
+  "Examples": [
+   "reset infected laptop-3",
+   "reset infected"
   ]
  },
  {
@@ -5440,6 +5481,48 @@
   ]
  },
  {
+  "Path": "run check-device",
+  "Help": "Whether one device looks infected, and what the firewall looks at for it",
+  "Usage": "<device>",
+  "More": "The answer is about what passes the firewall. A device that shows no sign can still be infected.",
+  "Level": "view",
+  "Examples": [
+   "run check-device laptop-3",
+   "run check-device 192.168.2.50"
+  ]
+ },
+ {
+  "Path": "run isolate-device",
+  "Help": "Cut a device off from the internet and the other networks",
+  "Usage": "<device> [for ever | hour | day | week] [note <text>]",
+  "More": "At once, without apply, and its open connections end. It reaches only the aliases of change malware reach. for says until when: ever is until you let it back; without it the time of the settings holds.",
+  "Level": "admin",
+  "Examples": [
+   "run isolate-device laptop-3",
+   "run isolate-device 192.168.2.50 for day note \"Calls a control server\""
+  ]
+ },
+ {
+  "Path": "run release-device",
+  "Help": "Let an isolated device back",
+  "Usage": "<device>",
+  "More": "The points stay, so it can be isolated again by the next sign when the settings say so.",
+  "Level": "admin",
+  "Examples": [
+   "run release-device laptop-3"
+  ]
+ },
+ {
+  "Path": "run mark-cleaned",
+  "Help": "Say that a device was cleaned: its points start again from 0, and it is let back",
+  "Usage": "<device>",
+  "More": "Do this once the device was cleaned or set up again. Its earlier signs stay in the record and count no more.",
+  "Level": "admin",
+  "Examples": [
+   "run mark-cleaned laptop-3"
+  ]
+ },
+ {
   "Path": "run openvpn-disconnect",
   "Help": "Cut one OpenVPN user or session off now",
   "Usage": "<user> | <session number>",
@@ -6143,7 +6226,7 @@
  },
  {
   "Path": "change malware",
-  "Help": "Malware and C2: what counts as a sign of an infected device",
+  "Help": "Malware and C2: from how many points a device counts as infected, when it is isolated and what it still reaches, networks, messages, records",
   "Usage": "<setting> <value>     (\"show settings malware draft\" lists the settings)",
   "More": "",
   "Level": "edit",
@@ -7719,6 +7802,29 @@
   ]
  },
  {
+  "Path": "change malware-sign",
+  "Help": "Whether a kind of sign is looked for, its points, and whether it isolates the device",
+  "Usage": "<kind> [on | off] [points <1-100>] [then report | isolate]",
+  "More": "show malware-detection lists the kinds. then isolate cuts the device off at the first such sign, while change malware isolate is signs or likely.",
+  "Level": "edit",
+  "Examples": [
+   "change malware-sign names points 40",
+   "change malware-sign control then isolate",
+   "change malware-sign mail off"
+  ]
+ },
+ {
+  "Path": "change malware-exception",
+  "Help": "A sign that does not count",
+  "Usage": "<number> [on | off] [device <name | address | network | any>] [sign <kind | any>] [what <name | address | any>] [until <17:30 | 2h | 3d | 2026-12-31> | never] [note <text>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change malware-exception 1 off",
+   "change malware-exception 1 until 2026-12-31 note \"Until it is replaced\""
+  ]
+ },
+ {
   "Path": "add rule",
   "Help": "A firewall rule, last on its interface",
   "Usage": "<interface | floating> pass | block | reject | mark-only <mark> [protocol tcp | udp | tcp-udp | icmp | sctp | esp | ah | gre | igmp | pim | ospf | vrrp | any]\n        [icmp-type <kind>[,<kind>] | icmp-type any] [tcp-flags <set | none> of <looked at> | tcp-flags any]\n        [from [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | user:<name> | user-group:<name> | any>]\n        [to [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | firewall | any>]\n        [port <ports | group:<name> | any>] [from-port <ports>] [family ipv4 | ipv6 | both]\n        [to-zone <name> | to-zone any] [on <interface>[,<interface>] | on all]\n        [schedule <name> | schedule always] [gateway <name or group> | gateway default] [dscp <code point> | dscp any]\n        [connections <number> | connections any] [new-connections <number> per second | minute | hour | new-connections any]\n        [log | no-log] [protect <profile> | protect default]\n        [mark <name> | mark none] [marked <name> | marked any] [gateway-down default | block]\n        [remember source | destination in <group> for <minutes> | remember nothing]\n        [app <application | category:<name>>[,<more>] | app any]\n        [site <name>[,<name>] | site any] [carried <megabytes> | any] [faster-than <kbit/s> | any]\n        [all-connections <number> | any] [addresses <number> | any] [idle-time <minutes> | default] [tracking on | off]\n        [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | until never] [note \"<text>\"]",
@@ -8808,6 +8914,17 @@
   ]
  },
  {
+  "Path": "add malware-exception",
+  "Help": "Have a sign not count: of a device, of a kind, or about a name or an address",
+  "Usage": "[device <name | address | network | any>] [sign <kind | any>] [what <name | address | any>] [until <17:30 | 2h | 3d | 2026-12-31> | never] [note <text>]",
+  "More": "For something that looks like malware and is not, such as a monitoring program that calls every minute. Name at least a device, a sign or what it is about; a name covers the names below it.",
+  "Level": "edit",
+  "Examples": [
+   "add malware-exception device nas-1 sign calls what backup.example.com note \"Backup\"",
+   "add malware-exception sign alert what 203.0.113.7 until 7d"
+  ]
+ },
+ {
   "Path": "add wifi-user",
   "Help": "A person who joins a Wi-Fi network with their own name and password",
   "Usage": "<network> <name> password <password> [note \"<text>\"]",
@@ -9803,6 +9920,16 @@
   "Level": "edit",
   "Examples": [
    "remove app-exception 2"
+  ]
+ },
+ {
+  "Path": "remove malware-exception",
+  "Help": "A sign that does not count",
+  "Usage": "<number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove malware-exception 1"
   ]
  },
  {
