@@ -217,8 +217,8 @@
   "Examples": []
  },
  {
-  "Path": "show blocked-threats",
-  "Help": "What the intrusion engine and application control blocked or noted",
+  "Path": "show alerts",
+  "Help": "The alerts of the intrusion engine and application control, one by one",
   "Usage": "[find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -543,7 +543,15 @@
  },
  {
   "Path": "show settings blocked-threats",
-  "Help": "The record of alerts: how many, how long",
+  "Help": "Blocked threats: what is recorded and for how long, how something is let through, messages",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show settings alerts",
+  "Help": "The record of the intrusion engine's alerts: how many, how long",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -3306,6 +3314,30 @@
   ]
  },
  {
+  "Path": "show blocked",
+  "Help": "What was blocked, protection by protection; the things one of them blocked; or the devices",
+  "Usage": "[<protection> | devices] [in | out] [threats | policy] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "One row for each protection: in is what was tried from outside, out what your devices asked for. With the name of a protection, what it blocked and why, the most first. threats are attacks and harmful things, policy what your own rules refuse.",
+  "Level": "view",
+  "Examples": [
+   "show blocked",
+   "show blocked intel range 7d  # what the threat feeds blocked",
+   "show blocked devices threats range 30d  # look at these devices",
+   "show blocked out example.com  # who asked for it, and what blocked it"
+  ]
+ },
+ {
+  "Path": "show let-through",
+  "Help": "Everything the protections let through as an exception",
+  "Usage": "[<protection>]",
+  "More": "The exceptions of every protection in one list. The first column is the name for reset let-through.",
+  "Level": "view",
+  "Examples": [
+   "show let-through",
+   "show let-through intel"
+  ]
+ },
+ {
   "Path": "show openvpn-sessions",
   "Help": "Who is connected to the OpenVPN servers",
   "Usage": "[find <text>] [count] [as json]",
@@ -3541,8 +3573,8 @@
   "Examples": []
  },
  {
-  "Path": "reset blocked-threats",
-  "Help": "Empty the record of alerts",
+  "Path": "reset alerts",
+  "Help": "Empty the record of the intrusion engine's alerts",
   "Usage": "",
   "More": "",
   "Level": "admin",
@@ -3694,6 +3726,16 @@
   "Level": "admin",
   "Examples": [
    "reset block-address 198.51.100.7"
+  ]
+ },
+ {
+  "Path": "reset let-through",
+  "Help": "Have something blocked again, in the draft",
+  "Usage": "<name from show let-through>",
+  "More": "show let-through has the names.",
+  "Level": "edit",
+  "Examples": [
+   "reset let-through intel:203.0.113.7"
   ]
  },
  {
@@ -5374,6 +5416,30 @@
   ]
  },
  {
+  "Path": "run why-blocked",
+  "Help": "Why something is blocked for a device, and which protection blocks it",
+  "Usage": "<device> to <site | address> [port <n>]",
+  "More": "The firewall looks at the device, the name, the rules, the protections and the line in order, and says which one stops it. The port is 443 unless you name one.",
+  "Level": "view",
+  "Examples": [
+   "run why-blocked 192.168.2.50 to example.com",
+   "run why-blocked \"Meeting room TV\" to 203.0.113.7 port 8443"
+  ]
+ },
+ {
+  "Path": "run let-through",
+  "Help": "Put an exception in the draft, in the protection that blocks it",
+  "Usage": "<site | address | application | rule> [by <protection>] [for <device>] [on <web site>] [until <17:30 | 2h | 3d | 2026-12-31> | never] [note <text>]",
+  "More": "Without by, the firewall finds what blocks it for that device. The exception is kept by the protection itself, so some hold for every device and some have no end: the answer says so. intrusion and waf take the number of a rule; waf also needs the web site.",
+  "Level": "edit",
+  "Examples": [
+   "run let-through example.com for 192.168.2.50 until 2h note \"Asked by the office\"",
+   "run let-through 203.0.113.7 by intel until 7d",
+   "run let-through 2010935 by intrusion  # the rule only warns from now on",
+   "run let-through 7001 by waf on shop.example.com"
+  ]
+ },
+ {
   "Path": "run openvpn-disconnect",
   "Help": "Cut one OpenVPN user or session off now",
   "Usage": "<user> | <session number>",
@@ -5907,8 +5973,16 @@
  },
  {
   "Path": "change blocked-threats",
-  "Help": "The record of alerts: how many, how long",
+  "Help": "Blocked threats: what is recorded and for how long, how something is let through, messages",
   "Usage": "<setting> <value>     (\"show settings blocked-threats draft\" lists the settings)",
+  "More": "",
+  "Level": "edit",
+  "Examples": []
+ },
+ {
+  "Path": "change alerts",
+  "Help": "The record of the intrusion engine's alerts: how many, how long",
+  "Usage": "<setting> <value>     (\"show settings alerts draft\" lists the settings)",
   "More": "",
   "Level": "edit",
   "Examples": []
@@ -7807,7 +7881,7 @@
   "Path": "add suppression",
   "Help": "An intrusion rule that raises no alert",
   "Usage": "<rule number> [source <address> | destination <address>] [note \"<text>\"]",
-  "More": "For a rule that keeps raising false alarms. show blocked-threats has the rule numbers.",
+  "More": "For a rule that keeps raising false alarms. show alerts has the rule numbers.",
   "Level": "edit",
   "Examples": [
    "add suppression 2010935  # for everyone",

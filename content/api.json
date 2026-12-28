@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-28T17:40:19.1181216Z",
+     "created": "2026-12-28T18:43:18.6353184Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-28T17:40:19.1181216Z",
+     "passwordChanged": "2026-12-28T18:43:18.6353184Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3311,7 +3311,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-28T17:40:19Z",
+   "now": "2026-12-28T18:43:18Z",
    "running": {
     "list": []
    },
@@ -6795,7 +6795,7 @@
    "interfaces": [],
    "leases": [],
    "managed": false,
-   "minute": 1060,
+   "minute": 1123,
    "presets": [
     {
      "categories": [
@@ -6890,7 +6890,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-28T17:40:19Z",
+   "now": "2026-12-28T18:43:18Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7259,7 +7259,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-28T17:40:19Z",
+   "now": "2026-12-28T18:43:18Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7366,7 +7366,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-28T17:40:19Z",
+   "now": "2026-12-28T18:43:18Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11593,7 +11593,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-28T17:40:19.1181216Z",
+   "passwordChanged": "2026-12-28T18:43:18.6353184Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -12921,6 +12921,172 @@
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/blocked",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/blocked/download",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/blocked/let",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "hows": [
+    {
+     "by": "intel",
+     "ends": true,
+     "note": true,
+     "page": "/threats/intel?tab=exceptions",
+     "saved": "an exception of Threat intelligence",
+     "takes": "address",
+     "who": ""
+    },
+    {
+     "by": "intrusion",
+     "ends": false,
+     "note": true,
+     "page": "/threats?tab=rules",
+     "saved": "a single rule that warns and no longer blocks",
+     "takes": "rule",
+     "who": ""
+    }
+   ],
+   "items": [],
+   "profiles": []
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/blocked/let",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/threats/blocked/let",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/blocked/settings",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "draft": {
+    "configured": true,
+    "end": "day",
+    "for": "device",
+    "geoip": true,
+    "keepCounts": 365,
+    "keepLines": 90,
+    "maxLines": 500000,
+    "names": true,
+    "needNote": false,
+    "rules": true,
+    "skipAds": false,
+    "skipNoise": true,
+    "summary": "week",
+    "tellAgain": "day",
+    "tellDevice": true,
+    "tellEnds": false,
+    "tellMore": true
+   },
+   "kept": {
+    "bytes": 0,
+    "lines": 0,
+    "oldest": ""
+   },
+   "limits": {
+    "keepCounts": 1825,
+    "keepLines": 365,
+    "maxLines": 5000000,
+    "minLines": 10000
+   },
+   "problem": "",
+   "running": {
+    "configured": true,
+    "end": "day",
+    "for": "device",
+    "geoip": true,
+    "keepCounts": 365,
+    "keepLines": 90,
+    "maxLines": 500000,
+    "names": true,
+    "needNote": false,
+    "rules": true,
+    "skipAds": false,
+    "skipNoise": true,
+    "summary": "week",
+    "tellAgain": "day",
+    "tellDevice": true,
+    "tellEnds": false,
+    "tellMore": true
+   }
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/threats/blocked/settings",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/blocked/thing",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/blocked/things",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/blocked/why",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -15818,7 +15984,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-28T17:40:25Z",
+   "at": "2026-12-28T18:43:18Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -16473,7 +16639,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd6b:4857:cbe5:1::1/64",
+    "address6": "fdd3:7b24:4fbf:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

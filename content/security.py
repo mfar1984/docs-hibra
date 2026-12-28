@@ -167,3 +167,31 @@ THREATINTEL = ch('Block known bad addresses', 'Feeds list addresses of attackers
         ['Records', 'Which way is listed one by one, and how long blocks and counts are kept. Both ways are always counted.'],
         ['Messages', 'Tell you when a device reaches for a listed address, when a feed fails three times, or when it suddenly doubles or halves.']]],
     ['note', 'In offline mode no feed is fetched. The lists that are here stay in use, and the firewall\'s own list comes with System > Updates.'])
+
+# internal/config/threats_blocked.go, internal/blocked, internal/api/threats_blocked.go and threats_blocked_let.go.
+BLOCKED = ch('See what was blocked, and let it through', 'Every protection blocks for its own reason. One page says what was blocked, which device it was, and which protection did it.',
+    ['h', 'Read the page'],
+    ['p', 'Security > Blocked threats has one row for each protection. Press a row for what it blocked, those blocked most first, and press one of these for its details: the reason, the service asked for, and the devices.'],
+    ['table', ['Kind', 'What it is'], [
+        ['Threat', 'Attacks and harmful things, stopped by threat intelligence, intrusion detection, DNS protection, the antivirus and the like.'],
+        ['Policy', 'What your own choices refuse: firewall rules, GeoIP, application control, the web filter and DNS categories.']]],
+    ['p', 'Inbound is what was tried from outside, and most of it is the ordinary noise of the internet. Outbound is what a device of yours asked for. An outbound threat deserves a look: something on that device may have asked for it.'],
+    ['p', 'The charts follow the period exactly. The lists hold whole days.'],
+    ['h', 'Find out why something does not open'],
+    ['steps', [
+        ['Press Why is it blocked?', 'It is above the table.'],
+        ['Choose the device and enter the site or address', 'The firewall goes through the name, the rules and the protections in order, as it does for a real connection.'],
+        ['Read the answer', 'It names the protection that stops it and the reason, and what was blocked for that device in the last 7 days.']]],
+    ['h', 'Let it through'],
+    ['p', 'Press Let it through in the answer or in the details of something blocked. Say for whom and until when, then Apply changes. The exception is kept by the protection that blocked it, so its own page shows it too.'],
+    ['p', 'Some protections make exceptions for every device only, and some have none that end by themselves. The window offers what the protection can do.'],
+    ['p', 'The Let through tab lists the exceptions of every protection. Block again takes one away.'],
+    ['note', 'Letting something through one protection does not open it in the others. Ask Why is it blocked? again when it still does not open.'],
+    ['h', 'Settings'],
+    ['table', ['Setting', 'What it does'], [
+        ['Records', 'For how many days each block and the counts are kept, and the most lines of all. The oldest go first.'],
+        ['What is written', 'Threats always are. What firewall rules, GeoIP, and applications, sites and names refuse can be left out.'],
+        ['Leave out', 'Advertising and tracking names, and single tries from the internet that reach no service.'],
+        ['Let through', 'What the window starts with, and whether a note must be written.'],
+        ['Messages', 'Tell you when a device inside is stopped as a threat, when a device is blocked more than usual, or when something let through ends. A summary can come each day or each week.']]],
+    ['p', 'These settings change what is written, never what is blocked.'])

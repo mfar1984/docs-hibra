@@ -325,7 +325,7 @@
   <url><loc>https://docs.hibra.org/cli/topics/threat-protection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-mail/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-intrusion/</loc></url>
-  <url><loc>https://docs.hibra.org/cli/commands/show-blocked-threats/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-alerts/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-threat-intel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-web-filter/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-antivirus/</loc></url>
@@ -345,6 +345,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-inspection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-rulesets/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-blocked-threats/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-settings-alerts/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-web-log/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-web-flood/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-site-flood/</loc></url>
@@ -398,9 +399,11 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-app-of/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-threat-addresses/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-threat-blocks/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-blocked/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-let-through/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vulnerabilities/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attack-sim/</loc></url>
-  <url><loc>https://docs.hibra.org/cli/commands/reset-blocked-threats/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/reset-alerts/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-web-flood/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-site-flood/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-infected/</loc></url>
@@ -408,8 +411,11 @@
   <url><loc>https://docs.hibra.org/cli/commands/reset-block/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-refused-certificate/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-web-log/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/reset-let-through/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-use-country-database/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-set-protection/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-why-blocked/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-let-through/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-renew/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-scan/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-shield/</loc></url>
@@ -426,6 +432,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-inspection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-rulesets/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-blocked-threats/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-alerts/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-web-log/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-web-flood/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-site-flood/</loc></url>
@@ -1234,6 +1241,7 @@
   <url><loc>https://docs.hibra.org/how-to/find-and-stop-intrusions/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/control-applications/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/block-known-bad-addresses/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/see-what-was-blocked-and-let-it-through/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>
