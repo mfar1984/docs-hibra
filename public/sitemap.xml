@@ -327,7 +327,6 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-intrusion/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-alerts/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-threat-intel/</loc></url>
-  <url><loc>https://docs.hibra.org/cli/commands/show-web-filter/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-antivirus/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-inspection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-rulesets/</loc></url>
@@ -380,6 +379,9 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-protection-levels/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-protection-history/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-security-chart/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-web-filter/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-web-rules/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-web-blocks/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ruleset/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-intrusion-debug/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-country-blocks/</loc></url>
@@ -415,6 +417,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/reset-web-log/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-let-through/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-infected/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-move-web-filter/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-test-web-address/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-use-country-database/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-set-protection/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-why-blocked/</loc></url>
@@ -454,7 +458,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-threat-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-waf-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-security-profile/</loc></url>
-  <url><loc>https://docs.hibra.org/cli/commands/change-web-category/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-web-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-own-app/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-intrusion-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-app-exception/</loc></url>
@@ -498,6 +502,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-app-exception/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-on-web-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-threat-feed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-country-policy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-waf-rule/</loc></url>
@@ -514,6 +519,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-honeypot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-app-exception/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/turn-off-web-rule/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-threat-feed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-country-policy/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-waf-rule/</loc></url>
@@ -1257,6 +1263,7 @@
   <url><loc>https://docs.hibra.org/how-to/block-known-bad-addresses/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-was-blocked-and-let-it-through/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/find-an-infected-device-and-isolate-it/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/hold-every-device-to-its-profile-with-the-web-filter/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>

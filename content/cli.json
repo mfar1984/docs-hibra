@@ -233,14 +233,6 @@
   "Examples": []
  },
  {
-  "Path": "show web-filter",
-  "Help": "The web filter",
-  "Usage": "[find <text>] [count] [as json]",
-  "More": "",
-  "Level": "view",
-  "Examples": []
- },
- {
   "Path": "show antivirus",
   "Help": "Gateway antivirus",
   "Usage": "[find <text>] [count] [as json]",
@@ -503,7 +495,7 @@
  },
  {
   "Path": "show settings web-filter",
-  "Help": "The web filter: who it applies to, safe search, the block page",
+  "Help": "The web filter: how it refuses, connections that hide their name, how long blocks are kept, messages, the block page",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -2991,6 +2983,39 @@
   ]
  },
  {
+  "Path": "show web-filter",
+  "Help": "The web filter: what it holds for each profile, and what it refused today",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Which profiles it holds and what each blocks. Own DNS is the number of devices today that had the address of a blocked site from another resolver than the firewall's, and were refused by the name in the connection.",
+  "Level": "view",
+  "Examples": [
+   "show web-filter"
+  ]
+ },
+ {
+  "Path": "show web-rules",
+  "Help": "The web filter's rules for parts of a site, in their order",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "In the order they are read, with how often each matched today.",
+  "Level": "view",
+  "Examples": [
+   "show web-rules"
+  ]
+ },
+ {
+  "Path": "show web-blocks",
+  "Help": "What the web filter blocked and logged, one by one",
+  "Usage": "[blocked | logged] [profile <profile>] [device <device | address>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "What was refused and what was only logged. The whole address is there where the firewall saw it: plain HTTP through the web proxy, and HTTPS it opens. Words that are left over are looked for in the device, the address and the reason.",
+  "Level": "view",
+  "Examples": [
+   "show web-blocks",
+   "show web-blocks profile kids range 7d",
+   "show web-blocks logged device laptop-3 last 20",
+   "show web-blocks between 2026-12-01 2026-12-07 casino"
+  ]
+ },
+ {
   "Path": "show held-mail",
   "Help": "Mail the mail filter holds, or that waits",
   "Usage": "[find <text>] [count] [as json]",
@@ -5258,6 +5283,28 @@
   ]
  },
  {
+  "Path": "run move-web-filter",
+  "Help": "Put what the web filter blocks for everyone into profiles",
+  "Usage": "<profile>[,<profile>] | all",
+  "More": "The web filter once had categories and sites of its own, for every device. They hold until they are moved: each profile named then blocks them as its own. Who was filtered, when, and types of reply are not kept; a device without a profile is no longer filtered. This changes the draft: apply makes it real.",
+  "Level": "edit",
+  "Examples": [
+   "run move-web-filter all",
+   "run move-web-filter kids,guests"
+  ]
+ },
+ {
+  "Path": "run test-web-address",
+  "Help": "What the web filter does with an address, for one device or any",
+  "Usage": "<address> [<device | address>]",
+  "More": "Nothing is fetched and nothing is written down. With a device, its profile counts.",
+  "Level": "edit",
+  "Examples": [
+   "run test-web-address https://games.example.com",
+   "run test-web-address example.com/games laptop-3"
+  ]
+ },
+ {
   "Path": "run held-mail",
   "Help": "Pass held mail on, delete it, or teach the filter with it",
   "Usage": "release | delete | good | spam <ID>[,<ID>]",
@@ -6035,11 +6082,13 @@
  },
  {
   "Path": "change web-filter",
-  "Help": "The web filter: who it applies to, safe search, the block page",
+  "Help": "The web filter: how it refuses, connections that hide their name, how long blocks are kept, messages, the block page",
   "Usage": "<setting> <value>     (\"show settings web-filter draft\" lists the settings)",
-  "More": "The web filter's settings by their names; show settings web-filter draft lists them. blockPage.name is the name the block page is shown under over HTTPS: a name of the firewall's that a certificate in Services > Certificates covers. With \"\" the page is shown at its own address, without encryption. A site refused inside HTTPS still shows the browser's own error, whatever is chosen here: only a device that asks over plain HTTP can be sent to the page.",
+  "More": "The web filter's settings by their names; show settings web-filter draft lists them. refuse is end or drop: how a refused connection ends. unnamed is log, pass or block: what happens to a connection that hides the name of its site, from a device whose profile blocks something. keepDays is how long blocks are kept. alertPerHour sends a message when one device is blocked more often than that in an hour, 0 for none. blockPage.name is the name the block page is shown under over HTTPS: a name of the firewall's that a certificate in Services > Certificates covers. With \"\" the page is shown at its own address, without encryption. A site refused inside HTTPS still shows the browser's own error, whatever is chosen here: only a device that asks over plain HTTP can be sent to the page.",
   "Level": "edit",
   "Examples": [
+   "change web-filter unnamed block",
+   "change web-filter alertPerHour 200",
    "change web-filter blockPage.name firewall.example.com",
    "change web-filter blockPage.name \"\"",
    "change web-filter blockPage.contact \"the IT office\""
@@ -7614,11 +7663,12 @@
  {
   "Path": "change device-group",
   "Help": "Rename a group of devices, give it a filtering profile, or give its devices fixed addresses",
-  "Usage": "<name> name \"<text>\" | note \"<text>\" | profile <profile> | profile none | profile default | fixed-addresses",
-  "More": "A group's profile follows the hardware address of each device. fixed-addresses gives each the address it has now for good, as a static lease. profile none is no filtering, profile default takes the group's own profile away.",
+  "Usage": "<name> name \"<text>\" | note \"<text>\" | profile <profile> [move] | profile none | profile default | fixed-addresses",
+  "More": "A group's profile follows the hardware address of each device. fixed-addresses gives each the address it has now for good, as a static lease. profile none is no filtering, profile default takes the group's own profile away. A device gets its profile from one group only: with move, the group's devices leave the other groups that give one.",
   "Level": "edit",
   "Examples": [
    "change device-group kids profile children",
+   "change device-group kids profile children move",
    "change device-group kids fixed-addresses",
    "change device-group kids name \"The children\""
   ]
@@ -7641,15 +7691,15 @@
   ]
  },
  {
-  "Path": "change web-category",
-  "Help": "Block, log or allow a category in the web filter",
-  "Usage": "<category> block | log | allow",
-  "More": "The categories are those of Profiles > Categories. Keywords and file types are plain settings: change web-filter keywords a,b.",
+  "Path": "change web-rule",
+  "Help": "A rule of the web filter, and its place",
+  "Usage": "<what> [block | log | allow] [profile <profile> | all] [until <time> | <how long> | never] [note \"<text>\"] [place <number>]",
+  "More": "By its number in \"show web-rules\" or by what it matches. place moves it: the first rule that matches decides. What it matches cannot be changed: remove it and add another.",
   "Level": "edit",
   "Examples": [
-   "change web-category adult block",
-   "change web-category social log",
-   "change web-category social allow"
+   "change web-rule casino log",
+   "change web-rule 3 place 1  # read first",
+   "change web-rule 2 profile all until never"
   ]
  },
  {
@@ -8161,11 +8211,12 @@
  {
   "Path": "add device-group-member",
   "Help": "A device in a group of devices",
-  "Usage": "<group> <hardware address>",
-  "More": "",
+  "Usage": "<group> <hardware address> [move]",
+  "More": "A device gets its filtering profile from one group only. move takes it out of the other groups that give it a profile, and takes a profile of its own away; groups without a profile keep it. The same line settles a device that was in two such groups.",
   "Level": "edit",
   "Examples": [
-   "add device-group-member kids 52:54:00:12:34:56"
+   "add device-group-member kids 52:54:00:12:34:56",
+   "add device-group-member kids 52:54:00:12:34:56 move  # and out of the group that gave its profile before"
   ]
  },
  {
@@ -8825,13 +8876,15 @@
  },
  {
   "Path": "add web-rule",
-  "Help": "A site the web filter blocks or allows",
-  "Usage": "<domain | domain/path> block | allow [note \"<text>\"]",
-  "More": "The new rule goes first: the first that matches decides. A name covers every name under it. A path is seen only where the web proxy opens the connection.",
+  "Help": "A part of a site the web filter blocks, logs or allows",
+  "Usage": "<what> [match start | keyword | pattern | path-pattern | file] block | log | allow [profile <profile> | all] [until <time> | <how long> | never] [note \"<text>\"]",
+  "More": "For a part of a site; a whole site or a category belongs in the profiles (add domain-rule, change profile <profile> block <category>). The first rule that matches decides, before the profiles, and a new one goes first. match says what it looks for: start is the beginning of an address, keyword a word anywhere in it, pattern a regular expression over the whole address (path-pattern over its path), file the endings of files. Without match, something with / is a start and a single word a keyword. In HTTPS only the name of the site is read, so only keywords in the name match there, unless the firewall opens the device's HTTPS.",
   "Level": "edit",
   "Examples": [
-   "add web-rule games.example.com block",
-   "add web-rule example.com allow note \"Our supplier\""
+   "add web-rule example.com/games block profile kids",
+   "add web-rule casino block  # any address with this word",
+   "add web-rule exe,msi,scr match file block profile kids",
+   "add web-rule example.com/games/chess allow until 2h note \"Club\""
   ]
  },
  {
@@ -9855,11 +9908,12 @@
  {
   "Path": "remove web-rule",
   "Help": "A rule of the web filter",
-  "Usage": "<domain | domain/path>",
+  "Usage": "<number | what>",
   "More": "",
   "Level": "edit",
   "Examples": [
-   "remove web-rule games.example.com"
+   "remove web-rule 2",
+   "remove web-rule casino"
   ]
  },
  {
@@ -10056,11 +10110,11 @@
   "Path": "turn on web-filter",
   "Help": "The web filter",
   "Usage": "",
-  "More": "It blocks sites by category, name and keyword for every device on the LANs. It needs no web proxy and no certificate; paths and file types do.",
+  "More": "It refuses by the name in the connection what each profile blocks, also for a device that asks another resolver or knows the address already. It needs no web proxy and no certificate; rules for parts of a site and the block page inside HTTPS do.",
   "Level": "edit",
   "Examples": [
    "turn on web-filter",
-   "show web-filter  # what it blocks and what it sees"
+   "show web-filter  # what it holds and what it reads"
   ]
  },
  {
@@ -10299,6 +10353,16 @@
   "Level": "edit",
   "Examples": [
    "turn on app-exception 2"
+  ]
+ },
+ {
+  "Path": "turn on web-rule",
+  "Help": "A rule of the web filter",
+  "Usage": "<number | what>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "turn on web-rule 2"
   ]
  },
  {
@@ -11148,6 +11212,17 @@
   "Level": "edit",
   "Examples": [
    "turn off app-exception 2"
+  ]
+ },
+ {
+  "Path": "turn off web-rule",
+  "Help": "A rule of the web filter",
+  "Usage": "<number | what>",
+  "More": "The rule stays in the list and does nothing.",
+  "Level": "edit",
+  "Examples": [
+   "turn off web-rule 2",
+   "turn off web-rule casino"
   ]
  },
  {

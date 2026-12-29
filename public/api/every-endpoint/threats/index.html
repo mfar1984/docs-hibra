@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/threats/">
 <meta property="og:title" content="Security - API - HibraOS documentation"><meta property="og:description" content="Intrusion prevention, web filter, antivirus, attacks and floods, and every security event. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/threats/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?bb42d3fb18">
-<script src="/docs.js?bb42d3fb18" defer></script>
+<link rel="stylesheet" href="/docs.css?f8d6a080ee">
+<script src="/docs.js?f8d6a080ee" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -1736,7 +1736,7 @@
   &quot;list&quot;: [],
   &quot;thresholds&quot;: []
  }
-}</pre></details><h2 id="webfilter">Web filter</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>preview</code><small>See what it would change, without changing it. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>test</code><small>Try it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/webfilter answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="webfilter">Web filter</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>blocks</code><small>Read blocks. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>blocks/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>move</code><small>Move it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>preview</code><small>See what it would change, without changing it. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>profile/<wbr><u>{id}</<wbr>u></code><small>Read one. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>test</code><small>Try it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/webfilter answers on a new firewall</summary><pre>{
  &quot;active&quot;: false,
  &quot;blocks&quot;: {
   &quot;blocked&quot;: 0,
@@ -1771,7 +1771,9 @@
  ],
  &quot;defaultBody&quot;: &quot;&lt;main&gt;\n{{#logo}}{{logo}}\n{{/logo}}&lt;div class=\&quot;rail\&quot;&gt;\n&lt;h1&gt;This page is blocked by the firewall&lt;/h1&gt;\n&lt;p&gt;{{reason}}&lt;/p&gt;\n&lt;/div&gt;\n&lt;dl&gt;\n&lt;dt&gt;Address&lt;/dt&gt;\n&lt;dd ...&quot;,
  &quot;defaultStyle&quot;: &quot;body { margin: 0; background: #f4f5f7; color: #1d2330; font: 15px/1.5 system-ui, -apple-system, \&quot;Segoe UI\&quot;, sans-serif; }\nmain { max-width: 560px; margin: 64px ...&quot;,
+ &quot;devices&quot;: [],
  &quot;draft&quot;: {
+  &quot;alertPerHour&quot;: 0,
   &quot;blockPage&quot;: {
    &quot;body&quot;: &quot;&quot;,
    &quot;contact&quot;: &quot;&quot;,
@@ -1790,8 +1792,10 @@
    &quot;mimeTypes&quot;: [],
    &quot;presets&quot;: []
   },
+  &quot;keepDays&quot;: 30,
   &quot;keywords&quot;: [],
   &quot;maxNames&quot;: 1000000,
+  &quot;refuse&quot;: &quot;end&quot;,
   &quot;rules&quot;: [],
   &quot;safeSearch&quot;: {
    &quot;youtube&quot;: &quot;off&quot;
@@ -1800,6 +1804,7 @@
    &quot;enabled&quot;: false,
    &quot;windows&quot;: []
   },
+  &quot;unnamed&quot;: &quot;log&quot;,
   &quot;who&quot;: {
    &quot;exempt&quot;: [],
    &quot;scope&quot;: &quot;everyone&quot;,
@@ -1813,6 +1818,7 @@
   &quot;proxy&quot;: false
  },
  &quot;dryRun&quot;: false,
+ &quot;everybody&quot;: false,
  &quot;files&quot;: {
   &quot;config&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Web filter (THR-11). squid.conf includes this file after the proxy&#x27;s safety rules ...&quot;,
   &quot;lists&quot;: &quot;&quot;,
@@ -1820,6 +1826,7 @@
   &quot;tls&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Web filter (THR-11): blocked HTTPS sites, opened for the block page. The inspection ...&quot;,
   &quot;tmpfiles&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Web filter (THR-11): creates each category list the proxy&#x27;s settings may name, ...&quot;
  },
+ &quot;held&quot;: [],
  &quot;here&quot;: false,
  &quot;interfaces&quot;: [],
  &quot;limits&quot;: {
@@ -1842,7 +1849,9 @@
   &quot;minKeyword&quot;: 3,
   &quot;minNames&quot;: 1000
  },
+ &quot;noProfile&quot;: 0,
  &quot;on&quot;: false,
+ &quot;opened&quot;: 0,
  &quot;pageAddress&quot;: &quot;192.0.2.80&quot;,
  &quot;pageNames&quot;: [],
  &quot;pagePort&quot;: 8447,
@@ -1896,7 +1905,9 @@
  ],
  &quot;preview&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n&lt;meta charset=\&quot;utf-8\&quot;&gt;\n&lt;meta http-equiv=\&quot;Content-Security-Policy\&quot; content=\&quot;default-src &#x27;none&#x27;; style-src ...&quot;,
  &quot;previewPage&quot;: &quot;ERR_FW_WEBFILTER_CAT_ADS&quot;,
+ &quot;problem&quot;: &quot;&quot;,
  &quot;running&quot;: {
+  &quot;alertPerHour&quot;: 0,
   &quot;blockPage&quot;: {
    &quot;body&quot;: &quot;&quot;,
    &quot;contact&quot;: &quot;&quot;,
@@ -1915,8 +1926,10 @@
    &quot;mimeTypes&quot;: [],
    &quot;presets&quot;: []
   },
+  &quot;keepDays&quot;: 30,
   &quot;keywords&quot;: [],
   &quot;maxNames&quot;: 1000000,
+  &quot;refuse&quot;: &quot;end&quot;,
   &quot;rules&quot;: [],
   &quot;safeSearch&quot;: {
    &quot;youtube&quot;: &quot;off&quot;
@@ -1925,6 +1938,7 @@
    &quot;enabled&quot;: false,
    &quot;windows&quot;: []
   },
+  &quot;unnamed&quot;: &quot;log&quot;,
   &quot;who&quot;: {
    &quot;exempt&quot;: [],
    &quot;scope&quot;: &quot;everyone&quot;,
@@ -1946,6 +1960,12 @@
   &quot;problem&quot;: &quot;&quot;
  },
  &quot;timezone&quot;: &quot;Etc/UTC&quot;,
+ &quot;today&quot;: {
+  &quot;blocked&quot;: 0,
+  &quot;logged&quot;: 0,
+  &quot;ownDns&quot;: 0,
+  &quot;rules&quot;: {}
+ },
  &quot;warnings&quot;: [],
  &quot;why&quot;: &quot;&quot;
 }</pre></details><a class="next" href="/api/every-endpoint/vpn/">Next: VPN</a></main></div>

@@ -86,7 +86,7 @@ WATCHING = ch('See what is happening now', 'Whether all is well, what the firewa
         ['What does a speed limit need?', 'Network > Traffic shaping has to be on. The limit is the first one in its list.'],
         ['What happens to its open connections when I block it?', 'They stop as soon as you apply. It still gets an address and names from the firewall.']]],
     ['h', 'Devices that are treated alike: Groups'],
-    ['p', 'Devices > Groups puts devices together, such as the cameras or the children’s phones, so that one profile, one data limit or one rule holds for all of them. A group keeps a device by its hardware address, so a new IP address changes nothing. A device can be in several groups.'],
+    ['p', 'Devices > Groups puts devices together, such as the cameras or the children’s phones, so that one profile, one data limit or one rule holds for all of them. A group keeps a device by its hardware address, so a new IP address changes nothing. A device gets its profile from one group only. It can be in several groups as long as no more than one of them has a profile.'],
     ['steps', [
         ['Press Add a group', 'Give it a name and tick its devices, or press a kind, such as Every camera, to tick them all. More can be added later.'],
         ['Press a group to open it', 'You see its profile, its data limit, the rules that name it, where else it is used, and its devices.'],
@@ -94,6 +94,7 @@ WATCHING = ch('See what is happening now', 'Whether all is well, what the firewa
         ['Press Set a limit or Add a rule', 'The limit can be for each device, or one amount they share. The rule opens in Firewall > Rules with this group as its source.'],
         ['Add or take out devices', 'Search by name, address or kind. A full hardware address adds a device the firewall has not seen yet.'],
         ['Press Apply changes', 'Every change on this page waits until then.']]],
+    ['p', 'When you add a device to a second group with a profile, or give a profile to a group whose devices already have one, a window shows what each device gets now and what it gets after. Press Move to take it out of the first group, or Cancel to leave everything as it was.'],
     ['p', 'The devices in no group stand below the table. Choose a group beside one to put it in.'],
     ['table', ['What names a group', 'Which of its devices it holds for'], [
         ['Filtering profile', 'All of them, by hardware address, whatever IPv4 or IPv6 address they have.'],
@@ -103,7 +104,8 @@ WATCHING = ch('See what is happening now', 'Whether all is well, what the firewa
         ['Cloud applications', 'All of them.']]],
     ['table', ['Question', 'Answer'], [
         ['Why does the profile reach only some devices?', 'The others are away, or an entry for the device itself or for another group decides. A phone that makes up a new hardware address for the Wi-Fi is not recognised: turn off the private address on it.'],
-        ['What does Gets another profile instead mean?', 'An entry for the device itself, or for another group listed earlier in Profiles > Who gets which profile, is stronger.'],
+        ['What does Gets another profile instead mean?', 'An entry for the device itself is stronger than its group.'],
+        ['What are the devices that the page asks about after an update?', 'They were in two groups with a profile. Until you choose one, the stricter of the two profiles holds.'],
         ['Why can I not remove a group?', 'A rule, a data limit, inspection or Cloud applications still names it. The page lists them: take the group out there first. Its profile entry goes with it by itself.'],
         ['Can application control or traffic shaping use a group?', 'They take addresses and aliases. A firewall rule can name a group and applications together.']]],
     ['h', 'How much each device used: Data usage'],

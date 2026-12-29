@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-29T00:19:02.4896979Z",
+     "created": "2026-12-29T03:20:06.4868016Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-29T00:19:02.4896979Z",
+     "passwordChanged": "2026-12-29T03:20:06.4868016Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -1013,7 +1013,9 @@
   "token": true,
   "answer": {
    "about": {},
+   "doubles": [],
    "draft": [],
+   "gets": {},
    "running": []
   }
  },
@@ -3311,7 +3313,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-29T00:19:02Z",
+   "now": "2026-12-29T03:20:06Z",
    "running": {
     "list": []
    },
@@ -6845,7 +6847,7 @@
    "listing": true,
    "listingAds": true,
    "managed": false,
-   "minute": 19,
+   "minute": 200,
    "nameCounts": {},
    "pairs": [
     {
@@ -6958,7 +6960,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-29T00:19:02Z",
+   "now": "2026-12-29T03:20:06Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7345,7 +7347,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-29T00:19:02Z",
+   "now": "2026-12-29T03:20:06Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7452,7 +7454,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-29T00:19:02Z",
+   "now": "2026-12-29T03:20:06Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11679,7 +11681,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-29T00:19:02.4896979Z",
+   "passwordChanged": "2026-12-29T03:20:06.4868016Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -15420,7 +15422,9 @@
    ],
    "defaultBody": "\u003cmain\u003e\n{{#logo}}{{logo}}\n{{/logo}}\u003cdiv class=\"rail\"\u003e\n\u003ch1\u003eThis page is blocked by the firewall\u003c/h1\u003e\n\u003cp\u003e{{reason}}\u003c/p\u003e\n\u003c/div\u003e\n\u003cdl\u003e\n\u003cdt\u003eAddress\u003c/dt\u003e\n\u003cdd ...",
    "defaultStyle": "body { margin: 0; background: #f4f5f7; color: #1d2330; font: 15px/1.5 system-ui, -apple-system, \"Segoe UI\", sans-serif; }\nmain { max-width: 560px; margin: 64px ...",
+   "devices": [],
    "draft": {
+    "alertPerHour": 0,
     "blockPage": {
      "body": "",
      "contact": "",
@@ -15439,8 +15443,10 @@
      "mimeTypes": [],
      "presets": []
     },
+    "keepDays": 30,
     "keywords": [],
     "maxNames": 1000000,
+    "refuse": "end",
     "rules": [],
     "safeSearch": {
      "youtube": "off"
@@ -15449,6 +15455,7 @@
      "enabled": false,
      "windows": []
     },
+    "unnamed": "log",
     "who": {
      "exempt": [],
      "scope": "everyone",
@@ -15462,6 +15469,7 @@
     "proxy": false
    },
    "dryRun": false,
+   "everybody": false,
    "files": {
     "config": "# Managed by fw. Edits here are overwritten when settings are applied.\n# Web filter (THR-11). squid.conf includes this file after the proxy's safety rules ...",
     "lists": "",
@@ -15469,6 +15477,7 @@
     "tls": "# Managed by fw. Edits here are overwritten when settings are applied.\n# Web filter (THR-11): blocked HTTPS sites, opened for the block page. The inspection ...",
     "tmpfiles": "# Managed by fw. Edits here are overwritten when settings are applied.\n# Web filter (THR-11): creates each category list the proxy's settings may name, ..."
    },
+   "held": [],
    "here": false,
    "interfaces": [],
    "limits": {
@@ -15491,7 +15500,9 @@
     "minKeyword": 3,
     "minNames": 1000
    },
+   "noProfile": 0,
    "on": false,
+   "opened": 0,
    "pageAddress": "192.0.2.80",
    "pageNames": [],
    "pagePort": 8447,
@@ -15545,7 +15556,9 @@
    ],
    "preview": "\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\n\u003chead\u003e\n\u003cmeta charset=\"utf-8\"\u003e\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src ...",
    "previewPage": "ERR_FW_WEBFILTER_CAT_ADS",
+   "problem": "",
    "running": {
+    "alertPerHour": 0,
     "blockPage": {
      "body": "",
      "contact": "",
@@ -15564,8 +15577,10 @@
      "mimeTypes": [],
      "presets": []
     },
+    "keepDays": 30,
     "keywords": [],
     "maxNames": 1000000,
+    "refuse": "end",
     "rules": [],
     "safeSearch": {
      "youtube": "off"
@@ -15574,6 +15589,7 @@
      "enabled": false,
      "windows": []
     },
+    "unnamed": "log",
     "who": {
      "exempt": [],
      "scope": "everyone",
@@ -15595,6 +15611,12 @@
     "problem": ""
    },
    "timezone": "Etc/UTC",
+   "today": {
+    "blocked": 0,
+    "logged": 0,
+    "ownDns": 0,
+    "rules": {}
+   },
    "warnings": [],
    "why": ""
   }
@@ -15610,7 +15632,43 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/threats/webfilter/blocks",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/webfilter/blocks/download",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/webfilter/move",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/threats/webfilter/preview",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/webfilter/profile/{id}",
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "view",
@@ -16166,7 +16224,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-29T00:19:02Z",
+   "at": "2026-12-29T03:20:06Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -16821,7 +16879,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd45:37cc:1e49:1::1/64",
+    "address6": "fd76:086d:0097:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

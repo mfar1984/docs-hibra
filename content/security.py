@@ -242,3 +242,40 @@ MALWARE = ch('Find an infected device and isolate it', 'Malware gives itself awa
         ['Messages', 'Tell you when a device is likely infected, isolated or let back, or suspected.'],
         ['Records', 'For how many days signs are kept, and a device after its last sign.']]],
     ['note', 'In a pair of firewalls each keeps its own list. Isolate the device on the other one as well.'])
+
+# internal/config/threats_webfilter.go, webfilter_profiles.go, internal/modules/webfilter, internal/sitewatch/webfilter.go,
+# internal/api/threats_webfilter.go, threats_webblocks.go.
+WEBFILTER = ch('Hold every device to its profile with the web filter', 'Profiles decide what a device may open. The web filter makes sure of it, also for a device that asks another resolver.',
+    ['h', 'Profiles and the web filter'],
+    ['p', 'What is blocked is set in one place: the profiles. Categories are in Profiles > Profiles, and whole sites in Profiles > Allowed and blocked sites. A profile works when a device asks the firewall for names. A device with a resolver of its own gets round that, and there the web filter comes in: it reads the name of the site when the connection starts, and ends the connection when the profile of the device blocks that site.'],
+    ['p', 'A new firewall has the web filter on. No proxy and no certificate is needed for the names of sites.'],
+    ['h', 'Read the page'],
+    ['p', 'Security > Web filter lists the profiles, with what each blocks, how many of its devices use a resolver of their own, and what was blocked today. Press one for its day, the sites asked for most and the devices that asked. Allow adds a site to the allowed sites of that profile.'],
+    ['p', 'The Blocked tab has every block with its device, profile and reason. Choose Custom dates for days of your own.'],
+    ['h', 'Block a part of a site'],
+    ['p', 'A profile blocks whole sites. Address rules are for a part of one.'],
+    ['steps', [
+        ['Open Address rules and press Add', 'Choose what to match, as in the table below.'],
+        ['Choose what happens, and for which profile', 'Block, only log, or allow; for one profile or for every profile. A rule can end by itself.'],
+        ['Put the rules in order', 'The first rule that matches decides. Put an exception above the rule that it is an exception to.'],
+        ['Press Save, then Apply changes', 'Test an address says what a device would get, without opening the site.']]],
+    ['table', ['Match', 'Example'], [
+        ['Start of address', 'example.com/games blocks that part and all below it. The rest of the site opens.'],
+        ['Keyword', 'casino, anywhere in the address.'],
+        ['Pattern', 'A regular expression over the whole address. Write [0-9] and not \\d.'],
+        ['File ending', 'torrent, for every address that ends in .torrent.']]],
+    ['note', 'Only the name of the site can be read in HTTPS. The part after it can be read on plain HTTP through the web proxy, and on HTTPS of devices that you chose in Encrypted traffic inspection.'],
+    ['h', 'What a person sees'],
+    ['p', 'The block page appears where the firewall can answer in the place of the site: when the device asks the firewall for names, on plain HTTP through the web proxy, and on inspected HTTPS. Elsewhere the connection ends and the browser shows its own error. Under Block page you set the contact, a note, the logo and your own design.'],
+    ['h', 'Settings'],
+    ['table', ['Setting', 'What it does'], [
+        ['Refuse by', 'End the connection, so that the browser says at once that it failed, or drop it without an answer.'],
+        ['Name cannot be read', 'What happens to a connection that hides the name of its site: let through and log, let through, or block. Blocking can stop sites that do nothing wrong.'],
+        ['Keep blocks for', 'For how many days the blocks are kept.'],
+        ['Message after', 'Tell you when one device is blocked that often in an hour.'],
+        ['Names kept, at most', 'The size of the lists in memory.']]],
+    ['h', 'Settings from an earlier version'],
+    ['p', 'The web filter once had categories of its own, for everyone. They still hold after an update, on top of the profiles. Move to Profiles puts them into the profiles that you tick, and nothing is set twice any more.'],
+    ['term', '> show web-filter\n> show web-blocks profile kids range 7d\n> add web-rule example.com/games block profile kids\n> run test-web-address https://example.com/games/one laptop-3\n> run move-web-filter all'],
+    ['h', 'What it cannot see'],
+    ['p', 'Traffic inside a VPN on the device, and the name of a site that is hidden by Encrypted Client Hello. For the first, block VPNs and proxies in the profile. For the second, Strip ECH keys in DNS keeps the name readable for devices that ask the firewall.'])
