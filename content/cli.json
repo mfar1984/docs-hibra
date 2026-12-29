@@ -511,7 +511,7 @@
  },
  {
   "Path": "show settings file-blocking",
-  "Help": "File blocking: kinds refused, disguised programs, the service asked, exceptions",
+  "Help": "File blocking: kinds blocked for everyone, disguised programs, inside archives, larger files, the service asked, records, messages",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -1738,17 +1738,6 @@
   "Examples": [
    "show guests",
    "show guests portal 2  # only the guests of portal 2"
-  ]
- },
- {
-  "Path": "show files",
-  "Help": "The files that passed the web proxy or were refused, newest first",
-  "Usage": "[blocked] [find <text>] [count] [as json]",
-  "More": "Only what the web proxy can see. The long word at the end of a line is the file's SHA-256: add refused-file and add allowed-file take it.",
-  "Level": "view",
-  "Examples": [
-   "show files",
-   "show files blocked find invoice"
   ]
  },
  {
@@ -3456,6 +3445,53 @@
   "Examples": [
    "show antivirus-exceptions",
    "show antivirus-exceptions draft"
+  ]
+ },
+ {
+  "Path": "show file-kinds",
+  "Help": "Every kind of file: allowed or blocked for everyone, the profiles that differ, and how many passed or were blocked",
+  "Usage": "[range 1h | 24h | 7d | 30d] [between <day> <day>]",
+  "More": "What each kind does for everyone, and the profiles that decide for themselves. Change a kind for everyone with change file-blocking block, and for one profile with change profile <name> files.",
+  "Level": "view",
+  "Examples": [
+   "show file-kinds",
+   "show file-kinds range 7d"
+  ]
+ },
+ {
+  "Path": "show files",
+  "Help": "The files that passed the web proxy or were blocked and why, newest first",
+  "Usage": "[passed | blocked | disguised] [kind <kind>] [device <name | address>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "Only what the web proxy can see. The long word at the end of a line is the file's fingerprint (SHA-256): add blocked-file and add allowed-file take it. A file in an archive is named with the archive.",
+  "Level": "view",
+  "Examples": [
+   "show files",
+   "show files blocked range 7d",
+   "show files blocked kind script",
+   "show files disguised",
+   "show files device laptop-3 invoice last 20"
+  ]
+ },
+ {
+  "Path": "show listed-files",
+  "Help": "The files that are always blocked or always allowed by their fingerprint, and how often each was seen",
+  "Usage": "[draft]",
+  "More": "With draft, what the draft has. Seen counts the files of 30 days.",
+  "Level": "view",
+  "Examples": [
+   "show listed-files",
+   "show listed-files draft"
+  ]
+ },
+ {
+  "Path": "show file-exceptions",
+  "Help": "Sites and devices whose files are let through",
+  "Usage": "[draft]",
+  "More": "Today counts the files each one held for. The state and the numbers are of the settings in use; with draft, of the draft.",
+  "Level": "view",
+  "Examples": [
+   "show file-exceptions",
+   "show file-exceptions draft"
   ]
  },
  {
@@ -5638,6 +5674,17 @@
   ]
  },
  {
+  "Path": "run check-fingerprint",
+  "Help": "What the firewall knows of a file by its fingerprint; ask has the reputation service asked too",
+  "Usage": "<SHA-256> [ask]",
+  "More": "Says whether it is in one of your lists, and what a service said of it before. With ask the service chosen in the settings is asked now; only the fingerprint goes out.",
+  "Level": "view",
+  "Examples": [
+   "run check-fingerprint 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+   "run check-fingerprint 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f ask"
+  ]
+ },
+ {
   "Path": "run openvpn-disconnect",
   "Help": "Cut one OpenVPN user or session off now",
   "Usage": "<user> | <session number>",
@@ -6149,7 +6196,7 @@
  },
  {
   "Path": "change file-blocking",
-  "Help": "File blocking: kinds refused, disguised programs, the service asked, exceptions",
+  "Help": "File blocking: kinds blocked for everyone, disguised programs, inside archives, larger files, the service asked, records, messages",
   "Usage": "<setting> <value>     (\"show settings file-blocking draft\" lists the settings)",
   "More": "",
   "Level": "edit",
@@ -7959,6 +8006,17 @@
   ]
  },
  {
+  "Path": "change file-exception",
+  "Help": "Whose files are let through",
+  "Usage": "<number> [on | off] [only <kind> | only every] [for <device> | for <site> | for any] [until <17:30 | 2h | 3d | 2026-12-31> | never] [note <text>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change file-exception 1 off",
+   "change file-exception 1 only every until never"
+  ]
+ },
+ {
   "Path": "add rule",
   "Help": "A firewall rule, last on its interface",
   "Usage": "<interface | floating> pass | block | reject | mark-only <mark> [protocol tcp | udp | tcp-udp | icmp | sctp | esp | ah | gre | igmp | pim | ospf | vrrp | any]\n        [icmp-type <kind>[,<kind>] | icmp-type any] [tcp-flags <set | none> of <looked at> | tcp-flags any]\n        [from [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | user:<name> | user-group:<name> | any>]\n        [to [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | firewall | any>]\n        [port <ports | group:<name> | any>] [from-port <ports>] [family ipv4 | ipv6 | both]\n        [to-zone <name> | to-zone any] [on <interface>[,<interface>] | on all]\n        [schedule <name> | schedule always] [gateway <name or group> | gateway default] [dscp <code point> | dscp any]\n        [connections <number> | connections any] [new-connections <number> per second | minute | hour | new-connections any]\n        [log | no-log] [protect <profile> | protect default]\n        [mark <name> | mark none] [marked <name> | marked any] [gateway-down default | block]\n        [remember source | destination in <group> for <minutes> | remember nothing]\n        [app <application | category:<name>>[,<more>] | app any]\n        [site <name>[,<name>] | site any] [carried <megabytes> | any] [faster-than <kbit/s> | any]\n        [all-connections <number> | any] [addresses <number> | any] [idle-time <minutes> | default] [tracking on | off]\n        [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | until never] [note \"<text>\"]",
@@ -8891,26 +8949,6 @@
   ]
  },
  {
-  "Path": "add refused-file",
-  "Help": "A file that is always refused, by its hash",
-  "Usage": "<SHA-256> [note \"<text>\"]",
-  "More": "show files has the SHA-256 of what was seen.",
-  "Level": "edit",
-  "Examples": [
-   "add refused-file 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f note \"Fake invoice\""
-  ]
- },
- {
-  "Path": "add allowed-file",
-  "Help": "A file that always passes, by its hash",
-  "Usage": "<SHA-256> [note \"<text>\"]",
-  "More": "It passes although its kind is refused, or a service calls it harmful.",
-  "Level": "edit",
-  "Examples": [
-   "add allowed-file 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f note \"Our own tool\""
-  ]
- },
- {
   "Path": "add category-name",
   "Help": "A name of your own that a category blocks as well",
   "Usage": "<category> <name> [<name>...]",
@@ -9073,6 +9111,38 @@
    "add antivirus-exception site updates.example.com",
    "add antivirus-exception site files.example.com for laptop-3 until 2h",
    "add antivirus-exception device 192.168.1.40 note \"Backup server\""
+  ]
+ },
+ {
+  "Path": "add file-exception",
+  "Help": "Let the files of a site or a device through",
+  "Usage": "site <name> | device <name | address | network> [only <kind> | only every] [for <device> | for <site> | for any] [until <17:30 | 2h | 3d | 2026-12-31> | never] [note <text>]",
+  "More": "A site counts with every name under it. only narrows it to one kind of file, for to one device (or a device to one site). The antivirus still scans these files.",
+  "Level": "edit",
+  "Examples": [
+   "add file-exception site updates.example.com",
+   "add file-exception site files.example.com only script for laptop-3 until 2h",
+   "add file-exception device 192.168.1.40 note \"Backup server\""
+  ]
+ },
+ {
+  "Path": "add blocked-file",
+  "Help": "A file that is always blocked, by its fingerprint",
+  "Usage": "<SHA-256> [name \"<file name>\"] [note \"<text>\"]",
+  "More": "show files has the fingerprint of what was seen.",
+  "Level": "edit",
+  "Examples": [
+   "add blocked-file 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f name \"invoice.exe\" note \"Fake invoice\""
+  ]
+ },
+ {
+  "Path": "add allowed-file",
+  "Help": "A file that always passes, by its fingerprint",
+  "Usage": "<SHA-256> [name \"<file name>\"] [note \"<text>\"]",
+  "More": "It passes although its kind is blocked, or a service calls it harmful. The antivirus still scans it.",
+  "Level": "edit",
+  "Examples": [
+   "add allowed-file 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f name \"tool.exe\" note \"Our own tool\""
   ]
  },
  {
@@ -9924,26 +9994,6 @@
   ]
  },
  {
-  "Path": "remove refused-file",
-  "Help": "Take a file off the list of refused files",
-  "Usage": "<SHA-256>",
-  "More": "",
-  "Level": "edit",
-  "Examples": [
-   "remove refused-file 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
-  ]
- },
- {
-  "Path": "remove allowed-file",
-  "Help": "Take a file off the list of allowed files",
-  "Usage": "<SHA-256>",
-  "More": "",
-  "Level": "edit",
-  "Examples": [
-   "remove allowed-file 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
-  ]
- },
- {
   "Path": "remove vpn-peer",
   "Help": "A WireGuard device or site",
   "Usage": "<name>",
@@ -10092,6 +10142,36 @@
   "Level": "edit",
   "Examples": [
    "remove antivirus-exception 1"
+  ]
+ },
+ {
+  "Path": "remove file-exception",
+  "Help": "Whose files are let through",
+  "Usage": "<number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove file-exception 1"
+  ]
+ },
+ {
+  "Path": "remove blocked-file",
+  "Help": "Take a file off the list of blocked files",
+  "Usage": "<SHA-256>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove blocked-file 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
+  ]
+ },
+ {
+  "Path": "remove allowed-file",
+  "Help": "Take a file off the list of allowed files",
+  "Usage": "<SHA-256>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove allowed-file 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
   ]
  },
  {
@@ -10911,7 +10991,8 @@
   "Level": "edit",
   "Examples": [
    "turn on file-blocking",
-   "change file-blocking block script,macro,locked  # the kinds refused"
+   "change file-blocking block script,macro,locked  # the kinds blocked for everyone",
+   "change file-blocking archives on  # judge a zip by what it holds"
   ]
  },
  {
@@ -11765,7 +11846,7 @@
   "Path": "turn off file-blocking",
   "Help": "File blocking: what the files are that pass the web proxy",
   "Usage": "",
-  "More": "",
+  "More": "What a profile blocks stays blocked for its devices.",
   "Level": "edit",
   "Examples": [
    "turn off file-blocking"

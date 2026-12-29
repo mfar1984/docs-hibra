@@ -316,3 +316,37 @@ ANTIVIRUS = ch('Scan files for viruses', 'Files are held and scanned on the fire
     ['term', '> show antivirus-threats range 7d\n> show antivirus-files missed\n> add antivirus-exception site updates.example.com note Signed\n> turn off antivirus-pattern 1401\n> run test-antivirus'],
     ['h', 'What it cannot do'],
     ['p', 'It finds what its signatures know, so it does not take the place of an antivirus on the device. It does not see files that come by USB, through a VPN on the device, or over HTTPS that is not opened. Mail has a setting of its own in Services > Mail filter.'])
+
+FILES = ch('Block kinds of files', 'Programs, scripts and documents with macros are how most trouble arrives. Say which kinds may be downloaded, for everyone or for some.',
+    ['h', 'What it needs'],
+    ['steps', [
+        ['Turn on the web proxy', 'Services > Web proxy, for the networks the devices are in. Files are read as they pass it.'],
+        ['Choose the devices to look into over HTTPS', 'Security > Encrypted traffic inspection, Inspect. Most of the web is HTTPS, and files over HTTPS are read only for the devices chosen there.'],
+        ['Turn on File blocking', 'Security > File blocking > Settings. Then Save and Apply changes.']]],
+    ['h', 'Choose the kinds'],
+    ['p', 'The Kinds tab has one row for each of 11 kinds. Set each to Allow or Block for everyone. The firewall reads the file itself, so calling a program photo.jpg does not help.'],
+    ['p', 'Block the usual ones is a good start for an office: scripts and shortcuts, Office documents with macros, and disk images. Few people need to download these, and many attacks use them. Blocking Windows programs also stops updates that programs fetch over plain HTTP: let their sites through under Exceptions.'],
+    ['p', 'Open a row to see what was blocked, from which sites and for which devices. Let through, beside a device, makes an exception for that device and that kind.'],
+    ['note', 'A profile can differ: children may not download programs while everyone else may. Set it in Profiles, under Files. The Kinds tab shows which profiles differ. What a profile blocks is blocked even when File blocking is off for everyone.'],
+    ['h', 'What is checked as well'],
+    ['table', ['Check', 'What it blocks'], [
+        ['Disguised programs', 'A program that says it is a picture or a document, such as photo.jpg or invoice.pdf.exe.'],
+        ['Fingerprints always blocked', 'The exact files you listed, whatever they are called.'],
+        ['Reputation service', 'Files a service knows as harmful. Nobody is asked until you choose one. Only the fingerprint is sent, never the file.'],
+        ['Larger files', 'Files larger than the firewall reads whole, when you choose Block. Otherwise they are judged by their beginning.']]],
+    ['h', 'Find out why a file was blocked'],
+    ['p', 'The Files tab lists files one by one. Choose a line to see what the file really is, why it was blocked and who decided. From there, Let it through makes an exception for the site, and Always allow this file lists its fingerprint.'],
+    ['p', 'Check a file tells you in advance: choose a file and who it is for. It is read on the firewall and not kept.'],
+    ['h', 'Files known by their fingerprint'],
+    ['p', 'A fingerprint (SHA-256, SHA-1 or MD5) belongs to one exact file. In the Fingerprints tab, add one by typing it or by choosing the file, or import a list with one on each line. Each list holds up to 5,000. When a file changes, so does its fingerprint.'],
+    ['h', 'The order'],
+    ['p', 'The first of these that decides counts: exceptions, fingerprints, disguised programs, the profile and then everyone, the reputation service. What passes still goes to the gateway antivirus, when it is on.'],
+    ['h', 'Settings'],
+    ['table', ['Setting', 'What it does'], [
+        ['Inside archives', 'A zip, tar, gz or bz2 file is judged by the files in it, also when it is in another archive.'],
+        ['Read whole, up to', 'Up to this size a file is held until all of it is read. A larger number needs more disk and more patience.'],
+        ['Keep records for', 'From 1 to 365 days.'],
+        ['Files that pass', 'Written down one by one, or only counted. Video and sound are always only counted.']]],
+    ['term', '> show file-kinds range 7d\n> show files blocked\n> add blocked-file 9f2c41d077ab03e19f2c41d077ab03e19f2c41d077ab03e19f2c41d077ab03e1 name crack-tool.exe\n> add file-exception site updates.example.com only windows note Updates\n> show file-exceptions'],
+    ['h', 'What it does not see'],
+    ['p', 'Files that come by USB, through a VPN on the device, or over HTTPS that is not opened. Mail has a setting of its own in Services > Mail filter. Archives such as rar and 7z are not looked into: block archives, or the ones with a password, where that matters.'])

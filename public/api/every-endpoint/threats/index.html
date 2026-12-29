@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/threats/">
 <meta property="og:title" content="Security - API - HibraOS documentation"><meta property="og:description" content="Intrusion prevention, web filter, antivirus, attacks and floods, and every security event. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/threats/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?3d95cfdc56">
-<script src="/docs.js?3d95cfdc56" defer></script>
+<link rel="stylesheet" href="/docs.css?5e5b5c930c">
+<script src="/docs.js?5e5b5c930c" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -772,10 +772,12 @@
   &quot;unparsed&quot;: 0
  },
  &quot;why&quot;: &quot;There is no reader of the engine&#x27;s alerts on this server.&quot;
-}</pre></details><h2 id="files">Files</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>check</code><small>Check it now. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>seen</code><small>Read seen. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/files answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="files">Files</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>check</code><small>Check it now. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>kinds</code><small>Read kinds. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>known</code><small>Known. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>list</code><small>Read list. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>list/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/files answers on a new firewall</summary><pre>{
  &quot;antivirusOn&quot;: false,
+ &quot;devices&quot;: [],
  &quot;draft&quot;: {
   &quot;allowHashes&quot;: [],
+  &quot;archives&quot;: true,
   &quot;block&quot;: [
    &quot;script&quot;,
    &quot;macro&quot;
@@ -784,12 +786,16 @@
   &quot;configured&quot;: true,
   &quot;disguised&quot;: true,
   &quot;enabled&quot;: false,
-  &quot;exemptClients&quot;: [],
-  &quot;exemptDomains&quot;: [],
+  &quot;exceptions&quot;: [],
+  &quot;keepDays&quot;: 90,
   &quot;key&quot;: &quot;&quot;,
+  &quot;logPassed&quot;: true,
   &quot;lookup&quot;: &quot;off&quot;,
   &quot;maxFileMb&quot;: 50,
-  &quot;minEngines&quot;: 3
+  &quot;minEngines&quot;: 3,
+  &quot;tellBlocked&quot;: false,
+  &quot;tellDisguised&quot;: true,
+  &quot;tooBig&quot;: &quot;pass&quot;
  },
  &quot;inspectionOn&quot;: false,
  &quot;keySet&quot;: {
@@ -808,10 +814,18 @@
    &quot;name&quot;: &quot;Linux and macOS programs&quot;
   }
  ],
+ &quot;limits&quot;: {
+  &quot;maxExceptions&quot;: 256,
+  &quot;maxFileMb&quot;: 512,
+  &quot;maxHashes&quot;: 5000,
+  &quot;maxKeepDays&quot;: 365
+ },
  &quot;offline&quot;: false,
+ &quot;profiles&quot;: [],
  &quot;proxyOn&quot;: false,
  &quot;running&quot;: {
   &quot;allowHashes&quot;: [],
+  &quot;archives&quot;: true,
   &quot;block&quot;: [
    &quot;script&quot;,
    &quot;macro&quot;
@@ -820,12 +834,16 @@
   &quot;configured&quot;: true,
   &quot;disguised&quot;: true,
   &quot;enabled&quot;: false,
-  &quot;exemptClients&quot;: [],
-  &quot;exemptDomains&quot;: [],
+  &quot;exceptions&quot;: [],
+  &quot;keepDays&quot;: 90,
   &quot;key&quot;: &quot;&quot;,
+  &quot;logPassed&quot;: true,
   &quot;lookup&quot;: &quot;off&quot;,
   &quot;maxFileMb&quot;: 50,
-  &quot;minEngines&quot;: 3
+  &quot;minEngines&quot;: 3,
+  &quot;tellBlocked&quot;: false,
+  &quot;tellDisguised&quot;: true,
+  &quot;tooBig&quot;: &quot;pass&quot;
  },
  &quot;services&quot;: [
   {
@@ -845,6 +863,7 @@
    &quot;name&quot;: &quot;MalwareBazaar (abuse.ch)&quot;
   }
  ],
+ &quot;set&quot;: {},
  &quot;status&quot;: {
   &quot;askError&quot;: &quot;&quot;,
   &quot;counters&quot;: {
@@ -854,7 +873,6 @@
    &quot;looked&quot;: 0,
    &quot;tooBig&quot;: 0
   },
-  &quot;kept&quot;: 0,
   &quot;listening&quot;: false
  }
 }</pre></details><h2 id="honeypot">Honeypot</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>forget</code><small>Forget. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>unblock</code><small>Unblock. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/honeypot answers on a new firewall</summary><pre>{

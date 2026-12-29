@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-29T05:24:08.9273517Z",
+     "created": "2026-12-29T06:53:52.1881031Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-29T05:24:08.9273517Z",
+     "passwordChanged": "2026-12-29T06:53:52.1881031Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3313,7 +3313,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-29T05:24:09Z",
+   "now": "2026-12-29T06:53:52Z",
    "running": {
     "list": []
    },
@@ -6847,7 +6847,7 @@
    "listing": true,
    "listingAds": true,
    "managed": false,
-   "minute": 324,
+   "minute": 413,
    "nameCounts": {},
    "pairs": [
     {
@@ -6960,7 +6960,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-29T05:24:09Z",
+   "now": "2026-12-29T06:53:52Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7347,7 +7347,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-29T05:24:09Z",
+   "now": "2026-12-29T06:53:52Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7454,7 +7454,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-29T05:24:09Z",
+   "now": "2026-12-29T06:53:52Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11681,7 +11681,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-29T05:24:08.9273517Z",
+   "passwordChanged": "2026-12-29T06:53:52.1881031Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -13903,8 +13903,10 @@
   "token": true,
   "answer": {
    "antivirusOn": false,
+   "devices": [],
    "draft": {
     "allowHashes": [],
+    "archives": true,
     "block": [
      "script",
      "macro"
@@ -13913,12 +13915,16 @@
     "configured": true,
     "disguised": true,
     "enabled": false,
-    "exemptClients": [],
-    "exemptDomains": [],
+    "exceptions": [],
+    "keepDays": 90,
     "key": "",
+    "logPassed": true,
     "lookup": "off",
     "maxFileMb": 50,
-    "minEngines": 3
+    "minEngines": 3,
+    "tellBlocked": false,
+    "tellDisguised": true,
+    "tooBig": "pass"
    },
    "inspectionOn": false,
    "keySet": {
@@ -13937,10 +13943,18 @@
      "name": "Linux and macOS programs"
     }
    ],
+   "limits": {
+    "maxExceptions": 256,
+    "maxFileMb": 512,
+    "maxHashes": 5000,
+    "maxKeepDays": 365
+   },
    "offline": false,
+   "profiles": [],
    "proxyOn": false,
    "running": {
     "allowHashes": [],
+    "archives": true,
     "block": [
      "script",
      "macro"
@@ -13949,12 +13963,16 @@
     "configured": true,
     "disguised": true,
     "enabled": false,
-    "exemptClients": [],
-    "exemptDomains": [],
+    "exceptions": [],
+    "keepDays": 90,
     "key": "",
+    "logPassed": true,
     "lookup": "off",
     "maxFileMb": 50,
-    "minEngines": 3
+    "minEngines": 3,
+    "tellBlocked": false,
+    "tellDisguised": true,
+    "tooBig": "pass"
    },
    "services": [
     {
@@ -13974,6 +13992,7 @@
      "name": "MalwareBazaar (abuse.ch)"
     }
    ],
+   "set": {},
    "status": {
     "askError": "",
     "counters": {
@@ -13983,7 +14002,6 @@
      "looked": 0,
      "tooBig": 0
     },
-    "kept": 0,
     "listening": false
    }
   }
@@ -14017,7 +14035,43 @@
  },
  {
   "method": "GET",
-  "path": "/api/v1/threats/files/seen",
+  "path": "/api/v1/threats/files/kinds",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/files/known",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/files/list",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/files/list/download",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/files/status",
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "view",
@@ -16270,7 +16324,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-29T05:24:09Z",
+   "at": "2026-12-29T06:53:52Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -16925,7 +16979,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fda6:4588:ae48:1::1/64",
+    "address6": "fd52:e180:63fa:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
