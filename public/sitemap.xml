@@ -649,6 +649,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-dns-queries/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-dns-stats/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-blocklist-lookup/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-profile-blocks/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-profile-check/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-category-names/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-dns-cache/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-dns-log/</loc></url>
@@ -1226,7 +1228,8 @@
   <url><loc>https://docs.hibra.org/activation/if-something-goes-wrong/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/connect-people-with-openvpn/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/join-sites-and-devices-with-ipsec/</loc></url>
-  <url><loc>https://docs.hibra.org/how-to/choose-what-devices-may-open/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/choose-what-devices-may-use/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/block-adverts-in-apps-and-pop-ups/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/allow-or-block-a-site/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/categories-and-their-names/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/let-people-ask-for-a-blocked-site/</loc></url>

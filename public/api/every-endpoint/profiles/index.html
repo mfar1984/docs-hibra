@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/profiles/">
 <meta property="og:title" content="Profiles - API - HibraOS documentation"><meta property="og:description" content="What each person or device may open. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/profiles/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?cce0fc6d5f">
-<script src="/docs.js?cce0fc6d5f" defer></script>
+<link rel="stylesheet" href="/docs.css?bb42d3fb18">
+<script src="/docs.js?bb42d3fb18" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -18,8 +18,42 @@
     </symbol></svg>
 <a class="skip" href="#main">Skip to the text</a>
 <header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
-<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/" class=on aria-current=page>Profiles</a><div class="in"><a href="#all">Profiles</a><a href="#access">Access</a><a href="#bypass">Bypass</a><a href="#categories">Categories</a><a href="#check">Check</a><a href="#devices">Devices</a><a href="#groups">Groups</a><a href="#rules">Rules</a><a href="#safe-search">Safe search</a><a href="#schedules">Schedules</a><a href="#site">Site</a></div><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/modules/">Plugins</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/screen/">Wall screens</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>Profiles</h1><p class="lead">What each person or device may open.</p><h2 id="all">Profiles</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles</code><small>Read the settings. <i>Profiles: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles</code><small>Change the settings. <i>Profiles: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/profiles answers on a new firewall</summary><pre>{
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/">Security</a><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/" class=on aria-current=page>Profiles</a><div class="in"><a href="#all">Profiles</a><a href="#access">Access</a><a href="#blocked">Blocked</a><a href="#bypass">Bypass</a><a href="#categories">Categories</a><a href="#check">Check</a><a href="#devices">Devices</a><a href="#groups">Groups</a><a href="#rules">Rules</a><a href="#safe-search">Safe search</a><a href="#schedules">Schedules</a><a href="#site">Site</a></div><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/modules/">Plugins</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/screen/">Wall screens</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>Profiles</h1><p class="lead">What each person or device may open.</p><h2 id="all">Profiles</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles</code><small>Read the settings. <i>Profiles: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles</code><small>Change the settings. <i>Profiles: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/profiles answers on a new firewall</summary><pre>{
  &quot;allowed&quot;: [],
+ &quot;always&quot;: {
+  &quot;decoy&quot;: false,
+  &quot;intel&quot;: false,
+  &quot;ips&quot;: false,
+  &quot;malware&quot;: true
+ },
+ &quot;antivirus&quot;: false,
+ &quot;appCategories&quot;: [
+  {
+   &quot;everyone&quot;: &quot;allow&quot;,
+   &quot;id&quot;: &quot;social&quot;,
+   &quot;name&quot;: &quot;Social media&quot;
+  },
+  {
+   &quot;everyone&quot;: &quot;allow&quot;,
+   &quot;id&quot;: &quot;video&quot;,
+   &quot;name&quot;: &quot;Video and music&quot;
+  }
+ ],
+ &quot;apps&quot;: [
+  {
+   &quot;category&quot;: &quot;social&quot;,
+   &quot;everyone&quot;: &quot;allow&quot;,
+   &quot;id&quot;: &quot;facebook&quot;,
+   &quot;name&quot;: &quot;Facebook&quot;
+  },
+  {
+   &quot;category&quot;: &quot;social&quot;,
+   &quot;everyone&quot;: &quot;allow&quot;,
+   &quot;id&quot;: &quot;instagram&quot;,
+   &quot;name&quot;: &quot;Instagram&quot;
+  }
+ ],
+ &quot;appsWork&quot;: &quot;The firewall does not run the network yet, so nothing passes through it. Set up Network &gt; Interfaces first.&quot;,
  &quot;blocked&quot;: {},
  &quot;by&quot;: {},
  &quot;categories&quot;: [
@@ -49,11 +83,43 @@
   &quot;exceptions&quot;: [],
   &quot;list&quot;: []
  },
+ &quot;fileKinds&quot;: [
+  {
+   &quot;about&quot;: &quot;exe, dll, scr, msi and the like, whatever they are called.&quot;,
+   &quot;everyone&quot;: false,
+   &quot;id&quot;: &quot;windows&quot;,
+   &quot;name&quot;: &quot;Windows programs&quot;
+  },
+  {
+   &quot;about&quot;: &quot;Programs, and deb, rpm, pkg and dmg packages.&quot;,
+   &quot;everyone&quot;: false,
+   &quot;id&quot;: &quot;unix&quot;,
+   &quot;name&quot;: &quot;Linux and macOS programs&quot;
+  }
+ ],
  &quot;groups&quot;: [],
  &quot;interfaces&quot;: [],
  &quot;leases&quot;: [],
+ &quot;listing&quot;: true,
+ &quot;listingAds&quot;: true,
  &quot;managed&quot;: false,
- &quot;minute&quot;: 1392,
+ &quot;minute&quot;: 19,
+ &quot;nameCounts&quot;: {},
+ &quot;pairs&quot;: [
+  {
+   &quot;app&quot;: &quot;social&quot;,
+   &quot;web&quot;: [
+    &quot;social&quot;
+   ]
+  },
+  {
+   &quot;app&quot;: &quot;video&quot;,
+   &quot;web&quot;: [
+    &quot;streaming&quot;,
+    &quot;music&quot;
+   ]
+  }
+ ],
  &quot;presets&quot;: [
   {
    &quot;categories&quot;: [
@@ -76,6 +142,7 @@
    &quot;name&quot;: &quot;Family&quot;
   }
  ],
+ &quot;proxy&quot;: false,
  &quot;resolver&quot;: {
   &quot;draft&quot;: false,
   &quot;running&quot;: false
@@ -89,6 +156,7 @@
   &quot;list&quot;: []
  },
  &quot;schedules&quot;: [],
+ &quot;seen&quot;: {},
  &quot;state&quot;: {},
  &quot;states&quot;: [],
  &quot;use&quot;: {}
@@ -129,7 +197,7 @@
  },
  &quot;lifted&quot;: [],
  &quot;messages&quot;: false,
- &quot;now&quot;: &quot;2026-12-28T23:12:57Z&quot;,
+ &quot;now&quot;: &quot;2026-12-29T00:19:02Z&quot;,
  &quot;page&quot;: false,
  &quot;profiles&quot;: [],
  &quot;requests&quot;: [],
@@ -153,7 +221,7 @@
    &quot;uses&quot;: 1
   }
  }
-}</pre></details><h2 id="bypass">Bypass</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass</code><small>Read the settings. <i>Profiles: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass</code><small>Change the settings. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>active</code><small>Active. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>active/<wbr><u>{addr}</<wbr>u></code><small>Act on one. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>active/<wbr><u>{addr}</<wbr>u></code><small>Remove one. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>codes</code><small>Codes. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>codes/<wbr><u>{id}</<wbr>u></code><small>Remove one. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>redeem</code><small>Redeem. <i>No token needed.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/profiles/bypass answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="blocked">Blocked</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>blocked</code><small>Read blocked. <i>Profiles: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>blocked/<wbr>download</code><small>Download it as a file. <i>Profiles: view.</i></small></td></tr></tbody></table></div><h2 id="bypass">Bypass</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass</code><small>Read the settings. <i>Profiles: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass</code><small>Change the settings. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>active</code><small>Active. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>active/<wbr><u>{addr}</<wbr>u></code><small>Act on one. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>active/<wbr><u>{addr}</<wbr>u></code><small>Remove one. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>codes</code><small>Codes. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>codes/<wbr><u>{id}</<wbr>u></code><small>Remove one. <i>Profiles: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>profiles/<wbr>bypass/<wbr>redeem</code><small>Redeem. <i>No token needed.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/profiles/bypass answers on a new firewall</summary><pre>{
  &quot;active&quot;: [],
  &quot;codes&quot;: [],
  &quot;draft&quot;: {
@@ -306,7 +374,7 @@
  &quot;draft&quot;: [],
  &quot;ends&quot;: {},
  &quot;managed&quot;: false,
- &quot;now&quot;: &quot;2026-12-28T23:12:57Z&quot;,
+ &quot;now&quot;: &quot;2026-12-29T00:19:02Z&quot;,
  &quot;profiles&quot;: [],
  &quot;resolver&quot;: {
   &quot;draft&quot;: false,
@@ -366,7 +434,7 @@
  &quot;draft&quot;: {
   &quot;list&quot;: []
  },
- &quot;now&quot;: &quot;2026-12-28T23:12:57Z&quot;,
+ &quot;now&quot;: &quot;2026-12-29T00:19:02Z&quot;,
  &quot;profiles&quot;: [],
  &quot;resolver&quot;: {
   &quot;draft&quot;: false,

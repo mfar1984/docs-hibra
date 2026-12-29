@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-28T23:12:57.7994039Z",
+     "created": "2026-12-29T00:19:02.4896979Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-28T23:12:57.7994039Z",
+     "passwordChanged": "2026-12-29T00:19:02.4896979Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3311,7 +3311,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-28T23:12:57Z",
+   "now": "2026-12-29T00:19:02Z",
    "running": {
     "list": []
    },
@@ -6762,6 +6762,40 @@
   "token": true,
   "answer": {
    "allowed": [],
+   "always": {
+    "decoy": false,
+    "intel": false,
+    "ips": false,
+    "malware": true
+   },
+   "antivirus": false,
+   "appCategories": [
+    {
+     "everyone": "allow",
+     "id": "social",
+     "name": "Social media"
+    },
+    {
+     "everyone": "allow",
+     "id": "video",
+     "name": "Video and music"
+    }
+   ],
+   "apps": [
+    {
+     "category": "social",
+     "everyone": "allow",
+     "id": "facebook",
+     "name": "Facebook"
+    },
+    {
+     "category": "social",
+     "everyone": "allow",
+     "id": "instagram",
+     "name": "Instagram"
+    }
+   ],
+   "appsWork": "The firewall does not run the network yet, so nothing passes through it. Set up Network \u003e Interfaces first.",
    "blocked": {},
    "by": {},
    "categories": [
@@ -6791,11 +6825,43 @@
     "exceptions": [],
     "list": []
    },
+   "fileKinds": [
+    {
+     "about": "exe, dll, scr, msi and the like, whatever they are called.",
+     "everyone": false,
+     "id": "windows",
+     "name": "Windows programs"
+    },
+    {
+     "about": "Programs, and deb, rpm, pkg and dmg packages.",
+     "everyone": false,
+     "id": "unix",
+     "name": "Linux and macOS programs"
+    }
+   ],
    "groups": [],
    "interfaces": [],
    "leases": [],
+   "listing": true,
+   "listingAds": true,
    "managed": false,
-   "minute": 1392,
+   "minute": 19,
+   "nameCounts": {},
+   "pairs": [
+    {
+     "app": "social",
+     "web": [
+      "social"
+     ]
+    },
+    {
+     "app": "video",
+     "web": [
+      "streaming",
+      "music"
+     ]
+    }
+   ],
    "presets": [
     {
      "categories": [
@@ -6818,6 +6884,7 @@
      "name": "Family"
     }
    ],
+   "proxy": false,
    "resolver": {
     "draft": false,
     "running": false
@@ -6831,6 +6898,7 @@
     "list": []
    },
    "schedules": [],
+   "seen": {},
    "state": {},
    "states": [],
    "use": {}
@@ -6890,7 +6958,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-28T23:12:57Z",
+   "now": "2026-12-29T00:19:02Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -6940,6 +7008,24 @@
   "area": "profiles",
   "areaLabel": "Profiles",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/profiles/blocked",
+  "area": "profiles",
+  "areaLabel": "Profiles",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/profiles/blocked/download",
+  "area": "profiles",
+  "areaLabel": "Profiles",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -7259,7 +7345,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-28T23:12:57Z",
+   "now": "2026-12-29T00:19:02Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7366,7 +7452,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-28T23:12:57Z",
+   "now": "2026-12-29T00:19:02Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11593,7 +11679,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-28T23:12:57.7994039Z",
+   "passwordChanged": "2026-12-29T00:19:02.4896979Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -16080,7 +16166,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-28T23:12:58Z",
+   "at": "2026-12-29T00:19:02Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -16735,7 +16821,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd8a:d994:78a7:1::1/64",
+    "address6": "fd45:37cc:1e49:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

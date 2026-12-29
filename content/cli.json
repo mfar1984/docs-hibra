@@ -1932,7 +1932,7 @@
  },
  {
   "Path": "show profiles",
-  "Help": "Filtering profiles: what kinds of sites a device cannot open",
+  "Help": "Filtering profiles: which websites, applications and files a device may use",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -1940,7 +1940,7 @@
  },
  {
   "Path": "show profile-uses",
-  "Help": "Who gets which filtering profile: an interface, a device, a network, a group of devices, or a person or group of people who sign in",
+  "Help": "Who gets which filtering profile: an interface, a device by its hardware address, a network, a group of devices, or a person or group of people who sign in",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -2956,6 +2956,29 @@
   "Examples": []
  },
  {
+  "Path": "show profile-blocks",
+  "Help": "What the profiles blocked, one by one: which device, what and why",
+  "Usage": "[<profile>] [website | application | file | antivirus] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "What was refused because of a profile, by websites, applications, files and the antivirus. The first word may be a profile; other words are looked for in the device, the name and the reason.",
+  "Level": "view",
+  "Examples": [
+   "show profile-blocks",
+   "show profile-blocks kids application range 7d",
+   "show profile-blocks website last 100 tiktok"
+  ]
+ },
+ {
+  "Path": "show profile-check",
+  "Help": "Whether a device may open a site or an application, by which profile and why",
+  "Usage": "<device | address> <site | application>",
+  "More": "Answers from the draft, for a device by its name, hardware address or address. It says which profile it has, what decides, and why.",
+  "Level": "view",
+  "Examples": [
+   "show profile-check aina-phone Roblox",
+   "show profile-check 192.168.1.50 www.example.com"
+  ]
+ },
+ {
   "Path": "show category-names",
   "Help": "Every name a category blocks, with a text to find among them",
   "Usage": "<category> [<text to find>] [from <number>]",
@@ -3248,7 +3271,7 @@
   "Path": "show app-uses",
   "Help": "The uses of applications that were blocked or logged, one by one",
   "Usage": "[blocked | logged] [app <application | category>] [device <name | address>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
-  "More": "The uses that were blocked or logged, one by one. An application that is allowed leaves no line. Decided by says whether an exception or the application's own action decided.",
+  "More": "The uses that were blocked or logged, one by one. An application that is allowed leaves no line. Decided by says whether an exception, a profile or the application's own action decided.",
   "Level": "view",
   "Examples": [
    "show app-uses",
@@ -3272,7 +3295,7 @@
   "Path": "show app-of",
   "Help": "Which application a site belongs to, and what happens to it, for a device if you name one",
   "Usage": "<site> [for <device | group | network | address>]",
-  "More": "Looks a site up in the catalogue and says what the draft does with it. With for, it also looks at the exceptions of that device, group or network.",
+  "More": "Looks a site up in the catalogue and says what the draft does with it. With for, it also looks at the exceptions of that device, group or network, and at the profile the device has.",
   "Level": "view",
   "Examples": [
    "show app-of www.example.com",
@@ -6986,21 +7009,26 @@
  },
  {
   "Path": "change profile",
-  "Help": "Filtering profiles: what kinds of sites a device cannot open",
-  "Usage": "<name> [block <category>[,<category>]] [unblock <category>[,<category>]] [safe-search on | off] [youtube off | moderate | strict] [only-during <schedule> | always] [except-during <schedule>] [otherwise <profile> | none] [name <new name>] [note \"<text>\"]",
-  "More": "",
+  "Help": "Filtering profiles: which websites, applications and files a device may use",
+  "Usage": "<name> [block <category>[,<category>]] [unblock <category>[,<category>]] [app <application | category>:<allow | log | block | everyone | category>[,...]] [files <kind>:<allow | block | everyone>[,...]] [antivirus on | off] [safe-search on | off] [youtube off | moderate | strict] [only-during <schedule> | always] [except-during <schedule>] [otherwise <profile> | none] [name <new name>] [note \"<text>\"]",
+  "More": "app sets applications for the devices of this profile only: allow, log, block, or everyone for what Security > Application control says; an application can also be category, to follow its category. An application that is allowed opens its website too. files does the same with kinds of files.",
   "Level": "edit",
   "Examples": [
    "change profile kids block social",
    "change profile kids unblock social",
    "change profile kids only-during school  # a schedule",
    "change profile kids only-during school otherwise staff",
-   "change profile kids only-during always"
+   "change profile kids only-during always",
+   "change profile kids block games app minecraft:allow  # no games but this one",
+   "change profile kids app tiktok:block,shopping:log",
+   "change profile kids app gaming:everyone  # as for everyone again",
+   "change profile kids files windows:block,script:block",
+   "change profile staff antivirus off"
   ]
  },
  {
   "Path": "change profile-use",
-  "Help": "Who gets which filtering profile: an interface, a device, a network, a group of devices, or a person or group of people who sign in",
+  "Help": "Who gets which filtering profile: an interface, a device by its hardware address, a network, a group of devices, or a person or group of people who sign in",
   "Usage": "<interface | hardware address | address | network | group:<device group> | person:<sign-in name> | people:<group of people>> [profile <profile> | none] [note \"<text>\"]",
   "More": "",
   "Level": "edit",
@@ -7587,7 +7615,7 @@
   "Path": "change device-group",
   "Help": "Rename a group of devices, give it a filtering profile, or give its devices fixed addresses",
   "Usage": "<name> name \"<text>\" | note \"<text>\" | profile <profile> | profile none | profile default | fixed-addresses",
-  "More": "A group's profile holds for its devices with a fixed address; fixed-addresses gives each the one it has now, as a static lease. profile none is no filtering, profile default takes the group's own profile away.",
+  "More": "A group's profile follows the hardware address of each device. fixed-addresses gives each the address it has now for good, as a static lease. profile none is no filtering, profile default takes the group's own profile away.",
   "Level": "edit",
   "Examples": [
    "change device-group kids profile children",
@@ -8177,23 +8205,25 @@
  },
  {
   "Path": "add profile",
-  "Help": "Filtering profiles: what kinds of sites a device cannot open",
-  "Usage": "<name> [block <category>[,<category>]] [unblock <category>[,<category>]] [safe-search on | off] [youtube off | moderate | strict] [only-during <schedule> | always] [except-during <schedule>] [otherwise <profile> | none] [note \"<text>\"]",
-  "More": "What its devices cannot open. otherwise is the profile they get outside the times of only-during or except-during; without it nothing is blocked then. Then say who gets it with add profile-use. show profiles lists the categories; one without a list blocks nothing yet: add blocklist.",
+  "Help": "Filtering profiles: which websites, applications and files a device may use",
+  "Usage": "<name> [block <category>[,<category>]] [unblock <category>[,<category>]] [app <application | category>:<allow | log | block | everyone | category>[,...]] [files <kind>:<allow | block | everyone>[,...]] [antivirus on | off] [safe-search on | off] [youtube off | moderate | strict] [only-during <schedule> | always] [except-during <schedule>] [otherwise <profile> | none] [note \"<text>\"]",
+  "More": "What its devices may use. block takes categories of websites, and blocks the applications of the same kind with them. app and files set one application, a category of applications or a kind of file: allow, log, block, or everyone for what Security says; an application can also be category. antivirus off leaves its downloads unscanned. otherwise is the profile they get outside the times of only-during or except-during; without it nothing is blocked then. Then say who gets it with add profile-use. show profiles lists the categories; one without a list blocks no websites yet: add blocklist. Files and the antivirus need the web proxy.",
   "Level": "edit",
   "Examples": [
    "add profile kids block adult,gambling safe-search on youtube strict",
-   "add profile staff block malware note \"Office computers\""
+   "add profile staff block malware note \"Office computers\"",
+   "add profile guests block games files windows:block,archive:block"
   ]
  },
  {
   "Path": "add profile-use",
-  "Help": "Who gets which filtering profile: an interface, a device, a network, a group of devices, or a person or group of people who sign in",
+  "Help": "Who gets which filtering profile: an interface, a device by its hardware address, a network, a group of devices, or a person or group of people who sign in",
   "Usage": "<interface | hardware address | address | network | group:<device group> | person:<sign-in name> | people:<group of people>> profile <profile> | none [note \"<text>\"]",
-  "More": "The most exact one counts: a device before its network. A hardware address needs a reservation. person: and people: name who signs in to a VPN, the captive portal or the PPPoE server: the profile follows them to the address they have, and wins over every other entry.",
+  "More": "The most exact one counts: a device before its network. A device is best named by its hardware address: the profile then follows it to any address, with or without a reservation. person: and people: name who signs in to a VPN, the captive portal or the PPPoE server: the profile follows them to the address they have, and wins over every other entry.",
   "Level": "edit",
   "Examples": [
    "add profile-use lan profile kids  # everyone on lan",
+   "add profile-use 52:54:00:aa:bb:13 profile kids  # one device",
    "add profile-use 192.168.2.50 profile none  # this one is not filtered",
    "add profile-use group:kids profile kids  # a device group",
    "add profile-use people:guests profile kids  # a group of people on the VPN",
@@ -9274,7 +9304,7 @@
  },
  {
   "Path": "remove profile",
-  "Help": "Filtering profiles: what kinds of sites a device cannot open",
+  "Help": "Filtering profiles: which websites, applications and files a device may use",
   "Usage": "<name>",
   "More": "Remove the profile-uses that name it first.",
   "Level": "edit",
@@ -9284,7 +9314,7 @@
  },
  {
   "Path": "remove profile-use",
-  "Help": "Who gets which filtering profile: an interface, a device, a network, a group of devices, or a person or group of people who sign in",
+  "Help": "Who gets which filtering profile: an interface, a device by its hardware address, a network, a group of devices, or a person or group of people who sign in",
   "Usage": "<interface | hardware address | address | network | group:<device group> | person:<sign-in name> | people:<group of people>>",
   "More": "",
   "Level": "edit",
@@ -10283,7 +10313,7 @@
  },
  {
   "Path": "turn on profile",
-  "Help": "Filtering profiles: what kinds of sites a device cannot open",
+  "Help": "Filtering profiles: which websites, applications and files a device may use",
   "Usage": "<name>",
   "More": "",
   "Level": "edit",
@@ -11132,7 +11162,7 @@
  },
  {
   "Path": "turn off profile",
-  "Help": "Filtering profiles: what kinds of sites a device cannot open",
+  "Help": "Filtering profiles: which websites, applications and files a device may use",
   "Usage": "<name>",
   "More": "Its devices are not filtered while it is off.",
   "Level": "edit",

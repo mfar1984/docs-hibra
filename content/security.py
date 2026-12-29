@@ -110,6 +110,7 @@ APPLICATIONS = ch('Control applications', 'Allow, log or block applications by w
         ['Start where you see the need', 'Allow or Block beside a device in an open application, the same buttons in the details of a use, or Add on the Exceptions tab.'],
         ['Say for whom, when, and until when', 'Leave For at Everybody for an exception that holds for all.'],
         ['Check the order', 'Exceptions are read from the top and the first that fits decides. Move up and Move down change the order.']]],
+    ['p', 'For the devices of one profile, set applications in Profiles > Profiles instead. A profile wins over the actions for everyone, and an exception that names somebody wins over the profile.'],
     ['p', 'Check a name tells which application a name belongs to, and what happens to it for the device, group or network you choose.'],
     ['h', 'Add an application of your own'],
     ['p', 'On the My applications tab, give it a name and up to 20 domains; names below a domain count too. Not in the catalogue, under the tables, lists names that carried traffic and belong to no application: Add starts one from there.'],
