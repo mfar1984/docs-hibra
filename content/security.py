@@ -279,3 +279,40 @@ WEBFILTER = ch('Hold every device to its profile with the web filter', 'Profiles
     ['term', '> show web-filter\n> show web-blocks profile kids range 7d\n> add web-rule example.com/games block profile kids\n> run test-web-address https://example.com/games/one laptop-3\n> run move-web-filter all'],
     ['h', 'What it cannot see'],
     ['p', 'Traffic inside a VPN on the device, and the name of a site that is hidden by Encrypted Client Hello. For the first, block VPNs and proxies in the profile. For the second, Strip ECH keys in DNS keeps the name readable for devices that ask the firewall.'])
+
+
+# internal/config/threats_antivirus.go, internal/filecheck, internal/scanlog and internal/api/threats_antivirus*.go.
+ANTIVIRUS = ch('Scan files for viruses', 'Files are held and scanned on the firewall, and reach the device only when nothing was found.',
+    ['h', 'What it needs'],
+    ['steps', [
+        ['Turn on the web proxy', 'Services > Web proxy, for the networks the devices are in. Files are scanned as they pass it.'],
+        ['Choose the devices to look into over HTTPS', 'Security > Encrypted traffic inspection, Inspect. Most of the web is HTTPS, and files over HTTPS are scanned only for the devices chosen there.'],
+        ['Turn on the antivirus', 'Security > Gateway antivirus > Settings: Antivirus, and Fetch new ones under Signatures. Then Save and Apply changes.'],
+        ['Press Test the scanner', 'It is in the Threats tab. The scanner stops a harmless file of its own when everything works. After the first start it needs a few minutes to fetch and read its signatures.']]],
+    ['p', 'The firewall needs 3 GB of memory or more for the full set of signatures.'],
+    ['h', 'Read the threats'],
+    ['p', 'The Threats tab has one row for each threat. Open it to see when it was stopped, in which files and from which sites, which devices asked for them, and what kind of threat it is. The device got a page that says why, not the file.'],
+    ['p', 'Passed without a scan, below it, counts what was not looked at today and why, with the place to change it. HTTPS that is not opened cannot be counted.'],
+    ['p', 'The Files tab lists files one by one: stopped ones and those that passed without a scan. Clean files are only counted, unless you tick Write them down too. Web pages and images are always only counted.'],
+    ['h', 'When it is not a virus'],
+    ['steps', [
+        ['Check it first', 'Press Check a file and choose the file. It is scanned on the firewall and not kept.'],
+        ['Press Not a virus', 'In the threat, or in the details of the file. The exception knows the file by its fingerprint: when the file changes, it is scanned again.'],
+        ['Say for whom and until when', 'Then Save and Apply changes.']]],
+    ['p', 'The Exceptions tab also takes a site or a device that is never scanned. To turn the antivirus off for some people, use their profile.'],
+    ['h', 'Signatures'],
+    ['table', ['Set', 'What it is'], [
+        ['Base set and Daily set', 'The signatures of ClamAV, fetched as often as you choose from its public servers or a mirror of your own.'],
+        ['Bytecode', 'Small programs of ClamAV that recognize what a plain signature cannot.'],
+        ['Hibra patterns', 'The firewall\'s own, with a number each. They come with System > Updates, Update the lists. Any of them can be switched off.']]],
+    ['p', 'A firewall without internet takes the sets by hand: fetch main.cvd, daily.cvd and bytecode.cvd elsewhere and press Upload a file. A damaged file, or one older than the set in use, is not taken.'],
+    ['h', 'Settings'],
+    ['table', ['Setting', 'What it does'], [
+        ['Largest file scanned', 'A larger file passes without a scan, or is refused.'],
+        ['Archives with a password', 'The scanner cannot look inside. They pass, or are refused.'],
+        ['When the scanner is down', 'Let files pass, or refuse them until it answers again.'],
+        ['Kinds of files', 'What is scanned. Audio and video are left out at first, for they are large and seldom carry a virus.'],
+        ['While new ones load', 'Keep scanning needs twice the memory for a minute or so. Otherwise files wait until the new signatures are read.']]],
+    ['term', '> show antivirus-threats range 7d\n> show antivirus-files missed\n> add antivirus-exception site updates.example.com note Signed\n> turn off antivirus-pattern 1401\n> run test-antivirus'],
+    ['h', 'What it cannot do'],
+    ['p', 'It finds what its signatures know, so it does not take the place of an antivirus on the device. It does not see files that come by USB, through a VPN on the device, or over HTTPS that is not opened. Mail has a setting of its own in Services > Mail filter.'])

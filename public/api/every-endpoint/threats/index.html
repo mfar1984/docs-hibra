@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/threats/">
 <meta property="og:title" content="Security - API - HibraOS documentation"><meta property="og:description" content="Intrusion prevention, web filter, antivirus, attacks and floods, and every security event. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/threats/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?f8d6a080ee">
-<script src="/docs.js?f8d6a080ee" defer></script>
+<link rel="stylesheet" href="/docs.css?3d95cfdc56">
+<script src="/docs.js?3d95cfdc56" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -18,21 +18,23 @@
     </symbol></svg>
 <a class="skip" href="#main">Skip to the text</a>
 <header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
-<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/" class=on aria-current=page>Security</a><div class="in"><a href="#alerts">Alerts</a><a href="#antivirus">Antivirus</a><a href="#apps">Applications</a><a href="#attacks">Attacks</a><a href="#blocked">Blocked</a><a href="#ddos-adaptive">DDoS adaptive</a><a href="#ddos-challenge">DDoS challenge</a><a href="#ddos-history">DDoS history</a><a href="#ddos-limits">DDoS limits</a><a href="#ddos-overview">DDoS overview</a><a href="#ddos-siege">DDoS siege</a><a href="#ddos-sites">DDoS sites</a><a href="#ddos-status">DDoS status</a><a href="#ddos-syn">DDoS half-open connections</a><a href="#ddos-unban">DDoS let in again</a><a href="#ddos-web">DDoS web</a><a href="#events">Events</a><a href="#files">Files</a><a href="#honeypot">Honeypot</a><a href="#inspection">Inspection</a><a href="#intel">Threat feeds</a><a href="#ips">Intrusion engine</a><a href="#malware">Malware</a><a href="#protection">Protection</a><a href="#rulesets">Rule sets</a><a href="#security-events">Security events</a><a href="#suppressions">Suppressions</a><a href="#webfilter">Web filter</a></div><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/modules/">Plugins</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/screen/">Wall screens</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>Security</h1><p class="lead">Intrusion prevention, web filter, antivirus, attacks and floods, and every security event.</p><h2 id="alerts">Alerts</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>alerts</code><small>Read alerts. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>alerts/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>alerts/<wbr>stats</code><small>Its figures. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><h2 id="antivirus">Antivirus</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>detections</code><small>Read detections. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>update</code><small>Update it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/antivirus answers on a new firewall</summary><pre>{
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/" class=on aria-current=page>Security</a><div class="in"><a href="#alerts">Alerts</a><a href="#antivirus">Antivirus</a><a href="#apps">Applications</a><a href="#attacks">Attacks</a><a href="#blocked">Blocked</a><a href="#ddos-adaptive">DDoS adaptive</a><a href="#ddos-challenge">DDoS challenge</a><a href="#ddos-history">DDoS history</a><a href="#ddos-limits">DDoS limits</a><a href="#ddos-overview">DDoS overview</a><a href="#ddos-siege">DDoS siege</a><a href="#ddos-sites">DDoS sites</a><a href="#ddos-status">DDoS status</a><a href="#ddos-syn">DDoS half-open connections</a><a href="#ddos-unban">DDoS let in again</a><a href="#ddos-web">DDoS web</a><a href="#events">Events</a><a href="#files">Files</a><a href="#honeypot">Honeypot</a><a href="#inspection">Inspection</a><a href="#intel">Threat feeds</a><a href="#ips">Intrusion engine</a><a href="#malware">Malware</a><a href="#protection">Protection</a><a href="#rulesets">Rule sets</a><a href="#security-events">Security events</a><a href="#suppressions">Suppressions</a><a href="#webfilter">Web filter</a></div><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/modules/">Plugins</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/screen/">Wall screens</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>Security</h1><p class="lead">Intrusion prevention, web filter, antivirus, attacks and floods, and every security event.</p><h2 id="alerts">Alerts</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>alerts</code><small>Read alerts. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>alerts/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>alerts/<wbr>stats</code><small>Its figures. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><h2 id="antivirus">Antivirus</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>check</code><small>Check it now. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>files</code><small>Read files. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>files/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>signatures</code><small>Signatures. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>test</code><small>Try it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>threats</code><small>Read threats. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>update</code><small>Update it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/antivirus answers on a new firewall</summary><pre>{
  &quot;canUpdate&quot;: false,
  &quot;concurrentReload&quot;: false,
+ &quot;devices&quot;: [],
  &quot;draft&quot;: {
   &quot;archives&quot;: true,
   &quot;blockEncrypted&quot;: false,
   &quot;checksPerDay&quot;: 12,
   &quot;configured&quot;: true,
   &quot;enabled&quot;: false,
-  &quot;exemptClients&quot;: [],
-  &quot;exemptDomains&quot;: [],
-  &quot;fileTypes&quot;: [
-   &quot;TEXT&quot;,
-   &quot;DATA&quot;
+  &quot;exceptions&quot;: [],
+  &quot;keepDays&quot;: 30,
+  &quot;kinds&quot;: [
+   &quot;programs&quot;,
+   &quot;documents&quot;
   ],
+  &quot;logClean&quot;: false,
   &quot;maxFileMb&quot;: 25,
   &quot;mirror&quot;: &quot;&quot;,
   &quot;onFailure&quot;: &quot;pass&quot;,
@@ -41,40 +43,36 @@
   &quot;phishing&quot;: true,
   &quot;pua&quot;: false,
   &quot;reloads&quot;: &quot;auto&quot;,
+  &quot;tellOld&quot;: true,
+  &quot;tellStopped&quot;: true,
   &quot;tooBig&quot;: &quot;pass&quot;,
   &quot;updates&quot;: false
  },
  &quot;dryRun&quot;: false,
- &quot;fileTypes&quot;: [
-  {
-   &quot;hint&quot;: &quot;Windows programs and libraries (.exe, .dll), Linux programs.&quot;,
-   &quot;id&quot;: &quot;EXECUTABLE&quot;,
-   &quot;name&quot;: &quot;Programs&quot;
-  },
-  {
-   &quot;hint&quot;: &quot;zip, rar, 7z, gzip, tar and the like. What is inside is scanned when Look inside archives is on.&quot;,
-   &quot;id&quot;: &quot;ARCHIVE&quot;,
-   &quot;name&quot;: &quot;Archives&quot;
-  }
- ],
- &quot;files&quot;: {
-  &quot;cicap&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# c-icap passes downloads from the web proxy to ClamAV. It comes from Threat Protection ...&quot;,
-  &quot;clamd&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# ClamAV&#x27;s scanner (clamd) comes from Threat Protection &gt; Gateway antivirus ...&quot;,
-  &quot;freshclam&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# freshclam fetches ClamAV&#x27;s signatures. It comes from Threat Protection &gt; Gateway ...&quot;,
-  &quot;squid&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Gateway antivirus comes from Threat Protection &gt; Gateway antivirus (THR-09).\n# Files ...&quot;
- },
  &quot;hosts&quot;: [
   &quot;database.clamav.net&quot;,
   &quot;current.cvd.clamav.net&quot;
  ],
  &quot;inspectionOn&quot;: false,
+ &quot;kinds&quot;: [
+  {
+   &quot;id&quot;: &quot;programs&quot;,
+   &quot;name&quot;: &quot;Programs&quot;
+  },
+  {
+   &quot;id&quot;: &quot;documents&quot;,
+   &quot;name&quot;: &quot;Documents&quot;
+  }
+ ],
  &quot;limits&quot;: {
   &quot;concurrentMinMib&quot;: 4096,
   &quot;lowMemoryMib&quot;: 3072,
   &quot;maxChecks&quot;: 24,
-  &quot;maxExempt&quot;: 256,
+  &quot;maxExceptions&quot;: 256,
   &quot;maxFileMb&quot;: 256,
-  &quot;maxMirror&quot;: 200
+  &quot;maxKeepDays&quot;: 365,
+  &quot;maxMirror&quot;: 200,
+  &quot;oldDays&quot;: 3
  },
  &quot;memoryLow&quot;: false,
  &quot;needMib&quot;: 1400,
@@ -99,12 +97,13 @@
   &quot;checksPerDay&quot;: 12,
   &quot;configured&quot;: true,
   &quot;enabled&quot;: false,
-  &quot;exemptClients&quot;: [],
-  &quot;exemptDomains&quot;: [],
-  &quot;fileTypes&quot;: [
-   &quot;TEXT&quot;,
-   &quot;DATA&quot;
+  &quot;exceptions&quot;: [],
+  &quot;keepDays&quot;: 30,
+  &quot;kinds&quot;: [
+   &quot;programs&quot;,
+   &quot;documents&quot;
   ],
+  &quot;logClean&quot;: false,
   &quot;maxFileMb&quot;: 25,
   &quot;mirror&quot;: &quot;&quot;,
   &quot;onFailure&quot;: &quot;pass&quot;,
@@ -113,6 +112,8 @@
   &quot;phishing&quot;: true,
   &quot;pua&quot;: false,
   &quot;reloads&quot;: &quot;auto&quot;,
+  &quot;tellOld&quot;: true,
+  &quot;tellStopped&quot;: true,
   &quot;tooBig&quot;: &quot;pass&quot;,
   &quot;updates&quot;: false
  },

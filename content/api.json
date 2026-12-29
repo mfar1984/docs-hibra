@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-29T03:20:06.4868016Z",
+     "created": "2026-12-29T05:24:08.9273517Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-29T03:20:06.4868016Z",
+     "passwordChanged": "2026-12-29T05:24:08.9273517Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3313,7 +3313,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-29T03:20:06Z",
+   "now": "2026-12-29T05:24:09Z",
    "running": {
     "list": []
    },
@@ -6847,7 +6847,7 @@
    "listing": true,
    "listingAds": true,
    "managed": false,
-   "minute": 200,
+   "minute": 324,
    "nameCounts": {},
    "pairs": [
     {
@@ -6960,7 +6960,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-29T03:20:06Z",
+   "now": "2026-12-29T05:24:09Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7347,7 +7347,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-29T03:20:06Z",
+   "now": "2026-12-29T05:24:09Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7454,7 +7454,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-29T03:20:06Z",
+   "now": "2026-12-29T05:24:09Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11681,7 +11681,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-29T03:20:06.4868016Z",
+   "passwordChanged": "2026-12-29T05:24:08.9273517Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -12534,18 +12534,20 @@
   "answer": {
    "canUpdate": false,
    "concurrentReload": false,
+   "devices": [],
    "draft": {
     "archives": true,
     "blockEncrypted": false,
     "checksPerDay": 12,
     "configured": true,
     "enabled": false,
-    "exemptClients": [],
-    "exemptDomains": [],
-    "fileTypes": [
-     "TEXT",
-     "DATA"
+    "exceptions": [],
+    "keepDays": 30,
+    "kinds": [
+     "programs",
+     "documents"
     ],
+    "logClean": false,
     "maxFileMb": 25,
     "mirror": "",
     "onFailure": "pass",
@@ -12554,40 +12556,36 @@
     "phishing": true,
     "pua": false,
     "reloads": "auto",
+    "tellOld": true,
+    "tellStopped": true,
     "tooBig": "pass",
     "updates": false
    },
    "dryRun": false,
-   "fileTypes": [
-    {
-     "hint": "Windows programs and libraries (.exe, .dll), Linux programs.",
-     "id": "EXECUTABLE",
-     "name": "Programs"
-    },
-    {
-     "hint": "zip, rar, 7z, gzip, tar and the like. What is inside is scanned when Look inside archives is on.",
-     "id": "ARCHIVE",
-     "name": "Archives"
-    }
-   ],
-   "files": {
-    "cicap": "# Managed by fw. Edits here are overwritten when settings are applied.\n# c-icap passes downloads from the web proxy to ClamAV. It comes from Threat Protection ...",
-    "clamd": "# Managed by fw. Edits here are overwritten when settings are applied.\n# ClamAV's scanner (clamd) comes from Threat Protection \u003e Gateway antivirus ...",
-    "freshclam": "# Managed by fw. Edits here are overwritten when settings are applied.\n# freshclam fetches ClamAV's signatures. It comes from Threat Protection \u003e Gateway ...",
-    "squid": "# Managed by fw. Edits here are overwritten when settings are applied.\n# Gateway antivirus comes from Threat Protection \u003e Gateway antivirus (THR-09).\n# Files ..."
-   },
    "hosts": [
     "database.clamav.net",
     "current.cvd.clamav.net"
    ],
    "inspectionOn": false,
+   "kinds": [
+    {
+     "id": "programs",
+     "name": "Programs"
+    },
+    {
+     "id": "documents",
+     "name": "Documents"
+    }
+   ],
    "limits": {
     "concurrentMinMib": 4096,
     "lowMemoryMib": 3072,
     "maxChecks": 24,
-    "maxExempt": 256,
+    "maxExceptions": 256,
     "maxFileMb": 256,
-    "maxMirror": 200
+    "maxKeepDays": 365,
+    "maxMirror": 200,
+    "oldDays": 3
    },
    "memoryLow": false,
    "needMib": 1400,
@@ -12612,12 +12610,13 @@
     "checksPerDay": 12,
     "configured": true,
     "enabled": false,
-    "exemptClients": [],
-    "exemptDomains": [],
-    "fileTypes": [
-     "TEXT",
-     "DATA"
+    "exceptions": [],
+    "keepDays": 30,
+    "kinds": [
+     "programs",
+     "documents"
     ],
+    "logClean": false,
     "maxFileMb": 25,
     "mirror": "",
     "onFailure": "pass",
@@ -12626,6 +12625,8 @@
     "phishing": true,
     "pua": false,
     "reloads": "auto",
+    "tellOld": true,
+    "tellStopped": true,
     "tooBig": "pass",
     "updates": false
    },
@@ -12643,8 +12644,17 @@
   "token": true
  },
  {
+  "method": "POST",
+  "path": "/api/v1/threats/antivirus/check",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
   "method": "GET",
-  "path": "/api/v1/threats/antivirus/detections",
+  "path": "/api/v1/threats/antivirus/files",
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "view",
@@ -12653,7 +12663,43 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/threats/antivirus/files/download",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/antivirus/signatures",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/threats/antivirus/status",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/antivirus/test",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/antivirus/threats",
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "view",
@@ -16224,7 +16270,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-29T03:20:06Z",
+   "at": "2026-12-29T05:24:09Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -16879,7 +16925,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd76:086d:0097:1::1/64",
+    "address6": "fda6:4588:ae48:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

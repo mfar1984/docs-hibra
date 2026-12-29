@@ -503,7 +503,7 @@
  },
  {
   "Path": "show settings antivirus",
-  "Help": "Gateway antivirus: file size, file types, what happens on failure",
+  "Help": "Gateway antivirus: the kinds of files scanned, the largest file, what happens on failure, signatures, records and messages",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -3424,6 +3424,41 @@
   ]
  },
  {
+  "Path": "show antivirus-threats",
+  "Help": "What the antivirus stopped: each threat, what it does, its files and the devices that fetched them",
+  "Usage": "[range 1h | 24h | 7d | 30d] [between <day> <day>]",
+  "More": "Each threat with what it does, its files and the devices that fetched them, and below why files passed without a scan today. A stopped file did not reach the device. Files over HTTPS are only scanned for devices whose HTTPS is opened (Security > Encrypted traffic inspection).",
+  "Level": "view",
+  "Examples": [
+   "show antivirus-threats",
+   "show antivirus-threats range 30d"
+  ]
+ },
+ {
+  "Path": "show antivirus-files",
+  "Help": "The files that were scanned, stopped, or passed without a scan and why, newest first",
+  "Usage": "[clean | stopped | missed] [device <name | address>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "Files that were stopped and files that passed without a scan are always listed. Clean files are listed with change antivirus logClean on. Web pages and pictures are counted only.",
+  "Level": "view",
+  "Examples": [
+   "show antivirus-files",
+   "show antivirus-files stopped range 7d",
+   "show antivirus-files missed device laptop-3",
+   "show antivirus-files invoice.pdf last 20"
+  ]
+ },
+ {
+  "Path": "show antivirus-exceptions",
+  "Help": "Sites, devices and files the antivirus does not scan",
+  "Usage": "[draft]",
+  "More": "Today counts the files each one let through. The state and the numbers are of the settings in use; with draft, of the draft.",
+  "Level": "view",
+  "Examples": [
+   "show antivirus-exceptions",
+   "show antivirus-exceptions draft"
+  ]
+ },
+ {
   "Path": "show openvpn-sessions",
   "Help": "Who is connected to the OpenVPN servers",
   "Usage": "[find <text>] [count] [as json]",
@@ -5593,6 +5628,16 @@
   ]
  },
  {
+  "Path": "run test-antivirus",
+  "Help": "Have the scanner look at a harmless test file",
+  "Usage": "",
+  "More": "The scanner gets a harmless line that the firewall's own pattern 1000 looks for. Nothing goes over the network.",
+  "Level": "view",
+  "Examples": [
+   "run test-antivirus"
+  ]
+ },
+ {
   "Path": "run openvpn-disconnect",
   "Help": "Cut one OpenVPN user or session off now",
   "Usage": "<user> | <session number>",
@@ -6096,7 +6141,7 @@
  },
  {
   "Path": "change antivirus",
-  "Help": "Gateway antivirus: file size, file types, what happens on failure",
+  "Help": "Gateway antivirus: the kinds of files scanned, the largest file, what happens on failure, signatures, records and messages",
   "Usage": "<setting> <value>     (\"show settings antivirus draft\" lists the settings)",
   "More": "",
   "Level": "edit",
@@ -7903,6 +7948,17 @@
   ]
  },
  {
+  "Path": "change antivirus-exception",
+  "Help": "What the antivirus does not scan",
+  "Usage": "<number> [on | off] [for <device> | for <site> | for any] [until <17:30 | 2h | 3d | 2026-12-31> | never] [note <text>]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change antivirus-exception 1 off",
+   "change antivirus-exception 1 until 2026-12-31 note \"Until it is replaced\""
+  ]
+ },
+ {
   "Path": "add rule",
   "Help": "A firewall rule, last on its interface",
   "Usage": "<interface | floating> pass | block | reject | mark-only <mark> [protocol tcp | udp | tcp-udp | icmp | sctp | esp | ah | gre | igmp | pim | ospf | vrrp | any]\n        [icmp-type <kind>[,<kind>] | icmp-type any] [tcp-flags <set | none> of <looked at> | tcp-flags any]\n        [from [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | user:<name> | user-group:<name> | any>]\n        [to [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | firewall | any>]\n        [port <ports | group:<name> | any>] [from-port <ports>] [family ipv4 | ipv6 | both]\n        [to-zone <name> | to-zone any] [on <interface>[,<interface>] | on all]\n        [schedule <name> | schedule always] [gateway <name or group> | gateway default] [dscp <code point> | dscp any]\n        [connections <number> | connections any] [new-connections <number> per second | minute | hour | new-connections any]\n        [log | no-log] [protect <profile> | protect default]\n        [mark <name> | mark none] [marked <name> | marked any] [gateway-down default | block]\n        [remember source | destination in <group> for <minutes> | remember nothing]\n        [app <application | category:<name>>[,<more>] | app any]\n        [site <name>[,<name>] | site any] [carried <megabytes> | any] [faster-than <kbit/s> | any]\n        [all-connections <number> | any] [addresses <number> | any] [idle-time <minutes> | default] [tracking on | off]\n        [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | until never] [note \"<text>\"]",
@@ -9008,6 +9064,18 @@
   ]
  },
  {
+  "Path": "add antivirus-exception",
+  "Help": "Have a site, a device or a file not be scanned",
+  "Usage": "site <name> | device <name | address | network> | file <SHA-256> [for <device> | for <site> | for any] [until <17:30 | 2h | 3d | 2026-12-31> | never] [note <text>]",
+  "More": "A site counts with every name under it. A file is known by its SHA-256, so a changed file is scanned again. for narrows a site or a file to one device, and a device to one site. A profile can also turn the antivirus off for all its devices: change profile <name> antivirus off.",
+  "Level": "edit",
+  "Examples": [
+   "add antivirus-exception site updates.example.com",
+   "add antivirus-exception site files.example.com for laptop-3 until 2h",
+   "add antivirus-exception device 192.168.1.40 note \"Backup server\""
+  ]
+ },
+ {
   "Path": "add wifi-user",
   "Help": "A person who joins a Wi-Fi network with their own name and password",
   "Usage": "<network> <name> password <password> [note \"<text>\"]",
@@ -10014,6 +10082,16 @@
   "Level": "edit",
   "Examples": [
    "remove malware-exception 1"
+  ]
+ },
+ {
+  "Path": "remove antivirus-exception",
+  "Help": "What the antivirus does not scan",
+  "Usage": "<number>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove antivirus-exception 1"
   ]
  },
  {
