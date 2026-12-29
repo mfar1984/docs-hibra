@@ -68,8 +68,8 @@ ADVERTS = ch('Block adverts in apps and pop-ups', 'Three settings, in this order
         ['Press Save, then Apply changes', 'HTTPS of devices that are not inspected still goes straight out, not through the proxy.']]],
     ['h', '2. Inspect the devices you pick'],
     ['steps', [
-        ['Install the authority of the firewall on the devices first', 'Services > Certificates has it, with the steps for each kind of device. A device without it shows a certificate warning.'],
-        ['Open Security > Encrypted traffic inspection and choose Inspect', 'Leave Open the HTTPS of at Devices I pick, and tick the devices or a group.'],
+        ['Install the authority of the firewall on the devices first', 'Security > Encrypted traffic inspection > Certificate has it, with the steps for each kind of device. A device without it shows a certificate warning.'],
+        ['Open Security > Encrypted traffic inspection and choose Inspect', 'In Settings. Leave Open the HTTPS of at Devices I pick, and press Pick devices.'],
         ['Press Save, then Apply changes', 'Try a few sites and apps on one device before you add more.']]],
     ['p', 'Some apps accept only their own certificate. The firewall can pass those on unopened; if one still does not work, add its sites under Exceptions on the same page.'],
     ['h', '3. Turn on encrypted endpoints'],

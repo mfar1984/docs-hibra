@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-29T06:53:52.1881031Z",
+     "created": "2026-12-29T08:45:04.4311743Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-29T06:53:52.1881031Z",
+     "passwordChanged": "2026-12-29T08:45:04.4311743Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3313,7 +3313,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-29T06:53:52Z",
+   "now": "2026-12-29T08:45:04Z",
    "running": {
     "list": []
    },
@@ -6847,7 +6847,7 @@
    "listing": true,
    "listingAds": true,
    "managed": false,
-   "minute": 413,
+   "minute": 525,
    "nameCounts": {},
    "pairs": [
     {
@@ -6960,7 +6960,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-29T06:53:52Z",
+   "now": "2026-12-29T08:45:04Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7347,7 +7347,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-29T06:53:52Z",
+   "now": "2026-12-29T08:45:04Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7454,7 +7454,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-29T06:53:52Z",
+   "now": "2026-12-29T08:45:04Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11681,7 +11681,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-29T06:53:52.1881031Z",
+   "passwordChanged": "2026-12-29T08:45:04.4311743Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -14089,60 +14089,158 @@
   "answer": {
    "blocked": [],
    "bounds": {
+    "many": 3,
     "maxBlock": 1440,
-    "maxIgnore": 100,
+    "maxExceptions": 100,
+    "maxHosts": 16,
     "maxKeepDays": 90,
     "maxPorts": 32,
+    "maxTries": 100,
     "minBlock": 1,
     "minKeepDays": 1
    },
+   "decoyTries": {},
+   "decoys": 0,
+   "devices": [],
    "draft": {
     "block": false,
+    "blockAtOnce": true,
     "blockMinutes": 60,
+    "blockTries": 3,
     "configured": true,
+    "decoys": [
+     {
+      "answer": "service",
+      "enabled": true,
+      "host": "",
+      "id": "ftp",
+      "looks": "ftp",
+      "port": 21,
+      "proto": "tcp"
+     },
+     {
+      "answer": "service",
+      "enabled": true,
+      "host": "",
+      "id": "telnet",
+      "looks": "telnet",
+      "port": 23,
+      "proto": "tcp"
+     }
+    ],
     "enabled": false,
-    "ignore": [],
+    "exceptions": [],
+    "hosts": [],
     "interfaces": [],
     "keepDays": 30,
-    "response": "silent",
     "scope": "inside",
-    "tcp": [
-     21,
-     23
-    ],
-    "udp": []
+    "tellBlocked": true,
+    "tellTouched": true
    },
    "dryRun": false,
-   "every": 10,
+   "every": 5,
    "here": false,
+   "hostLooks": [
+    "server",
+    "camera"
+   ],
    "interfaces": [],
    "loaded": false,
+   "looks": [
+    {
+     "id": "ftp",
+     "name": "FTP",
+     "port": 21,
+     "proto": "tcp",
+     "service": true
+    },
+    {
+     "id": "telnet",
+     "name": "Telnet",
+     "port": 23,
+     "proto": "tcp",
+     "service": true
+    }
+   ],
    "on": [],
    "recent": [],
    "running": {
     "block": false,
+    "blockAtOnce": true,
     "blockMinutes": 60,
+    "blockTries": 3,
     "configured": true,
+    "decoys": [
+     {
+      "answer": "service",
+      "enabled": true,
+      "host": "",
+      "id": "ftp",
+      "looks": "ftp",
+      "port": 21,
+      "proto": "tcp"
+     },
+     {
+      "answer": "service",
+      "enabled": true,
+      "host": "",
+      "id": "telnet",
+      "looks": "telnet",
+      "port": 23,
+      "proto": "tcp"
+     }
+    ],
     "enabled": false,
-    "ignore": [],
+    "exceptions": [],
+    "hosts": [],
     "interfaces": [],
     "keepDays": 30,
-    "response": "silent",
     "scope": "inside",
-    "tcp": [
-     21,
-     23
-    ],
-    "udp": []
+    "tellBlocked": true,
+    "tellTouched": true
    },
    "scanners": [],
-   "table": "# Managed by fw. Edits here are overwritten when settings are applied.\n# Decoy ports that reveal a device that scans (Security \u003e Honeypot).\n\ntable inet ...",
+   "table": "# Managed by fw. Edits here are overwritten when settings are applied.\n# Decoys that reveal a device that scans (Security \u003e Honeypot).\n\ntable inet fw_decoy ...",
+   "today": {
+    "devices": 0,
+    "signIns": 0,
+    "tries": 0
+   },
+   "usual": [
+    {
+     "answer": "service",
+     "enabled": true,
+     "host": "",
+     "id": "ftp",
+     "looks": "ftp",
+     "port": 21,
+     "proto": "tcp"
+    },
+    {
+     "answer": "service",
+     "enabled": true,
+     "host": "",
+     "id": "telnet",
+     "looks": "telnet",
+     "port": 23,
+     "proto": "tcp"
+    }
+   ],
    "warnings": []
   }
  },
  {
   "method": "PUT",
   "path": "/api/v1/threats/honeypot",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/honeypot/block",
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
@@ -14161,6 +14259,42 @@
  {
   "method": "POST",
   "path": "/api/v1/threats/honeypot/forget",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/honeypot/hosts/check",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/honeypot/list",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/honeypot/list/download",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/honeypot/test",
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
@@ -14211,26 +14345,29 @@
      "label": "Health"
     }
    ],
+   "devices": [],
    "draft": {
     "blockQuic": true,
     "certCacheMb": 4,
     "certErrorDomains": [],
     "certStoreMb": 4,
     "configured": true,
+    "exceptions": [],
     "exempt": {
      "finance": true,
      "government": true,
      "health": true,
      "pinned": true
     },
-    "exemptDestinations": [],
-    "exemptDomains": [],
-    "exemptSources": [],
     "helpers": 5,
+    "keepDays": 30,
     "keepRefusing": false,
     "mode": "off",
     "openDevices": [],
-    "openFor": "picked"
+    "openFor": "picked",
+    "retryHours": 12,
+    "tellRefused": true,
+    "tellUnseen": false
    },
    "exemptNames": 111,
    "files": {
@@ -14240,6 +14377,13 @@
    },
    "inspecting": false,
    "intercepting": false,
+   "limits": {
+    "maxAccepted": 50,
+    "maxDevices": 64,
+    "maxExceptions": 500,
+    "maxKeepDays": 365,
+    "maxRetryHours": 168
+   },
    "nameInterfaces": [],
    "problem": "",
    "proxyInterfaces": [],
@@ -14250,20 +14394,22 @@
     "certErrorDomains": [],
     "certStoreMb": 4,
     "configured": true,
+    "exceptions": [],
     "exempt": {
      "finance": true,
      "government": true,
      "health": true,
      "pinned": true
     },
-    "exemptDestinations": [],
-    "exemptDomains": [],
-    "exemptSources": [],
     "helpers": 5,
+    "keepDays": 30,
     "keepRefusing": false,
     "mode": "off",
     "openDevices": [],
-    "openFor": "picked"
+    "openFor": "picked",
+    "retryHours": 12,
+    "tellRefused": true,
+    "tellUnseen": false
    },
    "warnings": [],
    "why": "inspection is off"
@@ -14275,6 +14421,33 @@
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/inspection/clear",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/inspection/list",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/inspection/list/download",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -14293,6 +14466,15 @@
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/inspection/test",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
   "signIn": true,
   "token": true
  },
@@ -16324,7 +16506,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-29T06:53:52Z",
+   "at": "2026-12-29T08:45:06Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -16979,7 +17161,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd52:e180:63fa:1::1/64",
+    "address6": "fd9f:759f:d028:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

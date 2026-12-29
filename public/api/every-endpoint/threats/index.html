@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/threats/">
 <meta property="og:title" content="Security - API - HibraOS documentation"><meta property="og:description" content="Intrusion prevention, web filter, antivirus, attacks and floods, and every security event. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/threats/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?5e5b5c930c">
-<script src="/docs.js?5e5b5c930c" defer></script>
+<link rel="stylesheet" href="/docs.css?2de53f8e31">
+<script src="/docs.js?2de53f8e31" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -875,59 +875,148 @@
   },
   &quot;listening&quot;: false
  }
-}</pre></details><h2 id="honeypot">Honeypot</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>forget</code><small>Forget. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>unblock</code><small>Unblock. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/honeypot answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="honeypot">Honeypot</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>block</code><small>Block. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>forget</code><small>Forget. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>hosts/<wbr>check</code><small>Check it now. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>list</code><small>Read list. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>list/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>test</code><small>Try it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>unblock</code><small>Unblock. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/honeypot answers on a new firewall</summary><pre>{
  &quot;blocked&quot;: [],
  &quot;bounds&quot;: {
+  &quot;many&quot;: 3,
   &quot;maxBlock&quot;: 1440,
-  &quot;maxIgnore&quot;: 100,
+  &quot;maxExceptions&quot;: 100,
+  &quot;maxHosts&quot;: 16,
   &quot;maxKeepDays&quot;: 90,
   &quot;maxPorts&quot;: 32,
+  &quot;maxTries&quot;: 100,
   &quot;minBlock&quot;: 1,
   &quot;minKeepDays&quot;: 1
  },
+ &quot;decoyTries&quot;: {},
+ &quot;decoys&quot;: 0,
+ &quot;devices&quot;: [],
  &quot;draft&quot;: {
   &quot;block&quot;: false,
+  &quot;blockAtOnce&quot;: true,
   &quot;blockMinutes&quot;: 60,
+  &quot;blockTries&quot;: 3,
   &quot;configured&quot;: true,
+  &quot;decoys&quot;: [
+   {
+    &quot;answer&quot;: &quot;service&quot;,
+    &quot;enabled&quot;: true,
+    &quot;host&quot;: &quot;&quot;,
+    &quot;id&quot;: &quot;ftp&quot;,
+    &quot;looks&quot;: &quot;ftp&quot;,
+    &quot;port&quot;: 21,
+    &quot;proto&quot;: &quot;tcp&quot;
+   },
+   {
+    &quot;answer&quot;: &quot;service&quot;,
+    &quot;enabled&quot;: true,
+    &quot;host&quot;: &quot;&quot;,
+    &quot;id&quot;: &quot;telnet&quot;,
+    &quot;looks&quot;: &quot;telnet&quot;,
+    &quot;port&quot;: 23,
+    &quot;proto&quot;: &quot;tcp&quot;
+   }
+  ],
   &quot;enabled&quot;: false,
-  &quot;ignore&quot;: [],
+  &quot;exceptions&quot;: [],
+  &quot;hosts&quot;: [],
   &quot;interfaces&quot;: [],
   &quot;keepDays&quot;: 30,
-  &quot;response&quot;: &quot;silent&quot;,
   &quot;scope&quot;: &quot;inside&quot;,
-  &quot;tcp&quot;: [
-   21,
-   23
-  ],
-  &quot;udp&quot;: []
+  &quot;tellBlocked&quot;: true,
+  &quot;tellTouched&quot;: true
  },
  &quot;dryRun&quot;: false,
- &quot;every&quot;: 10,
+ &quot;every&quot;: 5,
  &quot;here&quot;: false,
+ &quot;hostLooks&quot;: [
+  &quot;server&quot;,
+  &quot;camera&quot;
+ ],
  &quot;interfaces&quot;: [],
  &quot;loaded&quot;: false,
+ &quot;looks&quot;: [
+  {
+   &quot;id&quot;: &quot;ftp&quot;,
+   &quot;name&quot;: &quot;FTP&quot;,
+   &quot;port&quot;: 21,
+   &quot;proto&quot;: &quot;tcp&quot;,
+   &quot;service&quot;: true
+  },
+  {
+   &quot;id&quot;: &quot;telnet&quot;,
+   &quot;name&quot;: &quot;Telnet&quot;,
+   &quot;port&quot;: 23,
+   &quot;proto&quot;: &quot;tcp&quot;,
+   &quot;service&quot;: true
+  }
+ ],
  &quot;on&quot;: [],
  &quot;recent&quot;: [],
  &quot;running&quot;: {
   &quot;block&quot;: false,
+  &quot;blockAtOnce&quot;: true,
   &quot;blockMinutes&quot;: 60,
+  &quot;blockTries&quot;: 3,
   &quot;configured&quot;: true,
+  &quot;decoys&quot;: [
+   {
+    &quot;answer&quot;: &quot;service&quot;,
+    &quot;enabled&quot;: true,
+    &quot;host&quot;: &quot;&quot;,
+    &quot;id&quot;: &quot;ftp&quot;,
+    &quot;looks&quot;: &quot;ftp&quot;,
+    &quot;port&quot;: 21,
+    &quot;proto&quot;: &quot;tcp&quot;
+   },
+   {
+    &quot;answer&quot;: &quot;service&quot;,
+    &quot;enabled&quot;: true,
+    &quot;host&quot;: &quot;&quot;,
+    &quot;id&quot;: &quot;telnet&quot;,
+    &quot;looks&quot;: &quot;telnet&quot;,
+    &quot;port&quot;: 23,
+    &quot;proto&quot;: &quot;tcp&quot;
+   }
+  ],
   &quot;enabled&quot;: false,
-  &quot;ignore&quot;: [],
+  &quot;exceptions&quot;: [],
+  &quot;hosts&quot;: [],
   &quot;interfaces&quot;: [],
   &quot;keepDays&quot;: 30,
-  &quot;response&quot;: &quot;silent&quot;,
   &quot;scope&quot;: &quot;inside&quot;,
-  &quot;tcp&quot;: [
-   21,
-   23
-  ],
-  &quot;udp&quot;: []
+  &quot;tellBlocked&quot;: true,
+  &quot;tellTouched&quot;: true
  },
  &quot;scanners&quot;: [],
- &quot;table&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Decoy ports that reveal a device that scans (Security &gt; Honeypot).\n\ntable inet ...&quot;,
+ &quot;table&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Decoys that reveal a device that scans (Security &gt; Honeypot).\n\ntable inet fw_decoy ...&quot;,
+ &quot;today&quot;: {
+  &quot;devices&quot;: 0,
+  &quot;signIns&quot;: 0,
+  &quot;tries&quot;: 0
+ },
+ &quot;usual&quot;: [
+  {
+   &quot;answer&quot;: &quot;service&quot;,
+   &quot;enabled&quot;: true,
+   &quot;host&quot;: &quot;&quot;,
+   &quot;id&quot;: &quot;ftp&quot;,
+   &quot;looks&quot;: &quot;ftp&quot;,
+   &quot;port&quot;: 21,
+   &quot;proto&quot;: &quot;tcp&quot;
+  },
+  {
+   &quot;answer&quot;: &quot;service&quot;,
+   &quot;enabled&quot;: true,
+   &quot;host&quot;: &quot;&quot;,
+   &quot;id&quot;: &quot;telnet&quot;,
+   &quot;looks&quot;: &quot;telnet&quot;,
+   &quot;port&quot;: 23,
+   &quot;proto&quot;: &quot;tcp&quot;
+  }
+ ],
  &quot;warnings&quot;: []
-}</pre></details><h2 id="inspection">Inspection</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>open-again</code><small>Open again. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/inspection answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="inspection">Inspection</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>list</code><small>Read list. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>list/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>open-again</code><small>Open again. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>test</code><small>Try it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/inspection answers on a new firewall</summary><pre>{
  &quot;authority&quot;: {
   &quot;fingerprint&quot;: &quot;&quot;,
   &quot;notAfter&quot;: &quot;&quot;,
@@ -954,26 +1043,29 @@
    &quot;label&quot;: &quot;Health&quot;
   }
  ],
+ &quot;devices&quot;: [],
  &quot;draft&quot;: {
   &quot;blockQuic&quot;: true,
   &quot;certCacheMb&quot;: 4,
   &quot;certErrorDomains&quot;: [],
   &quot;certStoreMb&quot;: 4,
   &quot;configured&quot;: true,
+  &quot;exceptions&quot;: [],
   &quot;exempt&quot;: {
    &quot;finance&quot;: true,
    &quot;government&quot;: true,
    &quot;health&quot;: true,
    &quot;pinned&quot;: true
   },
-  &quot;exemptDestinations&quot;: [],
-  &quot;exemptDomains&quot;: [],
-  &quot;exemptSources&quot;: [],
   &quot;helpers&quot;: 5,
+  &quot;keepDays&quot;: 30,
   &quot;keepRefusing&quot;: false,
   &quot;mode&quot;: &quot;off&quot;,
   &quot;openDevices&quot;: [],
-  &quot;openFor&quot;: &quot;picked&quot;
+  &quot;openFor&quot;: &quot;picked&quot;,
+  &quot;retryHours&quot;: 12,
+  &quot;tellRefused&quot;: true,
+  &quot;tellUnseen&quot;: false
  },
  &quot;exemptNames&quot;: 111,
  &quot;files&quot;: {
@@ -983,6 +1075,13 @@
  },
  &quot;inspecting&quot;: false,
  &quot;intercepting&quot;: false,
+ &quot;limits&quot;: {
+  &quot;maxAccepted&quot;: 50,
+  &quot;maxDevices&quot;: 64,
+  &quot;maxExceptions&quot;: 500,
+  &quot;maxKeepDays&quot;: 365,
+  &quot;maxRetryHours&quot;: 168
+ },
  &quot;nameInterfaces&quot;: [],
  &quot;problem&quot;: &quot;&quot;,
  &quot;proxyInterfaces&quot;: [],
@@ -993,20 +1092,22 @@
   &quot;certErrorDomains&quot;: [],
   &quot;certStoreMb&quot;: 4,
   &quot;configured&quot;: true,
+  &quot;exceptions&quot;: [],
   &quot;exempt&quot;: {
    &quot;finance&quot;: true,
    &quot;government&quot;: true,
    &quot;health&quot;: true,
    &quot;pinned&quot;: true
   },
-  &quot;exemptDestinations&quot;: [],
-  &quot;exemptDomains&quot;: [],
-  &quot;exemptSources&quot;: [],
   &quot;helpers&quot;: 5,
+  &quot;keepDays&quot;: 30,
   &quot;keepRefusing&quot;: false,
   &quot;mode&quot;: &quot;off&quot;,
   &quot;openDevices&quot;: [],
-  &quot;openFor&quot;: &quot;picked&quot;
+  &quot;openFor&quot;: &quot;picked&quot;,
+  &quot;retryHours&quot;: 12,
+  &quot;tellRefused&quot;: true,
+  &quot;tellUnseen&quot;: false
  },
  &quot;warnings&quot;: [],
  &quot;why&quot;: &quot;inspection is off&quot;

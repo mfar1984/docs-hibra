@@ -350,3 +350,68 @@ FILES = ch('Block kinds of files', 'Programs, scripts and documents with macros 
     ['term', '> show file-kinds range 7d\n> show files blocked\n> add blocked-file 9f2c41d077ab03e19f2c41d077ab03e19f2c41d077ab03e19f2c41d077ab03e1 name crack-tool.exe\n> add file-exception site updates.example.com only windows note Updates\n> show file-exceptions'],
     ['h', 'What it does not see'],
     ['p', 'Files that come by USB, through a VPN on the device, or over HTTPS that is not opened. Mail has a setting of its own in Services > Mail filter. Archives such as rar and 7z are not looked into: block archives, or the ones with a password, where that matters.'])
+
+
+# internal/config/threats_inspection.go, internal/inspectlog and internal/api/threats_inspection*.go.
+INSPECTION = ch('Look into HTTPS', 'Most of the web is HTTPS. By itself the firewall reads only the name of a site; for the devices you pick it can open the connection and look inside.',
+    ['h', 'The three modes'],
+    ['table', ['Mode', 'What the firewall sees'], [
+        ['Off', 'The web filter still reads the names of sites.'],
+        ['Names only', 'The name of every site. Nothing is opened, and no certificate is needed.'],
+        ['Inspect', 'The full address and the files of the devices you pick, so Gateway antivirus and File blocking can check them, and a blocked page can say why.']]],
+    ['h', 'Turn on Inspect'],
+    ['steps', [
+        ['Turn on the web proxy', 'Services > Web proxy, for the networks the devices are in. HTTPS that is not opened still goes straight out.'],
+        ['Make a certificate authority', 'Services > Certificates, when there is none yet.'],
+        ['Install its certificate on the devices', 'Security > Encrypted traffic inspection > Certificate has the file and the steps for each system. Tell the people who use them.'],
+        ['Choose Inspect and pick the devices', 'In Settings. Begin with one device. Then Save and Apply changes.'],
+        ['Turn on encrypted endpoints last', 'DNS > Encrypted endpoints, when you want the same filter for phones away from home. See Block adverts in apps and pop-ups.']]],
+    ['note', 'Every device opens the HTTPS of televisions, cameras and guests too. Most of them cannot take the certificate, and stop working. Pick devices instead.'],
+    ['h', 'Read the connections'],
+    ['p', 'The Connections tab shows how many were opened and how many passed unopened over time. Beside it are the reasons: press one to see only those connections. Choose a line for its details.'],
+    ['table', ['Reason', 'What it means'], [
+        ['Device not picked', 'Its HTTPS passes as it is. Open its HTTPS, in the details, picks it.'],
+        ['Built-in exception', 'Banks, health, government, and apps known to refuse inspection.'],
+        ['Your exception', 'A site, device or server from the Exceptions tab.'],
+        ['Device refuses the certificate', 'It does not have the certificate, or an app on it accepts only its own.'],
+        ['Security profile never opens', 'The profile of the rule in Firewall > Security profiles.'],
+        ['Network without the web proxy', 'The web proxy does not serve that network.'],
+        ['Not HTTPS the proxy can open', 'Something else on port 443, or QUIC.'],
+        ['Wrong certificate of the site', 'The connection failed: the certificate of the site ran out, is signed by itself or belongs to another name.']]],
+    ['p', 'Test an address answers in advance: choose a device and a site, and it says whether the connection would be opened, and why.'],
+    ['h', 'When a device refuses the certificate'],
+    ['p', 'The firewall leaves its HTTPS unopened, so the device keeps working, and tries again after 12 hours. Install the certificate and press Open again now. You can get a message when it happens. If only one app fails, make an exception for the site it uses.'],
+    ['h', 'Exceptions'],
+    ['p', 'A site covers every name under it. An exception can count for one device only, and can end by itself. The web filter still blocks these sites by name.'],
+    ['p', 'A site for one device chosen by its hardware address counts over IPv4. Its HTTPS over IPv6 then passes unopened, whatever the site.'],
+    ['h', 'Sites with a wrong certificate'],
+    ['p', 'An opened device does not see the certificate of the site itself, so the firewall checks it and refuses a wrong one. For a server of your own that signs for itself, choose it in the Certificate tab and press Accept. Do this only for servers you know.'],
+    ['term', '> show https-connections unopened range 24h\n> run test-inspection laptop-3 www.example.com\n> add inspected-device laptop-3\n> add inspection-exception site meet.example.org for laptop-3 until 7d note Refuses it\n> show inspection-exceptions'])
+
+# internal/config/threats_honeypot.go, internal/decoyserve and internal/api/threats_honeypot*.go.
+HONEYPOT = ch('Catch intruders with decoys', 'A decoy is a port or a device that nobody has a reason to use. Whoever tries it is looking around, and shows itself early.',
+    ['h', 'Turn it on'],
+    ['steps', [
+        ['Open Security > Honeypot > Settings and switch it on', 'Six decoy ports are there from the start, on the inside addresses of the firewall. Nothing is opened to the internet.'],
+        ['Press Save, then Apply changes', 'The decoys are there from then on.'],
+        ['Press Test a decoy in the Tries tab', 'It says whether the decoy is there, and what happens to a device that tries it.'],
+        ['Watch for a few days before you turn on Block', 'A program that looks for printers or a scanner of your own can touch a decoy too. Put those under Exceptions.']]],
+    ['h', 'What a try gets'],
+    ['table', ['Answer', 'What the device sees'], [
+        ['No answer', 'Nothing, as behind a filter. It slows a scan down.'],
+        ['Refused', 'A closed port.'],
+        ['Service', 'A sign-in that never works. The name that was tried is written down; the password is never kept.']]],
+    ['h', 'Decoy devices'],
+    ['p', 'The firewall can answer for unused addresses as if a file server, a camera, a printer, a web server or a database were there. In the Decoys tab press Add under Decoy devices, and give it an address outside the DHCP range. The firewall first asks the network whether the address is free. Check the addresses asks again later.'],
+    ['p', 'Decoy devices have IPv4 addresses, and do not work with High availability.'],
+    ['h', 'Read the tries'],
+    ['table', ['What a device did', 'What to think of it'], [
+        ['Went through many ports', 'It looks for a way in. Find out what runs on it.'],
+        ['Tried to sign in', 'The strongest sign: a person or malware tried a name.'],
+        ['One port, again and again', 'Often a program with an old address in its settings.'],
+        ['One port, once', 'Often a mistake. Look again when it comes back.']]],
+    ['p', 'Choose a line for the details. From there you can block the device, let it back, never count it, or open its page. A try also counts as a sign in Malware and C2, is listed in Attacks, and can start an automation.'],
+    ['h', 'Block by itself'],
+    ['p', 'With Block on, a device is blocked from the number of tries you set, for the minutes you set. At once blocks it as soon as it goes through many ports or tries to sign in. Let it back ends a block early.'],
+    ['note', 'A blocked device reaches neither the internet, other networks nor the firewall. It still reaches the devices on its own network, for that traffic does not pass the firewall. Unplug it, or take it off the Wi-Fi.'],
+    ['term', '> turn on honeypot\n> show decoy-tries sign-in range 7d\n> add decoy-device camera-2 192.168.1.240 network lan looks camera\n> add decoy 3306 looks mysql answer service\n> add honeypot-exception 192.168.1.15 note Scanner\n> run test-decoy 1'])

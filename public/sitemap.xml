@@ -412,6 +412,14 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-files/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-listed-files/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-file-exceptions/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-https-connections/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-inspected-devices/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-wrong-certificates/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-inspection-exceptions/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-decoys/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-decoy-devices/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-decoy-tries/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-honeypot-exceptions/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-vulnerabilities/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attack-sim/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-alerts/</loc></url>
@@ -435,6 +443,10 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-mark-cleaned/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-test-antivirus/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-check-fingerprint/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-test-inspection/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-test-decoy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-block-decoy-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-check-decoy-devices/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-renew/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-scan/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-vulnerabilities-shield/</loc></url>
@@ -474,6 +486,10 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-malware-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-antivirus-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-file-exception/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-inspection-exception/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-decoy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-decoy-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-honeypot-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-inspected-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-threat-feed/</loc></url>
@@ -491,6 +507,11 @@
   <url><loc>https://docs.hibra.org/cli/commands/add-file-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-blocked-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-allowed-file/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-inspection-exception/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-accepted-certificate/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-decoy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-decoy-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/add-honeypot-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-suppression/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-inspected-device/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-threat-feed/</loc></url>
@@ -509,6 +530,11 @@
   <url><loc>https://docs.hibra.org/cli/commands/remove-file-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-blocked-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-allowed-file/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-inspection-exception/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-accepted-certificate/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-decoy/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-decoy-device/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/remove-honeypot-exception/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-intrusion/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-threat-intel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-web-filter/</loc></url>
@@ -1280,6 +1306,8 @@
   <url><loc>https://docs.hibra.org/how-to/hold-every-device-to-its-profile-with-the-web-filter/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/scan-files-for-viruses/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/block-kinds-of-files/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/look-into-https/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/catch-intruders-with-decoys/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>

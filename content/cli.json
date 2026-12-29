@@ -519,7 +519,7 @@
  },
  {
   "Path": "show settings inspection",
-  "Help": "Encrypted traffic inspection: mode, whose HTTPS is opened, what is exempt",
+  "Help": "Encrypted traffic inspection: mode, whose HTTPS is opened, the built-in exceptions, what happens when the certificate is refused, records, messages",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -687,7 +687,7 @@
  },
  {
   "Path": "show settings honeypot",
-  "Help": "Honeypot: the decoy ports, what a device that tries gets back, blocking",
+  "Help": "Honeypot: where the decoys are, blocking after how many tries, days kept, messages",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -1448,7 +1448,7 @@
  },
  {
   "Path": "show honeypot",
-  "Help": "Honeypot: the decoy ports, and the devices that tried them",
+  "Help": "Honeypot: its state, and the devices that tried a decoy",
   "Usage": "[find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -3495,6 +3495,96 @@
   ]
  },
  {
+  "Path": "show https-connections",
+  "Help": "The HTTPS connections that were opened, passed unopened and why, or failed, newest first",
+  "Usage": "[opened | unopened | failed] [device <name | address>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "Unopened says why: the device is not picked, an exception, a device that refuses the certificate, or a security profile. Failed is a device that refused the certificate, or a site whose certificate or server was not in order. Connections from the same device to the same site within a minute are one line. Kept for 30 days (change inspection keepDays).",
+  "Level": "view",
+  "Examples": [
+   "show https-connections",
+   "show https-connections unopened range 24h",
+   "show https-connections failed device office-pc",
+   "show https-connections bank.example.com range 7d"
+  ]
+ },
+ {
+  "Path": "show inspected-devices",
+  "Help": "The devices whose HTTPS is opened, and whether each takes the firewall's certificate",
+  "Usage": "",
+  "More": "Accepted means a page was opened, so the firewall's certificate is installed. Not seen means nothing was opened from it in 30 days: most often the certificate is not installed yet, or the device was away.",
+  "Level": "view",
+  "Examples": [
+   "show inspected-devices"
+  ]
+ },
+ {
+  "Path": "show wrong-certificates",
+  "Help": "Sites whose own certificate was not accepted for the opened devices",
+  "Usage": "",
+  "More": "Sites of the last 7 days whose own certificate the firewall did not accept for the devices it opens. add accepted-certificate lets one through all the same.",
+  "Level": "view",
+  "Examples": [
+   "show wrong-certificates"
+  ]
+ },
+ {
+  "Path": "show inspection-exceptions",
+  "Help": "Sites, devices and servers whose HTTPS is never opened, with the built-in lists",
+  "Usage": "[draft]",
+  "More": "The built-in lists come first, then yours with their numbers. Today counts the connections each one held for. The state and the numbers are of the settings in use; with draft, of the draft.",
+  "Level": "view",
+  "Examples": [
+   "show inspection-exceptions",
+   "show inspection-exceptions draft"
+  ]
+ },
+ {
+  "Path": "show decoys",
+  "Help": "The decoy ports: where each is, what it passes for, what a try gets, and its tries",
+  "Usage": "[draft]",
+  "More": "Tries counts those of the days kept. A decoy is a port nothing has a reason to connect to: whoever tries one is looking around. The numbers are of the settings in use; with draft, of the draft.",
+  "Level": "view",
+  "Examples": [
+   "show decoys",
+   "show decoys draft"
+  ]
+ },
+ {
+  "Path": "show decoy-devices",
+  "Help": "The unused addresses the firewall answers for as if a device were there",
+  "Usage": "[draft]",
+  "More": "The firewall answers for these addresses as if a device were there. run check-decoy-devices asks the network whether something else uses one.",
+  "Level": "view",
+  "Examples": [
+   "show decoy-devices",
+   "show decoy-devices draft"
+  ]
+ },
+ {
+  "Path": "show decoy-tries",
+  "Help": "Every try on a decoy, with the name it signed in with, newest first",
+  "Usage": "[connected | sign-in] [device <name | address>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "Tries alike within five minutes are one line. The name is what a device typed to sign in to a decoy that answers as a service; its password is never kept. Kept for 30 days (change honeypot keepDays).",
+  "Level": "view",
+  "Examples": [
+   "show decoy-tries",
+   "show decoy-tries sign-in range 7d",
+   "show decoy-tries device office-pc",
+   "show decoy-tries range 24h telnet"
+  ]
+ },
+ {
+  "Path": "show honeypot-exceptions",
+  "Help": "Devices and networks that may touch the decoys",
+  "Usage": "[draft]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show honeypot-exceptions",
+   "show honeypot-exceptions draft"
+  ]
+ },
+ {
   "Path": "show openvpn-sessions",
   "Help": "Who is connected to the OpenVPN servers",
   "Usage": "[find <text>] [count] [as json]",
@@ -3784,7 +3874,7 @@
  },
  {
   "Path": "reset honeypot",
-  "Help": "Empty the list of devices that tried a decoy port",
+  "Help": "Forget every device that tried a decoy, and its tries",
   "Usage": "",
   "More": "",
   "Level": "admin",
@@ -3800,7 +3890,7 @@
  },
  {
   "Path": "reset block",
-  "Help": "Lift the block of a device that tried a decoy port",
+  "Help": "Lift the block of a device that tried a decoy",
   "Usage": "<address>",
   "More": "show honeypot lists them.",
   "Level": "admin",
@@ -3812,7 +3902,7 @@
   "Path": "reset refused-certificate",
   "Help": "Open the HTTPS of a device again after it refused the firewall's certificate",
   "Usage": "<address>",
-  "More": "A device that does not trust the firewall's authority refuses the certificates of encrypted traffic inspection, so the firewall passes its HTTPS on unopened for twelve hours. Use this once the authority is installed on the device. show inspection lists the devices left alone.",
+  "More": "A device that does not trust the firewall's authority refuses the certificates of encrypted traffic inspection, so the firewall passes its HTTPS on unopened for a time (change inspection retryHours, 12 by default). Use this once the authority is installed on the device. show inspected-devices lists them.",
   "Level": "admin",
   "Examples": [
    "reset refused-certificate 192.168.1.70"
@@ -5685,6 +5775,47 @@
   ]
  },
  {
+  "Path": "run test-inspection",
+  "Help": "Whether a device's HTTPS to a site is opened, and why",
+  "Usage": "<device> <site>",
+  "More": "Judges by the settings in use. Nothing is sent to the site.",
+  "Level": "view",
+  "Examples": [
+   "run test-inspection office-pc www.example.com",
+   "run test-inspection 192.168.1.20 https://bank.example.com/login"
+  ]
+ },
+ {
+  "Path": "run test-decoy",
+  "Help": "Whether a decoy is there, and what happens to a device that tries it",
+  "Usage": "<number>",
+  "More": "show decoys gives the numbers. Nobody is counted or blocked by the test.",
+  "Level": "view",
+  "Examples": [
+   "run test-decoy 1"
+  ]
+ },
+ {
+  "Path": "run block-decoy-device",
+  "Help": "Cut a device that tried a decoy off now",
+  "Usage": "<address>",
+  "More": "For as long as the settings say (change honeypot blockMinutes). It is cut off from the firewall and everything behind it, not from the devices on its own network. reset block lets it go.",
+  "Level": "admin",
+  "Examples": [
+   "run block-decoy-device 192.168.2.77"
+  ]
+ },
+ {
+  "Path": "run check-decoy-devices",
+  "Help": "Ask the network whether another device uses the address of a decoy device",
+  "Usage": "",
+  "More": "Asks for the devices in the draft, so it can be done before apply.",
+  "Level": "view",
+  "Examples": [
+   "run check-decoy-devices"
+  ]
+ },
+ {
   "Path": "run openvpn-disconnect",
   "Help": "Cut one OpenVPN user or session off now",
   "Usage": "<user> | <session number>",
@@ -6204,7 +6335,7 @@
  },
  {
   "Path": "change inspection",
-  "Help": "Encrypted traffic inspection: mode, whose HTTPS is opened, what is exempt",
+  "Help": "Encrypted traffic inspection: mode, whose HTTPS is opened, the built-in exceptions, what happens when the certificate is refused, records, messages",
   "Usage": "<setting> <value>     (\"show settings inspection draft\" lists the settings)",
   "More": "",
   "Level": "edit",
@@ -6382,7 +6513,7 @@
  },
  {
   "Path": "change honeypot",
-  "Help": "Honeypot: the decoy ports, what a device that tries gets back, blocking",
+  "Help": "Honeypot: where the decoys are, blocking after how many tries, days kept, messages",
   "Usage": "<setting> <value>     (\"show settings honeypot draft\" lists the settings)",
   "More": "",
   "Level": "edit",
@@ -8017,6 +8148,50 @@
   ]
  },
  {
+  "Path": "change inspection-exception",
+  "Help": "What is never opened",
+  "Usage": "<number> [on | off] [for <device> | for <site> | for any] [until <17:30 | 2h | 3d | 2026-12-31> | never] [note <text>]",
+  "More": "show inspection-exceptions draft gives the numbers.",
+  "Level": "edit",
+  "Examples": [
+   "change inspection-exception 1 off",
+   "change inspection-exception 1 for any until never"
+  ]
+ },
+ {
+  "Path": "change decoy",
+  "Help": "What a decoy passes for and what a try gets",
+  "Usage": "<number> [on | off] [looks <service>] [answer silent | refuse | service]",
+  "More": "show decoys draft gives the numbers.",
+  "Level": "edit",
+  "Examples": [
+   "change decoy 1 off",
+   "change decoy 3 answer refuse"
+  ]
+ },
+ {
+  "Path": "change decoy-device",
+  "Help": "A decoy device",
+  "Usage": "<name> [on | off] [network <interface>] [address <address>] [looks server | camera | printer | web | database]",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "change decoy-device files-old off",
+   "change decoy-device files-old address 192.168.1.242"
+  ]
+ },
+ {
+  "Path": "change honeypot-exception",
+  "Help": "Who may touch the decoys",
+  "Usage": "<number> [on | off] [until <17:30 | 2h | 3d | 2026-12-31> | never] [note <text>]",
+  "More": "show honeypot-exceptions draft gives the numbers.",
+  "Level": "edit",
+  "Examples": [
+   "change honeypot-exception 1 off",
+   "change honeypot-exception 1 until never"
+  ]
+ },
+ {
   "Path": "add rule",
   "Help": "A firewall rule, last on its interface",
   "Usage": "<interface | floating> pass | block | reject | mark-only <mark> [protocol tcp | udp | tcp-udp | icmp | sctp | esp | ah | gre | igmp | pim | ospf | vrrp | any]\n        [icmp-type <kind>[,<kind>] | icmp-type any] [tcp-flags <set | none> of <looked at> | tcp-flags any]\n        [from [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | user:<name> | user-group:<name> | any>]\n        [to [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | firewall | any>]\n        [port <ports | group:<name> | any>] [from-port <ports>] [family ipv4 | ipv6 | both]\n        [to-zone <name> | to-zone any] [on <interface>[,<interface>] | on all]\n        [schedule <name> | schedule always] [gateway <name or group> | gateway default] [dscp <code point> | dscp any]\n        [connections <number> | connections any] [new-connections <number> per second | minute | hour | new-connections any]\n        [log | no-log] [protect <profile> | protect default]\n        [mark <name> | mark none] [marked <name> | marked any] [gateway-down default | block]\n        [remember source | destination in <group> for <minutes> | remember nothing]\n        [app <application | category:<name>>[,<more>] | app any]\n        [site <name>[,<name>] | site any] [carried <megabytes> | any] [faster-than <kbit/s> | any]\n        [all-connections <number> | any] [addresses <number> | any] [idle-time <minutes> | default] [tracking on | off]\n        [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | until never] [note \"<text>\"]",
@@ -9146,6 +9321,64 @@
   ]
  },
  {
+  "Path": "add inspection-exception",
+  "Help": "Never open the HTTPS of a site, a device or a server",
+  "Usage": "site <name> | device <name | address | network> | server <address | network> [for <device> | for <site> | for any] [until <17:30 | 2h | 3d | 2026-12-31> | never] [note <text>]",
+  "More": "site leaves a site and every name under it unopened, for everyone or for one device. device leaves a device or a network unopened for every site. server is for an address outside. A site for one device picked by name works over IPv4; that device's IPv6 HTTPS then passes unopened.",
+  "Level": "edit",
+  "Examples": [
+   "add inspection-exception site payroll.example.com note \"Signs in with a card\"",
+   "add inspection-exception site meet.example.org for office-pc until 3d",
+   "add inspection-exception device 192.168.1.64/28",
+   "add inspection-exception server 198.51.100.20"
+  ]
+ },
+ {
+  "Path": "add accepted-certificate",
+  "Help": "Let opened devices reach a site although its certificate is wrong",
+  "Usage": "<site>",
+  "More": "Opened devices then reach the site although its certificate is wrong, with every name under it. The device cannot tell any more, so accept only a site you know.",
+  "Level": "edit",
+  "Examples": [
+   "add accepted-certificate nas1.example.com"
+  ]
+ },
+ {
+  "Path": "add decoy",
+  "Help": "A port nothing has a reason to try",
+  "Usage": "<port | port/udp> [on <decoy device>] [looks <service>] [answer silent | refuse | service]",
+  "More": "Without on, the decoy is on the firewall's own addresses. silent gives no answer, refuse says the port is closed, service shows a sign-in that never works: for FTP, Telnet, Web, Mail, MySQL, Redis and VNC. A port the firewall uses itself cannot be a decoy.",
+  "Level": "edit",
+  "Examples": [
+   "add decoy 23 answer service",
+   "add decoy 161/udp",
+   "add decoy 80 on files-old looks web answer service"
+  ]
+ },
+ {
+  "Path": "add decoy-device",
+  "Help": "An unused address the firewall answers for",
+  "Usage": "<name> <address> network <interface> [looks server | camera | printer | web | database]",
+  "More": "Pick an address no device has and DHCP does not give out. It then answers a ping, and only its decoys are there. IPv4 only, and not together with High availability.",
+  "Level": "edit",
+  "Examples": [
+   "add decoy-device files-old 192.168.1.240 network lan",
+   "add decoy-device \"Old camera\" 192.168.1.241 network lan looks camera"
+  ]
+ },
+ {
+  "Path": "add honeypot-exception",
+  "Help": "Never count or block a device or a network",
+  "Usage": "<name | address | network> [until <17:30 | 2h | 3d | 2026-12-31> | never] [note <text>]",
+  "More": "For a security scanner or a monitoring system that looks at every port. It gets the same answers, but is never counted or blocked.",
+  "Level": "edit",
+  "Examples": [
+   "add honeypot-exception 192.168.1.9 note \"Monitoring\"",
+   "add honeypot-exception office-pc until 2h",
+   "add honeypot-exception 192.168.30.0/24"
+  ]
+ },
+ {
   "Path": "add wifi-user",
   "Help": "A person who joins a Wi-Fi network with their own name and password",
   "Usage": "<network> <name> password <password> [note \"<text>\"]",
@@ -10172,6 +10405,56 @@
   "Level": "edit",
   "Examples": [
    "remove allowed-file 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
+  ]
+ },
+ {
+  "Path": "remove inspection-exception",
+  "Help": "What is never opened",
+  "Usage": "<number>",
+  "More": "show inspection-exceptions draft gives the numbers.",
+  "Level": "edit",
+  "Examples": [
+   "remove inspection-exception 1"
+  ]
+ },
+ {
+  "Path": "remove accepted-certificate",
+  "Help": "Refuse a site's wrong certificate again",
+  "Usage": "<site>",
+  "More": "",
+  "Level": "edit",
+  "Examples": [
+   "remove accepted-certificate nas1.example.com"
+  ]
+ },
+ {
+  "Path": "remove decoy",
+  "Help": "A decoy port",
+  "Usage": "<number>",
+  "More": "show decoys draft gives the numbers.",
+  "Level": "edit",
+  "Examples": [
+   "remove decoy 2"
+  ]
+ },
+ {
+  "Path": "remove decoy-device",
+  "Help": "A decoy device, with its decoys",
+  "Usage": "<name>",
+  "More": "Its decoys go with it.",
+  "Level": "edit",
+  "Examples": [
+   "remove decoy-device files-old"
+  ]
+ },
+ {
+  "Path": "remove honeypot-exception",
+  "Help": "Who may touch the decoys",
+  "Usage": "<number>",
+  "More": "show honeypot-exceptions draft gives the numbers.",
+  "Level": "edit",
+  "Examples": [
+   "remove honeypot-exception 1"
   ]
  },
  {
