@@ -777,8 +777,13 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-dhcp/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-dhcp-use/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-reservations/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-dhcp-requests/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-address-holder/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-dhcp-problems/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-dhcp-record/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-dhcp/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-reservation/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-dhcp-record/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-reservation/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-reservation/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-lease/</loc></url>
@@ -1293,6 +1298,7 @@
   <url><loc>https://docs.hibra.org/activation/trial-and-licence/</loc></url>
   <url><loc>https://docs.hibra.org/activation/your-fw-hibraos-com-name/</loc></url>
   <url><loc>https://docs.hibra.org/activation/if-something-goes-wrong/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/give-devices-their-addresses/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/connect-a-phone-or-a-laptop-with-wireguard/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/connect-people-with-openvpn/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/join-sites-and-devices-with-ipsec/</loc></url>

@@ -38,7 +38,7 @@ PROFILES = ch('Choose what devices may use', 'Websites, applications and files f
     ['h', 'Sites of one profile only'],
     ['p', 'Type a name such as example.com and choose Block or Allow. It covers the name and everything below it, and wins over the categories. Profiles > Allowed and blocked sites holds them all, for one profile, some or every one. See Allow or block a site.'],
     ['h', 'How a device is recognised'],
-    ['p', 'By its hardware address. The profile follows the device to every IPv4 and IPv6 address it gets, and no static lease is needed. The firewall takes up a new address within about 35 seconds.'],
+    ['p', 'By its hardware address. The profile follows the device to every IPv4 and IPv6 address it gets, and no fixed address is needed. The firewall takes up a new address within about 35 seconds.'],
     ['p', 'Phones and laptops can make up a new hardware address for a Wi-Fi network. The list then says Not recognised, and the device gets the profile of its network, or what everyone else gets. Turn off the private address for this Wi-Fi in the settings of the device, and add it again.'],
     ['h', 'Which one decides'],
     ['p', 'A person who signed in comes first, then the device or its address, then its group, then the smallest network it is in, then what everyone else gets. The Settings tab holds what everyone else gets and who is never filtered.'],

@@ -3697,6 +3697,51 @@
   ]
  },
  {
+  "Path": "show dhcp-requests",
+  "Help": "What each device asked DHCP and what it was told, newest first",
+  "Usage": "[<interface>] [given | renewed | offered | back | refused | none] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "given is a new address, renewed one it had already, offered an answer it did not take, back one it gave back, refused and none a device that got no address, with the reason. The same line in a row is counted.",
+  "Level": "view",
+  "Examples": [
+   "show dhcp-requests",
+   "show dhcp-requests lan none range 7d  # who got no address",
+   "show dhcp-requests 52:54:00:12:34:56 last 10  # one device",
+   "show dhcp-requests refused between 2026-12-01 2026-12-05"
+  ]
+ },
+ {
+  "Path": "show address-holder",
+  "Help": "Which device had an address, now or at a time",
+  "Usage": "<address | hardware address | name> [at <YYYY-MM-DD> <HH:MM>]",
+  "More": "For an address in an old report or a complaint: which device had it. Without a time it lists every device that had the address, or every address the device had. Kept for a year unless changed.",
+  "Level": "view",
+  "Examples": [
+   "show address-holder 192.168.2.34 at 2026-12-28 21:00",
+   "show address-holder 192.168.2.34",
+   "show address-holder 52:54:00:12:34:56"
+  ]
+ },
+ {
+  "Path": "show dhcp-problems",
+  "Help": "What needs attention on DHCP, such as a network that is nearly full",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Full networks, another DHCP server, a fixed address another device still has, servers asked that do not answer, and settings that do not go together.",
+  "Level": "view",
+  "Examples": [
+   "show dhcp-problems"
+  ]
+ },
+ {
+  "Path": "show dhcp-record",
+  "Help": "How long requests and holders of addresses are kept, and what is told",
+  "Usage": "[draft]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show dhcp-record"
+  ]
+ },
+ {
   "Path": "show openvpn-sessions",
   "Help": "Who is connected to the OpenVPN servers",
   "Usage": "[find <text>] [count] [as json]",
@@ -8089,7 +8134,7 @@
   "Path": "change device-group",
   "Help": "Rename a group of devices, give it a filtering profile, or give its devices fixed addresses",
   "Usage": "<name> name \"<text>\" | note \"<text>\" | profile <profile> [move] | profile none | profile default | fixed-addresses",
-  "More": "A group's profile follows the hardware address of each device. fixed-addresses gives each the address it has now for good, as a static lease. profile none is no filtering, profile default takes the group's own profile away. A device gets its profile from one group only: with move, the group's devices leave the other groups that give one.",
+  "More": "A group's profile follows the hardware address of each device. fixed-addresses gives each the address it has now for good, as a fixed address. profile none is no filtering, profile default takes the group's own profile away. A device gets its profile from one group only: with move, the group's devices leave the other groups that give one.",
   "Level": "edit",
   "Examples": [
    "change device-group kids profile children",
@@ -8404,6 +8449,17 @@
    "change vpn-peer phone until never",
    "change vpn-peer phone name aina-phone send networks",
    "change vpn-peer branch networks 192.168.50.0/24,192.168.51.0/24 endpoint branch.example.com:51820"
+  ]
+ },
+ {
+  "Path": "change dhcp-record",
+  "Help": "How long requests and holders of addresses are kept, and what is told",
+  "Usage": "[keep-requests <days>] [keep-holders <days>] [full-at <percent>] [tell-full on | off] [tell-other-server on | off] [tell-no-address on | off] [tell-new-device on | off]",
+  "More": "Messages go where System > Notifications sends them. Shorter times delete what is older.",
+  "Level": "edit",
+  "Examples": [
+   "change dhcp-record keep-requests 30 keep-holders 365",
+   "change dhcp-record tell-no-address on full-at 90"
   ]
  },
  {

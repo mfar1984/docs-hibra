@@ -68,7 +68,6 @@
  ],
  "SVC": [
   "DHCP",
-  "Static leases",
   "Web proxy",
   "Certificates",
   "Reverse proxy",

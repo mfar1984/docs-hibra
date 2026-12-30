@@ -27,7 +27,7 @@ RESOLVER = ch('Set up the DNS resolver', 'Where the firewall answers DNS, whom i
         ['Hide identity and version', 'The resolver does not say which software it is.']]],
     ['p', 'Devices under Exceptions are left alone by the redirection, by both blocks and by Strip ECH keys. The queries of the firewall itself are never touched. What a VPN app on a device sends leaves encrypted and is not seen.'],
     ['h', 'Local domain'],
-    ['p', 'With Register DHCP clients, a device that calls itself laptop is found at laptop.home.arpa when home.arpa is your domain. Local records and static leases go first, and a name belongs to one device at a time. Unregistered names decides what happens to a name in your domain that nobody has: Return NXDOMAIN keeps the query on the firewall, which is right for a private domain. Choose Forward upstream when the domain also has names on the internet.'],
+    ['p', 'With Register DHCP clients, a device that calls itself laptop is found at laptop.home.arpa when home.arpa is your domain. Local records and fixed addresses go first, and a name belongs to one device at a time. Unregistered names decides what happens to a name in your domain that nobody has: Return NXDOMAIN keeps the query on the firewall, which is right for a private domain. Choose Forward upstream when the domain also has names on the internet.'],
     ['h', 'Cache and performance'],
     ['table', ['Setting', 'What it does'], [
         ['Message cache and RRset cache', 'Memory for answers and for records. The second is best about twice the first.'],
@@ -96,4 +96,4 @@ RECORDS = ch('Give devices names of your own', 'Local records answer names such 
         ['*', 'Every name in your domain. Devices are then found by name only when they have a record.']]],
     ['p', 'A name may have several addresses: add a record for each. A CNAME answers what the other name has, so an address is changed in one place; such a name takes no other record. Each address also answers the other way round, address to name, with the first record that has it.'],
     ['h', 'Names without a record'],
-    ['p', 'DHCP names lists the devices that are found by the name they gave the DHCP server or by their static lease. Firewall names lists the names of the firewall itself.'])
+    ['p', 'DHCP names lists the devices that are found by the name they gave the DHCP server or by their fixed address. Firewall names lists the names of the firewall itself.'])
