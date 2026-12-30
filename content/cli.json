@@ -3594,6 +3594,29 @@
   ]
  },
  {
+  "Path": "show wireguard-connections",
+  "Help": "WireGuard: who came and went, from where, for how long and with how much traffic, newest first",
+  "Usage": "[of <device | site | tunnel>] [connected | up | quiet | moved | down] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "WireGuard has no sign-in and no goodbye: a device counts as gone 3 minutes after it was last heard. quiet is a device that went, down a site that stopped answering, moved a device that goes on from another address. Kept for 90 days.",
+  "Level": "view",
+  "Examples": [
+   "show wireguard-connections",
+   "show wireguard-connections of phone range 7d",
+   "show wireguard-connections down range 30d  # when sites were away",
+   "show wireguard-connections of devices between 2026-12-01 2026-12-05"
+  ]
+ },
+ {
+  "Path": "show wireguard-problems",
+  "Help": "WireGuard: what needs attention, such as a site that is down or a tunnel without a rule",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "A tunnel that is not up, a site that is down, a tunnel no rule lets anything through from, access that ends soon, devices that never connected, and settings that keep devices out.",
+  "Level": "view",
+  "Examples": [
+   "show wireguard-problems"
+  ]
+ },
+ {
   "Path": "show openvpn-sessions",
   "Help": "Who is connected to the OpenVPN servers",
   "Usage": "[find <text>] [count] [as json]",
@@ -8202,6 +8225,19 @@
   ]
  },
  {
+  "Path": "change vpn-peer",
+  "Help": "A WireGuard device or site: its name, address, when its access ends, and what it sends",
+  "Usage": "<name> [name <new name>] [address <address>] [send tunnel | all | networks] [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | never] [networks <network>[,<network>]] [endpoint <host:port> | none] [keepalive <seconds>] [note \"<text>\"]",
+  "More": "until ends the access of a device by itself: from then on it is let in no more, and nobody else on the tunnel notices. What a device sends is in its file, so give it the file again after a change of send or address. networks, endpoint and keepalive are for sites.",
+  "Level": "edit",
+  "Examples": [
+   "change vpn-peer phone until 2026-12-31",
+   "change vpn-peer phone until never",
+   "change vpn-peer phone name aina-phone send networks",
+   "change vpn-peer branch networks 192.168.50.0/24,192.168.51.0/24 endpoint branch.example.com:51820"
+  ]
+ },
+ {
   "Path": "add rule",
   "Help": "A firewall rule, last on its interface",
   "Usage": "<interface | floating> pass | block | reject | mark-only <mark> [protocol tcp | udp | tcp-udp | icmp | sctp | esp | ah | gre | igmp | pim | ospf | vrrp | any]\n        [icmp-type <kind>[,<kind>] | icmp-type any] [tcp-flags <set | none> of <looked at> | tcp-flags any]\n        [from [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | user:<name> | user-group:<name> | any>]\n        [to [not] <address | group:<name> | net:<interface> | zone:<name>\n              | device-group:<name> | service:<name> | firewall | any>]\n        [port <ports | group:<name> | any>] [from-port <ports>] [family ipv4 | ipv6 | both]\n        [to-zone <name> | to-zone any] [on <interface>[,<interface>] | on all]\n        [schedule <name> | schedule always] [gateway <name or group> | gateway default] [dscp <code point> | dscp any]\n        [connections <number> | connections any] [new-connections <number> per second | minute | hour | new-connections any]\n        [log | no-log] [protect <profile> | protect default]\n        [mark <name> | mark none] [marked <name> | marked any] [gateway-down default | block]\n        [remember source | destination in <group> for <minutes> | remember nothing]\n        [app <application | category:<name>>[,<more>] | app any]\n        [site <name>[,<name>] | site any] [carried <megabytes> | any] [faster-than <kbit/s> | any]\n        [all-connections <number> | any] [addresses <number> | any] [idle-time <minutes> | default] [tracking on | off]\n        [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | until never] [note \"<text>\"]",
@@ -9116,11 +9152,12 @@
  {
   "Path": "add vpn-device",
   "Help": "A phone or laptop that connects with WireGuard",
-  "Usage": "<name> [to <tunnel>] [note \"<text>\"]",
+  "Usage": "<name> [to <tunnel>] [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | never] [note \"<text>\"]",
   "More": "Rules decide what it reaches, as for any interface. After apply, run vpn-file has its file or code.",
   "Level": "edit",
   "Examples": [
-   "add vpn-device phone to devices"
+   "add vpn-device phone to devices",
+   "add vpn-device contractor to devices until 2026-12-31  # its access ends by itself"
   ]
  },
  {
@@ -9386,6 +9423,17 @@
    "add honeypot-exception 192.168.1.9 note \"Monitoring\"",
    "add honeypot-exception office-pc until 2h",
    "add honeypot-exception 192.168.30.0/24"
+  ]
+ },
+ {
+  "Path": "add vpn-devices",
+  "Help": "Several phones or laptops at once, each with its own key and address",
+  "Usage": "<name>,<name>[,...] [to <tunnel>] [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | never]",
+  "More": "Each gets a key of its own and the next free address of the tunnel. The files of all of them in one zip, with a picture of each code, are on the web page: Add several.",
+  "Level": "edit",
+  "Examples": [
+   "add vpn-devices aina,daniel,mei to devices",
+   "add vpn-devices visitor-1,visitor-2 until 3d  # their access ends by itself"
   ]
  },
  {
