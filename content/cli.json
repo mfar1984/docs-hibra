@@ -13,14 +13,15 @@
  {
   "Path": "ai",
   "Help": "Ask the AI assistant, or tell it what you want",
-  "Usage": "<your question, in plain words> | new | accept",
-  "More": "Write as you would to a colleague, in your own language. It reads the settings and what the firewall sees, answers, and can prepare changes. It shows them and asks; after a yes they are in the draft, and apply makes them take effect. What it proposes for a site mesh applies at once, and it says so before it asks. An administrator turns it on in the web interface, System > AI assistant. Every question costs a little at the AI service.",
+  "Usage": "<your question, in plain words> | with openai | claude | own | new | accept",
+  "More": "Write as you would to a colleague, in your own language. It reads the settings and what the firewall sees, answers, and can prepare changes. It shows them and asks; after a yes they are in the draft, and apply makes them take effect. What it proposes for a site mesh applies at once, and it says so before it asks. with asks another service whose key was entered, for this session only: openai, claude, or own for a server of your own. Pictures and files are attached in the web interface. An administrator turns it on there too, System > AI assistant. Every question costs a little at the AI service.",
   "Level": "view",
   "Examples": [
    "ai block everything from outside, and let inside use the internet  # it looks first, and says what is missing",
    "ai why is the internet slow",
    "ai how do I open port 8443 to 192.168.2.10  # it gives the commands",
    "ai accept  # say yes to what it proposed last",
+   "ai with claude  # Claude answers from here on",
    "ai new  # begin again"
   ]
  },

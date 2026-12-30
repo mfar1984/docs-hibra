@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/system/">
 <meta property="og:title" content="System - API - HibraOS documentation"><meta property="og:description" content="Name, time, updates, licence, backups, power, notifications and other firewalls. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/system/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?17a07335f6">
-<script src="/docs.js?17a07335f6" defer></script>
+<link rel="stylesheet" href="/docs.css?6c8ab51d9f">
+<script src="/docs.js?6c8ab51d9f" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -52,6 +52,36 @@
   &quot;sysctls&quot;: []
  }
 }</pre></details><h2 id="ai">AI</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>ai</code><small>Read the settings. <i>System settings: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>ai</code><small>Change the settings. <i>System settings: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>system/<wbr>ai/<wbr>check</code><small>Check it now. <i>System settings: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/system/ai answers on a new firewall</summary><pre>{
+ &quot;days&quot;: [],
+ &quot;defaults&quot;: {
+  &quot;claude&quot;: {
+   &quot;effort&quot;: &quot;medium&quot;,
+   &quot;key&quot;: &quot;&quot;,
+   &quot;model&quot;: &quot;claude-opus-5-6&quot;,
+   &quot;priceCached&quot;: 0.2,
+   &quot;priceIn&quot;: 4,
+   &quot;priceOut&quot;: 20,
+   &quot;url&quot;: &quot;&quot;
+  },
+  &quot;compatible&quot;: {
+   &quot;effort&quot;: &quot;low&quot;,
+   &quot;key&quot;: &quot;&quot;,
+   &quot;model&quot;: &quot;&quot;,
+   &quot;priceCached&quot;: 0,
+   &quot;priceIn&quot;: 0,
+   &quot;priceOut&quot;: 0,
+   &quot;url&quot;: &quot;&quot;
+  },
+  &quot;openai&quot;: {
+   &quot;effort&quot;: &quot;low&quot;,
+   &quot;key&quot;: &quot;&quot;,
+   &quot;model&quot;: &quot;gpt-6.2-sol&quot;,
+   &quot;priceCached&quot;: 0.1,
+   &quot;priceIn&quot;: 2,
+   &quot;priceOut&quot;: 10,
+   &quot;url&quot;: &quot;&quot;
+  }
+ },
  &quot;draft&quot;: {
   &quot;configured&quot;: true,
   &quot;effort&quot;: &quot;low&quot;,
@@ -65,11 +95,24 @@
   &quot;priceIn&quot;: 2,
   &quot;priceOut&quot;: 10,
   &quot;provider&quot;: &quot;openai&quot;,
+  &quot;saved&quot;: {},
   &quot;url&quot;: &quot;&quot;
  },
  &quot;keySet&quot;: {
   &quot;draft&quot;: false,
   &quot;running&quot;: false
+ },
+ &quot;keys&quot;: {
+  &quot;draft&quot;: {
+   &quot;claude&quot;: false,
+   &quot;compatible&quot;: false,
+   &quot;openai&quot;: false
+  },
+  &quot;running&quot;: {
+   &quot;claude&quot;: false,
+   &quot;compatible&quot;: false,
+   &quot;openai&quot;: false
+  }
  },
  &quot;models&quot;: [
   {
@@ -77,14 +120,16 @@
    &quot;cached&quot;: 0.1,
    &quot;id&quot;: &quot;gpt-6.2-sol&quot;,
    &quot;in&quot;: 2,
-   &quot;out&quot;: 10
+   &quot;out&quot;: 10,
+   &quot;provider&quot;: &quot;openai&quot;
   },
   {
    &quot;about&quot;: &quot;The most capable, and the most expensive&quot;,
    &quot;cached&quot;: 0.4,
    &quot;id&quot;: &quot;gpt-6.3-astra&quot;,
    &quot;in&quot;: 8,
-   &quot;out&quot;: 40
+   &quot;out&quot;: 40,
+   &quot;provider&quot;: &quot;openai&quot;
   }
  ],
  &quot;running&quot;: {
@@ -100,6 +145,7 @@
   &quot;priceIn&quot;: 2,
   &quot;priceOut&quot;: 10,
   &quot;provider&quot;: &quot;openai&quot;,
+  &quot;saved&quot;: {},
   &quot;url&quot;: &quot;&quot;
  },
  &quot;usage&quot;: []
@@ -1529,7 +1575,7 @@
   &quot;sessionsPerUser&quot;: 5,
   &quot;twoStep&quot;: &quot;optional&quot;
  },
- &quot;passwordChanged&quot;: &quot;2026-12-30T01:57:16.5123893Z&quot;,
+ &quot;passwordChanged&quot;: &quot;2026-12-30T02:40:39.4146079Z&quot;,
  &quot;running&quot;: {
   &quot;blockMinutes&quot;: 15,
   &quot;hideName&quot;: false,

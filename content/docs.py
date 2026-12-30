@@ -10,6 +10,7 @@ from archive import ARCHIVE
 from openvpn import OPENVPN
 from ipsec import IPSEC
 from watching import WATCHING
+from assistant import ASSISTANT
 from dns import DYNDNS, ENDPOINTS, RECORDS, RESOLVER
 from firewall import ALIASES, GEOIP, KNOCKING, NAT, ONLINE, RULES, SCHEDULES, SECPROFILES, STATES, USERS, VIPS, ZONES
 from security import APPLICATIONS, ATTACKS, INTRUSION, LEVEL, THREATINTEL, BLOCKED, MALWARE, WEBFILTER, ANTIVIRUS, FILES, INSPECTION, HONEYPOT, DDOS
@@ -40,7 +41,7 @@ DOCS = [
    ch('Open something to the internet', 'Let others in to one place only.', 'Open a port to a server', 'Publish a website with its own certificate'),
    PROFILES, ADVERTS, SITES, CATEGORIES, ACCESS, QUERYLOG, RESOLVER, ENDPOINTS, DYNDNS, RECORDS, RULES, ALIASES, GEOIP, ONLINE, SECPROFILES, NAT, VIPS, USERS, SCHEDULES, KNOCKING, ZONES, STATES, LEVEL, ATTACKS, INTRUSION, APPLICATIONS, THREATINTEL, BLOCKED, MALWARE, WEBFILTER, ANTIVIRUS, FILES, INSPECTION, HONEYPOT, DDOS,
    ch('Control use', 'Who may open what, and how fast.', 'Block an application', 'Limit a device’s speed', 'A sign-in page for guests'),
-   ch('Keep it running', 'For the day something breaks.', 'Backups by themselves', 'Set up a pair (HA)', 'Update the firewall'), WATCHING, ARCHIVE),
+   ch('Keep it running', 'For the day something breaks.', 'Backups by themselves', 'Set up a pair (HA)', 'Update the firewall'), WATCHING, ASSISTANT, ARCHIVE),
   doc('Troubleshooting and FAQ', 'What you see, and what to do', 'help',
    ch('Cannot get in', 'The web interface or the command line does not open.', 'The page does not open', 'Lost password', 'Too many failed sign-ins', 'The certificate warning'),
    ch('No internet, or slow', 'Find which part is at fault.', 'No internet for everyone', 'No internet for one device', 'It is slow'),

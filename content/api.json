@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-30T01:57:16.5123893Z",
+     "created": "2026-12-30T02:40:39.4146079Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-30T01:57:16.5123893Z",
+     "passwordChanged": "2026-12-30T02:40:39.4146079Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -433,6 +433,33 @@
  {
   "method": "POST",
   "path": "/api/v1/assistant/end",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/assistant/file",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/assistant/file",
+  "area": "system",
+  "areaLabel": "System settings",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/assistant/file/drop",
   "area": "system",
   "areaLabel": "System settings",
   "level": "edit",
@@ -3313,7 +3340,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-30T01:57:16Z",
+   "now": "2026-12-30T02:40:39Z",
    "running": {
     "list": []
    },
@@ -6847,7 +6874,7 @@
    "listing": true,
    "listingAds": true,
    "managed": false,
-   "minute": 117,
+   "minute": 160,
    "nameCounts": {},
    "pairs": [
     {
@@ -6960,7 +6987,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-30T01:57:16Z",
+   "now": "2026-12-30T02:40:39Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7347,7 +7374,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-30T01:57:16Z",
+   "now": "2026-12-30T02:40:39Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7454,7 +7481,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-30T01:57:16Z",
+   "now": "2026-12-30T02:40:39Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -9289,6 +9316,36 @@
   "signIn": true,
   "token": true,
   "answer": {
+   "days": [],
+   "defaults": {
+    "claude": {
+     "effort": "medium",
+     "key": "",
+     "model": "claude-opus-5-6",
+     "priceCached": 0.2,
+     "priceIn": 4,
+     "priceOut": 20,
+     "url": ""
+    },
+    "compatible": {
+     "effort": "low",
+     "key": "",
+     "model": "",
+     "priceCached": 0,
+     "priceIn": 0,
+     "priceOut": 0,
+     "url": ""
+    },
+    "openai": {
+     "effort": "low",
+     "key": "",
+     "model": "gpt-6.2-sol",
+     "priceCached": 0.1,
+     "priceIn": 2,
+     "priceOut": 10,
+     "url": ""
+    }
+   },
    "draft": {
     "configured": true,
     "effort": "low",
@@ -9302,11 +9359,24 @@
     "priceIn": 2,
     "priceOut": 10,
     "provider": "openai",
+    "saved": {},
     "url": ""
    },
    "keySet": {
     "draft": false,
     "running": false
+   },
+   "keys": {
+    "draft": {
+     "claude": false,
+     "compatible": false,
+     "openai": false
+    },
+    "running": {
+     "claude": false,
+     "compatible": false,
+     "openai": false
+    }
    },
    "models": [
     {
@@ -9314,14 +9384,16 @@
      "cached": 0.1,
      "id": "gpt-6.2-sol",
      "in": 2,
-     "out": 10
+     "out": 10,
+     "provider": "openai"
     },
     {
      "about": "The most capable, and the most expensive",
      "cached": 0.4,
      "id": "gpt-6.3-astra",
      "in": 8,
-     "out": 40
+     "out": 40,
+     "provider": "openai"
     }
    ],
    "running": {
@@ -9337,6 +9409,7 @@
     "priceIn": 2,
     "priceOut": 10,
     "provider": "openai",
+    "saved": {},
     "url": ""
    },
    "usage": []
@@ -11681,7 +11754,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-30T01:57:16.5123893Z",
+   "passwordChanged": "2026-12-30T02:40:39.4146079Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -16912,7 +16985,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-30T01:57:16Z",
+   "at": "2026-12-30T02:40:39Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -17567,7 +17640,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fdfc:b783:3eda:1::1/64",
+    "address6": "fdbf:63d5:8f6d:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
