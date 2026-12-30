@@ -2005,11 +2005,21 @@
  },
  {
   "Path": "show vpn-users",
-  "Help": "Who may connect with OpenVPN",
+  "Help": "Who may connect from outside: people and sites, with OpenVPN and the built-in clients",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
   "Examples": []
+ },
+ {
+  "Path": "show remote-ways",
+  "Help": "What people send through the VPN, for each OpenVPN server and the built-in clients",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "What people send through the VPN on each way in. all is everything; except is everything but the services and networks named; networks is only those named.",
+  "Level": "view",
+  "Examples": [
+   "show remote-ways"
+  ]
  },
  {
   "Path": "show openvpn-servers",
@@ -2650,7 +2660,7 @@
   "Path": "show split-tunnel",
   "Help": "What the clients of each VPN send through the tunnel",
   "Usage": "[draft]",
-  "More": "Change it with the VPN itself: send all, or send networks with the networks you name.",
+  "More": "Change it with the VPN itself: send all, or send networks with the networks you name. change remote-way does it for OpenVPN and the built-in clients, and can leave services out.",
   "Level": "view",
   "Examples": [
    "show split-tunnel"
@@ -3614,6 +3624,39 @@
   "Level": "view",
   "Examples": [
    "show wireguard-problems"
+  ]
+ },
+ {
+  "Path": "show remote-people",
+  "Help": "Everybody who may connect from outside: who is connected now, when they were last, and their traffic",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "One line for each person or site and one for each of their devices, over OpenVPN and the clients that are built into phones and computers. WireGuard and Tailscale have lists of their own: show vpn-peers, show tailscale.",
+  "Level": "view",
+  "Examples": [
+   "show remote-people"
+  ]
+ },
+ {
+  "Path": "show remote-connections",
+  "Help": "OpenVPN and the built-in clients: who came, went and was refused, and why, newest first",
+  "Usage": "[of <person | account | way>] [connected | left | refused] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "refused says why: a wrong code, a certificate that was taken back, outside their hours, a country they may not connect from. Names nobody has are shown as nobody we know. Kept for 90 days.",
+  "Level": "view",
+  "Examples": [
+   "show remote-connections",
+   "show remote-connections of aina range 7d",
+   "show remote-connections refused range 30d",
+   "show remote-connections of staff between 2026-12-01 2026-12-05  # one way in"
+  ]
+ },
+ {
+  "Path": "show remote-problems",
+  "Help": "Remote access: what needs attention, such as a certificate that ends or somebody without an app code",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Certificates and access that end soon, people without an app code, somebody who is refused again and again, a way in that no rule lets through, files that nobody used.",
+  "Level": "view",
+  "Examples": [
+   "show remote-problems"
   ]
  },
  {
@@ -5849,6 +5892,39 @@
   ]
  },
  {
+  "Path": "run remote-setup",
+  "Help": "Remote access in one go: the ways in, the first people, and the rules",
+  "Usage": "<openvpn | ipsec | both> people <name>[,<name>...] [devices <device>[,<device>]] [send all | send <network | net:<interface>>[,...]] [dial <host or address>] [reach]",
+  "More": "For a firewall nobody can connect to yet. openvpn needs an app on every phone and computer; ipsec is what iPhone, iPad, Mac and Windows have built in. Everything goes through the VPN unless send names networks. reach makes the rules that let it through. dial is needed when no WAN has a static address.",
+  "Level": "edit",
+  "Examples": [
+   "run remote-setup both people aina,daniel reach",
+   "run remote-setup openvpn people aina send net:lan dial vpn.example.com reach"
+  ]
+ },
+ {
+  "Path": "run remote-route",
+  "Help": "Does a site go through the VPN of a person, or straight out",
+  "Usage": "<person> <site or address>",
+  "More": "Answers with what is in the draft, for each way in the person may use, and says why.",
+  "Level": "view",
+  "Examples": [
+   "run remote-route aina meet.example.com",
+   "run remote-route aina 192.168.30.10"
+  ]
+ },
+ {
+  "Path": "run remote-disconnect",
+  "Help": "Disconnect a person now, on every way in",
+  "Usage": "<person> [device <device>]",
+  "More": "Ends the connections over OpenVPN and the built-in clients. A device with a certificate alone connects again by itself: turn the person off to keep them out.",
+  "Level": "edit",
+  "Examples": [
+   "run remote-disconnect aina",
+   "run remote-disconnect aina device phone"
+  ]
+ },
+ {
   "Path": "run openvpn-disconnect",
   "Help": "Cut one OpenVPN user or session off now",
   "Usage": "<user> | <session number>",
@@ -7444,21 +7520,36 @@
  },
  {
   "Path": "change vpn-user",
-  "Help": "Who may connect with OpenVPN",
-  "Usage": "<name> [days <how long the certificate lasts>] [networks <network>[,<network>] | none] [note \"<text>\"] [servers <server>[,<server>] | all] [address <IPv4 address> | none] [address6 <IPv6 address> | none] [routes <network>[,<network>] | none] [dns <address>[,<address>] | none] [at-once <connections> | 0] [devices <device>[,<device>] | none] [devices-off <device>[,<device>] | none] [name <new name>]",
-  "More": "servers, address, routes, dns and devices are for OpenVPN. at-once is how many connections at the same time, all devices together; 0 is one per file.",
+  "Help": "Who may connect from outside: people and sites, with OpenVPN and the built-in clients",
+  "Usage": "<name> [days <how long the certificate lasts>] [networks <network>[,<network>] | none] [note \"<text>\"] [servers <server>[,<server>] | all] [address <IPv4 address> | none] [address6 <IPv6 address> | none] [routes <network>[,<network>] | none] [dns <address>[,<address>] | none] [at-once <connections> | 0] [devices <device>[,<device>] | none] [devices-off <device>[,<device>] | none] [uses all | openvpn | ipsec] [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | never] [hours <schedule> | always] [from <country>[,<country>] | anywhere] [send way | all | networks] [send-networks <network | net:<interface>>[,...] | none] [name <new name>]",
+  "More": "servers, address, routes and dns are for OpenVPN. at-once is how many connections at the same time, all devices together; 0 is one per file. until ends the access by itself; hours is a schedule, and whoever is connected when it ends is disconnected; from lets them in from these countries alone (GeoIP has to be on). send networks sends only send-networks through the VPN for this person, whatever the way in says.",
   "Level": "edit",
   "Examples": [
    "change vpn-user aina note \"New laptop\"",
    "change vpn-user aina address 10.9.0.20 routes 192.168.30.0/24 dns 192.168.1.10",
    "change vpn-user aina servers ovpn0,partners devices phone,laptop at-once 2",
-   "change vpn-user aina devices-off phone  # its certificate stops working at the next apply"
+   "change vpn-user aina devices-off phone  # its certificate stops working at the next apply",
+   "change vpn-user printer-service until 2026-12-31 hours office-hours from MY,SG",
+   "change vpn-user farid send networks send-networks net:lan",
+   "change vpn-user mei uses ipsec  # only what is built into the phone"
+  ]
+ },
+ {
+  "Path": "change remote-way",
+  "Help": "What people send through the VPN, for each OpenVPN server and the built-in clients",
+  "Usage": "<way> [send all | except | networks] [networks <network | net:<interface>>[,...] | none] [except-services <service>[,<service>] | none] [except-networks <network>[,<network>] | none] [dns firewall | custom | none] [dns-servers <address>[,<address>] | none] [domain <domain> | none]",
+  "More": "except is for OpenVPN: phones and computers with a built-in client can send everything or chosen networks. A service that is named is turned on in show online-services, which keeps its networks up to date. People get it when they connect again. For one person alone: change vpn-user <name> send networks.",
+  "Level": "edit",
+  "Examples": [
+   "change remote-way staff send except except-services zoom,m365_teams  # calls go straight out",
+   "change remote-way staff send networks networks net:lan,172.16.0.0/12",
+   "change remote-way built-in-clients send all dns firewall"
   ]
  },
  {
   "Path": "change openvpn-server",
   "Help": "The OpenVPN servers, each with its own port, network and sign-in",
-  "Usage": "<name> [protocol udp | tcp] [family both | ipv4 | ipv6] [port <port>] [network <IPv4 network>] [network6 <IPv6 network> | none] [endpoint <host> | none] [sign-in certificate | code | password | password-code | shared] [accounts firewall | servers | both] [groups <group>[,<group>] | none] [same-name yes | no] [hours <hours signed in>] [dns firewall | custom | none] [dns-servers <address>[,<address>] | none] [domain <domain> | none] [time-servers <address>[,<address>] | none] [only-this-dns yes | no] [empty-dns-cache yes | no] [netbios yes | no] [wins <address> | none] [send networks | all] [networks <network | net:<interface>>[,...] | none] [open-on wans | list] [interfaces <interface>[,<interface>] | none] [from-outside yes | no] [most <clients at once> | 0] [between-clients yes | no] [same-person <times> | usual] [mss <bytes> | 0] [authority firewall | <authority>] [certificate made | <certificate>] [client-certificates-only yes | no] [tls-key hide | check | none] [tls-direction usual | 0 | 1 | both] [tls-secret new | auto] [key-exchange curves | dh-2048 | dh-3072 | dh-4096] [curve <curve> | usual] [ciphers <cipher>[,<cipher>] | usual] [fallback <cipher> | none] [digest <digest> | usual] [ask-every <seconds> | usual] [gone-after <seconds> | usual] [unused <seconds> | never] [when-it-stops again | next | nothing] [layer 3 | 2] [addresses single | net30] [carry-priority yes | no] [fast-writes yes | no] [buffer <KiB> | system] [log usual | faults | little | packets | all] [lines \"<line>[; <line>]\" | none] [old-compression yes | no] [file-dials server | wans | <host>] [file-checks-server yes | no] [file-local-port <port> | random | none] [file-only-vpn-dns yes | no] [file-for-old yes | no] [file-proxy <host>:<port> | none] [file-proxy-asks yes | no] [file-lines \"<line>[; <line>]\" | none] [note \"<text>\" | none] [reach] [new-authority <name>] [name <new name>]",
+  "Usage": "<name> [protocol udp | tcp] [family both | ipv4 | ipv6] [port <port>] [network <IPv4 network>] [network6 <IPv6 network> | none] [endpoint <host> | none] [sign-in certificate | code | password | password-code | shared] [accounts firewall | servers | both] [groups <group>[,<group>] | none] [same-name yes | no] [hours <hours signed in>] [dns firewall | custom | none] [dns-servers <address>[,<address>] | none] [domain <domain> | none] [time-servers <address>[,<address>] | none] [only-this-dns yes | no] [empty-dns-cache yes | no] [netbios yes | no] [wins <address> | none] [send networks | all | except] [networks <network | net:<interface>>[,...] | none] [except-services <service>[,<service>] | none] [except-networks <network>[,<network>] | none] [open-on wans | list] [interfaces <interface>[,<interface>] | none] [from-outside yes | no] [most <clients at once> | 0] [between-clients yes | no] [same-person <times> | usual] [mss <bytes> | 0] [authority firewall | <authority>] [certificate made | <certificate>] [client-certificates-only yes | no] [tls-key hide | check | none] [tls-direction usual | 0 | 1 | both] [tls-secret new | auto] [key-exchange curves | dh-2048 | dh-3072 | dh-4096] [curve <curve> | usual] [ciphers <cipher>[,<cipher>] | usual] [fallback <cipher> | none] [digest <digest> | usual] [ask-every <seconds> | usual] [gone-after <seconds> | usual] [unused <seconds> | never] [when-it-stops again | next | nothing] [layer 3 | 2] [addresses single | net30] [carry-priority yes | no] [fast-writes yes | no] [buffer <KiB> | system] [log usual | faults | little | packets | all] [lines \"<line>[; <line>]\" | none] [old-compression yes | no] [file-dials server | wans | <host>] [file-checks-server yes | no] [file-local-port <port> | random | none] [file-only-vpn-dns yes | no] [file-for-old yes | no] [file-proxy <host>:<port> | none] [file-proxy-asks yes | no] [file-lines \"<line>[; <line>]\" | none] [note \"<text>\" | none] [reach] [new-authority <name>] [name <new name>]",
   "More": "What is not named stays. ciphers usual, authority firewall and certificate made go back to what the firewall chooses. Changing the authority, tls-key or tls-secret means a new file for everybody. mss 1360 helps when sites hang; file-... is what the client files hold.",
   "Level": "edit",
   "Examples": [
@@ -8720,18 +8811,19 @@
  },
  {
   "Path": "add vpn-user",
-  "Help": "Who may connect with OpenVPN",
-  "Usage": "<name> [days <how long the certificate lasts>] [networks <network>[,<network>] | none] [note \"<text>\"] [servers <server>[,<server>] | all] [address <IPv4 address> | none] [address6 <IPv6 address> | none] [routes <network>[,<network>] | none] [dns <address>[,<address>] | none] [at-once <connections> | 0] [devices <device>[,<device>] | none] [devices-off <device>[,<device>] | none]",
-  "More": "The server itself: add openvpn-server. The user's file: run openvpn-file.",
+  "Help": "Who may connect from outside: people and sites, with OpenVPN and the built-in clients",
+  "Usage": "<name> [days <how long the certificate lasts>] [networks <network>[,<network>] | none] [note \"<text>\"] [servers <server>[,<server>] | all] [address <IPv4 address> | none] [address6 <IPv6 address> | none] [routes <network>[,<network>] | none] [dns <address>[,<address>] | none] [at-once <connections> | 0] [devices <device>[,<device>] | none] [devices-off <device>[,<device>] | none] [uses all | openvpn | ipsec] [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | never] [hours <schedule> | always] [from <country>[,<country>] | anywhere] [send way | all | networks] [send-networks <network | net:<interface>>[,...] | none]",
+  "More": "The way in itself: add openvpn-server, or change ipsec-clients. Several people at once: add remote-people. Their file: run openvpn-file or run ipsec-link. networks is for a site: what is behind it.",
   "Level": "edit",
   "Examples": [
-   "add vpn-user aina days 365 note \"Laptop\""
+   "add vpn-user aina devices Notebook,Phone",
+   "add vpn-user shop networks 10.50.0.0/24  # a site"
   ]
  },
  {
   "Path": "add openvpn-server",
   "Help": "The OpenVPN servers, each with its own port, network and sign-in",
-  "Usage": "<name> [protocol udp | tcp] [family both | ipv4 | ipv6] [port <port>] [network <IPv4 network>] [network6 <IPv6 network> | none] [endpoint <host> | none] [sign-in certificate | code | password | password-code | shared] [accounts firewall | servers | both] [groups <group>[,<group>] | none] [same-name yes | no] [hours <hours signed in>] [dns firewall | custom | none] [dns-servers <address>[,<address>] | none] [domain <domain> | none] [time-servers <address>[,<address>] | none] [only-this-dns yes | no] [empty-dns-cache yes | no] [netbios yes | no] [wins <address> | none] [send networks | all] [networks <network | net:<interface>>[,...] | none] [open-on wans | list] [interfaces <interface>[,<interface>] | none] [from-outside yes | no] [most <clients at once> | 0] [between-clients yes | no] [same-person <times> | usual] [mss <bytes> | 0] [authority firewall | <authority>] [certificate made | <certificate>] [client-certificates-only yes | no] [tls-key hide | check | none] [tls-direction usual | 0 | 1 | both] [tls-secret new | auto] [key-exchange curves | dh-2048 | dh-3072 | dh-4096] [curve <curve> | usual] [ciphers <cipher>[,<cipher>] | usual] [fallback <cipher> | none] [digest <digest> | usual] [ask-every <seconds> | usual] [gone-after <seconds> | usual] [unused <seconds> | never] [when-it-stops again | next | nothing] [layer 3 | 2] [addresses single | net30] [carry-priority yes | no] [fast-writes yes | no] [buffer <KiB> | system] [log usual | faults | little | packets | all] [lines \"<line>[; <line>]\" | none] [old-compression yes | no] [file-dials server | wans | <host>] [file-checks-server yes | no] [file-local-port <port> | random | none] [file-only-vpn-dns yes | no] [file-for-old yes | no] [file-proxy <host>:<port> | none] [file-proxy-asks yes | no] [file-lines \"<line>[; <line>]\" | none] [note \"<text>\" | none] [reach] [new-authority <name>]",
+  "Usage": "<name> [protocol udp | tcp] [family both | ipv4 | ipv6] [port <port>] [network <IPv4 network>] [network6 <IPv6 network> | none] [endpoint <host> | none] [sign-in certificate | code | password | password-code | shared] [accounts firewall | servers | both] [groups <group>[,<group>] | none] [same-name yes | no] [hours <hours signed in>] [dns firewall | custom | none] [dns-servers <address>[,<address>] | none] [domain <domain> | none] [time-servers <address>[,<address>] | none] [only-this-dns yes | no] [empty-dns-cache yes | no] [netbios yes | no] [wins <address> | none] [send networks | all | except] [networks <network | net:<interface>>[,...] | none] [except-services <service>[,<service>] | none] [except-networks <network>[,<network>] | none] [open-on wans | list] [interfaces <interface>[,<interface>] | none] [from-outside yes | no] [most <clients at once> | 0] [between-clients yes | no] [same-person <times> | usual] [mss <bytes> | 0] [authority firewall | <authority>] [certificate made | <certificate>] [client-certificates-only yes | no] [tls-key hide | check | none] [tls-direction usual | 0 | 1 | both] [tls-secret new | auto] [key-exchange curves | dh-2048 | dh-3072 | dh-4096] [curve <curve> | usual] [ciphers <cipher>[,<cipher>] | usual] [fallback <cipher> | none] [digest <digest> | usual] [ask-every <seconds> | usual] [gone-after <seconds> | usual] [unused <seconds> | never] [when-it-stops again | next | nothing] [layer 3 | 2] [addresses single | net30] [carry-priority yes | no] [fast-writes yes | no] [buffer <KiB> | system] [log usual | faults | little | packets | all] [lines \"<line>[; <line>]\" | none] [old-compression yes | no] [file-dials server | wans | <host>] [file-checks-server yes | no] [file-local-port <port> | random | none] [file-only-vpn-dns yes | no] [file-for-old yes | no] [file-proxy <host>:<port> | none] [file-proxy-asks yes | no] [file-lines \"<line>[; <line>]\" | none] [note \"<text>\" | none] [reach] [new-authority <name>]",
   "More": "Only the name is needed: the port, the tunnel's network and what clients reach are chosen for you, and people sign in with a certificate and the password of their account here. With reach the rules that let the clients reach the network are made too; without it, add them yourself. new-authority makes a certificate authority for this server alone. Then add the people (add vpn-user), apply, and give each a file (run openvpn-file).",
   "Level": "edit",
   "Examples": [
@@ -9437,6 +9529,18 @@
   ]
  },
  {
+  "Path": "add remote-people",
+  "Help": "Several people at once, each with devices of their own",
+  "Usage": "<name>[,<name>...] [devices <device>[,<device>]] [ways <way>[,<way>]] [until <17:30 | 2h | 3d | 2026-12-31 | 2026-12-31T17:30> | never] [hours <schedule>]",
+  "More": "Each gets the devices you name, Notebook without them, and each device a certificate of its own, so a lost one can be taken back alone. ways ipsec is what phones and computers have built in; without ways they may use every way in.",
+  "Level": "edit",
+  "Examples": [
+   "add remote-people aina,daniel,mei",
+   "add remote-people aina,daniel devices Notebook,Phone ways staff,ipsec",
+   "add remote-people visitor-1,visitor-2 until 3d  # their access ends by itself"
+  ]
+ },
+ {
   "Path": "add wifi-user",
   "Help": "A person who joins a Wi-Fi network with their own name and password",
   "Usage": "<network> <name> password <password> [note \"<text>\"]",
@@ -9896,7 +10000,7 @@
  },
  {
   "Path": "remove vpn-user",
-  "Help": "Who may connect with OpenVPN",
+  "Help": "Who may connect from outside: people and sites, with OpenVPN and the built-in clients",
   "Usage": "<name>",
   "More": "From the next apply their client files let nobody in, for good: somebody added again under the same name needs a new file.",
   "Level": "edit",
@@ -10968,7 +11072,7 @@
  },
  {
   "Path": "turn on vpn-user",
-  "Help": "Who may connect with OpenVPN",
+  "Help": "Who may connect from outside: people and sites, with OpenVPN and the built-in clients",
   "Usage": "<name>",
   "More": "",
   "Level": "edit",
@@ -11827,7 +11931,7 @@
  },
  {
   "Path": "turn off vpn-user",
-  "Help": "Who may connect with OpenVPN",
+  "Help": "Who may connect from outside: people and sites, with OpenVPN and the built-in clients",
   "Usage": "<name>",
   "More": "",
   "Level": "edit",

@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-30T10:32:17.9629767Z",
+     "created": "2026-12-30T12:34:57.8430509Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-30T10:32:17.9629767Z",
+     "passwordChanged": "2026-12-30T12:34:57.8430509Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3340,7 +3340,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-30T10:32:18Z",
+   "now": "2026-12-30T12:34:57Z",
    "running": {
     "list": []
    },
@@ -6874,7 +6874,7 @@
    "listing": true,
    "listingAds": true,
    "managed": false,
-   "minute": 632,
+   "minute": 754,
    "nameCounts": {},
    "pairs": [
     {
@@ -6987,7 +6987,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-30T10:32:18Z",
+   "now": "2026-12-30T12:34:57Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7374,7 +7374,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-30T10:32:18Z",
+   "now": "2026-12-30T12:34:57Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7481,7 +7481,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-30T10:32:18Z",
+   "now": "2026-12-30T12:34:57Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11754,7 +11754,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-30T10:32:17.9629767Z",
+   "passwordChanged": "2026-12-30T12:34:57.8430509Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -16985,7 +16985,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-30T10:32:18Z",
+   "at": "2026-12-30T12:34:58Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -17086,6 +17086,8 @@
      "domain": "",
      "enabled": false,
      "endpoint": "",
+     "exceptNetworks": [],
+     "exceptServices": [],
      "fallback": "",
      "family": "",
      "fastIo": false,
@@ -17143,6 +17145,16 @@
    "endpoints": {
     "ovpn0": ""
    },
+   "exceptServices": [
+    {
+     "id": "m365_teams",
+     "name": "Microsoft Teams"
+    },
+    {
+     "id": "zoom",
+     "name": "Zoom"
+    }
+   ],
    "groups": [],
    "interfaces": [],
    "limits": {
@@ -17190,6 +17202,8 @@
      "domain": "",
      "enabled": false,
      "endpoint": "",
+     "exceptNetworks": [],
+     "exceptServices": [],
      "fallback": "",
      "family": "",
      "fastIo": false,
@@ -17452,6 +17466,164 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/vpn/remote",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "accounts": {},
+   "address": "",
+   "certs": {},
+   "codes": {},
+   "countries": [
+    {
+     "code": "AF",
+     "continent": "Asia",
+     "name": "Afghanistan"
+    },
+    {
+     "code": "AL",
+     "continent": "Europe",
+     "name": "Albania"
+    }
+   ],
+   "draft": {
+    "users": [],
+    "ways": []
+   },
+   "geoip": false,
+   "interfaces": [],
+   "ipv6": true,
+   "limits": {
+    "atOnce": 20,
+    "devices": 10,
+    "maxValid": 3650,
+    "networks": 32,
+    "users": 200,
+    "validDays": 365
+   },
+   "managed": false,
+   "mayRules": true,
+   "passwords": {},
+   "pki": false,
+   "running": {
+    "users": [],
+    "ways": []
+   },
+   "schedules": [],
+   "services": [
+    {
+     "about": "Calls, meetings and chat. Signing in is in Microsoft 365.",
+     "id": "m365_teams",
+     "name": "Microsoft Teams",
+     "networks": 0,
+     "on": false
+    },
+    {
+     "about": "Meetings, webinars, phone and the rest of Zoom.",
+     "id": "zoom",
+     "name": "Zoom",
+     "networks": 0,
+     "on": false
+    }
+   ],
+   "wayInfo": []
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/vpn/remote",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/remote/connections",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/remote/connections/download",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/remote/files",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/remote/now",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/remote/people",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/remote/setup",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/remote/usage",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/vpn/remote/users/{uid}/disconnect",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/remote/where",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/vpn/status",
   "area": "vpn",
   "areaLabel": "VPN",
@@ -17641,7 +17813,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fdef:94b6:d9a0:1::1/64",
+    "address6": "fd9a:3570:b16b:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
