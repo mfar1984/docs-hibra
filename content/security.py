@@ -415,3 +415,29 @@ HONEYPOT = ch('Catch intruders with decoys', 'A decoy is a port or a device that
     ['p', 'With Block on, a device is blocked from the number of tries you set, for the minutes you set. At once blocks it as soon as it goes through many ports or tries to sign in. Let it back ends a block early.'],
     ['note', 'A blocked device reaches neither the internet, other networks nor the firewall. It still reaches the devices on its own network, for that traffic does not pass the firewall. Unplug it, or take it off the Wi-Fi.'],
     ['term', '> turn on honeypot\n> show decoy-tries sign-in range 7d\n> add decoy-device camera-2 192.168.1.240 network lan looks camera\n> add decoy 3306 looks mysql answer service\n> add honeypot-exception 192.168.1.15 note Scanner\n> run test-decoy 1'])
+
+# internal/config/threats_ddos.go, internal/ddos, internal/webflood, internal/adaptive and internal/api/threats_ddos_pages.go.
+DDOS = ch('Stop floods and DDoS attacks', 'Three pages: what comes and what is stopped, the limits that stop it, and the defense that tightens by itself.',
+    ['h', 'What works from the start'],
+    ['p', 'Floods of requests on the web interface of the firewall and on the sites it publishes are stopped without any setting. The limits for each address and the automatic defense are switched on by you.'],
+    ['h', 'See what happened'],
+    ['p', 'Security > DDoS protection > Overview shows web requests and dropped packets for an hour, a day, 7 or 30 days, or dates of your own. Every attack is a line: open it for the addresses, the reasons, and what got through and why. Blocked addresses lists who is blocked now, and lets one or all of them go.'],
+    ['p', 'Under Settings of the list you choose what counts as an attack, how many are kept, and from which size you want a message.'],
+    ['h', 'Set the limits'],
+    ['steps', [
+        ['Open Flood protection and switch Rate limits on', 'They count what each address outside opens on your WAN interfaces. What goes over is dropped.'],
+        ['Add your own addresses under Never limited', 'The addresses you manage the firewall from, and those of partners. They are never blocked by a flood limit.'],
+        ['Click a line to change its limit', 'New connections, open connections, ping, SYN packets, web floods. The details beside it show what it stopped today.'],
+        ['Under Services, hold single ports tighter', 'For example 10 new connections a minute from one address to the mail port.'],
+        ['Press Save, then Apply changes', 'The limits hold from then on.']]],
+    ['h', 'SYN floods'],
+    ['p', 'A SYN flood opens connections and never finishes them. SYN cookies let the firewall answer without remembering each one; they are ready from the start. For a port forward, the SYN proxy finishes the opening itself and passes on only real connections. It works for TCP over IPv4, and is switched on for each forward in Firewall > NAT.'],
+    ['h', 'Automatic defense'],
+    ['p', 'The firewall reads the requests of your published sites every 10 seconds and learns what is usual, over about half an hour. An attack is a rate far above that: at least twice the usual, and never below the least rate you set. Many refused requests, or many dropped packets, count as signs too.'],
+    ['p', 'While the defense is on, sites ask their visitors for a check, and siege mode can go on too. It ends by itself some minutes after the last sign. It does not learn while it is on, does not know the time of day, and looks at all sites together.'],
+    ['h', 'The check'],
+    ['p', 'The browser of a visitor solves a small sum before it gets in. A person waits a moment, once. A program that runs no scripts does not get in, and that includes search engines and apps. Put the paths of an API or a webhook under Never asked. Each bit of work doubles the sum.'],
+    ['h', 'Siege mode'],
+    ['p', 'Siege mode holds every address to tight limits at once. Real visitors are slowed down too, so give it an end. Turn it on while an attack goes on that the usual limits do not hold. Events lists when siege mode and the defense went on and off, why, and by whom.'],
+    ['note', 'A firewall can drop what arrives, but not what fills the line before it. When an attack is larger than your line, only your provider can stop it: give them the attacked address and the time it began.'],
+    ['term', '> show ddos\n> show attacks\n> show attack\n> turn on rate-limits\n> change web-flood perSecond 150\n> run siege on 30\n> show defense-events\n> reset ban all'])

@@ -621,6 +621,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-challenges/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-port-knock-use/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-adaptive-defense/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-defense-events/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-attackers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-ban/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-attacks/</loc></url>
@@ -1308,6 +1309,7 @@
   <url><loc>https://docs.hibra.org/how-to/block-kinds-of-files/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/look-into-https/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/catch-intruders-with-decoys/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/stop-floods-and-ddos-attacks/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/see-what-is-happening-now/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/keep-your-logs/</loc></url>
   <url><loc>https://docs.hibra.org/api/</loc></url>

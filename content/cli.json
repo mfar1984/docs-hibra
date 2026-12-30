@@ -2558,6 +2558,14 @@
   "Examples": []
  },
  {
+  "Path": "show defense-events",
+  "Help": "When the automatic defense and siege mode went on and off, why and by whom",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
   "Path": "show discovery",
   "Help": "What each device looks like, from its name and the ports it answers on",
   "Usage": "[find <text>] [count] [as json]",
@@ -3840,12 +3848,13 @@
  },
  {
   "Path": "reset ban",
-  "Help": "Lift the ban of a source that went over a rate limit",
-  "Usage": "<address>",
+  "Help": "Lift the ban of a source that went over a rate limit, or of all of them",
+  "Usage": "<address> | all",
   "More": "show banned lists them.",
   "Level": "admin",
   "Examples": [
-   "reset ban 198.51.100.7"
+   "reset ban 198.51.100.7",
+   "reset ban all  # everyone the flood protection blocks"
   ]
  },
  {

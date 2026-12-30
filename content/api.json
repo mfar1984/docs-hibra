@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-29T08:45:04.4311743Z",
+     "created": "2026-12-30T01:57:16.5123893Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-29T08:45:04.4311743Z",
+     "passwordChanged": "2026-12-30T01:57:16.5123893Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -2828,11 +2828,11 @@
    "today": {
     "bars": [
      {
-      "at": "2026-12-29T00:00:00+08:00",
+      "at": "2026-12-30T00:00:00+08:00",
       "n": 0
      },
      {
-      "at": "2026-12-29T01:00:00+08:00",
+      "at": "2026-12-30T01:00:00+08:00",
       "n": 0
      }
     ],
@@ -3313,7 +3313,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-29T08:45:04Z",
+   "now": "2026-12-30T01:57:16Z",
    "running": {
     "list": []
    },
@@ -6847,7 +6847,7 @@
    "listing": true,
    "listingAds": true,
    "managed": false,
-   "minute": 525,
+   "minute": 117,
    "nameCounts": {},
    "pairs": [
     {
@@ -6960,7 +6960,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-29T08:45:04Z",
+   "now": "2026-12-30T01:57:16Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7347,7 +7347,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-29T08:45:04Z",
+   "now": "2026-12-30T01:57:16Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7454,7 +7454,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-29T08:45:04Z",
+   "now": "2026-12-30T01:57:16Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -10525,7 +10525,7 @@
     "inventory": [
      {
       "connections": 0,
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -10533,7 +10533,7 @@
      },
      {
       "connections": 0,
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -11681,7 +11681,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-29T08:45:04.4311743Z",
+   "passwordChanged": "2026-12-30T01:57:16.5123893Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -13306,6 +13306,219 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/threats/ddos/automatic",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "defense": {
+    "canNow": false,
+    "draft": {
+     "abusePerSecond": 30,
+     "challenge": "always",
+     "enabled": false,
+     "holdMinutes": 15,
+     "minRequests": 100,
+     "netPerSecond": 500,
+     "sensitivity": "medium",
+     "siege": false,
+     "sustainSeconds": 30
+    },
+    "interval": 10,
+    "proxyOn": false,
+    "running": {
+     "abusePerSecond": 30,
+     "challenge": "always",
+     "enabled": false,
+     "holdMinutes": 15,
+     "minRequests": 100,
+     "netPerSecond": 500,
+     "sensitivity": "medium",
+     "siege": false,
+     "sustainSeconds": 30
+    },
+    "state": {
+     "dropped": 0,
+     "enabled": false,
+     "events": [],
+     "learned": 0,
+     "limit": 0,
+     "manual": false,
+     "on": false,
+     "pressure": "off",
+     "rate": 0,
+     "reason": "",
+     "refused": 0,
+     "siegeOn": false,
+     "usual": 0,
+     "watching": false
+    },
+    "warmUp": 180
+   },
+   "draft": {
+    "adaptive": {
+     "abusePerSecond": 30,
+     "challenge": "always",
+     "enabled": false,
+     "holdMinutes": 15,
+     "minRequests": 100,
+     "netPerSecond": 500,
+     "sensitivity": "medium",
+     "siege": false,
+     "sustainSeconds": 30
+    },
+    "siege": {
+     "autoOffMinutes": 60,
+     "banMinutes": 30,
+     "maxConnections": 60,
+     "newBurst": 20,
+     "newPerSecond": 10,
+     "pingPerSecond": 1,
+     "synPerSecond": 10
+    },
+    "sites": []
+   },
+   "events": [],
+   "maxSkip": 50,
+   "proxyEnabled": false,
+   "running": {
+    "adaptive": {
+     "abusePerSecond": 30,
+     "challenge": "always",
+     "enabled": false,
+     "holdMinutes": 15,
+     "minRequests": 100,
+     "netPerSecond": 500,
+     "sensitivity": "medium",
+     "siege": false,
+     "sustainSeconds": 30
+    },
+    "siege": {
+     "autoOffMinutes": 60,
+     "banMinutes": 30,
+     "maxConnections": 60,
+     "newBurst": 20,
+     "newPerSecond": 10,
+     "pingPerSecond": 1,
+     "synPerSecond": 10
+    },
+    "sites": []
+   },
+   "siege": {
+    "all": false,
+    "bounds": {
+     "maxBacklog": 65536,
+     "maxBan": 1440,
+     "maxConnections": 1000000,
+     "maxExempt": 256,
+     "maxRate": 100000,
+     "maxRetries": 10,
+     "maxRules": 64,
+     "minBacklog": 128,
+     "minBan": 1,
+     "minRetries": 1
+    },
+    "canNow": false,
+    "counted": [],
+    "draft": {
+     "autoOffMinutes": 60,
+     "banMinutes": 30,
+     "maxConnections": 60,
+     "newBurst": 20,
+     "newPerSecond": 10,
+     "pingPerSecond": 1,
+     "synPerSecond": 10
+    },
+    "dryRun": false,
+    "maxAuto": 1440,
+    "now": {
+     "by": "",
+     "on": false
+    },
+    "running": {
+     "autoOffMinutes": 60,
+     "banMinutes": 30,
+     "maxConnections": 60,
+     "newBurst": 20,
+     "newPerSecond": 10,
+     "pingPerSecond": 1,
+     "synPerSecond": 10
+    },
+    "state": {
+     "banned": [],
+     "drops": {},
+     "error": "",
+     "here": false,
+     "kernel": {
+      "cookiesFailed": 0,
+      "cookiesPassed": 0,
+      "cookiesSent": 0,
+      "queueDrops": 0
+     },
+     "loaded": false,
+     "synSeen": {
+      "bytes": 0,
+      "packets": 0
+     }
+    },
+    "table": "# Managed by fw. Edits here are overwritten when settings are applied.\n# DDoS protection: siege mode (Security \u003e DDoS protection \u003e Automatic defense).\n\ntable ...",
+    "usual": {
+     "limits": {
+      "ban": false,
+      "banMinutes": 10,
+      "enabled": false,
+      "exempt": [],
+      "interfaces": [],
+      "log": false,
+      "maxConnections": 0,
+      "newBurst": 100,
+      "newPerSecond": 50,
+      "pingPerSecond": 5,
+      "rules": [],
+      "scope": "wans"
+     },
+     "syn": {
+      "backlog": 0,
+      "burst": 60,
+      "cookies": "auto",
+      "dropInvalid": false,
+      "limit": false,
+      "perSecond": 30,
+      "proxy": false,
+      "proxyMss": 1460,
+      "synAckRetries": 5
+     }
+    },
+    "warnings": [
+     "No interface to count on is on (Flood protection \u003e Traffic from), so siege mode would limit nothing.",
+     "Siege mode blocks an address that goes over, and no address is on the list of addresses never limited (Flood protection \u003e Never limited). Add the addresses you ..."
+    ]
+   },
+   "sites": []
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/threats/ddos/automatic",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/ddos/automatic/download",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/threats/ddos/challenge",
   "area": "threats",
   "areaLabel": "Threat protection",
@@ -13316,6 +13529,179 @@
  {
   "method": "PUT",
   "path": "/api/v1/threats/ddos/challenge/sites/{id}",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/ddos/chart",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/ddos/flood",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "all": false,
+   "bounds": {
+    "maxBacklog": 65536,
+    "maxBan": 1440,
+    "maxConnections": 1000000,
+    "maxExempt": 256,
+    "maxRate": 100000,
+    "maxRetries": 10,
+    "maxRules": 64,
+    "minBacklog": 128,
+    "minBan": 1,
+    "minRetries": 1
+   },
+   "counted": [],
+   "draft": {
+    "limits": {
+     "ban": false,
+     "banMinutes": 10,
+     "enabled": false,
+     "exempt": [],
+     "interfaces": [],
+     "log": false,
+     "maxConnections": 0,
+     "newBurst": 100,
+     "newPerSecond": 50,
+     "pingPerSecond": 5,
+     "rules": [],
+     "scope": "wans"
+    },
+    "sites": {
+     "banMinutes": 10,
+     "countries": [],
+     "mode": "protect",
+     "perAddress": 0,
+     "perSecond": 300
+    },
+    "syn": {
+     "backlog": 0,
+     "burst": 60,
+     "cookies": "auto",
+     "dropInvalid": false,
+     "limit": false,
+     "perSecond": 30,
+     "proxy": false,
+     "proxyMss": 1460,
+     "synAckRetries": 5
+    },
+    "web": {
+     "banMinutes": 10,
+     "countries": [],
+     "mode": "protect",
+     "perAddress": 600,
+     "perSecond": 100
+    }
+   },
+   "flooded": {
+    "sites": false,
+    "web": false
+   },
+   "geoip": false,
+   "interfaces": [],
+   "now": {
+    "asking": 0,
+    "blocked": [],
+    "blockedCount": 0,
+    "defending": false,
+    "line": null,
+    "sites": 0,
+    "today": {
+     "packets": 0,
+     "reasons": {},
+     "services": {},
+     "sites": 0,
+     "stopped": 0,
+     "web": 0
+    }
+   },
+   "running": {
+    "limits": {
+     "ban": false,
+     "banMinutes": 10,
+     "enabled": false,
+     "exempt": [],
+     "interfaces": [],
+     "log": false,
+     "maxConnections": 0,
+     "newBurst": 100,
+     "newPerSecond": 50,
+     "pingPerSecond": 5,
+     "rules": [],
+     "scope": "wans"
+    },
+    "sites": {
+     "banMinutes": 10,
+     "countries": [],
+     "mode": "protect",
+     "perAddress": 0,
+     "perSecond": 300
+    },
+    "syn": {
+     "backlog": 0,
+     "burst": 60,
+     "cookies": "auto",
+     "dropInvalid": false,
+     "limit": false,
+     "perSecond": 30,
+     "proxy": false,
+     "proxyMss": 1460,
+     "synAckRetries": 5
+    },
+    "web": {
+     "banMinutes": 10,
+     "countries": [],
+     "mode": "protect",
+     "perAddress": 600,
+     "perSecond": 100
+    }
+   },
+   "siege": false,
+   "state": {
+    "banned": [],
+    "drops": {},
+    "error": "",
+    "here": false,
+    "kernel": {
+     "cookiesFailed": 0,
+     "cookiesPassed": 0,
+     "cookiesSent": 0,
+     "queueDrops": 0
+    },
+    "loaded": false,
+    "synSeen": {
+     "bytes": 0,
+     "packets": 0
+    }
+   },
+   "synProxy": {
+    "forwards": [],
+    "maxMss": 9000,
+    "minMss": 536,
+    "strict": true,
+    "table": "# Managed by fw. Edits here are overwritten when settings are applied.\n# The SYN proxy for port forwards (Security \u003e DDoS protection \u003e Flood ..."
+   },
+   "warnings": []
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/threats/ddos/flood",
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
@@ -13341,6 +13727,7 @@
    "counting": false,
    "draft": {
     "keep": 200,
+    "tellOver": false,
     "threshold": 20
    },
    "dryRun": false,
@@ -13348,6 +13735,7 @@
    "quiet": 60,
    "running": {
     "keep": 200,
+    "tellOver": false,
     "threshold": 20
    },
    "step": 10
@@ -13368,6 +13756,15 @@
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/threats/ddos/history/download",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -13548,7 +13945,7 @@
      "packets": 0
     }
    },
-   "table": "# Managed by fw. Edits here are overwritten when settings are applied.\n# DDoS protection: siege mode (Security \u003e DDoS protection \u003e Siege mode).\n\ntable inet ...",
+   "table": "# Managed by fw. Edits here are overwritten when settings are applied.\n# DDoS protection: siege mode (Security \u003e DDoS protection \u003e Automatic defense).\n\ntable ...",
    "usual": {
     "limits": {
      "ban": false,
@@ -13577,8 +13974,8 @@
     }
    },
    "warnings": [
-    "No interface to count on is on (Rate limits \u003e Count traffic from), so siege mode would limit nothing.",
-    "Siege mode bans a source that goes over, and no address is on the list of addresses never limited (Rate limits \u003e Never limited). Add the addresses you manage ..."
+    "No interface to count on is on (Flood protection \u003e Traffic from), so siege mode would limit nothing.",
+    "Siege mode blocks an address that goes over, and no address is on the list of addresses never limited (Flood protection \u003e Never limited). Add the addresses you ..."
    ]
   }
  },
@@ -13739,7 +14136,7 @@
     "maxMss": 9000,
     "minMss": 536,
     "strict": true,
-    "table": "# Managed by fw. Edits here are overwritten when settings are applied.\n# The SYN proxy for port forwards (Security \u003e DDoS protection \u003e SYN flood ..."
+    "table": "# Managed by fw. Edits here are overwritten when settings are applied.\n# The SYN proxy for port forwards (Security \u003e DDoS protection \u003e Flood ..."
    },
    "sysctl": "# Managed by fw. Edits here are overwritten when settings are applied.\n# SYN flood protection (Security \u003e DDoS protection).\nnet.ipv4.tcp_syncookies = ...",
    "table": "# Managed by fw. Edits here are overwritten when settings are applied.\n# DDoS protection: rate limits and SYN flood protection (Security \u003e DDoS ...",
@@ -13758,6 +14155,15 @@
  {
   "method": "POST",
   "path": "/api/v1/threats/ddos/unban",
+  "area": "threats",
+  "areaLabel": "Threat protection",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/threats/ddos/unban-all",
   "area": "threats",
   "areaLabel": "Threat protection",
   "level": "edit",
@@ -16163,7 +16569,7 @@
      "sha256",
      "sha384"
     ],
-    "today": "2026-12-29"
+    "today": "2026-12-30"
    },
    "interfaces": [],
    "keySet": {},
@@ -16506,7 +16912,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-29T08:45:06Z",
+   "at": "2026-12-30T01:57:16Z",
    "leftover": false,
    "maxSites": 16,
    "mesh": null,
@@ -17161,7 +17567,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd9f:759f:d028:1::1/64",
+    "address6": "fdfc:b783:3eda:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
