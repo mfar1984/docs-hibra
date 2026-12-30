@@ -1,0 +1,2425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security - API - HibraOS documentation</title>
+<meta name="description" content="Intrusion prevention, web filter, antivirus, attacks and floods, and every security event. HibraOS API endpoints.">
+<link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/threats/">
+<meta property="og:title" content="Security - API - HibraOS documentation"><meta property="og:description" content="Intrusion prevention, web filter, antivirus, attacks and floods, and every security event. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/threats/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/docs.css?be25e82c3c">
+<script src="/docs.js?be25e82c3c" defer></script>
+</head>
+<body class="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
+        <path fill="#2468f2" d="M100 96 C90 72 66 56 66 32 C69 14 90 10 100 21 Z M109.5 102.9 C129.2 86 137 58.2 159.9 50.8 C177.9 48.1 188.2 66.8 180.8 79.7 Z M105.9 114.1 C128.1 127.6 156.9 126.5 171 145.9 C179.2 162.2 164.5 177.8 150 174.8 Z M94.1 114.1 C88.1 139.4 98.1 166.4 84 185.9 C71 198.7 51.7 189.5 50 174.8 Z M90.5 102.9 C64.6 105 41.9 122.9 19.1 115.5 C2.9 107.1 5.6 85.8 19.2 79.7 Z"/>
+        <path fill="#8db4ff" d="M100 96 C110 72 134 56 134 32 C131 14 110 10 100 21 Z M109.5 102.9 C135.4 105 158.1 122.9 180.9 115.5 C197.1 107.1 194.4 85.8 180.8 79.7 Z M105.9 114.1 C111.9 139.4 101.9 166.4 116 185.9 C129 198.7 148.3 189.5 150 174.8 Z M94.1 114.1 C71.9 127.6 43.1 126.5 29 145.9 C20.8 162.2 35.5 177.8 50 174.8 Z M90.5 102.9 C70.8 86 63 58.2 40.1 50.8 C22.1 48.1 11.8 66.8 19.2 79.7 Z"/>
+    </symbol></svg>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="hd"><a class="wm" href="/" aria-label="HibraOS documentation"><svg width="30" height="29" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span></a><span class="what">Documentation</span><nav aria-label="Documents"><a href="/">All documents</a><a href="/cli/">CLI</a><a href="/api/" class=on>API</a></nav><div class="find"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off"><div class="res" hidden></div></div><a class="site" href="https://www.hibra.org/">hibra.org</a></header>
+<button class="menu" type="button" aria-expanded="false">Contents</button><div class="x nobar"><nav class="col t" aria-label="Contents"><h4>Start here</h4><a href="/getting-started/">Getting started</a><a href="/activation/">Activation</a><h4>Guides</h4><a href="/admin/">Administrator guide</a><a href="/how-to/">How-to guides</a><a href="/help/">Troubleshooting and FAQ</a><h4>Reference</h4><a href="/cli/">CLI</a><a href="/api/" class=on aria-current=page>API</a><a href="/integrations/">Integrations</a><a href="/plugins/">Plugins</a><a href="/releases/">Release notes</a><h4>Product literature</h4><a href="/datasheets/">Datasheets</a><a href="/brochures/">Brochures</a><a href="/whitepapers/">Whitepapers</a></nav><nav class="col c" aria-label="In this part"><h4>API</h4><a href="/api/">Start here</a><a href="/api/how-it-answers/">How it answers</a><a href="/api/every-endpoint/">Every endpoint</a><a href="/api/changes-between-versions/">Changes between versions</a><h4>Every endpoint</h4><a href="/api/every-endpoint/config/">Pending changes</a><a href="/api/every-endpoint/system/">System</a><a href="/api/every-endpoint/network/">Network</a><a href="/api/every-endpoint/firewall/">Firewall</a><a href="/api/every-endpoint/threats/" class=on aria-current=page>Security</a><div class="in"><a href="#alerts">Alerts</a><a href="#antivirus">Antivirus</a><a href="#apps">Applications</a><a href="#attacks">Attacks</a><a href="#blocked">Blocked</a><a href="#ddos-adaptive">DDoS adaptive</a><a href="#ddos-automatic">DDoS automatic</a><a href="#ddos-challenge">DDoS challenge</a><a href="#ddos-chart">DDoS chart</a><a href="#ddos-flood">DDoS flood</a><a href="#ddos-history">DDoS history</a><a href="#ddos-limits">DDoS limits</a><a href="#ddos-overview">DDoS overview</a><a href="#ddos-siege">DDoS siege</a><a href="#ddos-sites">DDoS sites</a><a href="#ddos-status">DDoS status</a><a href="#ddos-syn">DDoS half-open connections</a><a href="#ddos-unban">DDoS let in again</a><a href="#ddos-unban-all">DDoS unban all</a><a href="#ddos-web">DDoS web</a><a href="#events">Events</a><a href="#files">Files</a><a href="#honeypot">Honeypot</a><a href="#inspection">Inspection</a><a href="#intel">Threat feeds</a><a href="#ips">Intrusion engine</a><a href="#malware">Malware</a><a href="#protection">Protection</a><a href="#rulesets">Rule sets</a><a href="#security-events">Security events</a><a href="#suppressions">Suppressions</a><a href="#webfilter">Web filter</a></div><a href="/api/every-endpoint/vpn/">VPN</a><a href="/api/every-endpoint/services/">Services</a><a href="/api/every-endpoint/dns/">DNS</a><a href="/api/every-endpoint/devices/">Devices</a><a href="/api/every-endpoint/profiles/">Profiles</a><a href="/api/every-endpoint/ha/">High availability</a><a href="/api/every-endpoint/access/">Accounts and roles</a><a href="/api/every-endpoint/diagnostics/">Diagnostics</a><a href="/api/every-endpoint/modules/">Plugins</a><a href="/api/every-endpoint/overview/">Overview</a><a href="/api/every-endpoint/reports/">Reports</a><a href="/api/every-endpoint/weblog/">Web log</a><a href="/api/every-endpoint/boards/">Monitor boards</a><a href="/api/every-endpoint/screen/">Wall screens</a><a href="/api/every-endpoint/audit/">Audit log</a><a href="/api/every-endpoint/assistant/">AI assistant</a><a href="/api/every-endpoint/fleet/">Other firewalls</a><a href="/api/every-endpoint/trace/">Hibra Trace</a><a href="/api/every-endpoint/portal-api/">Guest portal</a><a href="/api/every-endpoint/auth/">Signing in</a></nav><main class="view" id="main" tabindex="-1"><h1>Security</h1><p class="lead">Intrusion prevention, web filter, antivirus, attacks and floods, and every security event.</p><h2 id="alerts">Alerts</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>alerts</code><small>Read alerts. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>alerts/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>alerts/<wbr>stats</code><small>Its figures. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><h2 id="antivirus">Antivirus</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>check</code><small>Check it now. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>files</code><small>Read files. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>files/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>signatures</code><small>Signatures. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>test</code><small>Try it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>threats</code><small>Read threats. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>antivirus/<wbr>update</code><small>Update it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/antivirus answers on a new firewall</summary><pre>{
+ &quot;canUpdate&quot;: false,
+ &quot;concurrentReload&quot;: false,
+ &quot;devices&quot;: [],
+ &quot;draft&quot;: {
+  &quot;archives&quot;: true,
+  &quot;blockEncrypted&quot;: false,
+  &quot;checksPerDay&quot;: 12,
+  &quot;configured&quot;: true,
+  &quot;enabled&quot;: false,
+  &quot;exceptions&quot;: [],
+  &quot;keepDays&quot;: 30,
+  &quot;kinds&quot;: [
+   &quot;programs&quot;,
+   &quot;documents&quot;
+  ],
+  &quot;logClean&quot;: false,
+  &quot;maxFileMb&quot;: 25,
+  &quot;mirror&quot;: &quot;&quot;,
+  &quot;onFailure&quot;: &quot;pass&quot;,
+  &quot;ownPatterns&quot;: &quot;on&quot;,
+  &quot;patternsOff&quot;: [],
+  &quot;phishing&quot;: true,
+  &quot;pua&quot;: false,
+  &quot;reloads&quot;: &quot;auto&quot;,
+  &quot;tellOld&quot;: true,
+  &quot;tellStopped&quot;: true,
+  &quot;tooBig&quot;: &quot;pass&quot;,
+  &quot;updates&quot;: false
+ },
+ &quot;dryRun&quot;: false,
+ &quot;hosts&quot;: [
+  &quot;database.clamav.net&quot;,
+  &quot;current.cvd.clamav.net&quot;
+ ],
+ &quot;inspectionOn&quot;: false,
+ &quot;kinds&quot;: [
+  {
+   &quot;id&quot;: &quot;programs&quot;,
+   &quot;name&quot;: &quot;Programs&quot;
+  },
+  {
+   &quot;id&quot;: &quot;documents&quot;,
+   &quot;name&quot;: &quot;Documents&quot;
+  }
+ ],
+ &quot;limits&quot;: {
+  &quot;concurrentMinMib&quot;: 4096,
+  &quot;lowMemoryMib&quot;: 3072,
+  &quot;maxChecks&quot;: 24,
+  &quot;maxExceptions&quot;: 256,
+  &quot;maxFileMb&quot;: 256,
+  &quot;maxKeepDays&quot;: 365,
+  &quot;maxMirror&quot;: 200,
+  &quot;oldDays&quot;: 3
+ },
+ &quot;memoryLow&quot;: false,
+ &quot;needMib&quot;: 1400,
+ &quot;offline&quot;: false,
+ &quot;on&quot;: false,
+ &quot;patterns&quot;: {
+  &quot;changedAt&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+  &quot;count&quot;: 0,
+  &quot;error&quot;: &quot;&quot;,
+  &quot;here&quot;: false,
+  &quot;inUse&quot;: false,
+  &quot;list&quot;: [],
+  &quot;listsVersion&quot;: &quot;&quot;,
+  &quot;off&quot;: 0
+ },
+ &quot;proxyOn&quot;: false,
+ &quot;proxyUsed&quot;: false,
+ &quot;ramMib&quot;: 0,
+ &quot;running&quot;: {
+  &quot;archives&quot;: true,
+  &quot;blockEncrypted&quot;: false,
+  &quot;checksPerDay&quot;: 12,
+  &quot;configured&quot;: true,
+  &quot;enabled&quot;: false,
+  &quot;exceptions&quot;: [],
+  &quot;keepDays&quot;: 30,
+  &quot;kinds&quot;: [
+   &quot;programs&quot;,
+   &quot;documents&quot;
+  ],
+  &quot;logClean&quot;: false,
+  &quot;maxFileMb&quot;: 25,
+  &quot;mirror&quot;: &quot;&quot;,
+  &quot;onFailure&quot;: &quot;pass&quot;,
+  &quot;ownPatterns&quot;: &quot;on&quot;,
+  &quot;patternsOff&quot;: [],
+  &quot;phishing&quot;: true,
+  &quot;pua&quot;: false,
+  &quot;reloads&quot;: &quot;auto&quot;,
+  &quot;tellOld&quot;: true,
+  &quot;tellStopped&quot;: true,
+  &quot;tooBig&quot;: &quot;pass&quot;,
+  &quot;updates&quot;: false
+ },
+ &quot;updatesRun&quot;: false,
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="apps">Applications</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps/<wbr>match</code><small>Match. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps/<wbr>report</code><small>Read report. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps/<wbr>report/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps/<wbr>report/<wbr><u>{id}</<wbr>u></code><small>Read one. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps/<wbr>uses</code><small>Read uses. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>apps/<wbr>uses/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/apps answers on a new firewall</summary><pre>{
+ &quot;active&quot;: false,
+ &quot;aliases&quot;: [],
+ &quot;catalog&quot;: [
+  {
+   &quot;category&quot;: &quot;social&quot;,
+   &quot;contents&quot;: [],
+   &quot;description&quot;: &quot;Facebook&#x27;s website and app.&quot;,
+   &quot;domains&quot;: [
+    &quot;facebook.com&quot;,
+    &quot;facebook.net&quot;
+   ],
+   &quot;id&quot;: &quot;facebook&quot;,
+   &quot;name&quot;: &quot;Facebook&quot;,
+   &quot;note&quot;: &quot;Pictures and videos come from fbcdn.net, which Instagram and Messenger share, so that name is left out.&quot;,
+   &quot;num&quot;: 1,
+   &quot;protocols&quot;: []
+  },
+  {
+   &quot;category&quot;: &quot;social&quot;,
+   &quot;contents&quot;: [],
+   &quot;description&quot;: &quot;Instagram&#x27;s website and app.&quot;,
+   &quot;domains&quot;: [
+    &quot;instagram.com&quot;,
+    &quot;cdninstagram.com&quot;
+   ],
+   &quot;id&quot;: &quot;instagram&quot;,
+   &quot;name&quot;: &quot;Instagram&quot;,
+   &quot;note&quot;: &quot;Some pictures come from fbcdn.net, shared with Facebook, which is left out.&quot;,
+   &quot;num&quot;: 2,
+   &quot;protocols&quot;: []
+  }
+ ],
+ &quot;categories&quot;: [
+  {
+   &quot;description&quot;: &quot;Feeds, posts and short videos.&quot;,
+   &quot;id&quot;: &quot;social&quot;,
+   &quot;name&quot;: &quot;Social media&quot;
+  },
+  {
+   &quot;description&quot;: &quot;Streaming services. They use the most bandwidth.&quot;,
+   &quot;id&quot;: &quot;video&quot;,
+   &quot;name&quot;: &quot;Video and music&quot;
+  }
+ ],
+ &quot;devices&quot;: [],
+ &quot;draft&quot;: {
+  &quot;appliesTo&quot;: &quot;all&quot;,
+  &quot;blockQuic&quot;: false,
+  &quot;categories&quot;: {},
+  &quot;choices&quot;: {},
+  &quot;count&quot;: &quot;yes&quot;,
+  &quot;custom&quot;: [],
+  &quot;default&quot;: &quot;allow&quot;,
+  &quot;exceptions&quot;: [],
+  &quot;exempt&quot;: [],
+  &quot;sources&quot;: []
+ },
+ &quot;groups&quot;: [],
+ &quot;interfaces&quot;: [],
+ &quot;nobody&quot;: false,
+ &quot;running&quot;: {
+  &quot;appliesTo&quot;: &quot;all&quot;,
+  &quot;blockQuic&quot;: false,
+  &quot;categories&quot;: {},
+  &quot;choices&quot;: {},
+  &quot;count&quot;: &quot;yes&quot;,
+  &quot;custom&quot;: [],
+  &quot;default&quot;: &quot;allow&quot;,
+  &quot;exceptions&quot;: [],
+  &quot;exempt&quot;: [],
+  &quot;sources&quot;: []
+ },
+ &quot;schedules&quot;: [],
+ &quot;vpn&quot;: [],
+ &quot;warnings&quot;: [],
+ &quot;why&quot;: &quot;&quot;
+}</pre></details><h2 id="attacks">Attacks</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>block</code><small>Block. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>example</code><small>Example. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>live</code><small>Read live. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>playbook/<wbr><u>{id}</<wbr>u></code><small>Read one. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>playbook/<wbr><u>{id}</<wbr>u></code><small>Act on one. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>track/<wbr><u>{id}</<wbr>u></code><small>Read one. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>attacks/<wbr>unblock</code><small>Unblock. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/attacks answers on a new firewall</summary><pre>{
+ &quot;attacks&quot;: [],
+ &quot;blocks&quot;: [],
+ &quot;draft&quot;: {
+  &quot;alerts&quot;: [
+   {
+    &quot;cut&quot;: true,
+    &quot;kind&quot;: &quot;scan&quot;,
+    &quot;least&quot;: &quot;medium&quot;,
+    &quot;message&quot;: true,
+    &quot;popup&quot;: true
+   },
+   {
+    &quot;cut&quot;: true,
+    &quot;kind&quot;: &quot;intrusion&quot;,
+    &quot;least&quot;: &quot;medium&quot;,
+    &quot;message&quot;: true,
+    &quot;popup&quot;: true
+   }
+  ],
+  &quot;auto&quot;: true,
+  &quot;autoInside&quot;: false,
+  &quot;configured&quot;: true,
+  &quot;cutMinutes&quot;: 60,
+  &quot;ignore&quot;: [],
+  &quot;never&quot;: [],
+  &quot;popup&quot;: true,
+  &quot;scan&quot;: true,
+  &quot;scanHosts&quot;: 25,
+  &quot;scanPorts&quot;: 20,
+  &quot;seconds&quot;: 10,
+  &quot;sound&quot;: false,
+  &quot;spoof&quot;: {
+   &quot;configured&quot;: true,
+   &quot;cut&quot;: true,
+   &quot;defend&quot;: true,
+   &quot;wanDrop&quot;: true,
+   &quot;watch&quot;: true
+  }
+ },
+ &quot;dryRun&quot;: false,
+ &quot;here&quot;: false,
+ &quot;kinds&quot;: [
+  &quot;scan&quot;,
+  &quot;intrusion&quot;
+ ],
+ &quot;loaded&quot;: false,
+ &quot;maxBlock&quot;: 10080,
+ &quot;messages&quot;: false,
+ &quot;running&quot;: {
+  &quot;alerts&quot;: [
+   {
+    &quot;cut&quot;: true,
+    &quot;kind&quot;: &quot;scan&quot;,
+    &quot;least&quot;: &quot;medium&quot;,
+    &quot;message&quot;: true,
+    &quot;popup&quot;: true
+   },
+   {
+    &quot;cut&quot;: true,
+    &quot;kind&quot;: &quot;intrusion&quot;,
+    &quot;least&quot;: &quot;medium&quot;,
+    &quot;message&quot;: true,
+    &quot;popup&quot;: true
+   }
+  ],
+  &quot;auto&quot;: true,
+  &quot;autoInside&quot;: false,
+  &quot;configured&quot;: true,
+  &quot;cutMinutes&quot;: 60,
+  &quot;ignore&quot;: [],
+  &quot;never&quot;: [],
+  &quot;popup&quot;: true,
+  &quot;scan&quot;: true,
+  &quot;scanHosts&quot;: 25,
+  &quot;scanPorts&quot;: 20,
+  &quot;seconds&quot;: 10,
+  &quot;sound&quot;: false,
+  &quot;spoof&quot;: {
+   &quot;configured&quot;: true,
+   &quot;cut&quot;: true,
+   &quot;defend&quot;: true,
+   &quot;wanDrop&quot;: true,
+   &quot;watch&quot;: true
+  }
+ },
+ &quot;sources&quot;: [
+  {
+   &quot;kind&quot;: &quot;scan&quot;,
+   &quot;on&quot;: false,
+   &quot;page&quot;: &quot;/threats/attacks?tab=settings&quot;,
+   &quot;why&quot;: &quot;The firewall does not run the network yet (Network &gt; Interfaces).&quot;
+  },
+  {
+   &quot;kind&quot;: &quot;intrusion&quot;,
+   &quot;on&quot;: false,
+   &quot;page&quot;: &quot;/threats&quot;,
+   &quot;why&quot;: &quot;Intrusion detection is off.&quot;
+  }
+ ],
+ &quot;spoofed&quot;: 0,
+ &quot;table&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Who tries many ports, and who is cut off for a while (Security &gt; Attacks).\n\ntable inet ...&quot;
+}</pre></details><h2 id="blocked">Blocked</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>blocked</code><small>Read blocked. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>blocked/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>blocked/<wbr>let</code><small>Read the list. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>blocked/<wbr>let</code><small>Add one. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv delete-m">DELETE</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>blocked/<wbr>let</code><small>Remove it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>blocked/<wbr>settings</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>blocked/<wbr>settings</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>blocked/<wbr>thing</code><small>Read thing. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>blocked/<wbr>things</code><small>Read things. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>blocked/<wbr>why</code><small>Read why. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/blocked/let answers on a new firewall</summary><pre>{
+ &quot;hows&quot;: [
+  {
+   &quot;by&quot;: &quot;intel&quot;,
+   &quot;ends&quot;: true,
+   &quot;note&quot;: true,
+   &quot;page&quot;: &quot;/threats/intel?tab=exceptions&quot;,
+   &quot;saved&quot;: &quot;an exception of Threat intelligence&quot;,
+   &quot;takes&quot;: &quot;address&quot;,
+   &quot;who&quot;: &quot;&quot;
+  },
+  {
+   &quot;by&quot;: &quot;intrusion&quot;,
+   &quot;ends&quot;: false,
+   &quot;note&quot;: true,
+   &quot;page&quot;: &quot;/threats?tab=rules&quot;,
+   &quot;saved&quot;: &quot;a single rule that warns and no longer blocks&quot;,
+   &quot;takes&quot;: &quot;rule&quot;,
+   &quot;who&quot;: &quot;&quot;
+  }
+ ],
+ &quot;items&quot;: [],
+ &quot;profiles&quot;: []
+}</pre></details><details><summary>What /api/v1/threats/blocked/settings answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;end&quot;: &quot;day&quot;,
+  &quot;for&quot;: &quot;device&quot;,
+  &quot;geoip&quot;: true,
+  &quot;keepCounts&quot;: 365,
+  &quot;keepLines&quot;: 90,
+  &quot;maxLines&quot;: 500000,
+  &quot;names&quot;: true,
+  &quot;needNote&quot;: false,
+  &quot;rules&quot;: true,
+  &quot;skipAds&quot;: false,
+  &quot;skipNoise&quot;: true,
+  &quot;summary&quot;: &quot;week&quot;,
+  &quot;tellAgain&quot;: &quot;day&quot;,
+  &quot;tellDevice&quot;: true,
+  &quot;tellEnds&quot;: false,
+  &quot;tellMore&quot;: true
+ },
+ &quot;kept&quot;: {
+  &quot;bytes&quot;: 0,
+  &quot;lines&quot;: 0,
+  &quot;oldest&quot;: &quot;&quot;
+ },
+ &quot;limits&quot;: {
+  &quot;keepCounts&quot;: 1825,
+  &quot;keepLines&quot;: 365,
+  &quot;maxLines&quot;: 5000000,
+  &quot;minLines&quot;: 10000
+ },
+ &quot;problem&quot;: &quot;&quot;,
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;end&quot;: &quot;day&quot;,
+  &quot;for&quot;: &quot;device&quot;,
+  &quot;geoip&quot;: true,
+  &quot;keepCounts&quot;: 365,
+  &quot;keepLines&quot;: 90,
+  &quot;maxLines&quot;: 500000,
+  &quot;names&quot;: true,
+  &quot;needNote&quot;: false,
+  &quot;rules&quot;: true,
+  &quot;skipAds&quot;: false,
+  &quot;skipNoise&quot;: true,
+  &quot;summary&quot;: &quot;week&quot;,
+  &quot;tellAgain&quot;: &quot;day&quot;,
+  &quot;tellDevice&quot;: true,
+  &quot;tellEnds&quot;: false,
+  &quot;tellMore&quot;: true
+ }
+}</pre></details><h2 id="ddos-adaptive">DDoS adaptive</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>adaptive</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>adaptive</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>adaptive/<wbr>release</code><small>Release. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>adaptive/<wbr>trigger</code><small>Trigger. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/ddos/adaptive answers on a new firewall</summary><pre>{
+ &quot;canNow&quot;: false,
+ &quot;draft&quot;: {
+  &quot;abusePerSecond&quot;: 30,
+  &quot;challenge&quot;: &quot;always&quot;,
+  &quot;enabled&quot;: false,
+  &quot;holdMinutes&quot;: 15,
+  &quot;minRequests&quot;: 100,
+  &quot;netPerSecond&quot;: 500,
+  &quot;sensitivity&quot;: &quot;medium&quot;,
+  &quot;siege&quot;: false,
+  &quot;sustainSeconds&quot;: 30
+ },
+ &quot;interval&quot;: 10,
+ &quot;proxyOn&quot;: false,
+ &quot;running&quot;: {
+  &quot;abusePerSecond&quot;: 30,
+  &quot;challenge&quot;: &quot;always&quot;,
+  &quot;enabled&quot;: false,
+  &quot;holdMinutes&quot;: 15,
+  &quot;minRequests&quot;: 100,
+  &quot;netPerSecond&quot;: 500,
+  &quot;sensitivity&quot;: &quot;medium&quot;,
+  &quot;siege&quot;: false,
+  &quot;sustainSeconds&quot;: 30
+ },
+ &quot;state&quot;: {
+  &quot;dropped&quot;: 0,
+  &quot;enabled&quot;: false,
+  &quot;events&quot;: [],
+  &quot;learned&quot;: 0,
+  &quot;limit&quot;: 0,
+  &quot;manual&quot;: false,
+  &quot;on&quot;: false,
+  &quot;pressure&quot;: &quot;off&quot;,
+  &quot;rate&quot;: 0,
+  &quot;reason&quot;: &quot;&quot;,
+  &quot;refused&quot;: 0,
+  &quot;siegeOn&quot;: false,
+  &quot;usual&quot;: 0,
+  &quot;watching&quot;: false
+ },
+ &quot;warmUp&quot;: 180
+}</pre></details><h2 id="ddos-automatic">DDoS automatic</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>automatic</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>automatic</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>automatic/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/ddos/automatic answers on a new firewall</summary><pre>{
+ &quot;defense&quot;: {
+  &quot;canNow&quot;: false,
+  &quot;draft&quot;: {
+   &quot;abusePerSecond&quot;: 30,
+   &quot;challenge&quot;: &quot;always&quot;,
+   &quot;enabled&quot;: false,
+   &quot;holdMinutes&quot;: 15,
+   &quot;minRequests&quot;: 100,
+   &quot;netPerSecond&quot;: 500,
+   &quot;sensitivity&quot;: &quot;medium&quot;,
+   &quot;siege&quot;: false,
+   &quot;sustainSeconds&quot;: 30
+  },
+  &quot;interval&quot;: 10,
+  &quot;proxyOn&quot;: false,
+  &quot;running&quot;: {
+   &quot;abusePerSecond&quot;: 30,
+   &quot;challenge&quot;: &quot;always&quot;,
+   &quot;enabled&quot;: false,
+   &quot;holdMinutes&quot;: 15,
+   &quot;minRequests&quot;: 100,
+   &quot;netPerSecond&quot;: 500,
+   &quot;sensitivity&quot;: &quot;medium&quot;,
+   &quot;siege&quot;: false,
+   &quot;sustainSeconds&quot;: 30
+  },
+  &quot;state&quot;: {
+   &quot;dropped&quot;: 0,
+   &quot;enabled&quot;: false,
+   &quot;events&quot;: [],
+   &quot;learned&quot;: 0,
+   &quot;limit&quot;: 0,
+   &quot;manual&quot;: false,
+   &quot;on&quot;: false,
+   &quot;pressure&quot;: &quot;off&quot;,
+   &quot;rate&quot;: 0,
+   &quot;reason&quot;: &quot;&quot;,
+   &quot;refused&quot;: 0,
+   &quot;siegeOn&quot;: false,
+   &quot;usual&quot;: 0,
+   &quot;watching&quot;: false
+  },
+  &quot;warmUp&quot;: 180
+ },
+ &quot;draft&quot;: {
+  &quot;adaptive&quot;: {
+   &quot;abusePerSecond&quot;: 30,
+   &quot;challenge&quot;: &quot;always&quot;,
+   &quot;enabled&quot;: false,
+   &quot;holdMinutes&quot;: 15,
+   &quot;minRequests&quot;: 100,
+   &quot;netPerSecond&quot;: 500,
+   &quot;sensitivity&quot;: &quot;medium&quot;,
+   &quot;siege&quot;: false,
+   &quot;sustainSeconds&quot;: 30
+  },
+  &quot;siege&quot;: {
+   &quot;autoOffMinutes&quot;: 60,
+   &quot;banMinutes&quot;: 30,
+   &quot;maxConnections&quot;: 60,
+   &quot;newBurst&quot;: 20,
+   &quot;newPerSecond&quot;: 10,
+   &quot;pingPerSecond&quot;: 1,
+   &quot;synPerSecond&quot;: 10
+  },
+  &quot;sites&quot;: []
+ },
+ &quot;events&quot;: [],
+ &quot;maxSkip&quot;: 50,
+ &quot;proxyEnabled&quot;: false,
+ &quot;running&quot;: {
+  &quot;adaptive&quot;: {
+   &quot;abusePerSecond&quot;: 30,
+   &quot;challenge&quot;: &quot;always&quot;,
+   &quot;enabled&quot;: false,
+   &quot;holdMinutes&quot;: 15,
+   &quot;minRequests&quot;: 100,
+   &quot;netPerSecond&quot;: 500,
+   &quot;sensitivity&quot;: &quot;medium&quot;,
+   &quot;siege&quot;: false,
+   &quot;sustainSeconds&quot;: 30
+  },
+  &quot;siege&quot;: {
+   &quot;autoOffMinutes&quot;: 60,
+   &quot;banMinutes&quot;: 30,
+   &quot;maxConnections&quot;: 60,
+   &quot;newBurst&quot;: 20,
+   &quot;newPerSecond&quot;: 10,
+   &quot;pingPerSecond&quot;: 1,
+   &quot;synPerSecond&quot;: 10
+  },
+  &quot;sites&quot;: []
+ },
+ &quot;siege&quot;: {
+  &quot;all&quot;: false,
+  &quot;bounds&quot;: {
+   &quot;maxBacklog&quot;: 65536,
+   &quot;maxBan&quot;: 1440,
+   &quot;maxConnections&quot;: 1000000,
+   &quot;maxExempt&quot;: 256,
+   &quot;maxRate&quot;: 100000,
+   &quot;maxRetries&quot;: 10,
+   &quot;maxRules&quot;: 64,
+   &quot;minBacklog&quot;: 128,
+   &quot;minBan&quot;: 1,
+   &quot;minRetries&quot;: 1
+  },
+  &quot;canNow&quot;: false,
+  &quot;counted&quot;: [],
+  &quot;draft&quot;: {
+   &quot;autoOffMinutes&quot;: 60,
+   &quot;banMinutes&quot;: 30,
+   &quot;maxConnections&quot;: 60,
+   &quot;newBurst&quot;: 20,
+   &quot;newPerSecond&quot;: 10,
+   &quot;pingPerSecond&quot;: 1,
+   &quot;synPerSecond&quot;: 10
+  },
+  &quot;dryRun&quot;: false,
+  &quot;maxAuto&quot;: 1440,
+  &quot;now&quot;: {
+   &quot;by&quot;: &quot;&quot;,
+   &quot;on&quot;: false
+  },
+  &quot;running&quot;: {
+   &quot;autoOffMinutes&quot;: 60,
+   &quot;banMinutes&quot;: 30,
+   &quot;maxConnections&quot;: 60,
+   &quot;newBurst&quot;: 20,
+   &quot;newPerSecond&quot;: 10,
+   &quot;pingPerSecond&quot;: 1,
+   &quot;synPerSecond&quot;: 10
+  },
+  &quot;state&quot;: {
+   &quot;banned&quot;: [],
+   &quot;drops&quot;: {},
+   &quot;error&quot;: &quot;&quot;,
+   &quot;here&quot;: false,
+   &quot;kernel&quot;: {
+    &quot;cookiesFailed&quot;: 0,
+    &quot;cookiesPassed&quot;: 0,
+    &quot;cookiesSent&quot;: 0,
+    &quot;queueDrops&quot;: 0
+   },
+   &quot;loaded&quot;: false,
+   &quot;synSeen&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;packets&quot;: 0
+   }
+  },
+  &quot;table&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# DDoS protection: siege mode (Security &gt; DDoS protection &gt; Automatic defense).\n\ntable ...&quot;,
+  &quot;usual&quot;: {
+   &quot;limits&quot;: {
+    &quot;ban&quot;: false,
+    &quot;banMinutes&quot;: 10,
+    &quot;enabled&quot;: false,
+    &quot;exempt&quot;: [],
+    &quot;interfaces&quot;: [],
+    &quot;log&quot;: false,
+    &quot;maxConnections&quot;: 0,
+    &quot;newBurst&quot;: 100,
+    &quot;newPerSecond&quot;: 50,
+    &quot;pingPerSecond&quot;: 5,
+    &quot;rules&quot;: [],
+    &quot;scope&quot;: &quot;wans&quot;
+   },
+   &quot;syn&quot;: {
+    &quot;backlog&quot;: 0,
+    &quot;burst&quot;: 60,
+    &quot;cookies&quot;: &quot;auto&quot;,
+    &quot;dropInvalid&quot;: false,
+    &quot;limit&quot;: false,
+    &quot;perSecond&quot;: 30,
+    &quot;proxy&quot;: false,
+    &quot;proxyMss&quot;: 1460,
+    &quot;synAckRetries&quot;: 5
+   }
+  },
+  &quot;warnings&quot;: [
+   &quot;No interface to count on is on (Flood protection &gt; Traffic from), so siege mode would limit nothing.&quot;,
+   &quot;Siege mode blocks an address that goes over, and no address is on the list of addresses never limited (Flood protection &gt; Never limited). Add the addresses you ...&quot;
+  ]
+ },
+ &quot;sites&quot;: []
+}</pre></details><h2 id="ddos-challenge">DDoS challenge</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>challenge</code><small>Read challenge. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>challenge/<wbr>sites/<wbr><u>{id}</<wbr>u></code><small>Change one. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><h2 id="ddos-chart">DDoS chart</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>chart</code><small>Read chart. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><h2 id="ddos-flood">DDoS flood</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>flood</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>flood</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/ddos/flood answers on a new firewall</summary><pre>{
+ &quot;all&quot;: false,
+ &quot;bounds&quot;: {
+  &quot;maxBacklog&quot;: 65536,
+  &quot;maxBan&quot;: 1440,
+  &quot;maxConnections&quot;: 1000000,
+  &quot;maxExempt&quot;: 256,
+  &quot;maxRate&quot;: 100000,
+  &quot;maxRetries&quot;: 10,
+  &quot;maxRules&quot;: 64,
+  &quot;minBacklog&quot;: 128,
+  &quot;minBan&quot;: 1,
+  &quot;minRetries&quot;: 1
+ },
+ &quot;counted&quot;: [],
+ &quot;draft&quot;: {
+  &quot;limits&quot;: {
+   &quot;ban&quot;: false,
+   &quot;banMinutes&quot;: 10,
+   &quot;enabled&quot;: false,
+   &quot;exempt&quot;: [],
+   &quot;interfaces&quot;: [],
+   &quot;log&quot;: false,
+   &quot;maxConnections&quot;: 0,
+   &quot;newBurst&quot;: 100,
+   &quot;newPerSecond&quot;: 50,
+   &quot;pingPerSecond&quot;: 5,
+   &quot;rules&quot;: [],
+   &quot;scope&quot;: &quot;wans&quot;
+  },
+  &quot;sites&quot;: {
+   &quot;banMinutes&quot;: 10,
+   &quot;countries&quot;: [],
+   &quot;mode&quot;: &quot;protect&quot;,
+   &quot;perAddress&quot;: 0,
+   &quot;perSecond&quot;: 300
+  },
+  &quot;syn&quot;: {
+   &quot;backlog&quot;: 0,
+   &quot;burst&quot;: 60,
+   &quot;cookies&quot;: &quot;auto&quot;,
+   &quot;dropInvalid&quot;: false,
+   &quot;limit&quot;: false,
+   &quot;perSecond&quot;: 30,
+   &quot;proxy&quot;: false,
+   &quot;proxyMss&quot;: 1460,
+   &quot;synAckRetries&quot;: 5
+  },
+  &quot;web&quot;: {
+   &quot;banMinutes&quot;: 10,
+   &quot;countries&quot;: [],
+   &quot;mode&quot;: &quot;protect&quot;,
+   &quot;perAddress&quot;: 600,
+   &quot;perSecond&quot;: 100
+  }
+ },
+ &quot;flooded&quot;: {
+  &quot;sites&quot;: false,
+  &quot;web&quot;: false
+ },
+ &quot;geoip&quot;: false,
+ &quot;interfaces&quot;: [],
+ &quot;now&quot;: {
+  &quot;asking&quot;: 0,
+  &quot;blocked&quot;: [],
+  &quot;blockedCount&quot;: 0,
+  &quot;defending&quot;: false,
+  &quot;line&quot;: null,
+  &quot;sites&quot;: 0,
+  &quot;today&quot;: {
+   &quot;packets&quot;: 0,
+   &quot;reasons&quot;: {},
+   &quot;services&quot;: {},
+   &quot;sites&quot;: 0,
+   &quot;stopped&quot;: 0,
+   &quot;web&quot;: 0
+  }
+ },
+ &quot;running&quot;: {
+  &quot;limits&quot;: {
+   &quot;ban&quot;: false,
+   &quot;banMinutes&quot;: 10,
+   &quot;enabled&quot;: false,
+   &quot;exempt&quot;: [],
+   &quot;interfaces&quot;: [],
+   &quot;log&quot;: false,
+   &quot;maxConnections&quot;: 0,
+   &quot;newBurst&quot;: 100,
+   &quot;newPerSecond&quot;: 50,
+   &quot;pingPerSecond&quot;: 5,
+   &quot;rules&quot;: [],
+   &quot;scope&quot;: &quot;wans&quot;
+  },
+  &quot;sites&quot;: {
+   &quot;banMinutes&quot;: 10,
+   &quot;countries&quot;: [],
+   &quot;mode&quot;: &quot;protect&quot;,
+   &quot;perAddress&quot;: 0,
+   &quot;perSecond&quot;: 300
+  },
+  &quot;syn&quot;: {
+   &quot;backlog&quot;: 0,
+   &quot;burst&quot;: 60,
+   &quot;cookies&quot;: &quot;auto&quot;,
+   &quot;dropInvalid&quot;: false,
+   &quot;limit&quot;: false,
+   &quot;perSecond&quot;: 30,
+   &quot;proxy&quot;: false,
+   &quot;proxyMss&quot;: 1460,
+   &quot;synAckRetries&quot;: 5
+  },
+  &quot;web&quot;: {
+   &quot;banMinutes&quot;: 10,
+   &quot;countries&quot;: [],
+   &quot;mode&quot;: &quot;protect&quot;,
+   &quot;perAddress&quot;: 600,
+   &quot;perSecond&quot;: 100
+  }
+ },
+ &quot;siege&quot;: false,
+ &quot;state&quot;: {
+  &quot;banned&quot;: [],
+  &quot;drops&quot;: {},
+  &quot;error&quot;: &quot;&quot;,
+  &quot;here&quot;: false,
+  &quot;kernel&quot;: {
+   &quot;cookiesFailed&quot;: 0,
+   &quot;cookiesPassed&quot;: 0,
+   &quot;cookiesSent&quot;: 0,
+   &quot;queueDrops&quot;: 0
+  },
+  &quot;loaded&quot;: false,
+  &quot;synSeen&quot;: {
+   &quot;bytes&quot;: 0,
+   &quot;packets&quot;: 0
+  }
+ },
+ &quot;synProxy&quot;: {
+  &quot;forwards&quot;: [],
+  &quot;maxMss&quot;: 9000,
+  &quot;minMss&quot;: 536,
+  &quot;strict&quot;: true,
+  &quot;table&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# The SYN proxy for port forwards (Security &gt; DDoS protection &gt; Flood ...&quot;
+ },
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="ddos-history">DDoS history</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>history</code><small>What happened earlier. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>history</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>history/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>history/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>history/<wbr><u>{id}</<wbr>u>/<wbr>detail</code><small>Read detail. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>history/<wbr><u>{id}</<wbr>u>/<wbr>sources</code><small>Read sources. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/ddos/history answers on a new firewall</summary><pre>{
+ &quot;attacks&quot;: [],
+ &quot;bounds&quot;: {
+  &quot;maxKeep&quot;: 2000,
+  &quot;maxThreshold&quot;: 100000,
+  &quot;minKeep&quot;: 10,
+  &quot;minThreshold&quot;: 1
+ },
+ &quot;counting&quot;: false,
+ &quot;draft&quot;: {
+  &quot;keep&quot;: 200,
+  &quot;tellOver&quot;: false,
+  &quot;threshold&quot;: 20
+ },
+ &quot;dryRun&quot;: false,
+ &quot;ongoing&quot;: null,
+ &quot;quiet&quot;: 60,
+ &quot;running&quot;: {
+  &quot;keep&quot;: 200,
+  &quot;tellOver&quot;: false,
+  &quot;threshold&quot;: 20
+ },
+ &quot;step&quot;: 10
+}</pre></details><h2 id="ddos-limits">DDoS limits</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>limits</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>limits</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/ddos/limits answers on a new firewall</summary><pre>{
+ &quot;all&quot;: false,
+ &quot;bounds&quot;: {
+  &quot;maxBacklog&quot;: 65536,
+  &quot;maxBan&quot;: 1440,
+  &quot;maxConnections&quot;: 1000000,
+  &quot;maxExempt&quot;: 256,
+  &quot;maxRate&quot;: 100000,
+  &quot;maxRetries&quot;: 10,
+  &quot;maxRules&quot;: 64,
+  &quot;minBacklog&quot;: 128,
+  &quot;minBan&quot;: 1,
+  &quot;minRetries&quot;: 1
+ },
+ &quot;counted&quot;: [],
+ &quot;draft&quot;: {
+  &quot;ban&quot;: false,
+  &quot;banMinutes&quot;: 10,
+  &quot;enabled&quot;: false,
+  &quot;exempt&quot;: [],
+  &quot;interfaces&quot;: [],
+  &quot;log&quot;: false,
+  &quot;maxConnections&quot;: 0,
+  &quot;newBurst&quot;: 100,
+  &quot;newPerSecond&quot;: 50,
+  &quot;pingPerSecond&quot;: 5,
+  &quot;rules&quot;: [],
+  &quot;scope&quot;: &quot;wans&quot;
+ },
+ &quot;dryRun&quot;: false,
+ &quot;interfaces&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;running&quot;: {
+  &quot;ban&quot;: false,
+  &quot;banMinutes&quot;: 10,
+  &quot;enabled&quot;: false,
+  &quot;exempt&quot;: [],
+  &quot;interfaces&quot;: [],
+  &quot;log&quot;: false,
+  &quot;maxConnections&quot;: 0,
+  &quot;newBurst&quot;: 100,
+  &quot;newPerSecond&quot;: 50,
+  &quot;pingPerSecond&quot;: 5,
+  &quot;rules&quot;: [],
+  &quot;scope&quot;: &quot;wans&quot;
+ },
+ &quot;state&quot;: {
+  &quot;banned&quot;: [],
+  &quot;drops&quot;: {},
+  &quot;error&quot;: &quot;&quot;,
+  &quot;here&quot;: false,
+  &quot;kernel&quot;: {
+   &quot;cookiesFailed&quot;: 0,
+   &quot;cookiesPassed&quot;: 0,
+   &quot;cookiesSent&quot;: 0,
+   &quot;queueDrops&quot;: 0
+  },
+  &quot;loaded&quot;: false,
+  &quot;synSeen&quot;: {
+   &quot;bytes&quot;: 0,
+   &quot;packets&quot;: 0
+  }
+ },
+ &quot;sysctl&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# SYN flood protection (Security &gt; DDoS protection).\nnet.ipv4.tcp_syncookies = ...&quot;,
+ &quot;table&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# DDoS protection: rate limits and SYN flood protection (Security &gt; DDoS ...&quot;,
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="ddos-overview">DDoS overview</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>overview</code><small>Read overview. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><h2 id="ddos-siege">DDoS siege</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>siege</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>siege</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>siege/<wbr>switch</code><small>Switch. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/ddos/siege answers on a new firewall</summary><pre>{
+ &quot;all&quot;: false,
+ &quot;bounds&quot;: {
+  &quot;maxBacklog&quot;: 65536,
+  &quot;maxBan&quot;: 1440,
+  &quot;maxConnections&quot;: 1000000,
+  &quot;maxExempt&quot;: 256,
+  &quot;maxRate&quot;: 100000,
+  &quot;maxRetries&quot;: 10,
+  &quot;maxRules&quot;: 64,
+  &quot;minBacklog&quot;: 128,
+  &quot;minBan&quot;: 1,
+  &quot;minRetries&quot;: 1
+ },
+ &quot;canNow&quot;: false,
+ &quot;counted&quot;: [],
+ &quot;draft&quot;: {
+  &quot;autoOffMinutes&quot;: 60,
+  &quot;banMinutes&quot;: 30,
+  &quot;maxConnections&quot;: 60,
+  &quot;newBurst&quot;: 20,
+  &quot;newPerSecond&quot;: 10,
+  &quot;pingPerSecond&quot;: 1,
+  &quot;synPerSecond&quot;: 10
+ },
+ &quot;dryRun&quot;: false,
+ &quot;maxAuto&quot;: 1440,
+ &quot;now&quot;: {
+  &quot;by&quot;: &quot;&quot;,
+  &quot;on&quot;: false
+ },
+ &quot;running&quot;: {
+  &quot;autoOffMinutes&quot;: 60,
+  &quot;banMinutes&quot;: 30,
+  &quot;maxConnections&quot;: 60,
+  &quot;newBurst&quot;: 20,
+  &quot;newPerSecond&quot;: 10,
+  &quot;pingPerSecond&quot;: 1,
+  &quot;synPerSecond&quot;: 10
+ },
+ &quot;state&quot;: {
+  &quot;banned&quot;: [],
+  &quot;drops&quot;: {},
+  &quot;error&quot;: &quot;&quot;,
+  &quot;here&quot;: false,
+  &quot;kernel&quot;: {
+   &quot;cookiesFailed&quot;: 0,
+   &quot;cookiesPassed&quot;: 0,
+   &quot;cookiesSent&quot;: 0,
+   &quot;queueDrops&quot;: 0
+  },
+  &quot;loaded&quot;: false,
+  &quot;synSeen&quot;: {
+   &quot;bytes&quot;: 0,
+   &quot;packets&quot;: 0
+  }
+ },
+ &quot;table&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# DDoS protection: siege mode (Security &gt; DDoS protection &gt; Automatic defense).\n\ntable ...&quot;,
+ &quot;usual&quot;: {
+  &quot;limits&quot;: {
+   &quot;ban&quot;: false,
+   &quot;banMinutes&quot;: 10,
+   &quot;enabled&quot;: false,
+   &quot;exempt&quot;: [],
+   &quot;interfaces&quot;: [],
+   &quot;log&quot;: false,
+   &quot;maxConnections&quot;: 0,
+   &quot;newBurst&quot;: 100,
+   &quot;newPerSecond&quot;: 50,
+   &quot;pingPerSecond&quot;: 5,
+   &quot;rules&quot;: [],
+   &quot;scope&quot;: &quot;wans&quot;
+  },
+  &quot;syn&quot;: {
+   &quot;backlog&quot;: 0,
+   &quot;burst&quot;: 60,
+   &quot;cookies&quot;: &quot;auto&quot;,
+   &quot;dropInvalid&quot;: false,
+   &quot;limit&quot;: false,
+   &quot;perSecond&quot;: 30,
+   &quot;proxy&quot;: false,
+   &quot;proxyMss&quot;: 1460,
+   &quot;synAckRetries&quot;: 5
+  }
+ },
+ &quot;warnings&quot;: [
+  &quot;No interface to count on is on (Flood protection &gt; Traffic from), so siege mode would limit nothing.&quot;,
+  &quot;Siege mode blocks an address that goes over, and no address is on the list of addresses never limited (Flood protection &gt; Never limited). Add the addresses you ...&quot;
+ ]
+}</pre></details><h2 id="ddos-sites">DDoS sites</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>sites</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>sites</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>sites/<wbr>release</code><small>Release. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/ddos/sites answers on a new firewall</summary><pre>{
+ &quot;cut&quot;: 0,
+ &quot;draft&quot;: {
+  &quot;banMinutes&quot;: 10,
+  &quot;countries&quot;: [],
+  &quot;mode&quot;: &quot;protect&quot;,
+  &quot;perAddress&quot;: 0,
+  &quot;perSecond&quot;: 300
+ },
+ &quot;geoip&quot;: false,
+ &quot;last&quot;: null,
+ &quot;limits&quot;: false,
+ &quot;max&quot;: 100000,
+ &quot;maxAddress&quot;: 100000,
+ &quot;maxBan&quot;: 1440,
+ &quot;min&quot;: 30,
+ &quot;minAddress&quot;: 200,
+ &quot;ongoing&quot;: null,
+ &quot;points&quot;: [],
+ &quot;running&quot;: {
+  &quot;banMinutes&quot;: 10,
+  &quot;countries&quot;: [],
+  &quot;mode&quot;: &quot;protect&quot;,
+  &quot;perAddress&quot;: 0,
+  &quot;perSecond&quot;: 300
+ },
+ &quot;sites&quot;: 0,
+ &quot;state&quot;: {
+  &quot;banned&quot;: 0,
+  &quot;bans&quot;: [],
+  &quot;busy&quot;: [],
+  &quot;flood&quot;: false,
+  &quot;passed&quot;: 0,
+  &quot;stopped&quot;: 0,
+  &quot;stoppedDay&quot;: 0
+ }
+}</pre></details><h2 id="ddos-status">DDoS status</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><h2 id="ddos-syn">DDoS half-open connections</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>syn</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>syn</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/ddos/syn answers on a new firewall</summary><pre>{
+ &quot;bounds&quot;: {
+  &quot;maxBacklog&quot;: 65536,
+  &quot;maxBan&quot;: 1440,
+  &quot;maxConnections&quot;: 1000000,
+  &quot;maxExempt&quot;: 256,
+  &quot;maxRate&quot;: 100000,
+  &quot;maxRetries&quot;: 10,
+  &quot;maxRules&quot;: 64,
+  &quot;minBacklog&quot;: 128,
+  &quot;minBan&quot;: 1,
+  &quot;minRetries&quot;: 1
+ },
+ &quot;draft&quot;: {
+  &quot;backlog&quot;: 0,
+  &quot;burst&quot;: 60,
+  &quot;cookies&quot;: &quot;auto&quot;,
+  &quot;dropInvalid&quot;: false,
+  &quot;limit&quot;: false,
+  &quot;perSecond&quot;: 30,
+  &quot;proxy&quot;: false,
+  &quot;proxyMss&quot;: 1460,
+  &quot;synAckRetries&quot;: 5
+ },
+ &quot;dryRun&quot;: false,
+ &quot;running&quot;: {
+  &quot;backlog&quot;: 0,
+  &quot;burst&quot;: 60,
+  &quot;cookies&quot;: &quot;auto&quot;,
+  &quot;dropInvalid&quot;: false,
+  &quot;limit&quot;: false,
+  &quot;perSecond&quot;: 30,
+  &quot;proxy&quot;: false,
+  &quot;proxyMss&quot;: 1460,
+  &quot;synAckRetries&quot;: 5
+ },
+ &quot;state&quot;: {
+  &quot;banned&quot;: [],
+  &quot;drops&quot;: {},
+  &quot;error&quot;: &quot;&quot;,
+  &quot;here&quot;: false,
+  &quot;kernel&quot;: {
+   &quot;cookiesFailed&quot;: 0,
+   &quot;cookiesPassed&quot;: 0,
+   &quot;cookiesSent&quot;: 0,
+   &quot;queueDrops&quot;: 0
+  },
+  &quot;loaded&quot;: false,
+  &quot;synSeen&quot;: {
+   &quot;bytes&quot;: 0,
+   &quot;packets&quot;: 0
+  }
+ },
+ &quot;synProxy&quot;: {
+  &quot;forwards&quot;: [],
+  &quot;maxMss&quot;: 9000,
+  &quot;minMss&quot;: 536,
+  &quot;strict&quot;: true,
+  &quot;table&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# The SYN proxy for port forwards (Security &gt; DDoS protection &gt; Flood ...&quot;
+ },
+ &quot;sysctl&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# SYN flood protection (Security &gt; DDoS protection).\nnet.ipv4.tcp_syncookies = ...&quot;,
+ &quot;table&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# DDoS protection: rate limits and SYN flood protection (Security &gt; DDoS ...&quot;,
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="ddos-unban">DDoS let in again</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>unban</code><small>Let an address in again. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><h2 id="ddos-unban-all">DDoS unban all</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>unban-all</code><small>Unban all. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><h2 id="ddos-web">DDoS web</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>web</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>web</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ddos/<wbr>web/<wbr>release</code><small>Release. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/ddos/web answers on a new firewall</summary><pre>{
+ &quot;cut&quot;: 0,
+ &quot;draft&quot;: {
+  &quot;banMinutes&quot;: 10,
+  &quot;countries&quot;: [],
+  &quot;mode&quot;: &quot;protect&quot;,
+  &quot;perAddress&quot;: 600,
+  &quot;perSecond&quot;: 100
+ },
+ &quot;geoip&quot;: false,
+ &quot;last&quot;: null,
+ &quot;limits&quot;: false,
+ &quot;max&quot;: 100000,
+ &quot;maxAddress&quot;: 100000,
+ &quot;maxBan&quot;: 1440,
+ &quot;min&quot;: 30,
+ &quot;minAddress&quot;: 200,
+ &quot;ongoing&quot;: null,
+ &quot;points&quot;: [],
+ &quot;running&quot;: {
+  &quot;banMinutes&quot;: 10,
+  &quot;countries&quot;: [],
+  &quot;mode&quot;: &quot;protect&quot;,
+  &quot;perAddress&quot;: 600,
+  &quot;perSecond&quot;: 100
+ },
+ &quot;sites&quot;: 0,
+ &quot;state&quot;: {
+  &quot;banned&quot;: 0,
+  &quot;bans&quot;: [],
+  &quot;busy&quot;: [],
+  &quot;flood&quot;: false,
+  &quot;passed&quot;: 0,
+  &quot;stopped&quot;: 0,
+  &quot;stoppedDay&quot;: 0
+ }
+}</pre></details><h2 id="events">Events</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>events</code><small>Its events. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>events</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/events answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;hideLocal&quot;: false,
+  &quot;keepDays&quot;: 30,
+  &quot;maxAlerts&quot;: 50000,
+  &quot;recordAllowed&quot;: true
+ },
+ &quot;dryRun&quot;: false,
+ &quot;engine&quot;: {
+  &quot;inline&quot;: {
+   &quot;draft&quot;: false,
+   &quot;running&quot;: false
+  },
+  &quot;on&quot;: {
+   &quot;draft&quot;: false,
+   &quot;running&quot;: false
+  }
+ },
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;hideLocal&quot;: false,
+  &quot;keepDays&quot;: 30,
+  &quot;maxAlerts&quot;: 50000,
+  &quot;recordAllowed&quot;: true
+ },
+ &quot;state&quot;: {
+  &quot;alerts&quot;: 0,
+  &quot;diskError&quot;: &quot;&quot;,
+  &quot;file&quot;: &quot;&quot;,
+  &quot;found&quot;: false,
+  &quot;kept&quot;: 0,
+  &quot;lastAlert&quot;: null,
+  &quot;limit&quot;: 0,
+  &quot;lines&quot;: 0,
+  &quot;oldest&quot;: null,
+  &quot;other&quot;: 0,
+  &quot;readError&quot;: &quot;&quot;,
+  &quot;rotations&quot;: 0,
+  &quot;since&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+  &quot;skipped&quot;: 0,
+  &quot;tooLong&quot;: 0,
+  &quot;tooOld&quot;: 0,
+  &quot;unparsed&quot;: 0
+ },
+ &quot;why&quot;: &quot;There is no reader of the engine&#x27;s alerts on this server.&quot;
+}</pre></details><h2 id="files">Files</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>check</code><small>Check it now. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>kinds</code><small>Read kinds. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>known</code><small>Known. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>list</code><small>Read list. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>list/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>files/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/files answers on a new firewall</summary><pre>{
+ &quot;antivirusOn&quot;: false,
+ &quot;devices&quot;: [],
+ &quot;draft&quot;: {
+  &quot;allowHashes&quot;: [],
+  &quot;archives&quot;: true,
+  &quot;block&quot;: [
+   &quot;script&quot;,
+   &quot;macro&quot;
+  ],
+  &quot;blockHashes&quot;: [],
+  &quot;configured&quot;: true,
+  &quot;disguised&quot;: true,
+  &quot;enabled&quot;: false,
+  &quot;exceptions&quot;: [],
+  &quot;keepDays&quot;: 90,
+  &quot;key&quot;: &quot;&quot;,
+  &quot;logPassed&quot;: true,
+  &quot;lookup&quot;: &quot;off&quot;,
+  &quot;maxFileMb&quot;: 50,
+  &quot;minEngines&quot;: 3,
+  &quot;tellBlocked&quot;: false,
+  &quot;tellDisguised&quot;: true,
+  &quot;tooBig&quot;: &quot;pass&quot;
+ },
+ &quot;inspectionOn&quot;: false,
+ &quot;keySet&quot;: {
+  &quot;draft&quot;: false,
+  &quot;running&quot;: false
+ },
+ &quot;kinds&quot;: [
+  {
+   &quot;about&quot;: &quot;exe, dll, scr, msi and the like, whatever they are called.&quot;,
+   &quot;id&quot;: &quot;windows&quot;,
+   &quot;name&quot;: &quot;Windows programs&quot;
+  },
+  {
+   &quot;about&quot;: &quot;Programs, and deb, rpm, pkg and dmg packages.&quot;,
+   &quot;id&quot;: &quot;unix&quot;,
+   &quot;name&quot;: &quot;Linux and macOS programs&quot;
+  }
+ ],
+ &quot;limits&quot;: {
+  &quot;maxExceptions&quot;: 256,
+  &quot;maxFileMb&quot;: 512,
+  &quot;maxHashes&quot;: 5000,
+  &quot;maxKeepDays&quot;: 365
+ },
+ &quot;offline&quot;: false,
+ &quot;profiles&quot;: [],
+ &quot;proxyOn&quot;: false,
+ &quot;running&quot;: {
+  &quot;allowHashes&quot;: [],
+  &quot;archives&quot;: true,
+  &quot;block&quot;: [
+   &quot;script&quot;,
+   &quot;macro&quot;
+  ],
+  &quot;blockHashes&quot;: [],
+  &quot;configured&quot;: true,
+  &quot;disguised&quot;: true,
+  &quot;enabled&quot;: false,
+  &quot;exceptions&quot;: [],
+  &quot;keepDays&quot;: 90,
+  &quot;key&quot;: &quot;&quot;,
+  &quot;logPassed&quot;: true,
+  &quot;lookup&quot;: &quot;off&quot;,
+  &quot;maxFileMb&quot;: 50,
+  &quot;minEngines&quot;: 3,
+  &quot;tellBlocked&quot;: false,
+  &quot;tellDisguised&quot;: true,
+  &quot;tooBig&quot;: &quot;pass&quot;
+ },
+ &quot;services&quot;: [
+  {
+   &quot;about&quot;: &quot;What some seventy antivirus engines say. It needs your own key. VirusTotal does not allow its free key in commercial products or in business work: that takes a ...&quot;,
+   &quot;home&quot;: &quot;https://www.virustotal.com/&quot;,
+   &quot;host&quot;: &quot;www.virustotal.com&quot;,
+   &quot;id&quot;: &quot;virustotal&quot;,
+   &quot;key&quot;: true,
+   &quot;name&quot;: &quot;VirusTotal&quot;
+  },
+  {
+   &quot;about&quot;: &quot;A list of known malware, with the family&#x27;s name. It needs your own key. The free key is for use without profit; a company may need a subscription.&quot;,
+   &quot;home&quot;: &quot;https://bazaar.abuse.ch/&quot;,
+   &quot;host&quot;: &quot;mb-api.abuse.ch&quot;,
+   &quot;id&quot;: &quot;malwarebazaar&quot;,
+   &quot;key&quot;: true,
+   &quot;name&quot;: &quot;MalwareBazaar (abuse.ch)&quot;
+  }
+ ],
+ &quot;set&quot;: {},
+ &quot;status&quot;: {
+  &quot;askError&quot;: &quot;&quot;,
+  &quot;counters&quot;: {
+   &quot;askFails&quot;: 0,
+   &quot;asked&quot;: 0,
+   &quot;blocked&quot;: 0,
+   &quot;looked&quot;: 0,
+   &quot;tooBig&quot;: 0
+  },
+  &quot;listening&quot;: false
+ }
+}</pre></details><h2 id="honeypot">Honeypot</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>block</code><small>Block. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>forget</code><small>Forget. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>hosts/<wbr>check</code><small>Check it now. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>list</code><small>Read list. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>list/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>test</code><small>Try it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>honeypot/<wbr>unblock</code><small>Unblock. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/honeypot answers on a new firewall</summary><pre>{
+ &quot;blocked&quot;: [],
+ &quot;bounds&quot;: {
+  &quot;many&quot;: 3,
+  &quot;maxBlock&quot;: 1440,
+  &quot;maxExceptions&quot;: 100,
+  &quot;maxHosts&quot;: 16,
+  &quot;maxKeepDays&quot;: 90,
+  &quot;maxPorts&quot;: 32,
+  &quot;maxTries&quot;: 100,
+  &quot;minBlock&quot;: 1,
+  &quot;minKeepDays&quot;: 1
+ },
+ &quot;decoyTries&quot;: {},
+ &quot;decoys&quot;: 0,
+ &quot;devices&quot;: [],
+ &quot;draft&quot;: {
+  &quot;block&quot;: false,
+  &quot;blockAtOnce&quot;: true,
+  &quot;blockMinutes&quot;: 60,
+  &quot;blockTries&quot;: 3,
+  &quot;configured&quot;: true,
+  &quot;decoys&quot;: [
+   {
+    &quot;answer&quot;: &quot;service&quot;,
+    &quot;enabled&quot;: true,
+    &quot;host&quot;: &quot;&quot;,
+    &quot;id&quot;: &quot;ftp&quot;,
+    &quot;looks&quot;: &quot;ftp&quot;,
+    &quot;port&quot;: 21,
+    &quot;proto&quot;: &quot;tcp&quot;
+   },
+   {
+    &quot;answer&quot;: &quot;service&quot;,
+    &quot;enabled&quot;: true,
+    &quot;host&quot;: &quot;&quot;,
+    &quot;id&quot;: &quot;telnet&quot;,
+    &quot;looks&quot;: &quot;telnet&quot;,
+    &quot;port&quot;: 23,
+    &quot;proto&quot;: &quot;tcp&quot;
+   }
+  ],
+  &quot;enabled&quot;: false,
+  &quot;exceptions&quot;: [],
+  &quot;hosts&quot;: [],
+  &quot;interfaces&quot;: [],
+  &quot;keepDays&quot;: 30,
+  &quot;scope&quot;: &quot;inside&quot;,
+  &quot;tellBlocked&quot;: true,
+  &quot;tellTouched&quot;: true
+ },
+ &quot;dryRun&quot;: false,
+ &quot;every&quot;: 5,
+ &quot;here&quot;: false,
+ &quot;hostLooks&quot;: [
+  &quot;server&quot;,
+  &quot;camera&quot;
+ ],
+ &quot;interfaces&quot;: [],
+ &quot;loaded&quot;: false,
+ &quot;looks&quot;: [
+  {
+   &quot;id&quot;: &quot;ftp&quot;,
+   &quot;name&quot;: &quot;FTP&quot;,
+   &quot;port&quot;: 21,
+   &quot;proto&quot;: &quot;tcp&quot;,
+   &quot;service&quot;: true
+  },
+  {
+   &quot;id&quot;: &quot;telnet&quot;,
+   &quot;name&quot;: &quot;Telnet&quot;,
+   &quot;port&quot;: 23,
+   &quot;proto&quot;: &quot;tcp&quot;,
+   &quot;service&quot;: true
+  }
+ ],
+ &quot;on&quot;: [],
+ &quot;recent&quot;: [],
+ &quot;running&quot;: {
+  &quot;block&quot;: false,
+  &quot;blockAtOnce&quot;: true,
+  &quot;blockMinutes&quot;: 60,
+  &quot;blockTries&quot;: 3,
+  &quot;configured&quot;: true,
+  &quot;decoys&quot;: [
+   {
+    &quot;answer&quot;: &quot;service&quot;,
+    &quot;enabled&quot;: true,
+    &quot;host&quot;: &quot;&quot;,
+    &quot;id&quot;: &quot;ftp&quot;,
+    &quot;looks&quot;: &quot;ftp&quot;,
+    &quot;port&quot;: 21,
+    &quot;proto&quot;: &quot;tcp&quot;
+   },
+   {
+    &quot;answer&quot;: &quot;service&quot;,
+    &quot;enabled&quot;: true,
+    &quot;host&quot;: &quot;&quot;,
+    &quot;id&quot;: &quot;telnet&quot;,
+    &quot;looks&quot;: &quot;telnet&quot;,
+    &quot;port&quot;: 23,
+    &quot;proto&quot;: &quot;tcp&quot;
+   }
+  ],
+  &quot;enabled&quot;: false,
+  &quot;exceptions&quot;: [],
+  &quot;hosts&quot;: [],
+  &quot;interfaces&quot;: [],
+  &quot;keepDays&quot;: 30,
+  &quot;scope&quot;: &quot;inside&quot;,
+  &quot;tellBlocked&quot;: true,
+  &quot;tellTouched&quot;: true
+ },
+ &quot;scanners&quot;: [],
+ &quot;table&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Decoys that reveal a device that scans (Security &gt; Honeypot).\n\ntable inet fw_decoy ...&quot;,
+ &quot;today&quot;: {
+  &quot;devices&quot;: 0,
+  &quot;signIns&quot;: 0,
+  &quot;tries&quot;: 0
+ },
+ &quot;usual&quot;: [
+  {
+   &quot;answer&quot;: &quot;service&quot;,
+   &quot;enabled&quot;: true,
+   &quot;host&quot;: &quot;&quot;,
+   &quot;id&quot;: &quot;ftp&quot;,
+   &quot;looks&quot;: &quot;ftp&quot;,
+   &quot;port&quot;: 21,
+   &quot;proto&quot;: &quot;tcp&quot;
+  },
+  {
+   &quot;answer&quot;: &quot;service&quot;,
+   &quot;enabled&quot;: true,
+   &quot;host&quot;: &quot;&quot;,
+   &quot;id&quot;: &quot;telnet&quot;,
+   &quot;looks&quot;: &quot;telnet&quot;,
+   &quot;port&quot;: 23,
+   &quot;proto&quot;: &quot;tcp&quot;
+  }
+ ],
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="inspection">Inspection</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>list</code><small>Read list. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>list/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>open-again</code><small>Open again. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>inspection/<wbr>test</code><small>Try it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/inspection answers on a new firewall</summary><pre>{
+ &quot;authority&quot;: {
+  &quot;fingerprint&quot;: &quot;&quot;,
+  &quot;notAfter&quot;: &quot;&quot;,
+  &quot;notBefore&quot;: &quot;&quot;,
+  &quot;subject&quot;: &quot;&quot;
+ },
+ &quot;categories&quot;: [
+  {
+   &quot;domains&quot;: [
+    &quot;paypal.com&quot;,
+    &quot;paypal.me&quot;
+   ],
+   &quot;hint&quot;: &quot;Banks, payment services and brokers. Opening them would put your bank sessions through the firewall, and many bank apps refuse it.&quot;,
+   &quot;id&quot;: &quot;finance&quot;,
+   &quot;label&quot;: &quot;Banking and finance&quot;
+  },
+  {
+   &quot;domains&quot;: [
+    &quot;nhs.uk&quot;,
+    &quot;who.int&quot;
+   ],
+   &quot;hint&quot;: &quot;Health services, patient portals and public health sites. What people read about their health is private.&quot;,
+   &quot;id&quot;: &quot;health&quot;,
+   &quot;label&quot;: &quot;Health&quot;
+  }
+ ],
+ &quot;devices&quot;: [],
+ &quot;draft&quot;: {
+  &quot;blockQuic&quot;: true,
+  &quot;certCacheMb&quot;: 4,
+  &quot;certErrorDomains&quot;: [],
+  &quot;certStoreMb&quot;: 4,
+  &quot;configured&quot;: true,
+  &quot;exceptions&quot;: [],
+  &quot;exempt&quot;: {
+   &quot;finance&quot;: true,
+   &quot;government&quot;: true,
+   &quot;health&quot;: true,
+   &quot;pinned&quot;: true
+  },
+  &quot;helpers&quot;: 5,
+  &quot;keepDays&quot;: 30,
+  &quot;keepRefusing&quot;: false,
+  &quot;mode&quot;: &quot;off&quot;,
+  &quot;openDevices&quot;: [],
+  &quot;openFor&quot;: &quot;picked&quot;,
+  &quot;retryHours&quot;: 12,
+  &quot;tellRefused&quot;: true,
+  &quot;tellUnseen&quot;: false
+ },
+ &quot;exemptNames&quot;: 111,
+ &quot;files&quot;: {
+  &quot;conf&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Encrypted traffic inspection (THR-10). squid.conf includes this file after its ...&quot;,
+  &quot;nft&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Encrypted traffic inspection (THR-10): which HTTPS goes to the web proxy.\n\ntable inet ...&quot;,
+  &quot;unit&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Encrypted traffic inspection (THR-10): the store of the certificates the web proxy ...&quot;
+ },
+ &quot;inspecting&quot;: false,
+ &quot;intercepting&quot;: false,
+ &quot;limits&quot;: {
+  &quot;maxAccepted&quot;: 50,
+  &quot;maxDevices&quot;: 64,
+  &quot;maxExceptions&quot;: 500,
+  &quot;maxKeepDays&quot;: 365,
+  &quot;maxRetryHours&quot;: 168
+ },
+ &quot;nameInterfaces&quot;: [],
+ &quot;problem&quot;: &quot;&quot;,
+ &quot;proxyInterfaces&quot;: [],
+ &quot;proxyOn&quot;: false,
+ &quot;running&quot;: {
+  &quot;blockQuic&quot;: true,
+  &quot;certCacheMb&quot;: 4,
+  &quot;certErrorDomains&quot;: [],
+  &quot;certStoreMb&quot;: 4,
+  &quot;configured&quot;: true,
+  &quot;exceptions&quot;: [],
+  &quot;exempt&quot;: {
+   &quot;finance&quot;: true,
+   &quot;government&quot;: true,
+   &quot;health&quot;: true,
+   &quot;pinned&quot;: true
+  },
+  &quot;helpers&quot;: 5,
+  &quot;keepDays&quot;: 30,
+  &quot;keepRefusing&quot;: false,
+  &quot;mode&quot;: &quot;off&quot;,
+  &quot;openDevices&quot;: [],
+  &quot;openFor&quot;: &quot;picked&quot;,
+  &quot;retryHours&quot;: 12,
+  &quot;tellRefused&quot;: true,
+  &quot;tellUnseen&quot;: false
+ },
+ &quot;warnings&quot;: [],
+ &quot;why&quot;: &quot;inspection is off&quot;
+}</pre></details><h2 id="intel">Threat feeds</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>blocks</code><small>Read blocks. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>blocks/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>entries</code><small>Read entries. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>lookup</code><small>Look one up. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>report</code><small>Read report. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>report/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>report/<wbr><u>{address}</<wbr>u></code><small>Read one. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>try</code><small>Try. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>intel/<wbr>update</code><small>Update it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/intel answers on a new firewall</summary><pre>{
+ &quot;aliases&quot;: [],
+ &quot;draft&quot;: {
+  &quot;allowPrivate&quot;: false,
+  &quot;configured&quot;: true,
+  &quot;enabled&quot;: true,
+  &quot;exceptions&quot;: [],
+  &quot;feeds&quot;: [
+   {
+    &quot;action&quot;: &quot;drop&quot;,
+    &quot;description&quot;: &quot;Networks hijacked or run by criminals. Nothing legitimate lives there: safe to block in both directions.&quot;,
+    &quot;direction&quot;: &quot;both&quot;,
+    &quot;enabled&quot;: false,
+    &quot;every&quot;: 0,
+    &quot;id&quot;: &quot;hibra-criminal-networks&quot;,
+    &quot;log&quot;: true,
+    &quot;name&quot;: &quot;Hibra criminal networks&quot;,
+    &quot;own&quot;: &quot;hibra-criminal-networks&quot;,
+    &quot;preset&quot;: &quot;&quot;,
+    &quot;quiet&quot;: false,
+    &quot;url&quot;: &quot;&quot;
+   }
+  ],
+  &quot;keepBlocks&quot;: 90,
+  &quot;keepCounts&quot;: 365,
+  &quot;maxPerFeed&quot;: 200000,
+  &quot;maxTotal&quot;: 400000,
+  &quot;newAction&quot;: &quot;drop&quot;,
+  &quot;newDirection&quot;: &quot;both&quot;,
+  &quot;onFail&quot;: &quot;keep&quot;,
+  &quot;open&quot;: &quot;end&quot;,
+  &quot;tellAgain&quot;: &quot;day&quot;,
+  &quot;tellDevice&quot;: &quot;yes&quot;,
+  &quot;tellFailed&quot;: &quot;yes&quot;,
+  &quot;tellSize&quot;: &quot;no&quot;,
+  &quot;updateHours&quot;: 12,
+  &quot;writeIn&quot;: &quot;yes&quot;,
+  &quot;writeOut&quot;: &quot;yes&quot;
+ },
+ &quot;dryRun&quot;: false,
+ &quot;here&quot;: false,
+ &quot;limits&quot;: {
+  &quot;maxAllow&quot;: 256,
+  &quot;maxFeedBytes&quot;: 33554432,
+  &quot;maxFeeds&quot;: 32,
+  &quot;maxKeepBlocks&quot;: 365,
+  &quot;maxKeepCounts&quot;: 1825,
+  &quot;maxPerFeed&quot;: 1000000,
+  &quot;maxTotal&quot;: 2000000,
+  &quot;maxUpdateHours&quot;: 168,
+  &quot;minPerFeed&quot;: 100,
+  &quot;minTotal&quot;: 100,
+  &quot;minUpdateHours&quot;: 1
+ },
+ &quot;listsVersion&quot;: &quot;&quot;,
+ &quot;offline&quot;: false,
+ &quot;own&quot;: [
+  {
+   &quot;changed&quot;: &quot;&quot;,
+   &quot;count&quot;: 0,
+   &quot;here&quot;: false,
+   &quot;id&quot;: &quot;hibra-criminal-networks&quot;
+  }
+ ],
+ &quot;presets&quot;: [
+  {
+   &quot;family&quot;: &quot;ipv4&quot;,
+   &quot;home&quot;: &quot;https://feodotracker.abuse.ch/blocklist/&quot;,
+   &quot;id&quot;: &quot;feodo&quot;,
+   &quot;lists&quot;: &quot;Command servers of botnets such as Dridex, Emotet and QakBot, the recommended list (servers seen active). Best blocked outbound: an infected device then cannot ...&quot;,
+   &quot;name&quot;: &quot;Feodo Tracker botnet servers&quot;,
+   &quot;publisher&quot;: &quot;abuse.ch&quot;,
+   &quot;size&quot;: &quot;a few hundred addresses or fewer&quot;,
+   &quot;terms&quot;: &quot;Free, for commercial use too (abuse.ch&#x27;s terms of use).&quot;,
+   &quot;updates&quot;: &quot;Made again every few minutes. Every hour or more is fine.&quot;,
+   &quot;url&quot;: &quot;https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.txt&quot;
+  },
+  {
+   &quot;family&quot;: &quot;ipv4&quot;,
+   &quot;home&quot;: &quot;https://rules.emergingthreats.net/&quot;,
+   &quot;id&quot;: &quot;et-compromised&quot;,
+   &quot;lists&quot;: &quot;Addresses of machines known to be compromised and used to attack others.&quot;,
+   &quot;name&quot;: &quot;Emerging Threats compromised hosts&quot;,
+   &quot;publisher&quot;: &quot;Proofpoint (Emerging Threats)&quot;,
+   &quot;size&quot;: &quot;a few hundred addresses&quot;,
+   &quot;terms&quot;: &quot;Free, published with the ET Open rules; read Proofpoint&#x27;s terms on the page.&quot;,
+   &quot;updates&quot;: &quot;Changes about once a day.&quot;,
+   &quot;url&quot;: &quot;https://rules.emergingthreats.net/blockrules/compromised-ips.txt&quot;
+  }
+ ],
+ &quot;problem&quot;: &quot;&quot;,
+ &quot;protected&quot;: {},
+ &quot;running&quot;: {
+  &quot;allowPrivate&quot;: false,
+  &quot;configured&quot;: true,
+  &quot;enabled&quot;: true,
+  &quot;exceptions&quot;: [],
+  &quot;feeds&quot;: [
+   {
+    &quot;action&quot;: &quot;drop&quot;,
+    &quot;description&quot;: &quot;Networks hijacked or run by criminals. Nothing legitimate lives there: safe to block in both directions.&quot;,
+    &quot;direction&quot;: &quot;both&quot;,
+    &quot;enabled&quot;: false,
+    &quot;every&quot;: 0,
+    &quot;id&quot;: &quot;hibra-criminal-networks&quot;,
+    &quot;log&quot;: true,
+    &quot;name&quot;: &quot;Hibra criminal networks&quot;,
+    &quot;own&quot;: &quot;hibra-criminal-networks&quot;,
+    &quot;preset&quot;: &quot;&quot;,
+    &quot;quiet&quot;: false,
+    &quot;url&quot;: &quot;&quot;
+   }
+  ],
+  &quot;keepBlocks&quot;: 90,
+  &quot;keepCounts&quot;: 365,
+  &quot;maxPerFeed&quot;: 200000,
+  &quot;maxTotal&quot;: 400000,
+  &quot;newAction&quot;: &quot;drop&quot;,
+  &quot;newDirection&quot;: &quot;both&quot;,
+  &quot;onFail&quot;: &quot;keep&quot;,
+  &quot;open&quot;: &quot;end&quot;,
+  &quot;tellAgain&quot;: &quot;day&quot;,
+  &quot;tellDevice&quot;: &quot;yes&quot;,
+  &quot;tellFailed&quot;: &quot;yes&quot;,
+  &quot;tellSize&quot;: &quot;no&quot;,
+  &quot;updateHours&quot;: 12,
+  &quot;writeIn&quot;: &quot;yes&quot;,
+  &quot;writeOut&quot;: &quot;yes&quot;
+ },
+ &quot;state&quot;: {
+  &quot;feeds&quot;: [],
+  &quot;loads&quot;: [],
+  &quot;protected&quot;: [],
+  &quot;queued&quot;: [],
+  &quot;total&quot;: 0,
+  &quot;updating&quot;: &quot;&quot;
+ },
+ &quot;table&quot;: {
+  &quot;error&quot;: &quot;&quot;,
+  &quot;here&quot;: false,
+  &quot;loaded&quot;: false
+ },
+ &quot;today&quot;: {
+  &quot;devices&quot;: 0,
+  &quot;exceptions&quot;: {},
+  &quot;in&quot;: 0,
+  &quot;out&quot;: 0
+ },
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="ips">Intrusion engine</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips/<wbr>detections</code><small>Read detections. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips/<wbr>detections/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips/<wbr>detections/<wbr><u>{gid}</<wbr>u>/<wbr><u>{sid}</<wbr>u></code><small>Read one. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips/<wbr>meter</code><small>Read meter. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips/<wbr>restart</code><small>Restart it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>ips/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/ips answers on a new firewall</summary><pre>{
+ &quot;autoThreads&quot;: 1,
+ &quot;canRestart&quot;: false,
+ &quot;cpus&quot;: 1,
+ &quot;draft&quot;: {
+  &quot;configured&quot;: true,
+  &quot;detectProfile&quot;: &quot;medium&quot;,
+  &quot;failClosed&quot;: false,
+  &quot;flowMemcapMb&quot;: 64,
+  &quot;homeLans&quot;: true,
+  &quot;homeNetworks&quot;: [],
+  &quot;inspectFirewall&quot;: false,
+  &quot;interfaces&quot;: [],
+  &quot;mode&quot;: &quot;off&quot;,
+  &quot;profile&quot;: &quot;balanced&quot;,
+  &quot;reassemblyMemcapMb&quot;: 128,
+  &quot;streamMemcapMb&quot;: 64,
+  &quot;threads&quot;: 0,
+  &quot;watch&quot;: &quot;wans&quot;
+ },
+ &quot;fastPath&quot;: &quot;auto&quot;,
+ &quot;fastPathAffected&quot;: false,
+ &quot;files&quot;: {
+  &quot;check&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Used only by \&quot;suricata -T -S\&quot; to check the engine&#x27;s settings without loading the rule ...&quot;,
+  &quot;config&quot;: &quot;%YAML 1.1\n---\n# Managed by fw. Edits here are overwritten when settings are applied.\n# The intrusion engine comes from Threat Protection &gt; Intrusion Detection ...&quot;,
+  &quot;execStart&quot;: &quot;/usr/bin/suricata -D -c /etc/suricata/fw-suricata.yaml --pidfile /run/suricata.pid --af-packet&quot;,
+  &quot;nft&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Which traffic passes through the intrusion engine comes from Threat Protection &gt;\n# ...&quot;,
+  &quot;unit&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# How the intrusion engine runs comes from Threat Protection &gt; Intrusion Detection ...&quot;
+ },
+ &quot;homeFallback&quot;: true,
+ &quot;homeNet&quot;: [
+  &quot;192.168.0.0/16&quot;,
+  &quot;10.0.0.0/8&quot;
+ ],
+ &quot;inline&quot;: false,
+ &quot;interfaces&quot;: [],
+ &quot;managed&quot;: false,
+ &quot;memoryLow&quot;: false,
+ &quot;needMib&quot;: 390,
+ &quot;on&quot;: false,
+ &quot;profiles&quot;: [
+  {
+   &quot;detectProfile&quot;: &quot;low&quot;,
+   &quot;flowMemcapMb&quot;: 32,
+   &quot;id&quot;: &quot;light&quot;,
+   &quot;reassemblyMemcapMb&quot;: 64,
+   &quot;streamMemcapMb&quot;: 32,
+   &quot;threads&quot;: 1
+  },
+  {
+   &quot;detectProfile&quot;: &quot;medium&quot;,
+   &quot;flowMemcapMb&quot;: 64,
+   &quot;id&quot;: &quot;balanced&quot;,
+   &quot;reassemblyMemcapMb&quot;: 128,
+   &quot;streamMemcapMb&quot;: 64,
+   &quot;threads&quot;: 0
+  }
+ ],
+ &quot;queues&quot;: [
+  0
+ ],
+ &quot;ramMib&quot;: 0,
+ &quot;risky&quot;: false,
+ &quot;rulesOn&quot;: false,
+ &quot;running&quot;: {
+  &quot;configured&quot;: true,
+  &quot;detectProfile&quot;: &quot;medium&quot;,
+  &quot;failClosed&quot;: false,
+  &quot;flowMemcapMb&quot;: 64,
+  &quot;homeLans&quot;: true,
+  &quot;homeNetworks&quot;: [],
+  &quot;inspectFirewall&quot;: false,
+  &quot;interfaces&quot;: [],
+  &quot;mode&quot;: &quot;off&quot;,
+  &quot;profile&quot;: &quot;balanced&quot;,
+  &quot;reassemblyMemcapMb&quot;: 128,
+  &quot;streamMemcapMb&quot;: 64,
+  &quot;threads&quot;: 0,
+  &quot;watch&quot;: &quot;wans&quot;
+ },
+ &quot;threads&quot;: 1,
+ &quot;warnings&quot;: [],
+ &quot;watched&quot;: []
+}</pre></details><h2 id="malware">Malware</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware</code><small>Read malware. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>check</code><small>Check it now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>cleaned</code><small>Cleaned. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>clear</code><small>Clear it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>device</code><small>Read device. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>forget</code><small>Forget. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>isolate</code><small>Isolate. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>release</code><small>Release. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>settings</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>settings</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>malware/<wbr>signs</code><small>Read signs. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/malware/settings answers on a new firewall</summary><pre>{
+ &quot;aliases&quot;: [],
+ &quot;devices&quot;: [],
+ &quot;draft&quot;: {
+  &quot;allNetworks&quot;: true,
+  &quot;configured&quot;: true,
+  &quot;enabled&quot;: true,
+  &quot;exceptions&quot;: [],
+  &quot;hours&quot;: 24,
+  &quot;isolate&quot;: &quot;signs&quot;,
+  &quot;isolateFor&quot;: &quot;ever&quot;,
+  &quot;keepDevices&quot;: 365,
+  &quot;keepSigns&quot;: 90,
+  &quot;likelyFrom&quot;: 100,
+  &quot;networks&quot;: [],
+  &quot;neverIsolate&quot;: [],
+  &quot;page&quot;: true,
+  &quot;reach&quot;: [],
+  &quot;signs&quot;: [
+   {
+    &quot;enabled&quot;: true,
+    &quot;id&quot;: &quot;control&quot;,
+    &quot;isolate&quot;: false,
+    &quot;points&quot;: 100
+   },
+   {
+    &quot;enabled&quot;: true,
+    &quot;id&quot;: &quot;calls&quot;,
+    &quot;isolate&quot;: false,
+    &quot;points&quot;: 60
+   }
+  ],
+  &quot;suspectFrom&quot;: 10,
+  &quot;tellAgain&quot;: &quot;day&quot;,
+  &quot;tellIsolated&quot;: true,
+  &quot;tellLikely&quot;: true,
+  &quot;tellSuspected&quot;: false
+ },
+ &quot;dryRun&quot;: false,
+ &quot;kept&quot;: {
+  &quot;bytes&quot;: 0,
+  &quot;devices&quot;: 0,
+  &quot;oldest&quot;: &quot;&quot;,
+  &quot;problem&quot;: &quot;&quot;,
+  &quot;signs&quot;: 0
+ },
+ &quot;kinds&quot;: [
+  {
+   &quot;about&quot;: &quot;An address on a feed of control servers, or an alert about one&quot;,
+   &quot;by&quot;: &quot;Threat intelligence, intrusion detection&quot;,
+   &quot;call&quot;: true,
+   &quot;enabled&quot;: true,
+   &quot;id&quot;: &quot;control&quot;,
+   &quot;isolate&quot;: false,
+   &quot;missing&quot;: {
+    &quot;href&quot;: &quot;/threats/intel&quot;,
+    &quot;text&quot;: &quot;No feed of control servers is on, and intrusion detection gives no alerts.&quot;
+   },
+   &quot;name&quot;: &quot;Control server reached&quot;,
+   &quot;page&quot;: &quot;/threats/intel&quot;,
+   &quot;points&quot;: 100,
+   &quot;today&quot;: 0
+  },
+  {
+   &quot;about&quot;: &quot;One server without a name, at even times, with little data&quot;,
+   &quot;by&quot;: &quot;Connections&quot;,
+   &quot;call&quot;: true,
+   &quot;enabled&quot;: true,
+   &quot;id&quot;: &quot;calls&quot;,
+   &quot;isolate&quot;: false,
+   &quot;missing&quot;: {
+    &quot;href&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&quot;
+   },
+   &quot;name&quot;: &quot;Regular calls&quot;,
+   &quot;page&quot;: &quot;/traffic&quot;,
+   &quot;points&quot;: 60,
+   &quot;today&quot;: 0
+  }
+ ],
+ &quot;networks&quot;: [],
+ &quot;running&quot;: {
+  &quot;allNetworks&quot;: true,
+  &quot;configured&quot;: true,
+  &quot;enabled&quot;: true,
+  &quot;exceptions&quot;: [],
+  &quot;hours&quot;: 24,
+  &quot;isolate&quot;: &quot;signs&quot;,
+  &quot;isolateFor&quot;: &quot;ever&quot;,
+  &quot;keepDevices&quot;: 365,
+  &quot;keepSigns&quot;: 90,
+  &quot;likelyFrom&quot;: 100,
+  &quot;networks&quot;: [],
+  &quot;neverIsolate&quot;: [],
+  &quot;page&quot;: true,
+  &quot;reach&quot;: [],
+  &quot;signs&quot;: [
+   {
+    &quot;enabled&quot;: true,
+    &quot;id&quot;: &quot;control&quot;,
+    &quot;isolate&quot;: false,
+    &quot;points&quot;: 100
+   },
+   {
+    &quot;enabled&quot;: true,
+    &quot;id&quot;: &quot;calls&quot;,
+    &quot;isolate&quot;: false,
+    &quot;points&quot;: 60
+   }
+  ],
+  &quot;suspectFrom&quot;: 10,
+  &quot;tellAgain&quot;: &quot;day&quot;,
+  &quot;tellIsolated&quot;: true,
+  &quot;tellLikely&quot;: true,
+  &quot;tellSuspected&quot;: false
+ }
+}</pre></details><h2 id="protection">Protection</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>protection</code><small>Read the list. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>protection</code><small>Add one. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>protection/<wbr>history</code><small>What happened earlier. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>protection/<wbr>preview</code><small>See what it would change, without changing it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/protection answers on a new firewall</summary><pre>{
+ &quot;base&quot;: [
+  &quot;Attackers are blocked by themselves: scans, attacks on web sites and known attacks.&quot;,
+  &quot;Limits against floods, for the firewall, its web interface and published sites.&quot;
+ ],
+ &quot;compared&quot;: [
+  {
+   &quot;changed&quot;: false,
+   &quot;id&quot;: &quot;auto.block&quot;,
+   &quot;label&quot;: &quot;Block attackers&quot;,
+   &quot;levels&quot;: {
+    &quot;government&quot;: &quot;On&quot;,
+    &quot;home&quot;: &quot;On&quot;,
+    &quot;office&quot;: &quot;On&quot;,
+    &quot;school&quot;: &quot;On&quot;
+   },
+   &quot;now&quot;: &quot;On&quot;,
+   &quot;page&quot;: &quot;/threats/attacks?tab=settings&quot;,
+   &quot;protection&quot;: &quot;auto&quot;,
+   &quot;with&quot;: &quot;On&quot;
+  },
+  {
+   &quot;changed&quot;: false,
+   &quot;id&quot;: &quot;auto.kinds&quot;,
+   &quot;label&quot;: &quot;Kinds of attack that are blocked&quot;,
+   &quot;levels&quot;: {
+    &quot;government&quot;: &quot;4 of 10&quot;,
+    &quot;home&quot;: &quot;4 of 10&quot;,
+    &quot;office&quot;: &quot;4 of 10&quot;,
+    &quot;school&quot;: &quot;4 of 10&quot;
+   },
+   &quot;now&quot;: &quot;4 of 10&quot;,
+   &quot;page&quot;: &quot;/threats/attacks?tab=settings&quot;,
+   &quot;protection&quot;: &quot;auto&quot;,
+   &quot;with&quot;: &quot;4 of 10&quot;
+  }
+ ],
+ &quot;differs&quot;: 0,
+ &quot;level&quot;: &quot;&quot;,
+ &quot;levels&quot;: [
+  {
+   &quot;about&quot;: &quot;A family, with nothing in the way of games, calls and video.&quot;,
+   &quot;does&quot;: [
+    &quot;Advertising is not answered either.&quot;,
+    &quot;Intrusion prevention blocks only what is certain, so nothing good is stopped.&quot;
+   ],
+   &quot;id&quot;: &quot;home&quot;,
+   &quot;name&quot;: &quot;Home&quot;
+  },
+  {
+   &quot;about&quot;: &quot;Pupils and students on the school&#x27;s and their own devices.&quot;,
+   &quot;does&quot;: [
+    &quot;Adult content, gambling, dating, games, file sharing, VPNs and proxies are blocked, by name and in the first packet of HTTPS. Nothing is installed on the ...&quot;,
+    &quot;Search engines show safe results only, and YouTube its moderate restricted mode.&quot;
+   ],
+   &quot;id&quot;: &quot;school&quot;,
+   &quot;name&quot;: &quot;School&quot;
+  }
+ ],
+ &quot;lists&quot;: [],
+ &quot;mayEdit&quot;: true,
+ &quot;memoryMiB&quot;: 0,
+ &quot;networks&quot;: [],
+ &quot;protections&quot;: [
+  {
+   &quot;changed&quot;: 0,
+   &quot;counted&quot;: true,
+   &quot;engines&quot;: [
+    &quot;scan&quot;,
+    &quot;signin&quot;
+   ],
+   &quot;group&quot;: &quot;Attacks&quot;,
+   &quot;id&quot;: &quot;auto&quot;,
+   &quot;levels&quot;: {
+    &quot;government&quot;: &quot;On&quot;,
+    &quot;home&quot;: &quot;On&quot;,
+    &quot;office&quot;: &quot;On&quot;,
+    &quot;school&quot;: &quot;On&quot;
+   },
+   &quot;name&quot;: &quot;Automatic blocking&quot;,
+   &quot;now&quot;: &quot;On&quot;,
+   &quot;on&quot;: true,
+   &quot;page&quot;: &quot;/threats/attacks?tab=settings&quot;,
+   &quot;today&quot;: {
+    &quot;blocked&quot;: 0,
+    &quot;passed&quot;: 0,
+    &quot;seen&quot;: 0
+   }
+  },
+  {
+   &quot;changed&quot;: 0,
+   &quot;counted&quot;: true,
+   &quot;engines&quot;: [
+    &quot;intrusion&quot;
+   ],
+   &quot;group&quot;: &quot;Attacks&quot;,
+   &quot;id&quot;: &quot;ips&quot;,
+   &quot;levels&quot;: {
+    &quot;government&quot;: &quot;Security&quot;,
+    &quot;home&quot;: &quot;Connectivity&quot;,
+    &quot;office&quot;: &quot;Balanced&quot;,
+    &quot;school&quot;: &quot;Balanced&quot;
+   },
+   &quot;name&quot;: &quot;Intrusion prevention&quot;,
+   &quot;now&quot;: &quot;Off&quot;,
+   &quot;on&quot;: false,
+   &quot;page&quot;: &quot;/threats&quot;,
+   &quot;today&quot;: {
+    &quot;blocked&quot;: 0,
+    &quot;passed&quot;: 0,
+    &quot;seen&quot;: 0
+   }
+  }
+ ],
+ &quot;running&quot;: &quot;&quot;,
+ &quot;settings&quot;: [
+  {
+   &quot;changed&quot;: false,
+   &quot;id&quot;: &quot;auto.block&quot;,
+   &quot;label&quot;: &quot;Block attackers&quot;,
+   &quot;levels&quot;: {
+    &quot;government&quot;: &quot;On&quot;,
+    &quot;home&quot;: &quot;On&quot;,
+    &quot;office&quot;: &quot;On&quot;,
+    &quot;school&quot;: &quot;On&quot;
+   },
+   &quot;now&quot;: &quot;On&quot;,
+   &quot;page&quot;: &quot;/threats/attacks?tab=settings&quot;,
+   &quot;protection&quot;: &quot;auto&quot;,
+   &quot;with&quot;: &quot;On&quot;
+  },
+  {
+   &quot;changed&quot;: false,
+   &quot;id&quot;: &quot;auto.kinds&quot;,
+   &quot;label&quot;: &quot;Kinds of attack that are blocked&quot;,
+   &quot;levels&quot;: {
+    &quot;government&quot;: &quot;4 of 10&quot;,
+    &quot;home&quot;: &quot;4 of 10&quot;,
+    &quot;office&quot;: &quot;4 of 10&quot;,
+    &quot;school&quot;: &quot;4 of 10&quot;
+   },
+   &quot;now&quot;: &quot;4 of 10&quot;,
+   &quot;page&quot;: &quot;/threats/attacks?tab=settings&quot;,
+   &quot;protection&quot;: &quot;auto&quot;,
+   &quot;with&quot;: &quot;4 of 10&quot;
+  }
+ ]
+}</pre></details><h2 id="rulesets">Rule sets</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>rulesets</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>rulesets</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>rulesets/<wbr>changed</code><small>Read changed. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>rulesets/<wbr>check</code><small>Check it now. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>rulesets/<wbr>rules</code><small>Read rules. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>rulesets/<wbr>search</code><small>Read search. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>rulesets/<wbr>try</code><small>Try. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>rulesets/<wbr>update</code><small>Update it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/rulesets answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;custom&quot;: [],
+  &quot;overrides&quot;: [],
+  &quot;sets&quot;: [
+   {
+    &quot;categories&quot;: [],
+    &quot;description&quot;: &quot;&quot;,
+    &quot;enabled&quot;: false,
+    &quot;id&quot;: &quot;hibra-threats&quot;,
+    &quot;name&quot;: &quot;Hibra threat rules&quot;,
+    &quot;own&quot;: &quot;hibra-threats&quot;,
+    &quot;policy&quot;: &quot;balanced&quot;,
+    &quot;preset&quot;: &quot;hibra-threats&quot;,
+    &quot;url&quot;: &quot;&quot;
+   }
+  ],
+  &quot;updateHours&quot;: 24
+ },
+ &quot;dryRun&quot;: false,
+ &quot;engine&quot;: {
+  &quot;inline&quot;: {
+   &quot;draft&quot;: false,
+   &quot;running&quot;: false
+  },
+  &quot;on&quot;: {
+   &quot;draft&quot;: false,
+   &quot;running&quot;: false
+  }
+ },
+ &quot;here&quot;: false,
+ &quot;info&quot;: [
+  {
+   &quot;categories&quot;: [
+    {
+     &quot;description&quot;: &quot;Known hacked hosts, as a list of addresses.&quot;,
+     &quot;enabled&quot;: 0,
+     &quot;found&quot;: false,
+     &quot;id&quot;: &quot;compromised&quot;,
+     &quot;on&quot;: 0,
+     &quot;rules&quot;: 0,
+     &quot;tiers&quot;: {
+      &quot;balanced&quot;: &quot;block&quot;,
+      &quot;connectivity&quot;: &quot;block&quot;,
+      &quot;security&quot;: &quot;block&quot;
+     }
+    },
+    {
+     &quot;description&quot;: &quot;Networks run by criminals, as a list of addresses.&quot;,
+     &quot;enabled&quot;: 0,
+     &quot;found&quot;: false,
+     &quot;id&quot;: &quot;drop&quot;,
+     &quot;on&quot;: 0,
+     &quot;rules&quot;: 0,
+     &quot;tiers&quot;: {
+      &quot;balanced&quot;: &quot;block&quot;,
+      &quot;connectivity&quot;: &quot;block&quot;,
+      &quot;security&quot;: &quot;block&quot;
+     }
+    }
+   ],
+   &quot;fetched&quot;: false,
+   &quot;id&quot;: &quot;hibra-threats&quot;
+  }
+ ],
+ &quot;limits&quot;: {
+  &quot;appSidMax&quot;: 9199999,
+  &quot;appSidMin&quot;: 9100000,
+  &quot;customSidMax&quot;: 1999999,
+  &quot;customSidMin&quot;: 1000000,
+  &quot;defaultUpdateHours&quot;: 24,
+  &quot;maxBytes&quot;: 67108864,
+  &quot;maxCustom&quot;: 500,
+  &quot;maxExtracted&quot;: 268435456,
+  &quot;maxOverrides&quot;: 2000,
+  &quot;maxRuleLength&quot;: 8192,
+  &quot;maxSets&quot;: 20,
+  &quot;maxUpdateHours&quot;: 168,
+  &quot;memoryBase&quot;: 73400320,
+  &quot;memoryPerRule&quot;: 10240,
+  &quot;minUpdateHours&quot;: 6
+ },
+ &quot;listsVersion&quot;: &quot;&quot;,
+ &quot;memory&quot;: {
+  &quot;estimate&quot;: 73400320,
+  &quot;level&quot;: &quot;&quot;,
+  &quot;total&quot;: 0
+ },
+ &quot;nextSid&quot;: 1000000,
+ &quot;offline&quot;: false,
+ &quot;own&quot;: [
+  {
+   &quot;changed&quot;: &quot;&quot;,
+   &quot;count&quot;: 0,
+   &quot;here&quot;: false,
+   &quot;id&quot;: &quot;hibra-threats&quot;
+  }
+ ],
+ &quot;ownSets&quot;: [
+  {
+   &quot;categories&quot;: [
+    {
+     &quot;description&quot;: &quot;Known hacked hosts, as a list of addresses.&quot;,
+     &quot;id&quot;: &quot;compromised&quot;,
+     &quot;tiers&quot;: {
+      &quot;balanced&quot;: &quot;block&quot;,
+      &quot;connectivity&quot;: &quot;block&quot;,
+      &quot;security&quot;: &quot;block&quot;
+     }
+    },
+    {
+     &quot;description&quot;: &quot;Networks run by criminals, as a list of addresses.&quot;,
+     &quot;id&quot;: &quot;drop&quot;,
+     &quot;tiers&quot;: {
+      &quot;balanced&quot;: &quot;block&quot;,
+      &quot;connectivity&quot;: &quot;block&quot;,
+      &quot;security&quot;: &quot;block&quot;
+     }
+    }
+   ],
+   &quot;covers&quot;: &quot;Malware, exploits, control servers, scans, phishing and more, in about 50 categories.&quot;,
+   &quot;home&quot;: &quot;&quot;,
+   &quot;id&quot;: &quot;hibra-threats&quot;,
+   &quot;name&quot;: &quot;Hibra threat rules&quot;,
+   &quot;others&quot;: {
+    &quot;balanced&quot;: &quot;off&quot;,
+    &quot;connectivity&quot;: &quot;off&quot;,
+    &quot;security&quot;: &quot;alert&quot;
+   },
+   &quot;publisher&quot;: &quot;&quot;,
+   &quot;size&quot;: &quot;Tens of thousands of rules in all. The Balanced policy turns on part of them; all of them need far more memory than a small box has.&quot;,
+   &quot;terms&quot;: &quot;&quot;,
+   &quot;url&quot;: &quot;&quot;
+  }
+ ],
+ &quot;presets&quot;: [
+  {
+   &quot;categories&quot;: [
+    {
+     &quot;description&quot;: &quot;Certificates of botnet control servers and malware.&quot;,
+     &quot;id&quot;: &quot;sslblacklist_tls_cert&quot;,
+     &quot;tiers&quot;: {
+      &quot;balanced&quot;: &quot;block&quot;,
+      &quot;connectivity&quot;: &quot;block&quot;,
+      &quot;security&quot;: &quot;block&quot;
+     }
+    }
+   ],
+   &quot;covers&quot;: &quot;Certificates used by botnet control servers and malware, found by their fingerprint in the TLS handshake.&quot;,
+   &quot;home&quot;: &quot;https://sslbl.abuse.ch/&quot;,
+   &quot;id&quot;: &quot;abuse-sslbl&quot;,
+   &quot;name&quot;: &quot;abuse.ch SSL Blacklist&quot;,
+   &quot;others&quot;: {
+    &quot;balanced&quot;: &quot;block&quot;,
+    &quot;connectivity&quot;: &quot;block&quot;,
+    &quot;security&quot;: &quot;block&quot;
+   },
+   &quot;publisher&quot;: &quot;abuse.ch&quot;,
+   &quot;size&quot;: &quot;A small set: little memory.&quot;,
+   &quot;terms&quot;: &quot;Free to use under abuse.ch&#x27;s terms of use, on its home page.&quot;,
+   &quot;url&quot;: &quot;https://sslbl.abuse.ch/blacklist/sslblacklist_tls_cert.rules&quot;
+  },
+  {
+   &quot;categories&quot;: [
+    {
+     &quot;description&quot;: &quot;Control servers of botnets that are online now.&quot;,
+     &quot;id&quot;: &quot;feodotracker&quot;,
+     &quot;tiers&quot;: {
+      &quot;balanced&quot;: &quot;block&quot;,
+      &quot;connectivity&quot;: &quot;block&quot;,
+      &quot;security&quot;: &quot;block&quot;
+     }
+    }
+   ],
+   &quot;covers&quot;: &quot;Addresses of the control servers of banking malware and botnets such as Dridex, Emotet, TrickBot and QakBot.&quot;,
+   &quot;home&quot;: &quot;https://feodotracker.abuse.ch/&quot;,
+   &quot;id&quot;: &quot;abuse-feodo&quot;,
+   &quot;name&quot;: &quot;abuse.ch Feodo Tracker&quot;,
+   &quot;others&quot;: {
+    &quot;balanced&quot;: &quot;block&quot;,
+    &quot;connectivity&quot;: &quot;block&quot;,
+    &quot;security&quot;: &quot;block&quot;
+   },
+   &quot;publisher&quot;: &quot;abuse.ch&quot;,
+   &quot;size&quot;: &quot;A small set: little memory.&quot;,
+   &quot;terms&quot;: &quot;Free to use under abuse.ch&#x27;s terms of use, on its home page.&quot;,
+   &quot;url&quot;: &quot;https://feodotracker.abuse.ch/downloads/feodotracker.rules&quot;
+  }
+ ],
+ &quot;running&quot;: {
+  &quot;custom&quot;: [],
+  &quot;overrides&quot;: [],
+  &quot;sets&quot;: [
+   {
+    &quot;categories&quot;: [],
+    &quot;description&quot;: &quot;&quot;,
+    &quot;enabled&quot;: false,
+    &quot;id&quot;: &quot;hibra-threats&quot;,
+    &quot;name&quot;: &quot;Hibra threat rules&quot;,
+    &quot;own&quot;: &quot;hibra-threats&quot;,
+    &quot;policy&quot;: &quot;balanced&quot;,
+    &quot;preset&quot;: &quot;hibra-threats&quot;,
+    &quot;url&quot;: &quot;&quot;
+   }
+  ],
+  &quot;updateHours&quot;: 24
+ },
+ &quot;state&quot;: {
+  &quot;merge&quot;: {
+   &quot;alerting&quot;: 0,
+   &quot;blocking&quot;: 0,
+   &quot;done&quot;: false,
+   &quot;duplicates&quot;: 0,
+   &quot;engine&quot;: &quot;&quot;,
+   &quot;engineError&quot;: &quot;&quot;,
+   &quot;error&quot;: &quot;&quot;,
+   &quot;exists&quot;: false,
+   &quot;failed&quot;: 0,
+   &quot;file&quot;: &quot;/var/lib/suricata/rules/fw-rulesets.rules&quot;,
+   &quot;noAlert&quot;: 0,
+   &quot;overridden&quot;: 0,
+   &quot;passing&quot;: 0,
+   &quot;reserved&quot;: 0,
+   &quot;rulesOn&quot;: 0
+  },
+  &quot;queued&quot;: [],
+  &quot;renewals&quot;: [],
+  &quot;sets&quot;: [],
+  &quot;updating&quot;: &quot;&quot;
+ },
+ &quot;warnings&quot;: []
+}</pre></details><h2 id="security-events">Security events</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>security-events</code><small>Read security events. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>security-events/<wbr>chart</code><small>Read chart. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>security-events/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr></tbody></table></div><h2 id="suppressions">Suppressions</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>suppressions</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>suppressions</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/suppressions answers on a new firewall</summary><pre>{
+ &quot;draft&quot;: {
+  &quot;list&quot;: [],
+  &quot;thresholds&quot;: []
+ },
+ &quot;engine&quot;: {
+  &quot;inline&quot;: {
+   &quot;draft&quot;: false,
+   &quot;running&quot;: false
+  },
+  &quot;on&quot;: {
+   &quot;draft&quot;: false,
+   &quot;running&quot;: false
+  }
+ },
+ &quot;running&quot;: {
+  &quot;list&quot;: [],
+  &quot;thresholds&quot;: []
+ }
+}</pre></details><h2 id="webfilter">Web filter</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter</code><small>Read the settings. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter</code><small>Change the settings. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>blocks</code><small>Read blocks. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>blocks/<wbr>download</code><small>Download it as a file. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>move</code><small>Move it. <i>Threat protection: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>preview</code><small>See what it would change, without changing it. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>profile/<wbr><u>{id}</<wbr>u></code><small>Read one. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>status</code><small>Its state now. <i>Threat protection: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>threats/<wbr>webfilter/<wbr>test</code><small>Try it. <i>Threat protection: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/threats/webfilter answers on a new firewall</summary><pre>{
+ &quot;active&quot;: false,
+ &quot;blocks&quot;: {
+  &quot;blocked&quot;: 0,
+  &quot;file&quot;: &quot;/var/log/squid/access.log&quot;,
+  &quot;lines&quot;: 0,
+  &quot;logged&quot;: 0,
+  &quot;missing&quot;: false,
+  &quot;partial&quot;: false,
+  &quot;reasons&quot;: [],
+  &quot;recent&quot;: [],
+  &quot;unread&quot;: 0
+ },
+ &quot;blocksHere&quot;: false,
+ &quot;blocksProblem&quot;: &quot;&quot;,
+ &quot;categories&quot;: [
+  {
+   &quot;builtin&quot;: true,
+   &quot;description&quot;: &quot;Servers that deliver adverts to web pages and apps.&quot;,
+   &quot;id&quot;: &quot;ads&quot;,
+   &quot;name&quot;: &quot;Advertising&quot;,
+   &quot;own&quot;: 203,
+   &quot;sources&quot;: 0
+  },
+  {
+   &quot;builtin&quot;: true,
+   &quot;description&quot;: &quot;Servers that follow what people do across sites and apps.&quot;,
+   &quot;id&quot;: &quot;trackers&quot;,
+   &quot;name&quot;: &quot;Trackers&quot;,
+   &quot;own&quot;: 128,
+   &quot;sources&quot;: 0
+  }
+ ],
+ &quot;defaultBody&quot;: &quot;&lt;main&gt;\n{{#logo}}{{logo}}\n{{/logo}}&lt;div class=\&quot;rail\&quot;&gt;\n&lt;h1&gt;This page is blocked by the firewall&lt;/h1&gt;\n&lt;p&gt;{{reason}}&lt;/p&gt;\n&lt;/div&gt;\n&lt;dl&gt;\n&lt;dt&gt;Address&lt;/dt&gt;\n&lt;dd ...&quot;,
+ &quot;defaultStyle&quot;: &quot;body { margin: 0; background: #f4f5f7; color: #1d2330; font: 15px/1.5 system-ui, -apple-system, \&quot;Segoe UI\&quot;, sans-serif; }\nmain { max-width: 560px; margin: 64px ...&quot;,
+ &quot;devices&quot;: [],
+ &quot;draft&quot;: {
+  &quot;alertPerHour&quot;: 0,
+  &quot;blockPage&quot;: {
+   &quot;body&quot;: &quot;&quot;,
+   &quot;contact&quot;: &quot;&quot;,
+   &quot;design&quot;: &quot;default&quot;,
+   &quot;logo&quot;: &quot;firewall&quot;,
+   &quot;logoData&quot;: &quot;&quot;,
+   &quot;message&quot;: &quot;&quot;,
+   &quot;name&quot;: &quot;&quot;,
+   &quot;style&quot;: &quot;&quot;
+  },
+  &quot;categories&quot;: [],
+  &quot;enabled&quot;: true,
+  &quot;fileTypes&quot;: {
+   &quot;byMime&quot;: false,
+   &quot;extensions&quot;: [],
+   &quot;mimeTypes&quot;: [],
+   &quot;presets&quot;: []
+  },
+  &quot;keepDays&quot;: 30,
+  &quot;keywords&quot;: [],
+  &quot;maxNames&quot;: 1000000,
+  &quot;refuse&quot;: &quot;end&quot;,
+  &quot;rules&quot;: [],
+  &quot;safeSearch&quot;: {
+   &quot;youtube&quot;: &quot;off&quot;
+  },
+  &quot;schedule&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;windows&quot;: []
+  },
+  &quot;unnamed&quot;: &quot;log&quot;,
+  &quot;who&quot;: {
+   &quot;exempt&quot;: [],
+   &quot;scope&quot;: &quot;everyone&quot;,
+   &quot;sources&quot;: []
+  }
+ },
+ &quot;draftSight&quot;: {
+  &quot;inspect&quot;: false,
+  &quot;names&quot;: false,
+  &quot;picked&quot;: false,
+  &quot;proxy&quot;: false
+ },
+ &quot;dryRun&quot;: false,
+ &quot;everybody&quot;: false,
+ &quot;files&quot;: {
+  &quot;config&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Web filter (THR-11). squid.conf includes this file after the proxy&#x27;s safety rules ...&quot;,
+  &quot;lists&quot;: &quot;&quot;,
+  &quot;pages&quot;: &quot;...&quot;,
+  &quot;tls&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Web filter (THR-11): blocked HTTPS sites, opened for the block page. The inspection ...&quot;,
+  &quot;tmpfiles&quot;: &quot;# Managed by fw. Edits here are overwritten when settings are applied.\n# Web filter (THR-11): creates each category list the proxy&#x27;s settings may name, ...&quot;
+ },
+ &quot;held&quot;: [],
+ &quot;here&quot;: false,
+ &quot;interfaces&quot;: [],
+ &quot;limits&quot;: {
+  &quot;bytesPerName&quot;: 160,
+  &quot;maxBody&quot;: 65536,
+  &quot;maxContact&quot;: 120,
+  &quot;maxExtensions&quot;: 100,
+  &quot;maxKeyword&quot;: 40,
+  &quot;maxKeywords&quot;: 200,
+  &quot;maxLogoBytes&quot;: 49152,
+  &quot;maxMessage&quot;: 300,
+  &quot;maxMimeTypes&quot;: 100,
+  &quot;maxNames&quot;: 5000000,
+  &quot;maxNote&quot;: 120,
+  &quot;maxPattern&quot;: 200,
+  &quot;maxRules&quot;: 500,
+  &quot;maxSources&quot;: 64,
+  &quot;maxStyle&quot;: 32768,
+  &quot;maxWindows&quot;: 14,
+  &quot;minKeyword&quot;: 3,
+  &quot;minNames&quot;: 1000
+ },
+ &quot;noProfile&quot;: 0,
+ &quot;on&quot;: false,
+ &quot;opened&quot;: 0,
+ &quot;pageAddress&quot;: &quot;192.0.2.80&quot;,
+ &quot;pageNames&quot;: [],
+ &quot;pagePort&quot;: 8447,
+ &quot;pages&quot;: [
+  {
+   &quot;name&quot;: &quot;ERR_FW_WEBFILTER_RULE&quot;,
+   &quot;reason&quot;: &quot;an address rule&quot;
+  },
+  {
+   &quot;name&quot;: &quot;ERR_FW_WEBFILTER_KEYWORD&quot;,
+   &quot;reason&quot;: &quot;a keyword&quot;
+  }
+ ],
+ &quot;placeholders&quot;: [
+  {
+   &quot;description&quot;: &quot;Why the page is blocked, such as \&quot;The site is in the category Gambling.\&quot;&quot;,
+   &quot;name&quot;: &quot;reason&quot;
+  },
+  {
+   &quot;description&quot;: &quot;The address that was blocked, as the browser asked for it.&quot;,
+   &quot;name&quot;: &quot;address&quot;
+  }
+ ],
+ &quot;presets&quot;: [
+  {
+   &quot;description&quot;: &quot;Windows programs and installers, Android and Java apps.&quot;,
+   &quot;extensions&quot;: [
+    &quot;exe&quot;,
+    &quot;msi&quot;
+   ],
+   &quot;id&quot;: &quot;programs&quot;,
+   &quot;mimeTypes&quot;: [
+    &quot;application/x-msdownload&quot;,
+    &quot;application/x-msdos-program&quot;
+   ],
+   &quot;name&quot;: &quot;Programs and installers&quot;
+  },
+  {
+   &quot;description&quot;: &quot;Zip, RAR, 7-Zip and other packed files, which can hide any of the others.&quot;,
+   &quot;extensions&quot;: [
+    &quot;zip&quot;,
+    &quot;rar&quot;
+   ],
+   &quot;id&quot;: &quot;archives&quot;,
+   &quot;mimeTypes&quot;: [
+    &quot;application/zip&quot;,
+    &quot;application/x-zip-compressed&quot;
+   ],
+   &quot;name&quot;: &quot;Archives&quot;
+  }
+ ],
+ &quot;preview&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n&lt;meta charset=\&quot;utf-8\&quot;&gt;\n&lt;meta http-equiv=\&quot;Content-Security-Policy\&quot; content=\&quot;default-src &#x27;none&#x27;; style-src ...&quot;,
+ &quot;previewPage&quot;: &quot;ERR_FW_WEBFILTER_CAT_ADS&quot;,
+ &quot;problem&quot;: &quot;&quot;,
+ &quot;running&quot;: {
+  &quot;alertPerHour&quot;: 0,
+  &quot;blockPage&quot;: {
+   &quot;body&quot;: &quot;&quot;,
+   &quot;contact&quot;: &quot;&quot;,
+   &quot;design&quot;: &quot;default&quot;,
+   &quot;logo&quot;: &quot;firewall&quot;,
+   &quot;logoData&quot;: &quot;&quot;,
+   &quot;message&quot;: &quot;&quot;,
+   &quot;name&quot;: &quot;&quot;,
+   &quot;style&quot;: &quot;&quot;
+  },
+  &quot;categories&quot;: [],
+  &quot;enabled&quot;: true,
+  &quot;fileTypes&quot;: {
+   &quot;byMime&quot;: false,
+   &quot;extensions&quot;: [],
+   &quot;mimeTypes&quot;: [],
+   &quot;presets&quot;: []
+  },
+  &quot;keepDays&quot;: 30,
+  &quot;keywords&quot;: [],
+  &quot;maxNames&quot;: 1000000,
+  &quot;refuse&quot;: &quot;end&quot;,
+  &quot;rules&quot;: [],
+  &quot;safeSearch&quot;: {
+   &quot;youtube&quot;: &quot;off&quot;
+  },
+  &quot;schedule&quot;: {
+   &quot;enabled&quot;: false,
+   &quot;windows&quot;: []
+  },
+  &quot;unnamed&quot;: &quot;log&quot;,
+  &quot;who&quot;: {
+   &quot;exempt&quot;: [],
+   &quot;scope&quot;: &quot;everyone&quot;,
+   &quot;sources&quot;: []
+  }
+ },
+ &quot;sight&quot;: {
+  &quot;inspect&quot;: false,
+  &quot;names&quot;: false,
+  &quot;picked&quot;: false,
+  &quot;proxy&quot;: false
+ },
+ &quot;state&quot;: {
+  &quot;categories&quot;: [],
+  &quot;cut&quot;: false,
+  &quot;limit&quot;: 1000000,
+  &quot;memoryMib&quot;: 0,
+  &quot;names&quot;: 0,
+  &quot;problem&quot;: &quot;&quot;
+ },
+ &quot;timezone&quot;: &quot;Etc/UTC&quot;,
+ &quot;today&quot;: {
+  &quot;blocked&quot;: 0,
+  &quot;logged&quot;: 0,
+  &quot;ownDns&quot;: 0,
+  &quot;rules&quot;: {}
+ },
+ &quot;warnings&quot;: [],
+ &quot;why&quot;: &quot;&quot;
+}</pre></details><a class="next" href="/api/every-endpoint/vpn/">Next: VPN</a></main></div>
+</body>
+</html>
