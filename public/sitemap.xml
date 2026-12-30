@@ -835,7 +835,6 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-guest-portal/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-portal-account/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/vpn/</loc></url>
-  <url><loc>https://docs.hibra.org/cli/commands/show-vpn/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-wireguard/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-tailscale/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-openvpn/</loc></url>
@@ -868,6 +867,10 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-remote-people/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-remote-connections/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-remote-problems/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-vpn/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-vpn-history/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-vpn-problems/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-tailscale-devices/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-openvpn-sessions/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-openvpn-files/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-link-make/</loc></url>
@@ -892,6 +895,10 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-remote-setup/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-remote-route/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-remote-disconnect/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-tailscale-sign-in/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-tailscale-sign-in-again/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-tailscale-cancel/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-tailscale-sign-out/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-openvpn-disconnect/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-openvpn-file/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-openvpn-certificate/</loc></url>
@@ -1289,7 +1296,11 @@
   <url><loc>https://docs.hibra.org/how-to/connect-a-phone-or-a-laptop-with-wireguard/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/connect-people-with-openvpn/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/join-sites-and-devices-with-ipsec/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/join-two-sites-with-one-code/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/join-many-sites-in-a-mesh/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/let-people-work-from-outside/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/put-the-firewall-in-a-tailnet/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/see-every-vpn-in-one-place/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/choose-what-devices-may-use/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/block-adverts-in-apps-and-pop-ups/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/allow-or-block-a-site/</loc></url>

@@ -178,14 +178,6 @@
   "Examples": []
  },
  {
-  "Path": "show vpn",
-  "Help": "Every VPN at a glance",
-  "Usage": "[find <text>] [count] [as json]",
-  "More": "",
-  "Level": "view",
-  "Examples": []
- },
- {
   "Path": "show wireguard",
   "Help": "WireGuard tunnels and peers",
   "Usage": "[find <text>] [count] [as json]",
@@ -3660,6 +3652,51 @@
   ]
  },
  {
+  "Path": "show vpn",
+  "Help": "Every connection of every VPN: what is connected, since when, from where and how fast",
+  "Usage": "[<kind>] [find <text>] [count] [as json]",
+  "More": "One line for each connection: sites, the devices of WireGuard and of the tailnet, and everybody who may connect from outside, what is wrong first. A person with two devices connected has two lines. Name a kind to see only that one.",
+  "Level": "view",
+  "Examples": [
+   "show vpn",
+   "show vpn ipsec",
+   "show vpn built-in-clients  # what phones and computers have built in"
+  ]
+ },
+ {
+  "Path": "show vpn-history",
+  "Help": "Who came, went and was refused on every VPN, newest first, for 90 days",
+  "Usage": "[of <name | kind>] [connected | left | refused | moved | detour] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "The record of every VPN together. left is a device that went or a site that went down; detour is a site of the mesh whose traffic went through another one, and back. Kept for 90 days.",
+  "Level": "view",
+  "Examples": [
+   "show vpn-history",
+   "show vpn-history of branch range 7d",
+   "show vpn-history of ipsec left range 30d  # when tunnels were down",
+   "show vpn-history refused between 2026-12-01 2026-12-05"
+  ]
+ },
+ {
+  "Path": "show vpn-problems",
+  "Help": "What needs attention on any VPN, such as a site that is down",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "Everything that needs attention on any VPN in one list: sites that are down, tunnels no rule lets anything through from, access that ends soon, a site link that is not finished, a tailnet that waits for approval.",
+  "Level": "view",
+  "Examples": [
+   "show vpn-problems"
+  ]
+ },
+ {
+  "Path": "show tailscale-devices",
+  "Help": "The devices of the tailnet, and the way each is reached",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "direct is a path straight to the device; relay goes through a server of Tailscale, still encrypted, and is slower. Shares are the networks a device passes on, and whether it offers its internet line.",
+  "Level": "view",
+  "Examples": [
+   "show tailscale-devices"
+  ]
+ },
+ {
   "Path": "show openvpn-sessions",
   "Help": "Who is connected to the OpenVPN servers",
   "Usage": "[find <text>] [count] [as json]",
@@ -5922,6 +5959,47 @@
   "Examples": [
    "run remote-disconnect aina",
    "run remote-disconnect aina device phone"
+  ]
+ },
+ {
+  "Path": "run tailscale sign-in",
+  "Help": "Sign in, in a browser or with an auth key",
+  "Usage": "[key]",
+  "More": "Turn Tailscale on and apply first. Without key it gives an address to open in a browser on any device. With key it asks for an auth key of the tailnet's admin console and forgets it afterwards. It happens at once.",
+  "Level": "admin",
+  "Examples": [
+   "run tailscale sign-in",
+   "run tailscale sign-in key"
+  ]
+ },
+ {
+  "Path": "run tailscale sign-in-again",
+  "Help": "Make the firewall's key in the tailnet new",
+  "Usage": "[key]",
+  "More": "A device's key in a tailnet ends after some months, unless its expiry was turned off in the admin console. This makes it new before that, or moves the firewall to another tailnet.",
+  "Level": "admin",
+  "Examples": [
+   "run tailscale sign-in-again"
+  ]
+ },
+ {
+  "Path": "run tailscale cancel",
+  "Help": "Give up a sign-in that waits",
+  "Usage": "",
+  "More": "For a sign-in in a browser that nobody will finish.",
+  "Level": "admin",
+  "Examples": [
+   "run tailscale cancel"
+  ]
+ },
+ {
+  "Path": "run tailscale sign-out",
+  "Help": "Leave the tailnet",
+  "Usage": "",
+  "More": "Its networks are not shared and its exit node is not offered until it signs in again. The device stays in the admin console, expired, until you remove it there.",
+  "Level": "admin",
+  "Examples": [
+   "run tailscale sign-out"
   ]
  },
  {

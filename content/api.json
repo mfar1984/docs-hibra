@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-30T12:34:57.8430509Z",
+     "created": "2026-12-30T14:01:35.0863527Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-30T12:34:57.8430509Z",
+     "passwordChanged": "2026-12-30T14:01:35.0863527Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -3340,7 +3340,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-30T12:34:57Z",
+   "now": "2026-12-30T14:01:35Z",
    "running": {
     "list": []
    },
@@ -6874,7 +6874,7 @@
    "listing": true,
    "listingAds": true,
    "managed": false,
-   "minute": 754,
+   "minute": 841,
    "nameCounts": {},
    "pairs": [
     {
@@ -6987,7 +6987,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-30T12:34:57Z",
+   "now": "2026-12-30T14:01:35Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7374,7 +7374,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-30T12:34:57Z",
+   "now": "2026-12-30T14:01:35Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7481,7 +7481,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-30T12:34:57Z",
+   "now": "2026-12-30T14:01:35Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11754,7 +11754,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-30T12:34:57.8430509Z",
+   "passwordChanged": "2026-12-30T14:01:35.0863527Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -16910,6 +16910,7 @@
   "token": true,
   "answer": {
    "address": "",
+   "interfaces": [],
    "limits": {
     "hours": 24,
     "maxHours": 72
@@ -16985,8 +16986,10 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-30T12:34:58Z",
+   "at": "2026-12-30T14:01:35Z",
+   "interfaces": [],
    "leftover": false,
+   "links": [],
    "maxSites": 16,
    "mesh": null,
    "networks": [],
@@ -17047,6 +17050,15 @@
   "area": "vpn",
   "areaLabel": "VPN",
   "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/now",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
   "signIn": true,
   "token": true
  },
@@ -17624,6 +17636,24 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/vpn/seen",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/vpn/seen/download",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/vpn/status",
   "area": "vpn",
   "areaLabel": "VPN",
@@ -17760,6 +17790,15 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/vpn/usage",
+  "area": "vpn",
+  "areaLabel": "VPN",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/vpn/wireguard",
   "area": "vpn",
   "areaLabel": "VPN",
@@ -17813,7 +17852,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd9a:3570:b16b:1::1/64",
+    "address6": "fd4f:25b9:2d6f:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

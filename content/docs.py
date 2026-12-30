@@ -11,6 +11,7 @@ from wireguard import WIREGUARD
 from openvpn import OPENVPN
 from ipsec import IPSEC
 from remote import REMOTE
+from joining import LINKS, MESH, TAILNET, VPNSTATUS
 from watching import WATCHING
 from assistant import ASSISTANT
 from dns import DYNDNS, ENDPOINTS, RECORDS, RESOLVER
@@ -39,7 +40,7 @@ DOCS = [
   doc('How-to guides', 'One job at a time, step by step', 'how-to',
    ch('Connect the internet', 'Get a line working.', 'PPPoE, with or without a VLAN tag', 'Two lines, with one standing by', '4G or 5G as a backup'),
    WIREGUARD,
-   OPENVPN, IPSEC, REMOTE,
+   OPENVPN, IPSEC, LINKS, MESH, REMOTE, TAILNET, VPNSTATUS,
    ch('Open something to the internet', 'Let others in to one place only.', 'Open a port to a server', 'Publish a website with its own certificate'),
    PROFILES, ADVERTS, SITES, CATEGORIES, ACCESS, QUERYLOG, RESOLVER, ENDPOINTS, DYNDNS, RECORDS, RULES, ALIASES, GEOIP, ONLINE, SECPROFILES, NAT, VIPS, USERS, SCHEDULES, KNOCKING, ZONES, STATES, LEVEL, ATTACKS, INTRUSION, APPLICATIONS, THREATINTEL, BLOCKED, MALWARE, WEBFILTER, ANTIVIRUS, FILES, INSPECTION, HONEYPOT, DDOS,
    ch('Control use', 'Who may open what, and how fast.', 'Block an application', 'Limit a device’s speed', 'A sign-in page for guests'),
