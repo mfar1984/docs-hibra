@@ -76,13 +76,10 @@
   "NTP",
   "UPnP and NAT-PMP",
   "Wake on LAN",
-  "mDNS reflector",
+  "Multicast",
   "Watched services",
   "WAF",
-  "SNMP",
-  "IGMP proxy",
-  "Syslog forwarding",
-  "NetFlow export"
+  "Monitoring export"
  ],
  "NET": [
   "Interfaces",

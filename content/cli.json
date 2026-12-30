@@ -3742,6 +3742,32 @@
   ]
  },
  {
+  "Path": "show service-record",
+  "Help": "What a service did, newest first: published sites, the WAF, the portal, watched services, UPnP, wake-ups, time, multicast, monitoring export",
+  "Usage": "<record> [<what happened>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "The records are sites, waf, portal, watched, upnp, wakes, time, multicast or export. What can have happened differs: ok, error or blocked for sites, blocked or seen for waf, in, out or refused for portal, down, slow or up for watched, opened or closed for upnp, sent, came or none for wakes, began or ended for multicast, error or again for export. The time only counts who asked.",
+  "Level": "view",
+  "Examples": [
+   "show service-record sites blocked",
+   "show service-record waf range 7d last 100",
+   "show service-record watched down between 2026-12-01 2026-12-31",
+   "show service-record upnp 192.168.1.50  # one device",
+   "show service-record time"
+  ]
+ },
+ {
+  "Path": "show mail-record",
+  "Help": "Mail the filter passed, marked, held or refused, newest first, and why",
+  "Usage": "[passed | marked | held | later | refused] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
+  "More": "Mail is kept for 60 days without its text. A word finds the sender, the receiver, the subject or the address it came from.",
+  "Level": "view",
+  "Examples": [
+   "show mail-record refused",
+   "show mail-record held range 7d",
+   "show mail-record invoice range 30d last 20"
+  ]
+ },
+ {
   "Path": "show openvpn-sessions",
   "Help": "Who is connected to the OpenVPN servers",
   "Usage": "[find <text>] [count] [as json]",
@@ -8460,6 +8486,17 @@
   "Examples": [
    "change dhcp-record keep-requests 30 keep-holders 365",
    "change dhcp-record tell-no-address on full-at 90"
+  ]
+ },
+ {
+  "Path": "change service-record",
+  "Help": "For how many days the record of a service is kept",
+  "Usage": "<record> keep <days>",
+  "More": "90 days unless changed, 730 at most. Fewer days delete what is older once applied.",
+  "Level": "edit",
+  "Examples": [
+   "change service-record sites keep 30",
+   "change service-record portal keep 365"
   ]
  },
  {

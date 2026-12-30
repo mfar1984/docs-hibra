@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-30T15:17:34.7656873Z",
+     "created": "2026-12-30T17:21:14.1033043Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-30T15:17:34.7656873Z",
+     "passwordChanged": "2026-12-30T17:21:14.1033043Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -2855,11 +2855,11 @@
    "today": {
     "bars": [
      {
-      "at": "2026-12-30T00:00:00+08:00",
+      "at": "2026-12-31T00:00:00+08:00",
       "n": 0
      },
      {
-      "at": "2026-12-30T01:00:00+08:00",
+      "at": "2026-12-31T01:00:00+08:00",
       "n": 0
      }
     ],
@@ -3340,7 +3340,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-30T15:17:34Z",
+   "now": "2026-12-30T17:21:14Z",
    "running": {
     "list": []
    },
@@ -6874,7 +6874,7 @@
    "listing": true,
    "listingAds": true,
    "managed": false,
-   "minute": 917,
+   "minute": 1041,
    "nameCounts": {},
    "pairs": [
     {
@@ -6987,7 +6987,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-30T15:17:34Z",
+   "now": "2026-12-30T17:21:14Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7374,7 +7374,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-30T15:17:34Z",
+   "now": "2026-12-30T17:21:14Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7481,7 +7481,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-30T15:17:34Z",
+   "now": "2026-12-30T17:21:14Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -8017,7 +8017,8 @@
     "upstream": ""
    },
    "runningDownstream": [],
-   "runningUpstream": ""
+   "runningUpstream": "",
+   "streams": []
   }
  },
  {
@@ -8170,6 +8171,24 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/services/mail-filter/seen",
+  "area": "services",
+  "areaLabel": "Services",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/services/mail-filter/seen/download",
+  "area": "services",
+  "areaLabel": "Services",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/services/mail-filter/status",
   "area": "services",
   "areaLabel": "Services",
@@ -8191,6 +8210,7 @@
     "interfaces": []
    },
    "interfaces": [],
+   "names": [],
    "running": {
     "enabled": false,
     "interfaces": []
@@ -8861,6 +8881,33 @@
  },
  {
   "method": "GET",
+  "path": "/api/v1/services/records/{kind}",
+  "area": "services",
+  "areaLabel": "Services",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/services/records/{kind}",
+  "area": "services",
+  "areaLabel": "Services",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/services/records/{kind}/download",
+  "area": "services",
+  "areaLabel": "Services",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
   "path": "/api/v1/services/reverse-proxy",
   "area": "services",
   "areaLabel": "Services",
@@ -9313,6 +9360,7 @@
    },
    "lans": [],
    "maxMachines": 128,
+   "now": {},
    "running": {
     "machines": []
    }
@@ -10679,7 +10727,7 @@
     "inventory": [
      {
       "connections": 0,
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -10687,7 +10735,7 @@
      },
      {
       "connections": 0,
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "groups": {},
       "postQuantum": 0,
       "suites": {},
@@ -11835,7 +11883,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-30T15:17:34.7656873Z",
+   "passwordChanged": "2026-12-30T17:21:14.1033043Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -16723,7 +16771,7 @@
      "sha256",
      "sha384"
     ],
-    "today": "2026-12-30"
+    "today": "2026-12-31"
    },
    "interfaces": [],
    "keySet": {},
@@ -17067,7 +17115,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-30T15:17:35Z",
+   "at": "2026-12-30T17:21:14Z",
    "interfaces": [],
    "leftover": false,
    "links": [],
@@ -17933,7 +17981,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd65:656d:a729:1::1/64",
+    "address6": "fde7:1a08:5906:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},
@@ -18060,6 +18108,24 @@
  {
   "method": "GET",
   "path": "/api/v1/weblog/requests/stream",
+  "area": "web",
+  "areaLabel": "Web log",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/weblog/seen",
+  "area": "web",
+  "areaLabel": "Web log",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/weblog/seen/download",
   "area": "web",
   "areaLabel": "Web log",
   "level": "view",

@@ -973,6 +973,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-sites/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-site/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-held-mail/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-mail-record/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-site-cache/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-proxy-cache/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-held-mail/</loc></url>
@@ -1216,6 +1217,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-speed-page/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-notifications/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-automation-runs/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-service-record/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-sentinel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-test-packet/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-close-port/</loc></url>
@@ -1234,6 +1236,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-notifications/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-sentinel/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-automation/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-service-record/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-automation/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-alert-limit/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-automation/</loc></url>
@@ -1299,6 +1302,18 @@
   <url><loc>https://docs.hibra.org/activation/your-fw-hibraos-com-name/</loc></url>
   <url><loc>https://docs.hibra.org/activation/if-something-goes-wrong/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/give-devices-their-addresses/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/web-proxy/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/certificates/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/publish-web-servers/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/protect-web-sites-with-the-waf/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/filter-mail/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/a-sign-in-page-for-guests/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/give-devices-the-time/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/ports-that-devices-open-themselves/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/wake-a-computer/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/find-printers-and-speakers-on-another-network/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/watch-your-own-servers/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/send-logs-and-numbers-to-other-systems/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/connect-a-phone-or-a-laptop-with-wireguard/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/connect-people-with-openvpn/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/join-sites-and-devices-with-ipsec/</loc></url>
