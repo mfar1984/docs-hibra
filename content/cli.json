@@ -2418,6 +2418,16 @@
   "Examples": []
  },
  {
+  "Path": "show ready-sets",
+  "Help": "The ready sets of the WAF for well-known programs, and the sites that use one",
+  "Usage": "[find <text>] [count] [as json]",
+  "More": "What each line leaves out, below which path and in which field, and which sites look like WordPress and use no set yet. Everything else, comments and the search among it, keeps all rules, and so do visitors, customers of a shop and programs with an application password.",
+  "Level": "view",
+  "Examples": [
+   "show ready-sets"
+  ]
+ },
+ {
   "Path": "show waf-pack",
   "Help": "The WAF's own rules: number, kind and what each catches",
   "Usage": "[<kind> | <number>] [find <text>] [count] [as json]",
@@ -7879,14 +7889,16 @@
  {
   "Path": "change site",
   "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
-  "Usage": "<name> [domains <name>[,<name>]] [servers <http://address:port>[,...]] [certificate auto | letsencrypt | public | import | none] [waf off | detect | balanced | strict] [choose in-turn | least-busy | same-visitor] [redirect yes | no] [hsts yes | no] [keep-host yes | no] [from <address | network>[,...] | none] [countries any | only:<code>[,...] | not:<code>[,...]] [sign-in yes | no] [sign-in-groups <group>[,...] | none] [sign-in-hours <hours>] [login-form <path>[,...] | none] [login-tries <number>] [login-minutes <minutes>] [scan-uploads yes | no] [json-only <path>[,...] | none] [waf-skip <path>[,...] | none] [waf-off <rule>[,...] | none] [headers yes | no] [compress yes | no] [cache yes | no] [challenge off | busy | always] [challenge-work <bits>] [challenge-minutes <minutes>] [challenge-skip <path>[,...] | none] [health <path>] [any-certificate yes | no] [largest-upload <MB>] [name <new name>]",
-  "More": "Only what you name changes. login-form is the path the site's own sign-in form is sent to: an address that keeps guessing there is stopped. json-only are paths of an API: anything else than JSON is refused there. countries needs GeoIP on, scan-uploads the antivirus. challenge asks visitors to pass a short check in the browser: busy only while much is asked, always for everyone; never for programs such as apt.",
+  "Usage": "<name> [domains <name>[,<name>]] [servers <http://address:port>[,...]] [certificate auto | letsencrypt | public | import | none] [waf off | detect | balanced | strict] [choose in-turn | least-busy | same-visitor] [redirect yes | no] [hsts yes | no] [keep-host yes | no] [from <address | network>[,...] | none] [countries any | only:<code>[,...] | not:<code>[,...]] [sign-in yes | no] [sign-in-groups <group>[,...] | none] [sign-in-hours <hours>] [login-form <path>[,...] | none] [login-tries <number>] [login-minutes <minutes>] [scan-uploads yes | no] [json-only <path>[,...] | none] [ready-set <set> | none] [ready-set-path <path>] [ready-set-off <line>[,...] | none] [waf-skip <path>[,...] | none] [waf-off <rule>[,...] | none] [headers yes | no] [compress yes | no] [cache yes | no] [challenge off | busy | always] [challenge-work <bits>] [challenge-minutes <minutes>] [challenge-skip <path>[,...] | none] [health <path>] [any-certificate yes | no] [largest-upload <MB>] [name <new name>]",
+  "More": "Only what you name changes. login-form is the path the site's own sign-in form is sent to: an address that keeps guessing there is stopped. json-only are paths of an API: anything else than JSON is refused there. countries needs GeoIP on, scan-uploads the antivirus. ready-set wordpress leaves the rules out that stop people who write posts, products or theme files with code in them: only for someone the firewall saw WordPress sign in and open its editor to, so everybody signs in once more after it is applied; ready-set-path is where WordPress lies, ready-set-off names lines not to use (show ready-sets has them). challenge asks visitors to pass a short check in the browser: busy only while much is asked, always for everyone; never for programs such as apt.",
   "Level": "edit",
   "Examples": [
    "change site shop countries only:MY,SG",
    "change site shop login-form /login login-tries 8 login-minutes 15",
    "change site shop scan-uploads yes largest-upload 50",
    "change site shop waf strict waf-off 5008",
+   "change site shop ready-set wordpress",
+   "change site shop ready-set wordpress ready-set-path /blog ready-set-off files",
    "change site shop cache yes compress yes",
    "change site shop challenge busy"
   ]
@@ -9179,7 +9191,7 @@
  {
   "Path": "add site",
   "Help": "Web sites published through the reverse proxy: names, servers, certificate, WAF, who may come in",
-  "Usage": "<name> domains <name>[,<name>] servers <http://address:port>[,...] [certificate auto | letsencrypt | public | import | none] [waf off | detect | balanced | strict] [choose in-turn | least-busy | same-visitor] [redirect yes | no] [hsts yes | no] [keep-host yes | no] [from <address | network>[,...] | none] [countries any | only:<code>[,...] | not:<code>[,...]] [sign-in yes | no] [sign-in-groups <group>[,...] | none] [sign-in-hours <hours>] [login-form <path>[,...] | none] [login-tries <number>] [login-minutes <minutes>] [scan-uploads yes | no] [json-only <path>[,...] | none] [waf-skip <path>[,...] | none] [waf-off <rule>[,...] | none] [headers yes | no] [compress yes | no] [cache yes | no] [challenge off | busy | always] [challenge-work <bits>] [challenge-minutes <minutes>] [challenge-skip <path>[,...] | none] [health <path>] [any-certificate yes | no] [largest-upload <MB>]",
+  "Usage": "<name> domains <name>[,<name>] servers <http://address:port>[,...] [certificate auto | letsencrypt | public | import | none] [waf off | detect | balanced | strict] [choose in-turn | least-busy | same-visitor] [redirect yes | no] [hsts yes | no] [keep-host yes | no] [from <address | network>[,...] | none] [countries any | only:<code>[,...] | not:<code>[,...]] [sign-in yes | no] [sign-in-groups <group>[,...] | none] [sign-in-hours <hours>] [login-form <path>[,...] | none] [login-tries <number>] [login-minutes <minutes>] [scan-uploads yes | no] [json-only <path>[,...] | none] [ready-set <set> | none] [ready-set-path <path>] [ready-set-off <line>[,...] | none] [waf-skip <path>[,...] | none] [waf-off <rule>[,...] | none] [headers yes | no] [compress yes | no] [cache yes | no] [challenge off | busy | always] [challenge-work <bits>] [challenge-minutes <minutes>] [challenge-skip <path>[,...] | none] [health <path>] [any-certificate yes | no] [largest-upload <MB>]",
   "More": "The firewall answers for the site and passes the requests on, so the WAF, the limits and the flood protection stand before the server. Publish a server this way rather than with a port forward. certificate auto is one the firewall makes (browsers warn), letsencrypt gets one over port 80, public uses the one of Services > Certificates. The firewall opens the proxy's ports by itself; their numbers are in show settings reverse-proxy.",
   "Level": "edit",
   "Examples": [

@@ -371,6 +371,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-waf-rules/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-security-profiles/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-waf-exceptions/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-ready-sets/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-waf-pack/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-web-requests/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-web-use/</loc></url>
