@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2026-12-30T17:21:14.1033043Z",
+     "created": "2026-12-31T03:11:16.9301262Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2026-12-30T17:21:14.1033043Z",
+     "passwordChanged": "2026-12-31T03:11:16.9301262Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -809,6 +809,15 @@
   "token": true
  },
  {
+  "method": "POST",
+  "path": "/api/v1/config/go-back",
+  "area": "changes",
+  "areaLabel": "Pending changes",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
   "method": "GET",
   "path": "/api/v1/config/history",
   "area": "changes",
@@ -1166,7 +1175,8 @@
     "udp"
    ],
    "tunnels": [],
-   "tzspPort": 37008
+   "tzspPort": 37008,
+   "under": []
   }
  },
  {
@@ -3340,7 +3350,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2026-12-30T17:21:14Z",
+   "now": "2026-12-31T03:11:17Z",
    "running": {
     "list": []
    },
@@ -5466,6 +5476,15 @@
  },
  {
   "method": "POST",
+  "path": "/api/v1/network/interfaces/{id}/line-test",
+  "area": "network",
+  "areaLabel": "Network",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
   "path": "/api/v1/network/interfaces/{id}/release",
   "area": "network",
   "areaLabel": "Network",
@@ -6528,6 +6547,7 @@
   "token": true,
   "answer": {
    "bridges": [],
+   "cards": {},
    "devices": [],
    "draft": [],
    "dryRun": false,
@@ -6539,9 +6559,12 @@
     "tagMax": 4094,
     "tagMin": 1
    },
+   "lines": [],
    "live": [],
    "managed": false,
    "running": [],
+   "sizes": {},
+   "smaller": [],
    "users": [],
    "warnings": []
   }
@@ -6874,7 +6897,7 @@
    "listing": true,
    "listingAds": true,
    "managed": false,
-   "minute": 1041,
+   "minute": 191,
    "nameCounts": {},
    "pairs": [
     {
@@ -6987,7 +7010,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2026-12-30T17:21:14Z",
+   "now": "2026-12-31T03:11:17Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7374,7 +7397,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2026-12-30T17:21:14Z",
+   "now": "2026-12-31T03:11:17Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7481,7 +7504,7 @@
    "draft": {
     "list": []
    },
-   "now": "2026-12-30T17:21:14Z",
+   "now": "2026-12-31T03:11:17Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -11883,7 +11906,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2026-12-30T17:21:14.1033043Z",
+   "passwordChanged": "2026-12-31T03:11:16.9301262Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -17115,7 +17138,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2026-12-30T17:21:14Z",
+   "at": "2026-12-31T03:11:17Z",
    "interfaces": [],
    "leftover": false,
    "links": [],
@@ -17981,7 +18004,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fde7:1a08:5906:1::1/64",
+    "address6": "fd3c:f729:ed41:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

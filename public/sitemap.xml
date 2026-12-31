@@ -19,6 +19,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-changes/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-ai/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-restore-defaults/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-trial/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-version/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-changes/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-overview/</loc></url>
@@ -31,6 +32,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/review/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/apply/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/keep/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/go-back/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/restore-version/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/discard/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/done/</loc></url>
@@ -122,7 +124,6 @@
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-virtual-ip/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-off-virtual-ip/</loc></url>
   <url><loc>https://docs.hibra.org/cli/topics/interfaces-and-links/</loc></url>
-  <url><loc>https://docs.hibra.org/cli/commands/show-vlans/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-bridges/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-link-aggregations/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-cards/</loc></url>
@@ -138,6 +139,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-lldp-neighbours/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-advertisements/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-ipv6-leases/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-vlans/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-interfaces/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-softwire/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-managed-networks/</loc></url>
@@ -1274,6 +1276,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/traceroute/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/lookup/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reset-trace/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-line-test/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-close/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-trace/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-trace-repair/</loc></url>
@@ -1301,6 +1304,7 @@
   <url><loc>https://docs.hibra.org/activation/trial-and-licence/</loc></url>
   <url><loc>https://docs.hibra.org/activation/your-fw-hibraos-com-name/</loc></url>
   <url><loc>https://docs.hibra.org/activation/if-something-goes-wrong/</loc></url>
+  <url><loc>https://docs.hibra.org/how-to/split-a-cable-with-vlans/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/give-devices-their-addresses/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/web-proxy/</loc></url>
   <url><loc>https://docs.hibra.org/how-to/certificates/</loc></url>

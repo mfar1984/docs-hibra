@@ -42,14 +42,6 @@
   "Examples": []
  },
  {
-  "Path": "show vlans",
-  "Help": "VLANs",
-  "Usage": "[find <text>] [count] [as json]",
-  "More": "",
-  "Level": "view",
-  "Examples": []
- },
- {
   "Path": "show bridges",
   "Help": "Bridges",
   "Usage": "[find <text>] [count] [as json]",
@@ -1395,6 +1387,16 @@
   ]
  },
  {
+  "Path": "show trial",
+  "Help": "The change that waits to be kept: who applied it, the time left, and how each WAN stands",
+  "Usage": "",
+  "More": "A change of a WAN, or of the card or VLAN it runs on, waits three minutes at least, because a provider can take a while to let the line in again.",
+  "Level": "view",
+  "Examples": [
+   "show trial  # has the WAN connected again?"
+  ]
+ },
+ {
   "Path": "show version",
   "Help": "An earlier version of the settings: what it changed, and what going back would change",
   "Usage": "<number>",
@@ -1631,6 +1633,14 @@
  {
   "Path": "show dns-records",
   "Help": "Local DNS records",
+  "Usage": "[draft] [find <text>] [count] [as json]",
+  "More": "",
+  "Level": "view",
+  "Examples": []
+ },
+ {
+  "Path": "show vlans",
+  "Help": "VLANs as a tree: card, VLAN, VLAN in it, with their packet sizes",
   "Usage": "[draft] [find <text>] [count] [as json]",
   "More": "",
   "Level": "view",
@@ -4193,6 +4203,16 @@
   ]
  },
  {
+  "Path": "run line-test",
+  "Help": "Whether the line of a WAN carries packets as large as the interface sends",
+  "Usage": "<interface>",
+  "More": "It sends packets of full size to the gateway, or else to the address the gateway is watched by, and nobody on the way may cut them. Large packets that vanish are why some pages stop half way, most of all on a line with two VLAN tags. The answer says which MTU to set. A WAN on an inner VLAN is tested by itself once it has connected.",
+  "Level": "admin",
+  "Examples": [
+   "run line-test wan"
+  ]
+ },
+ {
   "Path": "run renew",
   "Help": "Ask for the interface's address again",
   "Usage": "<interface>",
@@ -4423,14 +4443,15 @@
  {
   "Path": "run capture",
   "Help": "Record packets on an interface, or stop recording",
-  "Usage": "<interface | tunnel> [address <a>] [side from | to] [except <a>] [port <n>] [protocol <name>] [vlan <n>] [direction in | out] [min-size <n>] [max-size <n>] [send-to <address>] [send-port <n>] [send-as tzsp | udp] [count <n>] [seconds <n>] | stop",
-  "More": "Saved on the firewall; download it under Diagnostics > Packet capture. A VPN tunnel is named by its ID, such as wg0. send-to sends a copy of each packet to a machine running Wireshark (TZSP, port 37008).",
+  "Usage": "<interface | tunnel | card> [address <a>] [side from | to] [except <a>] [port <n>] [protocol <name>] [vlan <n>] [inner-vlan <n>] [direction in | out] [min-size <n>] [max-size <n>] [send-to <address>] [send-port <n>] [send-as tzsp | udp] [count <n>] [seconds <n>] | stop",
+  "More": "Saved on the firewall; download it under Diagnostics > Packet capture. A VPN tunnel is named by its ID, such as wg0, and a card or an outer VLAN under the interfaces by its device: there the VLAN tags and the PPPoE frames are seen as on the cable. send-to sends a copy of each packet to a machine running Wireshark (TZSP, port 37008).",
   "Level": "admin",
   "Examples": [
    "run capture lan address 192.168.2.10 port 443 seconds 30",
    "run capture wg0 protocol icmp",
    "run capture lan except 192.168.2.5 direction in min-size 1000",
-   "run capture wan vlan 35 send-to 192.168.2.20",
+   "run capture enp3s0 vlan 200 inner-vlan 35 seconds 30",
+   "run capture enp1s0 vlan 500 send-to 192.168.2.20",
    "run capture stop"
   ]
  },
@@ -5134,8 +5155,8 @@
  {
   "Path": "run update install",
   "Help": "Install the newest version the last check found",
-  "Usage": "[<version>]",
-  "More": "Asks nothing more. show updates has the version and what is new in it.",
+  "Usage": "[<version> [anyway]]",
+  "More": "Asks nothing more. show updates has the version and what is new in it. Going back to a version that does not know something this firewall uses, such as a VLAN in a VLAN, says what stops; anyway installs it all the same.",
   "Level": "admin",
   "Examples": [
    "run update install  # the newest that was found"
@@ -7435,13 +7456,15 @@
  },
  {
   "Path": "change vlan",
-  "Help": "A VLAN: its priority or description",
-  "Usage": "<tag> [on <card | link aggregation>] [priority <0-7>] [name \"<text>\"]",
-  "More": "Priority is the 802.1p value in each frame's tag: leave 0 unless your provider asks for another. A change makes the VLAN again, so what runs on it pauses for a moment.",
+  "Help": "A VLAN: the type of its tag, its priority or description",
+  "Usage": "<tag> [in <outer tag>] [on <card | link aggregation>] [type 802.1q | 802.1ad] [priority <0-7>] [name \"<text>\"]",
+  "More": "Priority is the 802.1p value in each frame's tag: leave 0 unless your provider asks for another. A change makes the VLAN again, so what runs on it pauses for a moment. type is of an outer VLAN's tag: a provider that uses 0x8100 for both tags needs 802.1q.",
   "Level": "edit",
   "Examples": [
    "change vlan 500 priority 6",
-   "change vlan 20 on enp2s0 name \"Guests\""
+   "change vlan 20 on enp2s0 name \"Guests\"",
+   "change vlan 200 on enp3s0 type 802.1q",
+   "change vlan 35 in 200 priority 5"
   ]
  },
  {
@@ -8773,14 +8796,16 @@
  },
  {
   "Path": "add vlan",
-  "Help": "A VLAN on a network card, a link aggregation or a bridge with VLANs per port",
-  "Usage": "<tag> on <card | link aggregation | bridge> [priority <0-7>] [name \"<text>\"]",
-  "More": "The switch must carry the same tag. A VLAN may also run on a link aggregation (bond1). Then give the new interface its address with change interface.",
+  "Help": "A VLAN on a network card, a link aggregation or a bridge with VLANs per port, or in another VLAN (QinQ)",
+  "Usage": "<tag> [in <outer tag>] on <card | link aggregation | bridge> [type 802.1q | 802.1ad] [priority <0-7>] [name \"<text>\"]",
+  "More": "The switch must carry the same tag. A VLAN may also run on a link aggregation (bond1). Then give the new interface its address with change interface. For QinQ add the outer VLAN first, with the type the provider names, then the inner one with in: the firewall gives the card the 4 bytes more that a second tag needs.",
   "Level": "edit",
   "Examples": [
    "add vlan 20 on enp2s0 name \"Guests\"",
    "add vlan 100 on bond1",
-   "add vlan 500 on enp1s0 priority 6"
+   "add vlan 500 on enp1s0 priority 6",
+   "add vlan 200 on enp3s0 type 802.1ad",
+   "add vlan 35 in 200 on enp3s0 name \"Metro internet\""
   ]
  },
  {
@@ -9990,12 +10015,13 @@
  {
   "Path": "remove vlan",
   "Help": "A VLAN",
-  "Usage": "<tag> [on <card>]",
-  "More": "on is needed only when two cards carry the same VLAN.",
+  "Usage": "<tag> [in <outer tag>] [on <card>]",
+  "More": "on and in are needed only when several VLANs have the same tag. An outer VLAN goes after the VLANs in it.",
   "Level": "edit",
   "Examples": [
    "remove vlan 20",
-   "remove vlan 100 on enp3s0"
+   "remove vlan 100 on enp3s0",
+   "remove vlan 35 in 200"
   ]
  },
  {
@@ -12611,6 +12637,16 @@
   "Level": "admin",
   "Examples": [
    "keep  # I can still reach the firewall: keep it"
+  ]
+ },
+ {
+  "Path": "go-back",
+  "Help": "End the trial of a change now, and take the settings from before it",
+  "Usage": "",
+  "More": "Only while a change is on trial. The firewall takes the settings from before it at once, instead of when the time runs out. What waits in the draft stays there.",
+  "Level": "admin",
+  "Examples": [
+   "go-back  # the new settings do not work"
   ]
  },
  {

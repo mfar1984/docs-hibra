@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://docs.hibra.org/api/every-endpoint/network/">
 <meta property="og:title" content="Network - API - HibraOS documentation"><meta property="og:description" content="Interfaces, VLANs, lines, routes, gateways and traffic shaping. HibraOS API endpoints."><meta property="og:url" content="https://docs.hibra.org/api/every-endpoint/network/"><meta property="og:image" content="https://docs.hibra.org/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/docs.css?79419817a2">
-<script src="/docs.js?79419817a2" defer></script>
+<link rel="stylesheet" href="/docs.css?d5713b39e5">
+<script src="/docs.js?d5713b39e5" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="5 11.5 190 184" overflow="visible">
@@ -138,7 +138,7 @@
  &quot;tunnels&quot;: [],
  &quot;usedElsewhere&quot;: {},
  &quot;warnings&quot;: []
-}</pre></details><h2 id="interfaces">Interfaces</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces/<wbr><u>{id}</<wbr>u>/<wbr>ask</code><small>Ask, for one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces/<wbr><u>{id}</<wbr>u>/<wbr>release</code><small>Release, for one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces/<wbr><u>{id}</<wbr>u>/<wbr>renew</code><small>Renew, for one. <i>Network: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/interfaces answers on a new firewall</summary><pre>{
+}</pre></details><h2 id="interfaces">Interfaces</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces/<wbr><u>{id}</<wbr>u>/<wbr>ask</code><small>Ask, for one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces/<wbr><u>{id}</<wbr>u>/<wbr>line-test</code><small>Line test, for one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces/<wbr><u>{id}</<wbr>u>/<wbr>release</code><small>Release, for one. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>interfaces/<wbr><u>{id}</<wbr>u>/<wbr>renew</code><small>Renew, for one. <i>Network: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/interfaces answers on a new firewall</summary><pre>{
  &quot;blocked&quot;: &quot;&quot;,
  &quot;brokerNets&quot;: [],
  &quot;canRenew&quot;: false,
@@ -754,6 +754,7 @@
  &quot;warnings&quot;: []
 }</pre></details><h2 id="vlans">VLANs</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>vlans</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>vlans</code><small>Change the settings. <i>Network: change.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/vlans answers on a new firewall</summary><pre>{
  &quot;bridges&quot;: [],
+ &quot;cards&quot;: {},
  &quot;devices&quot;: [],
  &quot;draft&quot;: [],
  &quot;dryRun&quot;: false,
@@ -765,9 +766,12 @@
   &quot;tagMax&quot;: 4094,
   &quot;tagMin&quot;: 1
  },
+ &quot;lines&quot;: [],
  &quot;live&quot;: [],
  &quot;managed&quot;: false,
  &quot;running&quot;: [],
+ &quot;sizes&quot;: {},
+ &quot;smaller&quot;: [],
  &quot;users&quot;: [],
  &quot;warnings&quot;: []
 }</pre></details><h2 id="wireless">Wireless</h2><div class="tb"><table class="ep"><tbody><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>wireless</code><small>Read the settings. <i>Network: view.</i></small></td></tr><tr><td><span class="lv put-m">PUT</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>wireless</code><small>Change the settings. <i>Network: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>wireless/<wbr>authority</code><small>Read authority. <i>Network: view.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>wireless/<wbr>kick</code><small>Kick. <i>Network: change.</i></small></td></tr><tr><td><span class="lv post-m">POST</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>wireless/<wbr>scan</code><small>Scan. <i>Network: change.</i></small></td></tr><tr><td><span class="lv get-m">GET</span></td><td><code>/<wbr>api/<wbr>v1/<wbr>network/<wbr>wireless/<wbr>status</code><small>Its state now. <i>Network: view.</i></small></td></tr></tbody></table></div><details><summary>What /api/v1/network/wireless answers on a new firewall</summary><pre>{
