@@ -88,7 +88,7 @@ REVPROXY = ch('Publish web servers', 'Several web servers behind one public addr
     ['p', 'The limits count each visitor’s address over all sites. An address that keeps going over them is blocked for a while; Requests lists the blocked ones, and lets one go.'])
 
 WAF = ch('Protect web sites with the WAF', 'Every request to a published site is read before the site gets it, and an attack is blocked.',
-    ['p', 'A web application firewall looks at what a request says: a database query in a field, a script in a comment, a path that climbs out of its folder, a command after a semicolon, a question to a NoSQL database, a directory (LDAP) filter broken open, a mail command after a line break, code in template brackets, the name of a scanner. The checking is done on the firewall itself.'],
+    ['p', 'A web application firewall looks at what a request says: a database query in a field, a script in a comment, a path that climbs out of its folder, a command after a semicolon or put together from pieces, a server-side include, a question to a NoSQL database, a directory (LDAP) filter broken open, a mail command after a line break, code in template brackets, the name of a scanner. The checking is done on the firewall itself.'],
     ['h', 'How strict'],
     ['table', ['Level', 'What it does'], [
         ['Off', 'Nothing is checked.'],
