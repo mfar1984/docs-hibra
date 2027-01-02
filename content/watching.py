@@ -1,6 +1,7 @@
 """How to see what happens now and who uses the line. Every fact is from the code: the pages
 Dashboard > Overview, internal/api/overview.go; Live activity and Traffic monitor, internal/livetraffic and internal/api/live_traffic.go;
 Monitoring > Interfaces, internal/portlog, internal/api/ifaces.go and internal/config/portrecord.go;
+Monitoring > Gateways, internal/gwlog, internal/gwmon/linetest.go, internal/api/gwmonitor.go and internal/config/gatewayrecord.go;
 Devices > All devices, internal/devices and internal/api/device_about.go;
 Devices > Groups, internal/api/device_groups.go and internal/config/profiles.go;
 Dashboard > Monitor boards, internal/api/screens.go, internal/auth/screens.go and internal/worldmap;
@@ -69,6 +70,23 @@ WATCHING = ch('See what is happening now', 'Whether all is well, what the firewa
     ['p', 'The tab Link changes shows each port over time in one strip, and below it every change: when a link was lost, when it was up again, how long it was away, and when it came back slower. The firewall looks once a second. What it wrote stays after a restart, for a year unless you choose otherwise.'],
     ['p', 'Under Messages and records you choose what the firewall tells you, by the ways set up in System > Notifications: a port that loses its link for more than ten seconds, a link that comes back slower, more errors in an hour than the number you set, and an interface that is nearly full for some minutes. A link that goes again and again is told once as such, so that a loose plug does not send a message each time. Ports that nothing uses are left out unless you ask for them.'],
     ['term', '> show monitor interfaces\n> show link-changes WAN lost range 30d\n> reset port-errors enp3s0'],
+    ['h', 'Whether a line is at fault: Gateways'],
+    ['p', 'Monitoring > Gateways lists every gateway: each internet line, and each router or tunnel that traffic is sent through. A row shows the round trip, the jitter and the packets lost now, the last 24 hours as a small graph, what goes through it, and since when it is as it is. A red line at the top appears only when the line that the internet should use is down, and says which line is used in its place.'],
+    ['steps', [
+        ['Press a row to open it', 'You see the line, what was measured, what goes through it and its limits, with graphs of one hour to one year or of dates you choose. What goes through it names the internet, the groups, the firewall rules and the static routes that use it, and how many connections were opened through it in the last hour.'],
+        ['Press Test now', 'The firewall asks each step of the line and says where it stops. This takes a few seconds and changes nothing. Test all now does it for every gateway. A line that goes down is tested by itself, and again every five minutes while it stays down.'],
+        ['Read what the firewall is doing', 'While a line is down, its row tells what was done to bring it back, what comes next, and when.'],
+        ['Press Reconnect or Repair now when you do not want to wait', 'Reconnect ends the PPPoE or mobile session and makes it again. Repair now does the next step of the repair at once.']]],
+    ['table', ['Where it stops', 'What to look at'], [
+        ['The cable, or the device at its other end', 'The port has no link. Look at the cable, and whether the modem or router is switched on.'],
+        ['Between the cable and the provider', 'The cable is in, but the PPPoE session does not come up, or nothing comes back through it. Look at the user name and password under Network > PPPoE, and start the modem again. If that does not help, ask the provider.'],
+        ['At the router itself', 'There is a link, but not even the router answers. It is off or hangs, or the cable leads to another device.'],
+        ['Behind the router', 'The router answers, but nothing behind it does, or packets are lost there. The fault is at the provider, in the router, or the line is too full.'],
+        ['At the address asked', 'The line works, and only the address that the firewall asks is down. Ask another one under Network > Routing.'],
+        ['Only DNS', 'The line works, but the DNS server does not answer through it.']]],
+    ['p', 'The tab Changes shows each gateway over time in one strip, and below it every change: when it went down or was slow, how long that lasted, when the internet moved to another line and back, and what the firewall did to repair a line. It stays after a restart, for a year unless you choose otherwise.'],
+    ['p', 'Under Messages and records you choose what the firewall tells you, by the ways set up in System > Notifications: a gateway that stops answering, the internet that moves to another line, and a line that is slow or loses packets for some minutes. The IPv4 and the IPv6 gateway of one line that go down together are told in one message. A fourth message, for a line that misses what its group asks, is off at first. When the internet keeps moving between lines you are told once, and then not again for an hour while it goes on.'],
+    ['term', '> show monitor gateways\n> show gateway-changes moved range 30d\n> run gateway-test WAN_GW'],
     ['h', 'Which devices are there: Devices'],
     ['p', 'Devices > All devices lists every device on the networks behind the firewall, one row for each hardware address with its IPv4 and IPv6 addresses. The firewall finds them by itself, from DHCP, fixed addresses and the devices that talk to it or through it.'],
     ['p', 'Press a figure at the top to see only those devices: online, new in the last 24 hours, not approved, or blocked.'],

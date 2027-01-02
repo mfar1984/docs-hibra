@@ -1311,6 +1311,18 @@
   "Examples": []
  },
  {
+  "Path": "show monitor gateways",
+  "Help": "Each gateway: round trip, jitter, lost packets, what goes through it; one of them over a time",
+  "Usage": "[<gateway>] [range 1h | 24h | 7d | 30d | 1y] [between <YYYY-MM-DD> <YYYY-MM-DD>]",
+  "More": "Each gateway with what its line measures and what goes through it. With a name: its limits, its uses, what the firewall does while it is down, and its figures over a time.",
+  "Level": "view",
+  "Examples": [
+   "show monitor gateways",
+   "show monitor gateways WAN_GW range 7d",
+   "show monitor gateways WAN2_GW between 2026-12-01 2026-12-31"
+  ]
+ },
+ {
   "Path": "show monitor interfaces",
   "Help": "Each port and the networks on it: link, traffic, load, errors; one of them over a time",
   "Usage": "[<name | port>] [range 1h | 24h | 7d | 30d | 1y] [between <YYYY-MM-DD> <YYYY-MM-DD>]",
@@ -3788,6 +3800,28 @@
   ]
  },
  {
+  "Path": "show gateway-changes",
+  "Help": "When each gateway went down, was slow or came back, and when the internet moved, newest first",
+  "Usage": "[<gateway>] [down | slow | online | moved | repair | group | started] [range 1h | 24h | 7d | 30d | 1y] [between <YYYY-MM-DD> <YYYY-MM-DD>] [last <n>] [<word to find>]",
+  "More": "down is a line that stopped answering, slow one with high latency or lost packets, moved the internet on another line, repair what the firewall did to bring one back, group a line that misses or meets what its group asks. Kept for a year unless changed.",
+  "Level": "view",
+  "Examples": [
+   "show gateway-changes",
+   "show gateway-changes WAN_GW down range 1y  # every time that line went down",
+   "show gateway-changes moved between 2026-12-01 2026-12-31"
+  ]
+ },
+ {
+  "Path": "show gateway-record",
+  "Help": "What is told of the gateways, and how long their changes are kept",
+  "Usage": "[draft]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show gateway-record"
+  ]
+ },
+ {
   "Path": "show service-record",
   "Help": "What a service did, newest first: published sites, the WAF, the portal, watched services, UPnP, wake-ups, time, multicast, monitoring export",
   "Usage": "<record> [<what happened>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
@@ -6148,6 +6182,17 @@
   "Level": "admin",
   "Examples": [
    "run accept-speed enp3s0"
+  ]
+ },
+ {
+  "Path": "run gateway-test",
+  "Help": "Test the line of a gateway step by step, to see where it stops; without a name, every one",
+  "Usage": "[<gateway>]",
+  "More": "Asks the link, the session, the router, the address behind it and DNS, one after another, and says where the line stops. Nothing is changed.",
+  "Level": "edit",
+  "Examples": [
+   "run gateway-test",
+   "run gateway-test WAN_GW"
   ]
  },
  {
@@ -8579,6 +8624,18 @@
    "change port-record tell-no-link on tell-errors on errors 100",
    "change port-record tell-full on full-at 90 full-for 10",
    "change port-record keep 365"
+  ]
+ },
+ {
+  "Path": "change gateway-record",
+  "Help": "What is told of the gateways, and how long their changes are kept",
+  "Usage": "[tell-down on | off] [down-for <minutes>] [tell-moved on | off] [tell-slow on | off] [slow-for <minutes>] [tell-misses on | off] [all-gateways on | off] [keep <days>]",
+  "More": "Messages go where System > Notifications sends them. Gateways that nothing goes through are left out unless all-gateways is on. The limits for slow and lossy are set for each gateway with change gateway.",
+  "Level": "edit",
+  "Examples": [
+   "change gateway-record tell-moved on tell-slow on slow-for 10",
+   "change gateway-record tell-down on down-for 3",
+   "change gateway-record keep 365"
   ]
  },
  {

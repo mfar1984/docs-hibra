@@ -1251,6 +1251,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-settings-trace/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-neighbours/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-states/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-monitor-gateways/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-monitor-interfaces/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-monitor-resources/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-monitor-top-talkers/</loc></url>
@@ -1275,6 +1276,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-speed-tests/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-link-changes/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-port-record/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-gateway-changes/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-gateway-record/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/ping/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/traceroute/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/lookup/</loc></url>
@@ -1291,12 +1294,14 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-port-scan/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-internet-speed/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-accept-speed/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-gateway-test/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-boards/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-trace/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-report-mail/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-board/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-screen/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-port-record/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-gateway-record/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-report-mail/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-board/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-screen/</loc></url>
