@@ -3,6 +3,7 @@ Dashboard > Overview, internal/api/overview.go; Live activity and Traffic monito
 Monitoring > Interfaces, internal/portlog, internal/api/ifaces.go and internal/config/portrecord.go;
 Monitoring > Gateways, internal/gwlog, internal/gwmon/linetest.go, internal/api/gwmonitor.go and internal/config/gatewayrecord.go;
 Monitoring > Services, internal/unitlog, internal/api/svcmonitor.go and internal/config/servicerecord.go;
+Monitoring > System resources, internal/reslog, internal/api/resmonitor.go, internal/api/resroom.go and internal/config/resourcerecord.go;
 Devices > All devices, internal/devices and internal/api/device_about.go;
 Devices > Groups, internal/api/device_groups.go and internal/config/profiles.go;
 Dashboard > Monitor boards, internal/api/screens.go, internal/auth/screens.go and internal/worldmap;
@@ -107,6 +108,22 @@ WATCHING = ch('See what is happening now', 'Whether all is well, what the firewa
     ['p', 'The tab Changes shows each service over time in one strip, and below it every start, stop and fault, with the reason, who or what did it, and how long it lasted. It stays after a restart, for a year unless you choose otherwise.'],
     ['p', 'Under Messages and records you choose what the firewall tells you, by the ways set up in System > Notifications: a service that stays stopped, one that keeps ending, one that runs and does not answer, and a part that is switched off. A message about memory that grows for days is off at first. There you also choose after how many minutes without an answer a service is started again; 0 leaves it to you.'],
     ['term', '> show monitor services proxy\n> show service-changes fault range 30d\n> run service-test dns\n> run stop-service snmp for 15'],
+    ['h', 'Whether the machine is big enough: System resources'],
+    ['p', 'Monitoring > System resources shows seven graphs under each other on one time: processor, memory, storage, connections, temperature, disk and packets. The thick line is the average and the thin one the highest, so a peak of a few seconds is not lost. The dashed line is the limit. Choose one hour to one year, or dates of your own.'],
+    ['steps', [
+        ['Move over a graph', 'All seven show their value at that moment, so you see whether the memory rose when the connections did.'],
+        ['Press a graph', 'The side shows who used the processor and the memory in that step, which devices had the most connections, and what happened then. Services then and Log then open the services and the system log of the same time. Back to now ends it.'],
+        ['Read what needs attention', 'When something runs short, a notice at the top says what it is and who uses the most of it. When all is well, How much is left says what was still free at the busiest moment of the day.'],
+        ['Press Make room', 'You see what can be thrown away and about how much each frees: old days of the logs, packet captures, updates that are installed already, and older backups. Nothing goes before you press it, and what goes cannot be brought back. How long logs are kept from then on stays as it is.']]],
+    ['table', ['What you see', 'What it means'], [
+        ['One core full', 'One connection is handled by one core. A core at 100% slows that connection, also when the rest of the processor is idle.'],
+        ['Packets lost', 'The processor was too late to take packets from a network card. Devices notice it as a slow connection.'],
+        ['Memory over its limit', 'When memory runs out, the system ends a program. Services tells which one.'],
+        ['Connections over the limit', 'The connection table is nearly full. When it is full, new connections fail. The side says which device has the most.'],
+        ['Storage full in some days', 'Worked out from how fast it grew. What fills the storage says what grows the most.']]],
+    ['p', 'The tab Changes shows each resource over time in one strip, and below it every limit that was passed with who used the most then, every restart with its reason, such as a power cut, an update or a person, and every disk, network card or memory that is missing, was added or changed. It stays after a restart, for a year unless you choose otherwise.'],
+    ['p', 'Under Limits and messages you choose from where a resource counts as short, for how many minutes, and what the firewall tells you, by the ways set up in System > Notifications. The message about lost packets is off at first.'],
+    ['term', '> show monitor resources\n> show monitor resources at 2026-12-31 14:30\n> show resource-changes restarted range 1y\n> show storage-use\n> run make-room dns keep 7'],
     ['h', 'Which devices are there: Devices'],
     ['p', 'Devices > All devices lists every device on the networks behind the firewall, one row for each hardware address with its IPv4 and IPv6 addresses. The firewall finds them by itself, from DHCP, fixed addresses and the devices that talk to it or through it.'],
     ['p', 'Press a figure at the top to see only those devices: online, new in the last 24 hours, not approved, or blocked.'],

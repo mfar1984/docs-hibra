@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2027-01-02T07:58:11.2876379Z",
+     "created": "2027-01-02T10:34:48.1932372Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2027-01-02T07:58:11.2876379Z",
+     "passwordChanged": "2027-01-02T10:34:48.1932372Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -1584,6 +1584,190 @@
   "area": "diagnostics",
   "areaLabel": "Diagnostics",
   "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/resources/changes",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/resources/changes/download",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/resources/history",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/resources/history/download",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/resources/moment",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/resources/now",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/resources/record",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "alarm": 0,
+   "draft": {
+    "connections": {
+     "minutes": 1,
+     "tell": true
+    },
+    "connectionsLimit": 80,
+    "core": {
+     "limit": 100,
+     "minutes": 5,
+     "tell": true
+    },
+    "days": 365,
+    "dropped": {
+     "limit": 100,
+     "minutes": 1,
+     "tell": false
+    },
+    "fullDays": 14,
+    "memory": {
+     "limit": 90,
+     "minutes": 5,
+     "tell": true
+    },
+    "processor": {
+     "limit": 95,
+     "minutes": 5,
+     "tell": true
+    },
+    "storage": {
+     "limit": 90,
+     "minutes": 0,
+     "tell": true
+    },
+    "tellFull": true,
+    "tellHardware": true,
+    "tellRestart": true,
+    "temperature": {
+     "limit": 0,
+     "minutes": 5,
+     "tell": true
+    }
+   },
+   "messages": false,
+   "running": {
+    "connections": {
+     "minutes": 1,
+     "tell": true
+    },
+    "connectionsLimit": 80,
+    "core": {
+     "limit": 100,
+     "minutes": 5,
+     "tell": true
+    },
+    "days": 365,
+    "dropped": {
+     "limit": 100,
+     "minutes": 1,
+     "tell": false
+    },
+    "fullDays": 14,
+    "memory": {
+     "limit": 90,
+     "minutes": 5,
+     "tell": true
+    },
+    "processor": {
+     "limit": 95,
+     "minutes": 5,
+     "tell": true
+    },
+    "storage": {
+     "limit": 90,
+     "minutes": 0,
+     "tell": true
+    },
+    "tellFull": true,
+    "tellHardware": true,
+    "tellRestart": true,
+    "temperature": {
+     "limit": 0,
+     "minutes": 5,
+     "tell": true
+    }
+   }
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/diagnostics/monitor/resources/record",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/resources/room",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "items": [],
+   "live": false,
+   "total": 0,
+   "used": 0
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/diagnostics/monitor/resources/room",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "edit",
   "signIn": true,
   "token": true
  },
@@ -3684,7 +3868,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2027-01-02T07:58:11Z",
+   "now": "2027-01-02T10:34:48Z",
    "running": {
     "list": []
    },
@@ -7231,7 +7415,7 @@
    "listing": true,
    "listingAds": true,
    "managed": false,
-   "minute": 478,
+   "minute": 634,
    "nameCounts": {},
    "pairs": [
     {
@@ -7344,7 +7528,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2027-01-02T07:58:11Z",
+   "now": "2027-01-02T10:34:48Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7731,7 +7915,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2027-01-02T07:58:11Z",
+   "now": "2027-01-02T10:34:48Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7838,7 +8022,7 @@
    "draft": {
     "list": []
    },
-   "now": "2027-01-02T07:58:11Z",
+   "now": "2027-01-02T10:34:48Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -12240,7 +12424,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2027-01-02T07:58:11.2876379Z",
+   "passwordChanged": "2027-01-02T10:34:48.1932372Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -17472,7 +17656,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2027-01-02T07:58:11Z",
+   "at": "2027-01-02T10:34:48Z",
    "interfaces": [],
    "leftover": false,
    "links": [],
@@ -18338,7 +18522,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd88:c114:0150:1::1/64",
+    "address6": "fd19:a018:f156:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

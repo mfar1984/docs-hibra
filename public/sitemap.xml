@@ -1149,6 +1149,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-health-events/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-service-changes/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-service-messages/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-storage-use/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reboot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/shutdown/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-repair/</loc></url>
@@ -1196,6 +1197,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-backup-parts/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-service-test/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-part-on/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-make-room/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-log-archive/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-logs/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-backup/</loc></url>
@@ -1284,6 +1286,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-port-record/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-gateway-changes/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-gateway-record/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-resource-changes/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-resource-messages/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/ping/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/traceroute/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/lookup/</loc></url>
@@ -1308,6 +1312,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-screen/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-port-record/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-gateway-record/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-resource-messages/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-report-mail/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-board/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-screen/</loc></url>

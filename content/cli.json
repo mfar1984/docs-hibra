@@ -1336,11 +1336,15 @@
  },
  {
   "Path": "show monitor resources",
-  "Help": "Processor, memory, storage and temperature",
-  "Usage": "",
-  "More": "",
+  "Help": "Processor, memory, storage, connections and temperature, and who uses them: now, over a time, or at one moment",
+  "Usage": "[range 1h | 24h | 7d | 30d | 1y] [between <YYYY-MM-DD> <YYYY-MM-DD>] | at <YYYY-MM-DD> <hh:mm>",
+  "More": "The processor with its busiest core, memory, storage, connections, temperature, disk and packets, with their limits, what is left at the busiest of the day, and who uses the most. With range or between: the average and the highest of that time, and when it was. With at: who used what in those five minutes.",
   "Level": "view",
-  "Examples": []
+  "Examples": [
+   "show monitor resources",
+   "show monitor resources range 7d  # when was it busiest?",
+   "show monitor resources at 2026-12-31 14:30  # who used it then"
+  ]
  },
  {
   "Path": "show monitor services",
@@ -3857,6 +3861,38 @@
   ]
  },
  {
+  "Path": "show resource-changes",
+  "Help": "Every time the processor, memory, storage or connections passed a limit, every restart with its reason, and hardware that changed, newest first",
+  "Usage": "[processor | memory | storage | connections | temperature | packets | firewall] [over | restarted | hardware] [range 1h | 24h | 7d | 30d | 1y] [between <YYYY-MM-DD> <YYYY-MM-DD>] [last <n>] [<word to find>]",
+  "More": "over is a limit that was passed for as long as the settings say, with who used the most then; restarted is every start of the firewall with its reason; hardware is memory, a disk or a card that is missing, added or changed. Kept for a year unless changed.",
+  "Level": "view",
+  "Examples": [
+   "show resource-changes",
+   "show resource-changes restarted range 1y  # why did it restart?",
+   "show resource-changes memory over between 2026-12-01 2026-12-31"
+  ]
+ },
+ {
+  "Path": "show resource-messages",
+  "Help": "The limits of the system resources, what a message is sent about, and how long changes are kept",
+  "Usage": "[draft]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show resource-messages"
+  ]
+ },
+ {
+  "Path": "show storage-use",
+  "Help": "What fills the storage of the firewall, how fast it grows, when it is full, and what can be thrown away",
+  "Usage": "",
+  "More": "Sizes are measured once an hour. Each day is how much more there is a day, known after the first day. The second table is what make-room can throw away, with about how much each frees.",
+  "Level": "view",
+  "Examples": [
+   "show storage-use"
+  ]
+ },
+ {
   "Path": "show service-record",
   "Help": "What a service did, newest first: published sites, the WAF, the portal, watched services, UPnP, wake-ups, time, multicast, monitoring export",
   "Usage": "<record> [<what happened>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
@@ -6251,6 +6287,18 @@
   "Level": "admin",
   "Examples": [
    "run part-on \"Names from DHCP\"  # the name from show monitor services web"
+  ]
+ },
+ {
+  "Path": "run make-room",
+  "Help": "Throw away old logs, captures, downloaded updates or backups to make room on the storage",
+  "Usage": "<what> [keep <days>]",
+  "More": "It asks before anything goes, and what goes cannot be brought back. How long things are kept from then on is not changed: that is in Logs > Log settings. Logs need the right to change their own page.",
+  "Level": "edit",
+  "Examples": [
+   "run make-room dns keep 7  # the last 7 days of the DNS query log stay",
+   "run make-room updates  # packages that are installed already",
+   "run make-room copies  # the newest of each kind stays"
   ]
  },
  {
@@ -8707,6 +8755,19 @@
    "change service-messages again-after 5",
    "change service-messages again-after 0  # never start one again for that",
    "change service-messages keep 365"
+  ]
+ },
+ {
+  "Path": "change resource-messages",
+  "Help": "The limits of the system resources, what a message is sent about, and how long changes are kept",
+  "Usage": "[processor <percent>] [processor-for <minutes>] [tell-processor on | off] [core <percent>] [core-for <minutes>] [tell-core on | off] [memory <percent>] [memory-for <minutes>] [tell-memory on | off] [storage <percent>] [storage-for <minutes>] [tell-storage on | off] [full-within <days>] [tell-full on | off] [connections <percent>] [connections-for <minutes>] [tell-connections on | off] [temperature <degrees>] [temperature-for <minutes>] [tell-temperature on | off] [lost <packets>] [lost-for <minutes>] [tell-lost on | off] [tell-restart on | off] [tell-hardware on | off] [keep <days>]",
+  "More": "Each limit must be passed for its minutes before it counts and is told; 0 is at once. temperature 0 follows the alarm of System > General. connections is also where old connections begin to be dropped sooner. Messages go where System > Notifications sends them. keep is from 30 to 730 days.",
+  "Level": "edit",
+  "Examples": [
+   "change resource-messages processor 90 processor-for 10 tell-processor on",
+   "change resource-messages memory 85",
+   "change resource-messages full-within 30 tell-full on",
+   "change resource-messages keep 365"
   ]
  },
  {
