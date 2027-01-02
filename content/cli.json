@@ -1343,6 +1343,19 @@
   "Examples": []
  },
  {
+  "Path": "show monitor services",
+  "Help": "Each program the firewall runs: whether it answers, processor, memory, faults; one of them over a time",
+  "Usage": "[<service>] [range 1h | 24h | 7d | 30d | 1y] [between <YYYY-MM-DD> <YYYY-MM-DD>]",
+  "More": "Each program the firewall runs: how long it takes to answer, what it uses, its faults and its state. With a name: what stops without it, why it ended last with the lines of its log, and its memory and processor over a time.",
+  "Level": "view",
+  "Examples": [
+   "show monitor services",
+   "show monitor services dns",
+   "show monitor services proxy range 30d  # does its memory grow?",
+   "show monitor services antivirus between 2026-12-01 2026-12-31"
+  ]
+ },
+ {
   "Path": "show monitor top-talkers",
   "Help": "The addresses that carry the most now",
   "Usage": "",
@@ -3822,6 +3835,28 @@
   ]
  },
  {
+  "Path": "show service-changes",
+  "Help": "Every start, stop and fault of the programs the firewall runs, with the reason and who did it, newest first",
+  "Usage": "[<service>] [fault | stopped | started] [range 1h | 24h | 7d | 30d | 1y] [between <YYYY-MM-DD> <YYYY-MM-DD>] [last <n>] [<word to find>]",
+  "More": "fault is one that ended by itself, gave no answer, or a part that was switched off; stopped is a stop by somebody or by the settings. Kept for a year unless changed.",
+  "Level": "view",
+  "Examples": [
+   "show service-changes",
+   "show service-changes proxy fault range 1y  # every time it ended",
+   "show service-changes stopped between 2026-12-01 2026-12-31  # who stopped what"
+  ]
+ },
+ {
+  "Path": "show service-messages",
+  "Help": "What a message is sent about for the services, and how long their changes are kept",
+  "Usage": "[draft]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show service-messages"
+  ]
+ },
+ {
   "Path": "show service-record",
   "Help": "What a service did, newest first: published sites, the WAF, the portal, watched services, UPnP, wake-ups, time, multicast, monitoring export",
   "Usage": "<record> [<what happened>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
@@ -5291,11 +5326,13 @@
  {
   "Path": "run stop-service",
   "Help": "Stop a service for now",
-  "Usage": "<service>",
-  "More": "It stays stopped until it is started here, the settings are applied, or the firewall starts again. The web interface, the network and the system log cannot be stopped.",
+  "Usage": "<service> [for <minutes> | until <hh:mm>]",
+  "More": "It stays stopped until it is started here, its time is over, the settings are applied, or the firewall starts again. until is the next such time of the firewall's clock. The web interface, the network and the system log cannot be stopped.",
   "Level": "admin",
   "Examples": [
-   "run stop-service proxy  # for a test"
+   "run stop-service proxy  # for a test",
+   "run stop-service proxy for 15",
+   "run stop-service intrusion until 06:00"
   ]
  },
  {
@@ -6193,6 +6230,27 @@
   "Examples": [
    "run gateway-test",
    "run gateway-test WAN_GW"
+  ]
+ },
+ {
+  "Path": "run service-test",
+  "Help": "Ask a service now whether it answers; without a name, every one that is turned on",
+  "Usage": "[<service>]",
+  "More": "It is asked at once, over the way it serves others: a question to the DNS resolver, a page of the web interface. Nothing is changed. For dns, time, ssh and proxy, their settings are read again by the program itself as well.",
+  "Level": "edit",
+  "Examples": [
+   "run service-test",
+   "run service-test dns"
+  ]
+ },
+ {
+  "Path": "run part-on",
+  "Help": "Turn on a part inside the firewall's own program that was switched off after faults",
+  "Usage": "<part>",
+  "More": "A part inside the firewall's own program that fails three times in ten minutes is switched off for an hour, so that the rest goes on. This turns it on at once.",
+  "Level": "admin",
+  "Examples": [
+   "run part-on \"Names from DHCP\"  # the name from show monitor services web"
   ]
  },
  {
@@ -8636,6 +8694,19 @@
    "change gateway-record tell-moved on tell-slow on slow-for 10",
    "change gateway-record tell-down on down-for 3",
    "change gateway-record keep 365"
+  ]
+ },
+ {
+  "Path": "change service-messages",
+  "Help": "What a message is sent about for the services, and how long their changes are kept",
+  "Usage": "[tell-stopped on | off] [stopped-for <minutes>] [tell-ends on | off] [ends-times <n>] [tell-silent on | off] [again-after <minutes>] [tell-parts on | off] [tell-grows on | off] [keep <days>]",
+  "More": "Messages go where System > Notifications sends them. A service is asked every 30 seconds whether it answers; again-after is how long it may stay silent before it is started again. keep is from 30 to 730 days.",
+  "Level": "edit",
+  "Examples": [
+   "change service-messages tell-ends on ends-times 3",
+   "change service-messages again-after 5",
+   "change service-messages again-after 0  # never start one again for that",
+   "change service-messages keep 365"
   ]
  },
  {

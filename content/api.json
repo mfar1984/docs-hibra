@@ -330,7 +330,7 @@
    "servers": [],
    "users": [
     {
-     "created": "2027-01-02T05:38:02.3080265Z",
+     "created": "2027-01-02T07:58:11.2876379Z",
      "disabled": false,
      "expired": false,
      "expires": "",
@@ -339,7 +339,7 @@
      "mustChange": false,
      "name": "admin",
      "note": "",
-     "passwordChanged": "2027-01-02T05:38:02.3080265Z",
+     "passwordChanged": "2027-01-02T07:58:11.2876379Z",
      "permissions": {
       "access": "edit",
       "audit": "view",
@@ -1593,6 +1593,121 @@
   "area": "diagnostics",
   "areaLabel": "Diagnostics",
   "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/services/changes",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/services/changes/download",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/services/history",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/services/history/download",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/services/now",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/services/now/download",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/diagnostics/monitor/services/parts/on",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/diagnostics/monitor/services/record",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "view",
+  "signIn": true,
+  "token": true,
+  "answer": {
+   "draft": {
+    "againMinutes": 2,
+    "days": 365,
+    "endsTimes": 3,
+    "stoppedMinutes": 2,
+    "tellEnds": true,
+    "tellGrows": false,
+    "tellParts": true,
+    "tellSilent": true,
+    "tellStopped": true
+   },
+   "messages": false,
+   "running": {
+    "againMinutes": 2,
+    "days": 365,
+    "endsTimes": 3,
+    "stoppedMinutes": 2,
+    "tellEnds": true,
+    "tellGrows": false,
+    "tellParts": true,
+    "tellSilent": true,
+    "tellStopped": true
+   }
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/diagnostics/monitor/services/record",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "edit",
+  "signIn": true,
+  "token": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/diagnostics/monitor/services/test",
+  "area": "diagnostics",
+  "areaLabel": "Diagnostics",
+  "level": "edit",
   "signIn": true,
   "token": true
  },
@@ -3569,7 +3684,7 @@
     "schedules": 32,
     "windows": 8
    },
-   "now": "2027-01-02T05:38:02Z",
+   "now": "2027-01-02T07:58:11Z",
    "running": {
     "list": []
    },
@@ -7116,7 +7231,7 @@
    "listing": true,
    "listingAds": true,
    "managed": false,
-   "minute": 338,
+   "minute": 478,
    "nameCounts": {},
    "pairs": [
     {
@@ -7229,7 +7344,7 @@
    },
    "lifted": [],
    "messages": false,
-   "now": "2027-01-02T05:38:02Z",
+   "now": "2027-01-02T07:58:11Z",
    "page": false,
    "profiles": [],
    "requests": [],
@@ -7616,7 +7731,7 @@
    "draft": [],
    "ends": {},
    "managed": false,
-   "now": "2027-01-02T05:38:02Z",
+   "now": "2027-01-02T07:58:11Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -7723,7 +7838,7 @@
    "draft": {
     "list": []
    },
-   "now": "2027-01-02T05:38:02Z",
+   "now": "2027-01-02T07:58:11Z",
    "profiles": [],
    "resolver": {
     "draft": false,
@@ -12125,7 +12240,7 @@
     "sessionsPerUser": 5,
     "twoStep": "optional"
    },
-   "passwordChanged": "2027-01-02T05:38:02.3080265Z",
+   "passwordChanged": "2027-01-02T07:58:11.2876379Z",
    "running": {
     "blockMinutes": 15,
     "hideName": false,
@@ -17357,7 +17472,7 @@
   "token": true,
   "answer": {
    "address": "",
-   "at": "2027-01-02T05:38:02Z",
+   "at": "2027-01-02T07:58:11Z",
    "interfaces": [],
    "leftover": false,
    "links": [],
@@ -18223,7 +18338,7 @@
    },
    "suggest": {
     "address4": "10.8.0.1/24",
-    "address6": "fd6b:578f:f2e5:1::1/64",
+    "address6": "fd88:c114:0150:1::1/64",
     "port": 51820
    },
    "tunnelKeys": {},

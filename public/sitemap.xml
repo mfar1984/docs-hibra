@@ -1147,6 +1147,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-watches/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-watched/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-health-events/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-service-changes/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-service-messages/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/reboot/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/shutdown/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-repair/</loc></url>
@@ -1192,6 +1194,8 @@
   <url><loc>https://docs.hibra.org/cli/commands/run-stop-service/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-disk-test/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/run-backup-parts/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-service-test/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/run-part-on/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-log-archive/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-logs/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-backup/</loc></url>
@@ -1199,6 +1203,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/change-health-messages/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-watch/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/change-health-event/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/change-service-messages/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/add-watch/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/remove-watch/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/turn-on-watch/</loc></url>
@@ -1254,6 +1259,7 @@
   <url><loc>https://docs.hibra.org/cli/commands/show-monitor-gateways/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-monitor-interfaces/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-monitor-resources/</loc></url>
+  <url><loc>https://docs.hibra.org/cli/commands/show-monitor-services/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-monitor-top-talkers/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-captures/</loc></url>
   <url><loc>https://docs.hibra.org/cli/commands/show-capture-lines/</loc></url>

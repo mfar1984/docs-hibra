@@ -2,6 +2,7 @@
 Dashboard > Overview, internal/api/overview.go; Live activity and Traffic monitor, internal/livetraffic and internal/api/live_traffic.go;
 Monitoring > Interfaces, internal/portlog, internal/api/ifaces.go and internal/config/portrecord.go;
 Monitoring > Gateways, internal/gwlog, internal/gwmon/linetest.go, internal/api/gwmonitor.go and internal/config/gatewayrecord.go;
+Monitoring > Services, internal/unitlog, internal/api/svcmonitor.go and internal/config/servicerecord.go;
 Devices > All devices, internal/devices and internal/api/device_about.go;
 Devices > Groups, internal/api/device_groups.go and internal/config/profiles.go;
 Dashboard > Monitor boards, internal/api/screens.go, internal/auth/screens.go and internal/worldmap;
@@ -87,6 +88,25 @@ WATCHING = ch('See what is happening now', 'Whether all is well, what the firewa
     ['p', 'The tab Changes shows each gateway over time in one strip, and below it every change: when it went down or was slow, how long that lasted, when the internet moved to another line and back, and what the firewall did to repair a line. It stays after a restart, for a year unless you choose otherwise.'],
     ['p', 'Under Messages and records you choose what the firewall tells you, by the ways set up in System > Notifications: a gateway that stops answering, the internet that moves to another line, and a line that is slow or loses packets for some minutes. The IPv4 and the IPv6 gateway of one line that go down together are told in one message. A fourth message, for a line that misses what its group asks, is off at first. When the internet keeps moving between lines you are told once, and then not again for an hour while it goes on.'],
     ['term', '> show monitor gateways\n> show gateway-changes moved range 30d\n> run gateway-test WAN_GW'],
+    ['h', 'Whether the firewall itself is well: Services'],
+    ['p', 'Monitoring > Services lists the programs that do the work of the firewall, such as DNS, the web proxy and the VPN servers. A row shows how fast each one answers, what it uses of the processor and the memory, the last 24 hours as a small graph, its faults in 30 days, and since when it is as it is. What needs attention stands first. Services that your settings leave off stand below, with a link to turn them on.'],
+    ['steps', [
+        ['Press a row to open it', 'You see the program, what it used, and what stops without it and what goes on, worked out from your settings. Below are graphs of its memory, processor and answer time, of one hour to one year or of dates you choose.'],
+        ['Read why it ended', 'A service with a fault shows first what the firewall is doing about it and what it does next, and beside it how the program ended, how much memory it had then, and its last lines in the log.'],
+        ['Press Test now', 'The firewall asks the service a question of its own kind, such as a name for DNS or a page for the web proxy, and has some of them check their settings. It changes nothing. Test all now does it for every service.'],
+        ['Stop a service only for a time', 'Stop asks how long: 15 minutes, an hour, until a time of the day, or until somebody starts it. After a time it starts by itself. The web interface, the network and the system log cannot be stopped here.']]],
+    ['table', ['State', 'What it means'], [
+        ['Running', 'The program runs, and answers if it can be asked.'],
+        ['Starting, Stopping', 'It is between the two. A program that hangs takes up to a minute and a half to end, and intrusion detection up to ten minutes; the row says until when.'],
+        ['No answer', 'The program runs and answers no question. After two minutes the firewall starts it again, at most three times an hour.'],
+        ['Keeps ending', 'It ended three times or more within an hour. It is started again each time, but the cause is still there: see Why it ended.'],
+        ['Not running', 'It ended and is not started again by itself. Start it when the cause is gone.'],
+        ['Stopped by hand', 'Somebody stopped it. The row says who, and until when.'],
+        ['Off', 'Your settings do not turn it on.']]],
+    ['p', 'Some work is done by parts inside the firewall’s own program, such as names from DHCP. A part that fails three times within 15 minutes is switched off for an hour, so that the rest goes on. The row of the web interface then names it, with Turn on now.'],
+    ['p', 'The tab Changes shows each service over time in one strip, and below it every start, stop and fault, with the reason, who or what did it, and how long it lasted. It stays after a restart, for a year unless you choose otherwise.'],
+    ['p', 'Under Messages and records you choose what the firewall tells you, by the ways set up in System > Notifications: a service that stays stopped, one that keeps ending, one that runs and does not answer, and a part that is switched off. A message about memory that grows for days is off at first. There you also choose after how many minutes without an answer a service is started again; 0 leaves it to you.'],
+    ['term', '> show monitor services proxy\n> show service-changes fault range 30d\n> run service-test dns\n> run stop-service snmp for 15'],
     ['h', 'Which devices are there: Devices'],
     ['p', 'Devices > All devices lists every device on the networks behind the firewall, one row for each hardware address with its IPv4 and IPv6 addresses. The firewall finds them by itself, from DHCP, fixed addresses and the devices that talk to it or through it.'],
     ['p', 'Press a figure at the top to see only those devices: online, new in the last 24 hours, not approved, or blocked.'],
