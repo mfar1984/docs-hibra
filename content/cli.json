@@ -1312,11 +1312,15 @@
  },
  {
   "Path": "show monitor interfaces",
-  "Help": "Each interface's link, rates, errors and drops",
-  "Usage": "",
-  "More": "",
+  "Help": "Each port and the networks on it: link, traffic, load, errors; one of them over a time",
+  "Usage": "[<name | port>] [range 1h | 24h | 7d | 30d | 1y] [between <YYYY-MM-DD> <YYYY-MM-DD>]",
+  "More": "Each port with the networks that run on it: link, what it carries now, how full it is, errors today. With a name: its link in full, and what it carried and how many errors it had in a time.",
   "Level": "view",
-  "Examples": []
+  "Examples": [
+   "show monitor interfaces",
+   "show monitor interfaces WAN range 7d",
+   "show monitor interfaces enp2s0 between 2026-12-01 2026-12-31"
+  ]
  },
  {
   "Path": "show monitor resources",
@@ -3762,6 +3766,28 @@
   ]
  },
  {
+  "Path": "show link-changes",
+  "Help": "When each port lost its link, came back or became slower, newest first",
+  "Usage": "[<port | interface>] [lost | back | slower | faster | started] [range 1h | 24h | 7d | 30d | 1y] [between <YYYY-MM-DD> <YYYY-MM-DD>] [last <n>] [<word to find>]",
+  "More": "lost is a port without a link, back the link again, slower a link that fell below the speed it had. Kept for a year unless changed.",
+  "Level": "view",
+  "Examples": [
+   "show link-changes",
+   "show link-changes WAN lost range 1y  # every time the cable of the WAN went",
+   "show link-changes enp3s0 between 2026-12-01 2026-12-05"
+  ]
+ },
+ {
+  "Path": "show port-record",
+  "Help": "What is told of the ports, and how long changes of their links are kept",
+  "Usage": "[draft]",
+  "More": "",
+  "Level": "view",
+  "Examples": [
+   "show port-record"
+  ]
+ },
+ {
   "Path": "show service-record",
   "Help": "What a service did, newest first: published sites, the WAF, the portal, watched services, UPnP, wake-ups, time, multicast, monitoring export",
   "Usage": "<record> [<what happened>] [range 1h | 24h | 7d | 30d] [between <day> <day>] [last <n>] [<word to find>]",
@@ -4190,6 +4216,16 @@
   "Examples": [
    "reset infected laptop-3",
    "reset infected"
+  ]
+ },
+ {
+  "Path": "reset port-errors",
+  "Help": "Count the errors and drops of a port from now, as after changing a cable",
+  "Usage": "<port>",
+  "More": "Use it after changing a cable: the page and the commands then show only what comes after. The graph and the 30 days keep what was.",
+  "Level": "admin",
+  "Examples": [
+   "reset port-errors enp3s0"
   ]
  },
  {
@@ -6102,6 +6138,16 @@
   "Level": "admin",
   "Examples": [
    "run tailscale sign-out"
+  ]
+ },
+ {
+  "Path": "run accept-speed",
+  "Help": "Take the speed a port has now as the right one, where it was faster before",
+  "Usage": "<port>",
+  "More": "For a port that was moved to a slower device on purpose: it is not shown as slower any more.",
+  "Level": "admin",
+  "Examples": [
+   "run accept-speed enp3s0"
   ]
  },
  {
@@ -8521,6 +8567,18 @@
   "Examples": [
    "change dhcp-record keep-requests 30 keep-holders 365",
    "change dhcp-record tell-no-address on full-at 90"
+  ]
+ },
+ {
+  "Path": "change port-record",
+  "Help": "What is told of the ports, and how long changes of their links are kept",
+  "Usage": "[tell-no-link on | off] [tell-slower on | off] [tell-errors on | off] [errors <per hour>] [tell-full on | off] [full-at <percent>] [full-for <minutes>] [all-ports on | off] [keep <days>]",
+  "More": "Messages go where System > Notifications sends them. Ports that nothing uses are left out unless all-ports is on.",
+  "Level": "edit",
+  "Examples": [
+   "change port-record tell-no-link on tell-errors on errors 100",
+   "change port-record tell-full on full-at 90 full-for 10",
+   "change port-record keep 365"
   ]
  },
  {

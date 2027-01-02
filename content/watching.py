@@ -1,5 +1,6 @@
 """How to see what happens now and who uses the line. Every fact is from the code: the pages
 Dashboard > Overview, internal/api/overview.go; Live activity and Traffic monitor, internal/livetraffic and internal/api/live_traffic.go;
+Monitoring > Interfaces, internal/portlog, internal/api/ifaces.go and internal/config/portrecord.go;
 Devices > All devices, internal/devices and internal/api/device_about.go;
 Devices > Groups, internal/api/device_groups.go and internal/config/profiles.go;
 Dashboard > Monitor boards, internal/api/screens.go, internal/auth/screens.go and internal/worldmap;
@@ -51,6 +52,23 @@ WATCHING = ch('See what is happening now', 'Whether all is well, what the firewa
         ['Press Limit or End', 'Limit gives the device a speed of its own, once you apply. End closes that connection; the device may open it again.']]],
     ['p', 'Sites and applications are named from the name a connection asks for. When there is none, the application is named by its port. If the query log hides who asked, sites stay addresses here too.'],
     ['p', 'The firewall keeps this history for 7 days, so the page is full when you open it. The first days after an update it fills up.'],
+    ['h', 'Whether a cable is at fault: Interfaces'],
+    ['p', 'Monitoring > Interfaces lists every port of the firewall with the networks and VLANs on it, and below them the VPN tunnels. Each row shows how much is received and sent now, how full it is, the last 24 hours as a small graph, the errors of today, and when its link last changed. A red line at the top appears only when an internet line has no link or no connection.'],
+    ['steps', [
+        ['Press a row to open it', 'You see the link and its speed, the addresses, how much went through, and the errors and drops, with graphs of one hour to one year or of dates you choose.'],
+        ['Look at the port for its errors', 'Networks and VLANs on one port share its cable, so errors are counted for the port. The network without a tag shows its own traffic, without that of the VLANs beside it.'],
+        ['Change the cable, then press Count from now', 'The errors of today begin at zero, and you see at once whether the new cable is better. The graph and the totals of 30 days stay.'],
+        ['Press This speed is right when a slower link is meant', 'A port that comes back slower than it was stays amber, because a damaged cable or plug is the usual reason. Do this only when the device at the other end can do no more.']]],
+    ['table', ['State', 'What it means'], [
+        ['Up', 'There is a link, and it is as fast as it was.'],
+        ['Slower link', 'The link came back with less speed than before, such as 100 Mbit/s in place of 1 Gbit/s.'],
+        ['No link', 'No cable, or nothing that is switched on at its other end. It is red for an internet line.'],
+        ['No session', 'The cable is in, but the PPPoE connection is down.'],
+        ['Off', 'The tunnel is not running.']]],
+    ['p', 'Load is the share of the speed of the line, as you entered it, or else of the port. The larger of the two directions counts. 95% of the time under says what the traffic stayed below almost all the time, which tells more about whether a line is large enough than the highest moment does.'],
+    ['p', 'The tab Link changes shows each port over time in one strip, and below it every change: when a link was lost, when it was up again, how long it was away, and when it came back slower. The firewall looks once a second. What it wrote stays after a restart, for a year unless you choose otherwise.'],
+    ['p', 'Under Messages and records you choose what the firewall tells you, by the ways set up in System > Notifications: a port that loses its link for more than ten seconds, a link that comes back slower, more errors in an hour than the number you set, and an interface that is nearly full for some minutes. A link that goes again and again is told once as such, so that a loose plug does not send a message each time. Ports that nothing uses are left out unless you ask for them.'],
+    ['term', '> show monitor interfaces\n> show link-changes WAN lost range 30d\n> reset port-errors enp3s0'],
     ['h', 'Which devices are there: Devices'],
     ['p', 'Devices > All devices lists every device on the networks behind the firewall, one row for each hardware address with its IPv4 and IPv6 addresses. The firewall finds them by itself, from DHCP, fixed addresses and the devices that talk to it or through it.'],
     ['p', 'Press a figure at the top to see only those devices: online, new in the last 24 hours, not approved, or blocked.'],
